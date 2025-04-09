@@ -86,8 +86,8 @@
       <el-table-column label="手机号" align="center" prop="selfPhone" />
       <el-table-column label="操作" align="center" class-name="small-padding fixed-width">
         <template #default="scope">
-          <el-button link type="primary" icon="Edit" @click="handleUpdate(scope.row)" v-hasPermi="['health:archive:edit']">修改</el-button>
-          <el-button link type="primary" icon="Delete" @click="handleDelete(scope.row)" v-hasPermi="['health:archive:remove']">删除</el-button>
+          <el-button link type="primary" icon="Edit" @click.native.stop="handleUpdate(scope.row)" v-hasPermi="['health:archive:edit']">修改</el-button>
+          <el-button link type="primary" icon="Delete" @click.native.stop="handleDelete(scope.row)" v-hasPermi="['health:archive:remove']">删除</el-button>
         </template>
       </el-table-column>
     </el-table>
@@ -104,18 +104,18 @@
     <el-dialog :title="title" v-model="open" width="500px" append-to-body>
       <el-form ref="archiveRef" :model="form" :rules="rules" label-width="80px">
         <el-form-item label="地址" prop="address">
-          <el-input v-model="form.address" placeholder="请输入地址" disabled/>
+          <el-input v-model="form.address" placeholder="请输入地址" :disabled="isUpdate"/>
         </el-form-item>
         <el-form-item label="生日" prop="birthday">
           <el-date-picker clearable
             v-model="form.birthday"
             type="date"
             value-format="YYYY-MM-DD"
-            placeholder="请选择生日" disabled>
+            placeholder="请选择生日" :disabled="isUpdate">
           </el-date-picker>
         </el-form-item>
         <el-form-item label="性别" prop="gender">
-          <el-radio-group v-model="form.gender" disabled>
+          <el-radio-group v-model="form.gender" :disabled="isUpdate">
             <el-radio
               v-for="dict in sys_user_sex"
               :key="dict.value"
@@ -124,10 +124,10 @@
           </el-radio-group>
         </el-form-item>
         <el-form-item label="身份证" prop="idCard">
-          <el-input v-model="form.idCard" placeholder="请输入身份证" disabled/>
+          <el-input v-model="form.idCard" placeholder="请输入身份证" :disabled="isUpdate"/>
         </el-form-item>
         <el-form-item label="姓名" prop="name">
-          <el-input v-model="form.name" placeholder="请输入姓名" disabled/>
+          <el-input v-model="form.name" placeholder="请输入姓名" :disabled="isUpdate"/>
         </el-form-item>
         <el-form-item label="手机号" prop="selfPhone">
           <el-input v-model="form.selfPhone" placeholder="请输入手机号" />
@@ -144,7 +144,8 @@
 </template>
 
 <script setup name="Archive">
-import { listArchive, getArchive, delArchive, addArchive, updateArchive } from "@/api/health/archive";
+import { addArchive, delArchive, getArchive, listArchive, updateArchive } from "@/api/health/archive";
+import { fa } from "element-plus/es/locales.mjs";
 
 const { proxy } = getCurrentInstance();
 const { sys_user_sex } = proxy.useDict('sys_user_sex');
@@ -158,6 +159,9 @@ const single = ref(true);
 const multiple = ref(true);
 const total = ref(0);
 const title = ref("");
+
+//是否是创建
+const isUpdate = ref(true);
 
 const data = reactive({
   form: {},
@@ -256,6 +260,7 @@ function handleSelectionChange(selection) {
 /** 新增按钮操作 */
 function handleAdd() {
   reset();
+  isUpdate.value = false;
   open.value = true;
   title.value = "添加用户档案";
 }
@@ -263,6 +268,7 @@ function handleAdd() {
 /** 修改按钮操作 */
 function handleUpdate(row) {
   reset();
+  isUpdate.value = true;
   const _id = row.id || ids.value
   getArchive(_id).then(response => {
     form.value = response.data;
