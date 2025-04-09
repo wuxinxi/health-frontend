@@ -83,6 +83,20 @@ export const constantRoutes = [
         meta: { title: '个人中心', icon: 'user' }
       }
     ]
+  },
+  {
+    path:'/archive',
+    component: Layout,
+    hidden: true,
+    redirect: 'noredirect',
+    children: [
+      {
+        path: 'detail/:id(\\d+)',
+        component: () => import('@/views/health/archive/detail/index'),
+        name: 'Detail',
+        meta: { title: '档案中心', icon: 'user' }
+      }
+    ]
   }
 ]
 

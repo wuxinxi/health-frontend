@@ -73,9 +73,9 @@
       <right-toolbar v-model:showSearch="showSearch" @queryTable="getList"></right-toolbar>
     </el-row>
 
-    <el-table v-loading="loading" :data="archiveList" @selection-change="handleSelectionChange">
+    <el-table v-loading="loading" :data="archiveList" @selection-change="handleSelectionChange" @row-click="navigateToProfile">
       <el-table-column type="selection" width="55" align="center" />
-      <el-table-column label="ID" align="center" prop="id" />
+      <el-table-column label="ID" align="center" prop="id" v-if="false"/>
       <el-table-column label="性别" align="center" prop="gender">
         <template #default="scope">
           <dict-tag :options="sys_user_sex" :value="scope.row.gender"/>
@@ -104,18 +104,18 @@
     <el-dialog :title="title" v-model="open" width="500px" append-to-body>
       <el-form ref="archiveRef" :model="form" :rules="rules" label-width="80px">
         <el-form-item label="地址" prop="address">
-          <el-input v-model="form.address" placeholder="请输入地址" />
+          <el-input v-model="form.address" placeholder="请输入地址" disabled/>
         </el-form-item>
         <el-form-item label="生日" prop="birthday">
           <el-date-picker clearable
             v-model="form.birthday"
             type="date"
             value-format="YYYY-MM-DD"
-            placeholder="请选择生日">
+            placeholder="请选择生日" disabled>
           </el-date-picker>
         </el-form-item>
         <el-form-item label="性别" prop="gender">
-          <el-radio-group v-model="form.gender">
+          <el-radio-group v-model="form.gender" disabled>
             <el-radio
               v-for="dict in sys_user_sex"
               :key="dict.value"
@@ -124,10 +124,10 @@
           </el-radio-group>
         </el-form-item>
         <el-form-item label="身份证" prop="idCard">
-          <el-input v-model="form.idCard" placeholder="请输入身份证" />
+          <el-input v-model="form.idCard" placeholder="请输入身份证" disabled/>
         </el-form-item>
         <el-form-item label="姓名" prop="name">
-          <el-input v-model="form.name" placeholder="请输入姓名" />
+          <el-input v-model="form.name" placeholder="请输入姓名" disabled/>
         </el-form-item>
         <el-form-item label="手机号" prop="selfPhone">
           <el-input v-model="form.selfPhone" placeholder="请输入手机号" />
@@ -191,6 +191,13 @@ const data = reactive({
 });
 
 const { queryParams, form, rules } = toRefs(data);
+
+// 跳转到档案详情页面
+function navigateToProfile(row) {
+  const id = row.id || ids.value;
+  console.log(id,row);
+  proxy.$router.push({ path: `/archive/detail/${id}` });
+}
 
 /** 查询用户档案列表 */
 function getList() {
