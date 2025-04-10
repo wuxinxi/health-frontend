@@ -1,0 +1,44 @@
+import request from '@/utils/request'
+
+// 查询体检记录主表列表
+export function listCheckups(query) {
+  return request({
+    url: '/health/checkups/list',
+    method: 'get',
+    params: query
+  })
+}
+
+// 查询体检记录主表详细
+export function getCheckups(checkupId) {
+  return request({
+    url: '/health/checkups/' + checkupId,
+    method: 'get'
+  })
+}
+
+// 新增体检记录主表
+export function addCheckups(data) {
+  return request({
+    url: '/health/checkups',
+    method: 'post',
+    data: data
+  })
+}
+
+// 修改体检记录主表
+export function updateCheckups(data) {
+  return request({
+    url: '/health/checkups',
+    method: 'put',
+    data: data
+  })
+}
+
+// 删除体检记录主表
+export function delCheckups(checkupId) {
+  return request({
+    url: '/health/checkups/' + checkupId,
+    method: 'delete'
+  })
+}
