@@ -199,8 +199,7 @@ const { queryParams, form, rules } = toRefs(data);
 // 跳转到档案详情页面
 function navigateToProfile(row) {
   const id = row.id || ids.value;
-  console.log(id,row);
-  proxy.$router.push({ path: `/archive/detail/${id}` });
+  proxy.$router.push({ path: `/archive/detail/${id}`, state: row });
 }
 
 /** 查询用户档案列表 */

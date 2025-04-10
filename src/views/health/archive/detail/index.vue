@@ -190,18 +190,32 @@
 
 <script setup>
 import { ref, reactive, getCurrentInstance , onMounted} from 'vue'
+const { proxy } = getCurrentInstance();
+const { sys_user_sex } = proxy.useDict('sys_user_sex');
 import {useRoute} from 'vue-router'
 const route = useRoute()  
 
 onMounted(() => {
-  console.log('组件已挂载', route.params.id )
+  const archiveMeta = history.state
+  const genderLabel = sys_user_sex.value.find(item => item.value === archiveMeta.gender.toString())?.label || '未知'
+  userInfo.name = archiveMeta.name
+  userInfo.gender = genderLabel
+  userInfo.age = calculateAge(archiveMeta.birthday)
+  userInfo.registerTime = archiveMeta.createTime
+  basicInfo.name = archiveMeta.name
+  basicInfo.gender = genderLabel
+  basicInfo.birthDate = archiveMeta.birthday
+  basicInfo.phone = archiveMeta.selfPhone
+
+  console.log('组件已挂载', route.params.id , history.state,sys_user_sex)
 })
+
 
 // 用户基本信息
 const userInfo = reactive({
   avatar: '',
   name: '张三',
-  age: 35,
+  age: 0,
   gender: '男性',
   uid: 'UID12345678',
   registerTime: '2023-01-15',
@@ -215,10 +229,10 @@ const basicInfo = reactive({
   gender: '男',
   birthDate: '1988-05-20',
   phone: '138****6789',
-  height: 175,
-  weight: 70,
-  bmi: '22.9 (正常)',
-  bloodType: 'A型'
+  height: null,
+  weight: null,
+  bmi: '',
+  bloodType: ''
 })
 
 // 健康标签数据
@@ -338,7 +352,6 @@ const basicInfoRules = {
 };
 
 // 切换编辑状态
-const { proxy } = getCurrentInstance();
 const toggleEdit = () => {
   if (isEditing.value) {
     basicInfoRef.value.validate((valid) => {
@@ -352,6 +365,19 @@ const toggleEdit = () => {
     isEditing.value = true;
   }
 };
+
+
+// 计算年龄
+const calculateAge = (birthDate) => {
+  const today = new Date();
+  const birth = new Date(birthDate);
+  let age = today.getFullYear() - birth.getFullYear();
+  const monthDiff = today.getMonth() - birth.getMonth();
+  if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birth.getDate())) {
+    age--;
+  }
+  return age;
+}
 </script>
 
 <style scoped>
