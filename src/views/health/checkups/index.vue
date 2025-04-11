@@ -2,8 +2,8 @@
   <div class="app-container">
     <el-form :model="queryParams" ref="queryRef" :inline="true" v-show="showSearch" label-width="68px">
       <el-form-item label="类体检型" prop="checkType">
-        <el-select v-model="queryParams.checkType" placeholder="请选择类体检型" clearable>
-          <el-option
+        <el-select v-model="queryParams.checkType" placeholder="请选择类体检型" style="width: 120px"  clearable >
+          <el-option 
             v-for="dict in sys_health_check_type"
             :key="dict.value"
             :label="dict.label"
@@ -28,7 +28,7 @@
         />
       </el-form-item>
       <el-form-item label="是否有效" prop="isValid">
-        <el-select v-model="queryParams.isValid" placeholder="请选择是否有效" clearable>
+        <el-select v-model="queryParams.isValid" placeholder="有效性" style="width: 100px;" clearable>
           <el-option
             v-for="dict in sys_data_status"
             :key="dict.value"
@@ -103,7 +103,7 @@
       </el-table-column>
       <el-table-column label="体检日期" align="center" prop="checkupDate" width="180">
         <template #default="scope">
-          <span>{{ parseTime(scope.row.checkupDate, '{y}-{m}-{d}') }}</span>
+          <span>{{ parseTime(scope.row.checkupDate, '{y}-{m}-{d} {h}:{m}:{s}') }}</span>
         </template>
       </el-table-column>
       <el-table-column label="操作" align="center" class-name="small-padding fixed-width">
@@ -160,8 +160,8 @@
         <el-form-item label="体检日期" prop="checkupDate">
           <el-date-picker clearable
             v-model="form.checkupDate"
-            type="date"
-            value-format="YYYY-MM-DD"
+            type="datetime"
+            value-format="YYYY-MM-DD HH:mm:ss"
             placeholder="请选择体检日期">
           </el-date-picker>
         </el-form-item>
@@ -177,7 +177,7 @@
 </template>
 
 <script setup name="Checkups">
-import { listCheckups, getCheckups, delCheckups, addCheckups, updateCheckups } from "@/api/health/checkups";
+import { addCheckups, delCheckups, getCheckups, listCheckups, updateCheckups } from "@/api/health/checkups";
 
 const { proxy } = getCurrentInstance();
 const { sys_health_check_type, sys_data_status } = proxy.useDict('sys_health_check_type', 'sys_data_status');
