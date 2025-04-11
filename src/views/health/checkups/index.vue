@@ -46,6 +46,7 @@
     <el-row :gutter="10" class="mb8">
       <el-col :span="1.5">
         <el-button
+          v-if="false"
           type="primary"
           plain
           icon="Plus"
@@ -126,10 +127,10 @@
     <el-dialog :title="title" v-model="open" width="500px" append-to-body>
       <el-form ref="checkupsRef" :model="form" :rules="rules" label-width="80px">
         <el-form-item label="体检内容" prop="content">
-          <el-input v-model="form.content" type="textarea" placeholder="请输入内容" />
+          <el-input v-model="form.content" type="text" placeholder="请输入内容" disabled/>
         </el-form-item>
         <el-form-item label="类体检型" prop="checkType">
-          <el-select v-model="form.checkType" placeholder="请选择类体检型">
+          <el-select v-model="form.checkType" placeholder="请选择类体检型" disabled>
             <el-option
               v-for="dict in sys_health_check_type"
               :key="dict.value"
@@ -139,10 +140,10 @@
           </el-select>
         </el-form-item>
         <el-form-item label="设备类型" prop="deviceType">
-          <el-input v-model="form.deviceType" placeholder="请输入设备类型" />
+          <el-input v-model="form.deviceType" placeholder="请输入设备类型"  disabled/>
         </el-form-item>
         <el-form-item label="设备号" prop="deviceId">
-          <el-input v-model="form.deviceId" placeholder="请输入设备号" />
+          <el-input v-model="form.deviceId" placeholder="请输入设备号"  disabled/>
         </el-form-item>
         <el-form-item label="是否有效" prop="isValid">
           <el-select v-model="form.isValid" placeholder="请选择是否有效">
@@ -154,11 +155,8 @@
             ></el-option>
           </el-select>
         </el-form-item>
-        <el-form-item label="档案ID" prop="archiveId">
-          <el-input v-model="form.archiveId" placeholder="请输入档案ID" />
-        </el-form-item>
         <el-form-item label="体检日期" prop="checkupDate">
-          <el-date-picker clearable
+          <el-date-picker clearable disabled
             v-model="form.checkupDate"
             type="datetime"
             value-format="YYYY-MM-DD HH:mm:ss"
