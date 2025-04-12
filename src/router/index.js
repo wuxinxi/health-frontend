@@ -97,6 +97,20 @@ export const constantRoutes = [
         meta: { title: '档案中心', icon: 'user' }
       }
     ]
+  },
+  {
+    path: '/medical',
+    component: Layout,
+    redirect: 'noredirect',
+    hidden: true,
+    children: [
+      {
+        path: 'bp/:id(\\d+)',
+        component: () => import('@/views/health/details/bp/index'),
+        name: 'MedicalBpDetail',
+        meta: { title: '血压中心', icon: 'user' }
+      }
+    ]
   }
 ]
 

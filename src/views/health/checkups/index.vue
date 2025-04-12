@@ -86,7 +86,7 @@
       <right-toolbar v-model:showSearch="showSearch" @queryTable="getList"></right-toolbar>
     </el-row>
 
-    <el-table v-loading="loading" :data="checkupsList" @selection-change="handleSelectionChange">
+    <el-table v-loading="loading" :data="checkupsList" @selection-change="handleSelectionChange" @row-click="naviagateToBpDet">
       <el-table-column type="selection" width="55" align="center" />
       <el-table-column label="ID" align="center" prop="checkupId" />
       <el-table-column label="体检内容" align="center" prop="content" />
@@ -217,6 +217,11 @@ const data = reactive({
 });
 
 const { queryParams, form, rules } = toRefs(data);
+
+function naviagateToBpDet(row) {
+  const id = row.checkupId;
+  proxy.$router.push({path: `/medical/bp/${id}`})
+}
 
 /** 查询体检记录主表列表 */
 function getList() {

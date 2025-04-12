@@ -188,7 +188,7 @@
   </div>
 </template>
 
-<script setup>
+<script setup name="Detail">
 import { ref, reactive, getCurrentInstance , onMounted} from 'vue'
 const { proxy } = getCurrentInstance();
 const { sys_user_sex } = proxy.useDict('sys_user_sex');
@@ -197,7 +197,7 @@ const route = useRoute()
 
 onMounted(() => {
   const archiveMeta = history.state
-  const genderLabel = sys_user_sex.value.find(item => item.value === archiveMeta.gender.toString())?.label || '未知'
+  const genderLabel = sys_user_sex.value.find(item => item.value === archiveMeta.gender+"")?.label || '未知'
   userInfo.name = archiveMeta.name
   userInfo.gender = genderLabel
   userInfo.age = calculateAge(archiveMeta.birthday)
