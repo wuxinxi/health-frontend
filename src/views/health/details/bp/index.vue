@@ -1,8 +1,8 @@
 <template>
-  <el-container class="container">
+  <el-container class="app-container">
     <!-- 头部信息 -->
-    <el-header class="header">
-      <div style="display: flex; justify-content: end; align-items: center; margin-bottom: 10px;">
+    <el-header style="height: 20px;">
+      <div style="display: flex; justify-content: end; align-items: center;">
         <el-text class="text-muted">检测时间：{{ checkTime }}</el-text>
       </div>
     </el-header>
@@ -196,14 +196,7 @@ const chartData = {
 </script>
 
 <style scoped>
-.container {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 20px;
-}
-.header {
-  padding: 20px 0;
-}
+
 .text-center {
   text-align: center;
 }
