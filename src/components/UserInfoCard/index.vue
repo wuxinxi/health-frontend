@@ -8,10 +8,10 @@
         <el-descriptions :column="3" border size="large">
           <el-descriptions-item label="姓名">
             {{ userInfo.name }} 
-            <el-tag size="small" type="info" style="margin-left: 8px">{{ userInfo.gender }}</el-tag>
+            <el-tag size="small" type="info" style="margin-left: 8px">{{ getGender(userInfo.gender) }}</el-tag>
           </el-descriptions-item>
-          <el-descriptions-item label="年龄">{{ userInfo.age }}岁</el-descriptions-item>
-          <el-descriptions-item label="手机号码">{{ userInfo.phone }}</el-descriptions-item>
+          <el-descriptions-item label="年龄">{{ calculateAge(userInfo.birthday) }}岁</el-descriptions-item>
+          <el-descriptions-item label="手机号码">{{ desensitizePhoneNumber(userInfo.selfPhone) }}</el-descriptions-item>
           <el-descriptions-item label="家庭住址" :span="3">{{ userInfo.address }}</el-descriptions-item>
         </el-descriptions>
       </el-col>
@@ -20,6 +20,10 @@
 </template>
 
 <script setup>
+const { proxy } = getCurrentInstance();
+const { sys_user_sex } = proxy.useDict('sys_user_sex');
+import { calculateAge, desensitizePhoneNumber } from '@/utils'
+
 const props = defineProps({
   userInfo: {
     type: Object,
@@ -27,11 +31,15 @@ const props = defineProps({
     default: () => ({
       avatar: 'https://placeholder.co/100',
       name: '',
-      gender: '',
-      age: '',
-      phone: '',
+      gender: 0,
+      birthday: '',
+      selfPhone: '',
       address: ''
     })
   }
 })
+
+const getGender = (value) => {
+  return sys_user_sex.value.find(item => item.value === value+"")?.label || '';
+}
 </script>

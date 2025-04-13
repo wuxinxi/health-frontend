@@ -23,7 +23,10 @@
             <div style="text-align: center;">
               <h1 style="font-size: 3rem; margin: 10px 0;">{{ item.value }}</h1>
               <span>{{ item.unit }}</span>
-              <el-tag type="success" style="margin-left: 10px">{{ item.status }}</el-tag>
+              <StatusTag 
+                :value="item.value"
+                :ranges="getRange(item.name)"
+                style="margin-left: 10px"/>
             </div>
           </el-card>
         </el-col>
@@ -90,7 +93,7 @@
           </div>
         </template>
         <el-alert
-          title="总体评估"
+          title="AI建议"
           type="info"
           :description="aiEvaluation"
           :closable="false"
@@ -113,30 +116,109 @@ import { onMounted, ref } from 'vue'
 import { Warning, Check } from '@element-plus/icons-vue'
 import TrendChart from '@/components/TrendChart'
 import UserInfoCard from '@/components/UserInfoCard'
+import StatusTag from '@/components/StatusTag'
+
+import { getArchiveById } from "@/api/health/archive";
+import { getBpByCheckupId, listBpByLatest } from "@/api/health/bp";
+
+import { useRoute } from 'vue-router'
+import { reactive } from 'vue';
+const route = useRoute()
 
 // 用户信息数据
 const userInfo = ref({
   avatar: 'https://placeholder.co/100',
-  name: '张三',
-  gender: '男',
-  age: '35',
-  phone: '138****8888',
-  address: '北京市朝阳区某某路123号'
+  name: '',
+  gender: -1,
+  birthday: null,
+  selfPhone: '',
+  address: ''
 })
 
 onMounted(() => {
-  console.log('BP Details View mounted')
+  const stateMeta = history.state
+  const checkupId = route.params.id
+  const userId = stateMeta.userId
+  const archiveId = stateMeta.archiveId
+  getArchiveInfo(userId)
+  getBpInfo(checkupId)
+  const query = {archiveId: archiveId }
+  getBpListByLatest(query)
 })
 
+function getArchiveInfo(userId) {
+  getArchiveById(userId).then((response) => {
+    userInfo.value = response.data
+  })
+}
+
+function getBpInfo(checkupId) {
+  getBpByCheckupId(checkupId).then((response) => {
+    // 处理数据并更新 indicators 数组
+    const bpInfo = response.data
+    checkTime.value = bpInfo.measuredAt
+    aiEvaluation.value = bpInfo.aiSuggestion
+    indicators.value[0].value = bpInfo.systolicPressure
+    indicators.value[1].value = bpInfo.diastolicPressure
+    indicators.value[2].value = bpInfo.heartRate
+
+    // 根据指标值设置状态
+    indicators.value.forEach(indicator => {
+      if (indicator.name === '收缩压') {
+        indicator.status = bpInfo.systolicPressure < 90 ? '低' : bpInfo.systolicPressure > 140 ? '高' : '正常'
+      } else if (indicator.name === '舒张压') {
+        indicator.status = bpInfo.diastolicPressure < 60? '低' : bpInfo.diastolicPressure > 90? '高' : '正常'
+      } else if (indicator.name === '心率') {
+        indicator.status = bpInfo.heartRate < 60? '低' : bpInfo.heartRate > 100? '高' : '正常'
+      }
+    })
+    console.log('BP Details View mounted with bpInfo:', response.data)
+  })
+}
+
+function getBpListByLatest(query) {
+  listBpByLatest(query).then((response) => {
+    // 处理数据并更新 chartData
+    const bpList = response.rows
+    chartData.labels = bpList.map(item => item.measuredAt)
+    chartData.datasets[0].data = bpList.map(item => item.systolicPressure)
+    chartData.datasets[1].data = bpList.map(item => item.diastolicPressure)
+    chartData.datasets[2].data = bpList.map(item => item.heartRate)
+    console.log('BP Details View mounted with bpList:', response.rows)
+  })
+}
+
 // 检测时间
-const checkTime = ref('2024-01-20 09:30')
+const checkTime = ref('')
 
 // 主要指标数据
 const indicators = ref([
-  { name: '收缩压', value: 120, unit: 'mmHg', status: '正常' },
-  { name: '舒张压', value: 80, unit: 'mmHg', status: '正常' },
-  { name: '心率', value: 75, unit: '次/分', status: '正常' }
+  { name: '收缩压', value: 0, unit: 'mmHg', status: '未知' },
+  { name: '舒张压', value: 0, unit: 'mmHg', status: '未知' },
+  { name: '心率', value: 0, unit: '次/分', status: '未知' }
 ])
+
+// 获取不同指标的范围
+const getRange = (name) => {
+  switch(name) {
+    case '收缩压':
+      return {
+        normal: [90, 140]
+      }
+    case '舒张压':
+      return {
+        normal: [60, 90]
+      }
+    case '心率':
+      return {
+        normal: [60, 100]
+      }
+    default:
+      return {
+        normal: [0, 100]
+      }
+  }
+}
 
 // 参考范围数据
 const referenceData = ref([
@@ -167,7 +249,7 @@ const referenceData = ref([
 const measurementAdvice = ref('建议在安静休息5分钟后进行测量，测量时保持正确坐姿，避免测量前剧烈运动或情绪激动。')
 
 // AI 建议
-const aiEvaluation = ref('您的血压指标总体处于正常范围内，继续保持良好的生活习惯。')
+const aiEvaluation = ref('')
 const suggestions = ref([
   '保持规律作息，每天保证7-8小时充足睡眠',
   '适度运动，建议每周进行3-4次有氧运动',
@@ -175,7 +257,7 @@ const suggestions = ref([
 ])
 
 // 趋势图数据
-const chartData = {
+const chartData = reactive({
   labels: ['1月', '2月', '3月', '4月', '5月', '6月', '7月', '8月', '9月', '10月'],
   datasets: [{
     label: '收缩压',
@@ -190,9 +272,9 @@ const chartData = {
     data: [75, 73, 77, 74, 76, 75, 73, 72, 75, 75],
     borderColor: '#4BC0C0'
   }]
-}
+})
 
-// 删除原来的 trendChart ref 和 onMounted 相关代码
+
 </script>
 
 <style scoped>

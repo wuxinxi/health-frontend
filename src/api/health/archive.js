@@ -9,6 +9,14 @@ export function listArchive(query) {
   })
 }
 
+// 查询用户档案详细(No permission)
+export function getArchiveById(id) {
+  return request({
+    url: `/health/archive/info?id=${id}`,
+    method: 'get'
+  })
+}
+
 // 查询用户档案详细
 export function getArchive(id) {
   return request({

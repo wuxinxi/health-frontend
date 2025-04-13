@@ -388,3 +388,32 @@ export function isNumberStr(str) {
   return /^[+-]?(0|([1-9]\d*))(\.\d+)?$/g.test(str)
 }
  
+// 计算年龄
+export function calculateAge(birthDate) {
+  const today = new Date();
+  const birth = new Date(birthDate);
+  let age = today.getFullYear() - birth.getFullYear();
+  const monthDiff = today.getMonth() - birth.getMonth();
+  if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birth.getDate())) {
+    age--;
+  }
+  return age;
+}
+
+// 手机号码脱敏
+export function desensitizePhoneNumber(phoneNumber) {
+  if (!phoneNumber) {
+    return '';
+  }
+  const pattern = /^(\d{3})\d{4}(\d{4})$/;
+  return phoneNumber.replace(pattern, '$1****$2');
+}
+
+// 身份证脱敏
+export function desensitizeIdCard(idCard) {
+  if (!idCard) {
+    return '';
+  }
+  const pattern = /^(\d{4})\d{10}(\w{4})$/;
+  return idCard.replace(pattern, '$1**********$2');
+}

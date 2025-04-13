@@ -220,7 +220,9 @@ const { queryParams, form, rules } = toRefs(data);
 
 function naviagateToBpDet(row) {
   const id = row.checkupId;
-  proxy.$router.push({path: `/medical/bp/${id}`})
+  const archiveId = row.archiveId;
+  const userId = row.userId;
+  proxy.$router.push({path: `/medical/bp/${id}`, state: { userId: userId, archiveId: archiveId }});
 }
 
 /** 查询体检记录主表列表 */

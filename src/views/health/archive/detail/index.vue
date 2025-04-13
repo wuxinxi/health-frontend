@@ -189,6 +189,7 @@
 </template>
 
 <script setup name="Detail">
+import { calculateAge, desensitizePhoneNumber } from '@/utils'
 import { ref, reactive, getCurrentInstance , onMounted} from 'vue'
 const { proxy } = getCurrentInstance();
 const { sys_user_sex } = proxy.useDict('sys_user_sex');
@@ -205,7 +206,7 @@ onMounted(() => {
   basicInfo.name = archiveMeta.name
   basicInfo.gender = genderLabel
   basicInfo.birthDate = archiveMeta.birthday
-  basicInfo.phone = archiveMeta.selfPhone
+  basicInfo.phone = desensitizePhoneNumber(archiveMeta.selfPhone)
 
   console.log('组件已挂载', route.params.id , history.state,sys_user_sex)
 })
@@ -367,17 +368,17 @@ const toggleEdit = () => {
 };
 
 
-// 计算年龄
-const calculateAge = (birthDate) => {
-  const today = new Date();
-  const birth = new Date(birthDate);
-  let age = today.getFullYear() - birth.getFullYear();
-  const monthDiff = today.getMonth() - birth.getMonth();
-  if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birth.getDate())) {
-    age--;
-  }
-  return age;
-}
+// // 计算年龄
+// const calculateAge = (birthDate) => {
+//   const today = new Date();
+//   const birth = new Date(birthDate);
+//   let age = today.getFullYear() - birth.getFullYear();
+//   const monthDiff = today.getMonth() - birth.getMonth();
+//   if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birth.getDate())) {
+//     age--;
+//   }
+//   return age;
+// }
 </script>
 
 <style scoped>

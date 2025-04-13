@@ -1,0 +1,48 @@
+<template>
+  <el-tag :type="tagType" :effect="effect">{{ label }}</el-tag>
+</template>
+
+<script setup>
+import { computed } from 'vue'
+
+const props = defineProps({
+  value: {
+    type: [Number, String],
+    required: true
+  },
+  ranges: {
+    type: Object,
+    default: () => ({
+      low: -Infinity,
+      high: Infinity,
+      normal: [0, 100]
+    })
+  },
+  labels: {
+    type: Object,
+    default: () => ({
+      low: '低',
+      normal: '正常',
+      high: '高'
+    })
+  },
+  effect: {
+    type: String,
+    default: 'light'
+  }
+})
+
+const tagType = computed(() => {
+  const val = Number(props.value)
+  if (val < props.ranges.normal[0]) return 'danger'
+  if (val > props.ranges.normal[1]) return 'danger'
+  return 'success'
+})
+
+const label = computed(() => {
+  const val = Number(props.value)
+  if (val < props.ranges.normal[0]) return props.labels.low
+  if (val > props.ranges.normal[1]) return props.labels.high
+  return props.labels.normal
+})
+</script>
