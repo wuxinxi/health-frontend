@@ -86,7 +86,7 @@
       <right-toolbar v-model:showSearch="showSearch" @queryTable="getList"></right-toolbar>
     </el-row>
 
-    <el-table v-loading="loading" :data="checkupsList" @selection-change="handleSelectionChange" @row-click="naviagateToBpDet">
+    <el-table v-loading="loading" :data="checkupsList" @selection-change="handleSelectionChange" @row-click="naviagateToDetail">
       <el-table-column type="selection" width="55" align="center" />
       <el-table-column label="ID" align="center" prop="checkupId" />
       <el-table-column label="体检内容" align="center" prop="content" />
@@ -176,6 +176,7 @@
 
 <script setup name="Checkups">
 import { addCheckups, delCheckups, getCheckups, listCheckups, updateCheckups } from "@/api/health/checkups";
+import { getCheckupDetailPath } from '@/config/checkupRoutes'
 
 const { proxy } = getCurrentInstance();
 const { sys_health_check_type, sys_data_status } = proxy.useDict('sys_health_check_type', 'sys_data_status');
@@ -218,11 +219,22 @@ const data = reactive({
 
 const { queryParams, form, rules } = toRefs(data);
 
-function naviagateToBpDet(row) {
-  const id = row.checkupId;
-  const archiveId = row.archiveId;
-  const userId = row.userId;
-  proxy.$router.push({path: `/medical/bp/${id}`, state: { userId: userId, archiveId: archiveId }});
+function naviagateToDetail(row) {
+  const id = row.checkupId
+  const archiveId = row.archiveId
+  const userId = row.userId
+  const checkType = row.checkType
+  
+  const routePath = getCheckupDetailPath(checkType, id)
+  if (!routePath) {
+    proxy.$modal.msgError("未知的体检类型")
+    return
+  }
+  
+  proxy.$router.push({
+    path: routePath, 
+    state: { userId, archiveId }
+  })
 }
 
 /** 查询体检记录主表列表 */

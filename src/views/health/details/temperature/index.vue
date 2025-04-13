@@ -116,7 +116,7 @@ import UserInfoCard from '@/components/UserInfoCard'
 import StatusTag from '@/components/StatusTag'
 
 import { getArchiveById } from "@/api/health/archive";
-import { getTemperatureByCheckupId, listTemperatureByLatest } from "@/api/health/temperature";
+import { getInfoByCheckupId, getListByLatest } from "@/api/health/temperature";
 
 import { useRoute } from 'vue-router'
 const route = useRoute()
@@ -148,7 +148,7 @@ function getArchiveInfo(userId) {
 }
 
 function getTemperatureInfo(checkupId) {
-  getTemperatureByCheckupId(checkupId).then((response) => {
+  getInfoByCheckupId(checkupId).then((response) => {
     const tempInfo = response.data
     checkTime.value = tempInfo.measuredAt
     aiEvaluation.value = tempInfo.aiSuggestion
@@ -157,7 +157,7 @@ function getTemperatureInfo(checkupId) {
 }
 
 function getTemperatureListByLatest(query) {
-  listTemperatureByLatest(query).then((response) => {
+  getListByLatest(query).then((response) => {
     const tempList = response.rows
     chartData.labels = tempList.map(item => item.measuredAt)
     chartData.datasets[0].data = tempList.map(item => item.temperature)

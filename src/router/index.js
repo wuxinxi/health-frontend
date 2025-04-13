@@ -108,7 +108,19 @@ export const constantRoutes = [
         path: 'bp/:id(\\d+)',
         component: () => import('@/views/health/details/bp/index'),
         name: 'MedicalBpDetail',
-        meta: { title: '血压中心', icon: 'user' }
+        meta: { title: '血压', icon: 'user' }
+      },
+      {
+        path: 'temperature/:id(\\d+)',
+        component: () => import('@/views/health/details/temperature/index'),
+        name: 'MedicalTemperatureDetail',
+        meta: { title: '体温', icon: 'user' }
+      },
+      {
+        path: 'vision/:id(\\d+)',
+        component: () => import('@/views/health/details/vision/index'),
+        name: 'MedicalVisionDetail',
+        meta: { title: '视力', icon: 'user' }
       }
     ]
   }
