@@ -4,15 +4,15 @@
       <el-form-item :label="getString('views.idCard')" prop="idCard">
         <el-input
           v-model="queryParams.idCard"
-          placeholder="请输入身份证"
+          :placeholder="getString('views.pleaseEnter') + getString('views.idCard')"
           clearable
           @keyup.enter="handleQuery"
         />
       </el-form-item>
-      <el-form-item label="姓名" prop="name">
+      <el-form-item :label="getString('views.name')" prop="name">
         <el-input
           v-model="queryParams.name"
-          placeholder="请输入姓名"
+          :placeholder="getString('views.pleaseEnter') + getString('views.name')"
           clearable
           @keyup.enter="handleQuery"
         />
@@ -26,8 +26,8 @@
         />
       </el-form-item>
       <el-form-item>
-        <el-button type="primary" icon="Search" @click="handleQuery">搜索</el-button>
-        <el-button icon="Refresh" @click="resetQuery">重置</el-button>
+        <el-button type="primary" icon="Search" @click="handleQuery">{{ getString('views.search') }}</el-button>
+        <el-button icon="Refresh" @click="resetQuery">{{ getString('views.reset') }}</el-button>
       </el-form-item>
     </el-form>
 
@@ -103,8 +103,12 @@
     <!-- 添加或修改用户档案对话框 -->
     <el-dialog :title="title" v-model="open" width="500px" append-to-body>
       <el-form ref="archiveRef" :model="form" :rules="rules" label-width="80px">
-        <el-form-item label="地址" prop="address">
-          <el-input v-model="form.address" placeholder="请输入地址" :disabled="isUpdate"/>
+        <el-form-item :label="getString('views.address')" prop="address">
+          <el-input 
+            v-model="form.address" 
+            :placeholder="getString('views.pleaseEnter') + getString('views.address')" 
+            :disabled="isUpdate"
+          />
         </el-form-item>
         <el-form-item label="生日" prop="birthday">
           <el-date-picker clearable
@@ -135,8 +139,8 @@
       </el-form>
       <template #footer>
         <div class="dialog-footer">
-          <el-button type="primary" @click="submitForm">确 定</el-button>
-          <el-button @click="cancel">取 消</el-button>
+          <el-button type="primary" @click="submitForm">{{ getString('views.confirm') }}</el-button>
+          <el-button @click="cancel">{{ getString('views.cancel') }}</el-button>
         </div>
       </template>
     </el-dialog>
@@ -164,6 +168,7 @@ const title = ref("");
 //是否是创建
 const isUpdate = ref(true);
 
+// 修改表单验证规则中的提示信息
 const data = reactive({
   form: {},
   queryParams: {
@@ -175,10 +180,10 @@ const data = reactive({
   },
   rules: {
     address: [
-      { required: true, message: "地址不能为空", trigger: "blur" }
+      { required: true, message: getString('views.required.address'), trigger: "blur" }
     ],
     birthday: [
-      { required: true, message: "生日不能为空", trigger: "blur" }
+      { required: true, message: getString('views.required.birthday'), trigger: "blur" }
     ],
     gender: [
       { required: true, message: "性别不能为空", trigger: "change" }
@@ -262,7 +267,7 @@ function handleAdd() {
   reset();
   isUpdate.value = false;
   open.value = true;
-  title.value = "添加用户档案";
+  title.value = getString('views.addArchive');
 }
 
 /** 修改按钮操作 */
@@ -273,7 +278,7 @@ function handleUpdate(row) {
   getArchive(_id).then(response => {
     form.value = response.data;
     open.value = true;
-    title.value = "修改用户档案";
+    title.value = getString('views.editArchive');
   });
 }
 
@@ -301,11 +306,11 @@ function submitForm() {
 /** 删除按钮操作 */
 function handleDelete(row) {
   const _ids = row.id || ids.value;
-  proxy.$modal.confirm('是否确认删除用户档案编号为"' + _ids + '"的数据项？').then(function() {
+  proxy.$modal.confirm(getString('views.deleteConfirm').replace('{0}', _ids)).then(function() {
     return delArchive(_ids);
   }).then(() => {
     getList();
-    proxy.$modal.msgSuccess("删除成功");
+    proxy.$modal.msgSuccess(getString('views.deleteSuccess'));
   }).catch(() => {});
 }
 

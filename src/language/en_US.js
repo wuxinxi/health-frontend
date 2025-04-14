@@ -59,6 +59,36 @@ export default  {
             search: 'search',
         },
         views: {
-            idCard: 'id card',
+            idCard: 'ID Card',
+            name: 'Name',
+            phone: 'Phone',
+            address: 'Address',
+            birthday: 'Birthday',
+            gender: 'Gender',
+            search: 'Search',
+            reset: 'Reset',
+            add: 'Add',
+            edit: 'Edit',
+            delete: 'Delete',
+            export: 'Export',
+            operation: 'Operation',
+            confirm: 'Confirm',
+            cancel: 'Cancel',
+            pleaseEnter: 'Please enter',
+            pleaseSelect: 'Please select',
+            addArchive: 'Add Archive',
+            editArchive: 'Edit Archive',
+            deleteConfirm: 'Are you sure to delete the archive with ID "{0}"?',
+            addSuccess: 'Added successfully',
+            editSuccess: 'Modified successfully',
+            deleteSuccess: 'Deleted successfully',
+            required: {
+                address: 'Address is required',
+                birthday: 'Birthday is required',
+                gender: 'Gender is required',
+                idCard: 'ID Card is required',
+                name: 'Name is required',
+                phone: 'Phone is required'
+            }
         }
-}    
+}

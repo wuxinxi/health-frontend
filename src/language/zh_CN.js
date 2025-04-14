@@ -59,5 +59,35 @@ export default  {
     },
     views: {
         idCard: '身份证',
+        name: '姓名',
+        phone: '手机号',
+        address: '地址',
+        birthday: '生日',
+        gender: '性别',
+        search: '搜索',
+        reset: '重置',
+        add: '新增',
+        edit: '修改',
+        delete: '删除',
+        export: '导出',
+        operation: '操作',
+        confirm: '确定',
+        cancel: '取消',
+        pleaseEnter: '请输入',
+        pleaseSelect: '请选择',
+        addArchive: '添加用户档案',
+        editArchive: '修改用户档案',
+        deleteConfirm: '是否确认删除用户档案编号为"{0}"的数据项？',
+        addSuccess: '新增成功',
+        editSuccess: '修改成功',
+        deleteSuccess: '删除成功',
+        required: {
+            address: '地址不能为空',
+            birthday: '生日不能为空',
+            gender: '性别不能为空',
+            idCard: '身份证不能为空',
+            name: '姓名不能为空',
+            phone: '手机号不能为空'
+        }
     }
 }
