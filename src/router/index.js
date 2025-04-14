@@ -122,7 +122,13 @@ export const constantRoutes = [
         component: () => import('@/views/health/details/vision/index'),
         name: 'MedicalVisionDetail',
         meta: { title: getString('route.vision'), icon: 'user' }
-      }
+      },
+      {
+        path: 'bf/:id(\\d+)',
+        component: () => import('@/views/health/details/bf/index'),
+        name: 'MedicalBfDetail',
+        meta: { title: getString('route.bf'), icon: 'user' }
+      },
     ]
   }
 ]

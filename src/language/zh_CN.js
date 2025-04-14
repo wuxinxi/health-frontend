@@ -40,6 +40,7 @@ export default  {
         bp: '血压',
         temperature: '体温',
         vision: '视力',
+        bf: '血脂',
     },
     common: {
         refreshPage: '刷新页面',

@@ -41,6 +41,7 @@ export default  {
             bp: 'blood pressure',
             temperature: 'temperature',
             vision: 'vision',
+            bf: 'blood fat',
         },
         common: {
             refreshPage: 'refresh page',

@@ -2,6 +2,7 @@ export const checkupTypeRoutes = {
   'BP': '/medical/bp',      // 血压
   'AH': '/medical/temperature', // 体温
   'VISION': '/medical/vision',  // 视力
+  'BF': '/medical/bf',  // 血脂
   // 后续可以继续添加其他设备类型的路由
 }
 
