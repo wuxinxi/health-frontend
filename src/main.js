@@ -43,6 +43,9 @@ import ImagePreview from "@/components/ImagePreview"
 // 字典标签组件
 import DictTag from '@/components/DictTag'
 
+// 国际化
+import i18n from './language/index.js'
+
 const app = createApp(App)
 
 // 全局方法挂载
@@ -63,6 +66,8 @@ app.component('ImageUpload', ImageUpload)
 app.component('ImagePreview', ImagePreview)
 app.component('RightToolbar', RightToolbar)
 app.component('Editor', Editor)
+
+app.use(i18n)
 
 app.use(router)
 app.use(store)

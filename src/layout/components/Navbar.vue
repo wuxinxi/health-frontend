@@ -28,6 +28,10 @@
         <el-tooltip content="布局大小" effect="dark" placement="bottom">
           <size-select id="size-select" class="right-menu-item hover-effect" />
         </el-tooltip>
+        <el-tooltip content="语言选择" effect="dark" placement="bottom">
+          <language-set id="language-set" class="right-menu-item hover-effect" />
+        </el-tooltip>
+
       </template>
       <div class="avatar-container">
         <el-dropdown @command="handleCommand" class="right-menu-item hover-effect" trigger="click">
@@ -67,6 +71,7 @@ import RuoYiDoc from '@/components/RuoYi/Doc'
 import useAppStore from '@/store/modules/app'
 import useUserStore from '@/store/modules/user'
 import useSettingsStore from '@/store/modules/settings'
+import LanguageSet from '@/components/LanguageSet'
 
 const appStore = useAppStore()
 const userStore = useUserStore()

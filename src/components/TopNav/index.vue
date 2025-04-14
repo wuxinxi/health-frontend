@@ -10,7 +10,7 @@
         <svg-icon
         v-if="item.meta && item.meta.icon && item.meta.icon !== '#'"
         :icon-class="item.meta.icon"/>
-        {{ item.meta.title }}
+        {{ menusTitle(item.meta.title) }}
       </el-menu-item>
     </template>
 
@@ -25,7 +25,7 @@
         <svg-icon
           v-if="item.meta && item.meta.icon && item.meta.icon !== '#'"
           :icon-class="item.meta.icon"/>
-        {{ item.meta.title }}
+        {{ menusTitle(item.meta.title) }}
         </el-menu-item>
       </template>
     </el-sub-menu>
@@ -38,6 +38,8 @@ import { isHttp } from '@/utils/validate'
 import useAppStore from '@/store/modules/app'
 import useSettingsStore from '@/store/modules/settings'
 import usePermissionStore from '@/store/modules/permission'
+
+import { menusTitle } from '@/language'
 
 // 顶部栏初始数
 const visibleNumber = ref(null);

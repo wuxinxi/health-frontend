@@ -1,0 +1,66 @@
+import { createI18n } from 'vue-i18n'
+import zh_CN from './zh_CN.js'
+import en_US from './en_US.js'
+import cn from 'element-plus/es/locale/lang/zh-cn'
+import en from 'element-plus/es/locale/lang/en'
+
+// 语言选项配置
+export const languageOptions = [
+  { label: "简体中文", value: "zh_CN" },
+  { label: "English", value: "en_US" },
+]
+
+// 语言配置映射
+export const languageConfig = {
+  'zh_CN': {
+    i18n: zh_CN,
+    element: cn,
+    label: "简体中文"
+  },
+  'en_US': {
+    i18n: en_US,
+    element: en,
+    label: "English"
+  }
+}
+
+// 获取当前语言
+export const getCurrentLang = () => {
+  return localStorage.getItem('lang') || 'zh_CN'
+}
+
+// 获取 Element Plus 语言包
+export const getElementLang = (lang) => {
+  return languageConfig[lang]?.element || languageConfig['zh_CN'].element
+}
+
+// 获取语言标签
+export const getLanguageLabel = (lang) => {
+  return languageConfig[lang]?.label || languageConfig['zh_CN'].label
+}
+
+const i18n = createI18n({
+  legacy: false,
+  globalInjection: true,
+  locale: getCurrentLang(),
+  messages: {
+    zh_CN: languageConfig['zh_CN'].i18n,
+    en_US: languageConfig['en_US'].i18n
+  }
+})
+
+export function menusTitle(item) {
+    if (i18n.global.te('menus.' + item)){
+      return i18n.global.t('menus.' + item);
+    }
+    return item;
+  }
+
+export function getString(name){
+  if (i18n.global.te(name)){
+    return i18n.global.t(name)
+  }
+  return name
+}
+
+export default i18n

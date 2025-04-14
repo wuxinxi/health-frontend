@@ -1,6 +1,7 @@
 import { createWebHistory, createRouter } from 'vue-router'
 /* Layout */
 import Layout from '@/layout'
+import { getString } from '@/language'
 
 /**
  * Note: 路由配置项
@@ -66,7 +67,7 @@ export const constantRoutes = [
         path: '/index',
         component: () => import('@/views/index'),
         name: 'Index',
-        meta: { title: '首页', icon: 'dashboard', affix: true }
+        meta: { title: getString('route.home'), icon: 'dashboard', affix: true }
       }
     ]
   },
@@ -80,7 +81,7 @@ export const constantRoutes = [
         path: 'profile',
         component: () => import('@/views/system/user/profile/index'),
         name: 'Profile',
-        meta: { title: '个人中心', icon: 'user' }
+        meta: { title: getString('route.profile'), icon: 'user' }
       }
     ]
   },
@@ -120,7 +121,7 @@ export const constantRoutes = [
         path: 'vision/:id(\\d+)',
         component: () => import('@/views/health/details/vision/index'),
         name: 'MedicalVisionDetail',
-        meta: { title: '视力', icon: 'user' }
+        meta: { title: '体温', icon: 'user' }
       }
     ]
   }
