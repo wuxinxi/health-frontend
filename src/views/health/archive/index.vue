@@ -1,7 +1,7 @@
 <template>
   <div class="app-container">
     <el-form :model="queryParams" ref="queryRef" :inline="true" v-show="showSearch" label-width="68px">
-      <el-form-item label="身份证" prop="idCard">
+      <el-form-item :label="getString('views.idCard')" prop="idCard">
         <el-input
           v-model="queryParams.idCard"
           placeholder="请输入身份证"
@@ -145,7 +145,8 @@
 
 <script setup name="Archive">
 import { addArchive, delArchive, getArchive, listArchive, updateArchive } from "@/api/health/archive";
-import { fa } from "element-plus/es/locales.mjs";
+
+import { getString } from '@/language'
 
 const { proxy } = getCurrentInstance();
 const { sys_user_sex } = proxy.useDict('sys_user_sex');

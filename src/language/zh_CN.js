@@ -36,5 +36,28 @@ export default  {
     route: {
         home: '首页',
         profile: '个人信息',
+        archive: '档案中心',
+        bp: '血压',
+        temperature: '体温',
+        vision: '视力',
+    },
+    common: {
+        refreshPage: '刷新页面',
+        closeCurrent: '关闭当前',
+        closeOthers: '关闭其他',
+        closeRight: '关闭右侧',
+        closeLeft: '关闭左侧',
+        closeAll: '关闭全部',
+        add : '新增',
+        edit: '编辑',
+        delete: '删除',
+        reset: '重置',
+        submit: '提交',
+        cancel: '取消',
+        export: '导出',
+        searh: '搜索',
+    },
+    views: {
+        idCard: '身份证',
     }
 }

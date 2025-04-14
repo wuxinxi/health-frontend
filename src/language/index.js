@@ -60,7 +60,7 @@ export function getString(name){
   if (i18n.global.te(name)){
     return i18n.global.t(name)
   }
-  return name
+  return menusTitle(name)
 }
 
 export default i18n

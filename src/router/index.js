@@ -95,7 +95,7 @@ export const constantRoutes = [
         path: 'detail/:id(\\d+)',
         component: () => import('@/views/health/archive/detail/index'),
         name: 'Detail',
-        meta: { title: '档案中心', icon: 'user' }
+        meta: { title: getString('route.archive'), icon: 'user' }
       }
     ]
   },
@@ -109,19 +109,19 @@ export const constantRoutes = [
         path: 'bp/:id(\\d+)',
         component: () => import('@/views/health/details/bp/index'),
         name: 'MedicalBpDetail',
-        meta: { title: '血压', icon: 'user' }
+        meta: { title: getString('route.bp'), icon: 'user' }
       },
       {
         path: 'temperature/:id(\\d+)',
         component: () => import('@/views/health/details/temperature/index'),
         name: 'MedicalTemperatureDetail',
-        meta: { title: '体温', icon: 'user' }
+        meta: { title: getString('route.temperature'), icon: 'user' }
       },
       {
         path: 'vision/:id(\\d+)',
         component: () => import('@/views/health/details/vision/index'),
         name: 'MedicalVisionDetail',
-        meta: { title: '体温', icon: 'user' }
+        meta: { title: getString('route.vision'), icon: 'user' }
       }
     ]
   }

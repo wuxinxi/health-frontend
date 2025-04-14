@@ -11,7 +11,7 @@
 
 <script setup>
 import usePermissionStore from '@/store/modules/permission'
-import { menusTitle } from '@/language'
+import { menusTitle, getString } from '@/language'
 
 const route = useRoute()
 const router = useRouter()
@@ -35,7 +35,7 @@ function getBreadcrumb() {
   }
   // 判断是否为首页
   if (!isDashboard(matched[0])) {
-    matched = [{ path: "/index", meta: { title: "首页" } }].concat(matched)
+    matched = [{ path: "/index", meta: { title: getString('route.home')} }].concat(matched)
   }
   levelList.value = matched.filter(item => item.meta && item.meta.title && item.meta.breadcrumb !== false)
 }

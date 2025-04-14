@@ -37,5 +37,28 @@ export default  {
         route: {
             home: 'home',
             profile: 'profile',
+            archive: 'archive info',
+            bp: 'blood pressure',
+            temperature: 'temperature',
+            vision: 'vision',
+        },
+        common: {
+            refreshPage: 'refresh page',
+            closeCurrent: 'close current',
+            closeOthers: 'close others',
+            closeRight: 'close right',
+            closeLeft: 'close left',
+            closeAll: 'close all',
+            add : 'add',
+            edit: 'edit',
+            delete: 'delete',
+            reset: 'reset',
+            submit: 'submit',
+            cancel: 'cancel',
+            export: 'export',
+            search: 'search',
+        },
+        views: {
+            idCard: 'id card',
         }
 }    
