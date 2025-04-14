@@ -41,6 +41,7 @@ export default  {
         temperature: '体温',
         vision: '视力',
         bf: '血脂',
+        whr: '腰臀比',
     },
     common: {
         refreshPage: '刷新页面',

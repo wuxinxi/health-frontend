@@ -42,6 +42,7 @@ export default  {
             temperature: 'temperature',
             vision: 'vision',
             bf: 'blood fat',
+            whr: 'waist to hip ratio',
         },
         common: {
             refreshPage: 'refresh page',

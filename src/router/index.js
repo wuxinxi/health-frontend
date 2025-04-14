@@ -129,6 +129,12 @@ export const constantRoutes = [
         name: 'MedicalBfDetail',
         meta: { title: getString('route.bf'), icon: 'user' }
       },
+      {
+        path: 'whr/:id(\\d+)',
+        component: () => import('@/views/health/details/whr/index'),
+        name: 'MedicalWhrDetail',
+        meta: { title: getString('route.whr'), icon: 'user' }
+      },
     ]
   }
 ]
