@@ -81,6 +81,7 @@ export default  {
         addSuccess: '新增成功',
         editSuccess: '修改成功',
         deleteSuccess: '删除成功',
+        pleaseEnterPhone: '请输入手机号',
         required: {
             address: '地址不能为空',
             birthday: '生日不能为空',

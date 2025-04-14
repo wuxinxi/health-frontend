@@ -82,6 +82,7 @@ export default  {
             addSuccess: 'Added successfully',
             editSuccess: 'Modified successfully',
             deleteSuccess: 'Deleted successfully',
+            pleaseEnterPhone: 'Please enter the phone number',
             required: {
                 address: 'Address is required',
                 birthday: 'Birthday is required',

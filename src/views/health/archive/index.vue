@@ -17,10 +17,10 @@
           @keyup.enter="handleQuery"
         />
       </el-form-item>
-      <el-form-item label="手机号" prop="selfPhone">
+      <el-form-item :label="getString('views.phone')" prop="selfPhone">
         <el-input
           v-model="queryParams.selfPhone"
-          placeholder="请输入手机号"
+          :placeholder="getString('views.pleaseEnterPhone')"
           clearable
           @keyup.enter="handleQuery"
         />
@@ -39,7 +39,7 @@
           icon="Plus"
           @click="handleAdd"
           v-hasPermi="['health:archive:add']"
-        >新增</el-button>
+        >{{ getString('views.add') }}</el-button>
       </el-col>
       <el-col :span="1.5">
         <el-button
@@ -49,7 +49,7 @@
           :disabled="single"
           @click="handleUpdate"
           v-hasPermi="['health:archive:edit']"
-        >修改</el-button>
+        >{{ getString('views.edit') }}</el-button>
       </el-col>
       <el-col :span="1.5">
         <el-button
@@ -59,7 +59,7 @@
           :disabled="multiple"
           @click="handleDelete"
           v-hasPermi="['health:archive:remove']"
-        >删除</el-button>
+        >{{ getString('views.delete') }}</el-button>
       </el-col>
       <el-col :span="1.5">
         <el-button
@@ -68,7 +68,7 @@
           icon="Download"
           @click="handleExport"
           v-hasPermi="['health:archive:export']"
-        >导出</el-button>
+        >{{ getString('views.export') }}</el-button>
       </el-col>
       <right-toolbar v-model:showSearch="showSearch" @queryTable="getList"></right-toolbar>
     </el-row>
@@ -76,18 +76,18 @@
     <el-table v-loading="loading" :data="archiveList" @selection-change="handleSelectionChange" @row-click="navigateToProfile">
       <el-table-column type="selection" width="55" align="center" />
       <el-table-column label="ID" align="center" prop="id" v-if="false"/>
-      <el-table-column label="性别" align="center" prop="gender">
+      <el-table-column :label="getString('views.gender')" align="center" prop="gender">
         <template #default="scope">
           <dict-tag :options="sys_user_sex" :value="scope.row.gender"/>
         </template>
       </el-table-column>
-      <el-table-column label="身份证" align="center" prop="idCard" />
-      <el-table-column label="姓名" align="center" prop="name" />
-      <el-table-column label="手机号" align="center" prop="selfPhone" />
-      <el-table-column label="操作" align="center" class-name="small-padding fixed-width">
+      <el-table-column :label="getString('views.idCard')" align="center" prop="idCard" />
+      <el-table-column :label="getString('views.name')" align="center" prop="name" />
+      <el-table-column :label="getString('views.phone')" align="center" prop="selfPhone" />
+      <el-table-column :label="getString('views.operation')" align="center" class-name="small-padding fixed-width">
         <template #default="scope">
-          <el-button link type="primary" icon="Edit" @click.native.stop="handleUpdate(scope.row)" v-hasPermi="['health:archive:edit']">修改</el-button>
-          <el-button link type="primary" icon="Delete" @click.native.stop="handleDelete(scope.row)" v-hasPermi="['health:archive:remove']">删除</el-button>
+          <el-button link type="primary" icon="Edit" @click.native.stop="handleUpdate(scope.row)" v-hasPermi="['health:archive:edit']">{{ getString('views.edit') }}</el-button>
+          <el-button link type="primary" icon="Delete" @click.native.stop="handleDelete(scope.row)" v-hasPermi="['health:archive:remove']">{{ getString('views.delete') }}</el-button>
         </template>
       </el-table-column>
     </el-table>
@@ -110,15 +110,15 @@
             :disabled="isUpdate"
           />
         </el-form-item>
-        <el-form-item label="生日" prop="birthday">
+        <el-form-item :label="getString('views.birthday')" prop="birthday">
           <el-date-picker clearable
             v-model="form.birthday"
             type="date"
             value-format="YYYY-MM-DD"
-            placeholder="请选择生日" :disabled="isUpdate">
+            :placeholder="joinStrings('views.pleaseSelect')" :disabled="isUpdate">
           </el-date-picker>
         </el-form-item>
-        <el-form-item label="性别" prop="gender">
+        <el-form-item :label="getString('views.gender')" prop="gender">
           <el-radio-group v-model="form.gender" :disabled="isUpdate">
             <el-radio
               v-for="dict in sys_user_sex"
@@ -127,13 +127,13 @@
             >{{dict.label}}</el-radio>
           </el-radio-group>
         </el-form-item>
-        <el-form-item label="身份证" prop="idCard">
+        <el-form-item :label="getString('views.idCard')" prop="idCard">
           <el-input v-model="form.idCard" placeholder="请输入身份证" :disabled="isUpdate"/>
         </el-form-item>
-        <el-form-item label="姓名" prop="name">
+        <el-form-item :label="getString('views.name')" prop="name">
           <el-input v-model="form.name" placeholder="请输入姓名" :disabled="isUpdate"/>
         </el-form-item>
-        <el-form-item label="手机号" prop="selfPhone">
+        <el-form-item :label="getString('views.phone')" prop="selfPhone">
           <el-input v-model="form.selfPhone" placeholder="请输入手机号" />
         </el-form-item>
       </el-form>
@@ -150,7 +150,7 @@
 <script setup name="Archive">
 import { addArchive, delArchive, getArchive, listArchive, updateArchive } from "@/api/health/archive";
 
-import { getString } from '@/language'
+import { getString, joinStrings } from '@/language'
 
 const { proxy } = getCurrentInstance();
 const { sys_user_sex } = proxy.useDict('sys_user_sex');

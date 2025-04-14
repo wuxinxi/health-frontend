@@ -63,4 +63,29 @@ export function getString(name){
   return menusTitle(name)
 }
 
+// 多字符串翻译函数
+/** 示例
+ * const [title, content, button] 
+ *              = getStrings('common.title', 'common.content', 'common.button')} 
+ */
+export function getStrings(...names) {
+  return names.map(name => {
+    if (i18n.global.te(name)) {
+      return i18n.global.t(name)
+    }
+    return menusTitle(name)
+  })
+}
+
+// 字符串拼接
+export function joinStrings(...names) {
+  return names.map(name => {
+    if (i18n.global.te(name)) {
+      return i18n.global.t(name);
+    }
+    return menusTitle(name);
+  }).join('');
+}
+
+
 export default i18n
