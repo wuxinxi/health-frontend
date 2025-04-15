@@ -141,6 +141,12 @@ export const constantRoutes = [
         name: 'MedicalUrineDetail',
         meta: { title: getString('route.urine'), icon: 'user' }
       },
+      {
+        path: 'spo2/:id(\\d+)',
+        component: () => import('@/views/health/details/spo2/index'),
+        name: 'MedicalSpoDetail',
+        meta: { title: getString('route.spo'), icon: 'user' }
+      },
     ]
   }
 ]

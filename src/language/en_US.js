@@ -44,6 +44,7 @@ export default  {
             bf: 'blood fat',
             whr: 'waist to hip ratio',
             urine: 'urinalysis',
+            spo: 'spo2',
         },
         common: {
             refreshPage: 'refresh page',

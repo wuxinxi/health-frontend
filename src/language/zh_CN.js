@@ -43,6 +43,7 @@ export default  {
         bf: '血脂',
         whr: '腰臀比',
         urine: '尿常规',
+        spo: '血氧',
     },
     common: {
         refreshPage: '刷新页面',
