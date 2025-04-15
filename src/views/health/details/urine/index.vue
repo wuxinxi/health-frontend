@@ -196,13 +196,13 @@ const getRange = (name) => {
     case '胆红素':
       return { normal: [0, 0.2] }
     case '尿潜血':
-      return { normal: [0, 0] }
+      return { normal: '阴性' }
     case '葡萄糖':
       return { normal: [0, 15] }
     case '白细胞':
       return { normal: [0, 5] }
     case '亚硝酸盐':
-      return { normal: [0, 0] }
+      return { normal: '阴性' }
     case 'pH值':
       return { normal: [4.6, 8] }
     case '尿蛋白':

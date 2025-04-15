@@ -23,7 +23,9 @@ const props = defineProps({
     default: () => ({
       low: '低',
       normal: '正常',
-      high: '高'
+      high: '高',
+      positive: '正常',
+      negative: '异常'
     })
   },
   effect: {
@@ -33,6 +35,10 @@ const props = defineProps({
 })
 
 const tagType = computed(() => {
+  //判断是否为数值
+  if (typeof props.ranges.normal === 'string') {
+      return props.value === props.ranges.normal ? 'success' : 'danger'
+    }
   const val = Number(props.value)
   if (val < props.ranges.normal[0]) return 'danger'
   if (val > props.ranges.normal[1]) return 'danger'
@@ -40,6 +46,12 @@ const tagType = computed(() => {
 })
 
 const label = computed(() => {
+  // 当 normal 是状态字符串时
+  if (typeof props.ranges.normal === 'string') {
+    return props.value === props.ranges.normal 
+      ? props.labels.positive 
+      : props.labels.negative
+  }
   const val = Number(props.value)
   if (val < props.ranges.normal[0]) return props.labels.low
   if (val > props.ranges.normal[1]) return props.labels.high
