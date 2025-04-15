@@ -3,7 +3,8 @@ export const checkupTypeRoutes = {
   'AH': '/medical/temperature', // 体温
   'VISION': '/medical/vision',  // 视力
   'BF': '/medical/bf',  // 血脂
-  'WAIST': '/medical/whr',  // 血脂
+  'WAIST': '/medical/whr',  // 腰围臀比
+  'UE': '/medical/urine'  // 尿常规
   // 后续可以继续添加其他设备类型的路由
 }
 

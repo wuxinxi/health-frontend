@@ -43,6 +43,7 @@ export default  {
             vision: 'vision',
             bf: 'blood fat',
             whr: 'waist to hip ratio',
+            urine: 'urinalysis',
         },
         common: {
             refreshPage: 'refresh page',

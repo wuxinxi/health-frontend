@@ -42,6 +42,7 @@ export default  {
         vision: '视力',
         bf: '血脂',
         whr: '腰臀比',
+        urine: '尿常规',
     },
     common: {
         refreshPage: '刷新页面',
