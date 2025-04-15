@@ -92,13 +92,7 @@
             <span>AI 健康建议</span>
           </div>
         </template>
-        <el-alert
-          title="AI建议"
-          type="info"
-          :description="aiEvaluation"
-          :closable="false"
-          show-icon>
-        </el-alert>
+        <MarkdownViewer :content="aiEvaluation" />
         <div style="margin-top: 20px;">
           <h6>具体建议：</h6>
           <el-card shadow="never" v-for="(item, index) in suggestions" :key="index">
@@ -124,6 +118,8 @@ import { getBpByCheckupId, listBpByLatest } from "@/api/health/bp";
 import { useRoute } from 'vue-router'
 import { reactive } from 'vue';
 const route = useRoute()
+
+import MarkdownViewer from '@/components/MarkdownViewer'
 
 // 用户信息数据
 const userInfo = ref({
