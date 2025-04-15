@@ -12,6 +12,7 @@
 </template>
 
 <script setup>
+import { onMounted, watch } from 'vue'
 import iframeToggle from "./IframeToggle/index"
 import useTagsViewStore from '@/store/modules/tagsView'
 
@@ -22,7 +23,8 @@ onMounted(() => {
   addIframe()
 })
 
-watch((route) => {
+// 修改 watch 的使用方式
+watch(() => route.meta.link, () => {
   addIframe()
 })
 
