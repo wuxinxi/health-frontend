@@ -168,7 +168,6 @@ function getBpInfo(checkupId) {
         indicator.status = bpInfo.heartRate < 60? '低' : bpInfo.heartRate > 100? '高' : '正常'
       }
     })
-    console.log('BP Details View mounted with bpInfo:', response.data)
   })
 }
 
@@ -180,7 +179,6 @@ function getBpListByLatest(query) {
     chartData.datasets[0].data = bpList.map(item => item.systolicPressure)
     chartData.datasets[1].data = bpList.map(item => item.diastolicPressure)
     chartData.datasets[2].data = bpList.map(item => item.heartRate)
-    console.log('BP Details View mounted with bpList:', response.rows)
   })
 }
 

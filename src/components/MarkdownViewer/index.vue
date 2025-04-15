@@ -1,6 +1,7 @@
 <template>
   <Markdown 
     :source="content"
+    v-if="content"
     :options="{
       html: true,
       linkify: true,
@@ -17,7 +18,8 @@ import Markdown from 'vue3-markdown-it'
 defineProps({
   content: {
     type: String,
-    required: true
+    required: false,
+    default: ''
   }
 })
 </script>
