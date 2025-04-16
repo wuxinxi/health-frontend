@@ -134,16 +134,15 @@ const userInfo = ref({
 onMounted(() => {
   const stateMeta = history.state
   const checkupId = route.params.id
-  const userId = stateMeta.userId
   const archiveId = stateMeta.archiveId
-  getArchiveInfo(userId)
+  getArchiveInfo(archiveId)
   getBpInfo(checkupId)
   const query = {archiveId: archiveId }
   getBpListByLatest(query)
 })
 
-function getArchiveInfo(userId) {
-  getArchiveById(userId).then((response) => {
+function getArchiveInfo(archieId) {
+  getArchiveById(archieId).then((response) => {
     userInfo.value = response.data
   })
 }

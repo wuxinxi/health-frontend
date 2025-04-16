@@ -175,14 +175,14 @@ onMounted(() => {
   const checkupId = route.params.id
   const userId = stateMeta.userId
   const archiveId = stateMeta.archiveId
-  getArchiveInfo(userId)
+  getArchiveInfo(archieId)
   getVisionInfo(checkupId)
   const query = {archiveId: archiveId}
   getVisionListByLatest(query)
 })
 
-function getArchiveInfo(userId) {
-  getArchiveById(userId).then((response) => {
+function getArchiveInfo(archieId) {
+  getArchiveById(archieId).then((response) => {
     userInfo.value = response.data
   })
 }
