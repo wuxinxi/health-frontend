@@ -143,14 +143,14 @@ onMounted(() => {
   const checkupId = route.params.id
   const userId = stateMeta.userId
   const archiveId = stateMeta.archiveId
-  getArchiveInfo(archieId)
+  getArchiveInfo(archiveId)
   getWhrInfo(checkupId)
   const query = {archiveId: archiveId}
   getWhrListByLatest(query)
 })
 
-function getArchiveInfo(archieId) {
-  getArchiveById(archieId).then((response) => {
+function getArchiveInfo(archiveId) {
+  getArchiveById(archiveId).then((response) => {
     userInfo.value = response.data
   })
 }

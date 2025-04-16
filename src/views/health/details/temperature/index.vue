@@ -131,14 +131,14 @@ onMounted(() => {
   const checkupId = route.params.id
   const userId = stateMeta.userId
   const archiveId = stateMeta.archiveId
-  getArchiveInfo(archieId)
+  getArchiveInfo(archiveId)
   getTemperatureInfo(checkupId)
   const query = {archiveId: archiveId}
   getTemperatureListByLatest(query)
 })
 
-function getArchiveInfo(archieId) {
-  getArchiveById(archieId).then((response) => {
+function getArchiveInfo(archiveId) {
+  getArchiveById(archiveId).then((response) => {
     userInfo.value = response.data
   })
 }

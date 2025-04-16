@@ -144,7 +144,7 @@ onMounted(() => {
   const checkupId = route.params.id
   const userId = stateMeta.userId
   const archiveId = stateMeta.archiveId
-  getArchiveInfo(archieId)
+  getArchiveInfo(archiveId)
   getBfInfo(checkupId)
   const query = {archiveId: archiveId}
   getBfListByLatest(query)

@@ -141,8 +141,8 @@ onMounted(() => {
   getBpListByLatest(query)
 })
 
-function getArchiveInfo(archieId) {
-  getArchiveById(archieId).then((response) => {
+function getArchiveInfo(archiveId) {
+  getArchiveById(archiveId).then((response) => {
     userInfo.value = response.data
   })
 }

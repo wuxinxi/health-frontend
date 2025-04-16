@@ -150,14 +150,14 @@ onMounted(() => {
   const checkupId = route.params.id
   const userId = stateMeta.userId
   const archiveId = stateMeta.archiveId
-  getArchiveInfo(archieId)
+  getArchiveInfo(archiveId)
   getUrineInfo(checkupId)
   const query = {archiveId: archiveId}
   getUrineListByLatest(query)
 })
 
-function getArchiveInfo(archieId) {
-  getArchiveById(archieId).then((response) => {
+function getArchiveInfo(archiveId) {
+  getArchiveById(archiveId).then((response) => {
     userInfo.value = response.data
   })
 }

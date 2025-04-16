@@ -149,14 +149,14 @@ onMounted(() => {
   const checkupId = route.params.id
   const userId = stateMeta.userId
   const archiveId = stateMeta.archiveId
-  getArchiveInfo(archieId)
+  getArchiveInfo(archiveId)
   getSpo2Info(checkupId)
   const query = {archiveId: archiveId}
   getSpo2ListByLatest(query)
 })
 
-function getArchiveInfo(archieId) {
-  getArchiveById(archieId).then((response) => {
+function getArchiveInfo(archiveId) {
+  getArchiveById(archiveId).then((response) => {
     userInfo.value = response.data
   })
 }
