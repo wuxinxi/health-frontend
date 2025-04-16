@@ -251,18 +251,18 @@ const suggestions = ref([
 
 // 趋势图数据
 const chartData = reactive({
-  labels: ['1月', '2月', '3月', '4月', '5月', '6月', '7月', '8月', '9月', '10月'],
+  labels: [],
   datasets: [{
     label: '收缩压',
-    data: [120, 118, 122, 119, 121, 120, 118, 117, 120, 120],
+    data: [],
     borderColor: '#FF6384'
   }, {
     label: '舒张压',
-    data: [80, 78, 82, 79, 81, 80, 78, 77, 80, 80],
+    data: [],
     borderColor: '#36A2EB'
   }, {
     label: '心率',
-    data: [75, 73, 77, 74, 76, 75, 73, 72, 75, 75],
+    data: [],
     borderColor: '#4BC0C0'
   }]
 })
