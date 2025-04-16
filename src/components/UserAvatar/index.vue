@@ -8,7 +8,7 @@
 
 <script setup>
 import { computed, onBeforeUnmount } from 'vue'
-import defaultAvatar from '@/assets/images/profile.jpg'
+import defaultAvatar from '@/assets/images/icon_avatar.png'
 
 const props = defineProps({
   src: {
