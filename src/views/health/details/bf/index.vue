@@ -1,124 +1,36 @@
 <template>
-  <el-container class="app-container">
-    <el-header style="height: 20px;">
-      <div style="display: flex; justify-content: end; align-items: center;">
-        <el-text class="text-muted">检测时间：{{ checkTime }}</el-text>
-      </div>
-    </el-header>
-
-    <el-main>
-      <UserInfoCard :user-info="userInfo" style="margin-bottom: 20px;" />
-      
-      <!-- 血脂指标 -->
-      <el-card class="mb-4">
-        <template #header>
-          <div class="card-header">
-            <span>血脂指标</span>
-          </div>
-        </template>
-        <el-row :gutter="20">
-          <el-col :span="6" v-for="item in lipidIndicators" :key="item.name">
-            <el-card class="text-center">
-              <div style="text-align: center;">
-                <div class="indicator-name">{{ item.name }}</div>
-                <h2 style="margin: 10px 0;">{{ item.value }} {{ item.unit }}</h2>
-                <StatusTag 
-                  :value="item.value"
-                  :ranges="getRange(item.name)"
-                  style="margin-left: 10px"/>
-              </div>
-            </el-card>
-          </el-col>
-        </el-row>
-      </el-card>
-  
-      <!-- 参考范围 -->
-      <el-card style="margin-bottom: 20px;">
-        <template #header>
-          <div class="card-header">
-            <span>参考范围</span>
-          </div>
-        </template>
-        <el-table :data="referenceData" border style="width: 100%" :cell-style="{ textAlign: 'center' }">
-          <el-table-column prop="index" label="指标" width="150">
-            <template #default="scope">
-              <span style="font-weight: bold">{{ scope.row.index }}</span>
-            </template>
-          </el-table-column>
-          <el-table-column label="参考范围" width="400">
-            <template #default="scope">
-              <el-row justify="space-around" align="middle">
-                <el-col :span="8">
-                  <el-tag type="danger" effect="dark">{{ scope.row.low }}</el-tag>
-                </el-col>
-                <el-col :span="8">
-                  <el-tag type="success" effect="dark">{{ scope.row.normal }}</el-tag>
-                </el-col>
-                <el-col :span="8">
-                  <el-tag type="danger" effect="dark">{{ scope.row.high }}</el-tag>
-                </el-col>
-              </el-row>
-            </template>
-          </el-table-column>
-          <el-table-column label="说明">
-            <template #default="scope">
-              <el-text type="info">{{ scope.row.description }}</el-text>
-            </template>
-          </el-table-column>
-        </el-table>
-        <div style="margin-top: 20px; background-color: var(--el-fill-color-light); padding: 15px; border-radius: 4px;">
-          <el-text type="info">
-            <el-icon style="vertical-align: middle; margin-right: 8px;"><Warning /></el-icon>
-            <span style="font-weight: bold">测量建议：</span>
-            {{ measurementAdvice }}
-          </el-text>
-        </div>
-      </el-card>
-  
-      <!-- 趋势图 -->
-      <el-card style="margin-bottom: 20px;">
-        <template #header>
-          <div class="card-header">
-            <span>历史趋势（近10次）</span>
-          </div>
-        </template>
-        <TrendChart :data="chartData" />
-      </el-card>
-  
-      <!-- AI 建议 -->
-      <el-card>
-        <template #header>
-          <div class="card-header">
-            <span>AI 健康建议</span>
-          </div>
-        </template>
-        <MarkdownViewer :content="aiEvaluation" />
-        <div style="margin-top: 20px;">
-          <h6>具体建议：</h6>
-          <el-card shadow="never" v-for="(item, index) in suggestions" :key="index">
-            <el-icon><Check /></el-icon>
-            {{ item }}
-          </el-card>
-        </div>
-      </el-card>
-    </el-main>
-  </el-container>
+  <BaseLayout :check-time="checkTime" :user-info="userInfo">
+    <IndicatorCard
+      title="血脂指标"
+      :indicators="lipidIndicators"
+      :ranges="indicatorRanges"
+      :col-span="6" />
+    
+    <ReferenceRangeCard
+      :reference-data="referenceData"
+      :measurement-advice="measurementAdvice" />
+    
+    <TrendCard :chart-data="chartData" />
+    
+    <AiSuggestionCard
+      :evaluation="aiEvaluation"
+      :suggestions="suggestions" />
+  </BaseLayout>
 </template>
 
 <script setup name="MedicalBfDetail">
 import { onMounted, ref, reactive } from 'vue'
-import { Warning, Check } from '@element-plus/icons-vue'
-import TrendChart from '@/components/TrendChart'
-import UserInfoCard from '@/components/UserInfoCard'
-import StatusTag from '@/components/StatusTag'
+import BaseLayout from '@/components/HealthDetail/BaseLayout.vue'
+import IndicatorCard from '@/components/HealthDetail/IndicatorCard.vue'
+import ReferenceRangeCard from '@/components/HealthDetail/ReferenceRangeCard.vue'
+import TrendCard from '@/components/HealthDetail/TrendCard.vue'
+import AiSuggestionCard from '@/components/HealthDetail/AiSuggestionCard.vue'
 
 import { getArchiveById } from "@/api/health/archive";
 import { getInfoByCheckupId, getListByLatest } from "@/api/health/bf";
 
 import { useRoute } from 'vue-router'
 const route = useRoute()
-
-import MarkdownViewer from '@/components/MarkdownViewer'
 
 const userInfo = ref({
   avatar: 'https://placeholder.co/100',
@@ -142,7 +54,6 @@ const lipidIndicators = ref([
 onMounted(() => {
   const stateMeta = history.state
   const checkupId = route.params.id
-  const userId = stateMeta.userId
   const archiveId = stateMeta.archiveId
   getArchiveInfo(archiveId)
   getBfInfo(checkupId)
@@ -179,31 +90,6 @@ function getBfListByLatest(query) {
     chartData.datasets[2].data = lipidsList.map(item => item.ldl)
     chartData.datasets[3].data = lipidsList.map(item => item.trig)
   })
-}
-
-const getRange = (name) => {
-  switch(name) {
-    case '总胆固醇':
-      return {
-        normal: [3.1, 5.7]
-      }
-    case 'HDL':
-      return {
-        normal: [1.0, 2.0]
-      }
-    case 'LDL':
-      return {
-        normal: [0, 3.4]
-      }
-    case '甘油三酯':
-      return {
-        normal: [0.4, 1.7]
-      }
-    default:
-      return {
-        normal: [0, 100]
-      }
-  }
 }
 
 const referenceData = ref([
@@ -272,6 +158,20 @@ const chartData = reactive({
     }
   ]
 })
+const indicatorRanges = {
+  '总胆固醇': {
+    normal: [3.1, 5.7]
+  },
+  'HDL': {
+    normal: [1.0, 2.0]
+  },
+  'LDL': {
+    normal: [0, 3.4]
+  },
+  '甘油三酯': {
+    normal: [0.4, 1.7]
+  }
+}
 </script>
 
 <style scoped>

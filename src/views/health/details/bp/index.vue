@@ -1,125 +1,36 @@
 <template>
-  <el-container class="app-container">
-    <!-- 头部信息 -->
-    <el-header style="height: 20px;">
-      <div style="display: flex; justify-content: end; align-items: center;">
-        <el-text class="text-muted">检测时间：{{ checkTime }}</el-text>
-      </div>
-    </el-header>
-
-    <el-main>
-      <!-- 用户基本信息 -->
-      <UserInfoCard :user-info="userInfo" style="margin-bottom: 20px;" />
-      
-      <!-- 其他内容 -->
-      <el-row :gutter="20" style="margin-bottom: 20px;">
-        <el-col :span="8" v-for="item in indicators" :key="item.name">
-          <el-card class="text-center">
-            <template #header>
-              <div class="card-header">
-                <span>{{ item.name }}</span>
-              </div>
-            </template>
-            <div style="text-align: center;">
-              <h1 style="font-size: 3rem; margin: 10px 0;">{{ item.value }}</h1>
-              <span>{{ item.unit }}</span>
-              <StatusTag 
-                :value="item.value"
-                :ranges="getRange(item.name)"
-                style="margin-left: 10px"/>
-            </div>
-          </el-card>
-        </el-col>
-      </el-row>
-  
-      <!-- 参考范围 -->
-      <el-card style="margin-bottom: 20px;">
-        <template #header>
-          <div class="card-header">
-            <span>参考范围</span>
-          </div>
-        </template>
-        <el-table :data="referenceData" border style="width: 100%" :cell-style="{ textAlign: 'center' }">
-          <el-table-column prop="index" label="指标" width="150">
-            <template #default="scope">
-              <span style="font-weight: bold">{{ scope.row.index }}</span>
-            </template>
-          </el-table-column>
-          <el-table-column label="参考范围" width="400">
-            <template #default="scope">
-              <el-row justify="space-around" align="middle">
-                <el-col :span="8">
-                  <el-tag type="danger" effect="dark">{{ scope.row.low }}</el-tag>
-                </el-col>
-                <el-col :span="8">
-                  <el-tag type="success" effect="dark">{{ scope.row.normal }}</el-tag>
-                </el-col>
-                <el-col :span="8">
-                  <el-tag type="danger" effect="dark">{{ scope.row.high }}</el-tag>
-                </el-col>
-              </el-row>
-            </template>
-          </el-table-column>
-          <el-table-column label="说明">
-            <template #default="scope">
-              <el-text type="info">{{ scope.row.description }}</el-text>
-            </template>
-          </el-table-column>
-        </el-table>
-        <div style="margin-top: 20px; background-color: var(--el-fill-color-light); padding: 15px; border-radius: 4px;">
-          <el-text type="info">
-            <el-icon style="vertical-align: middle; margin-right: 8px;"><Warning /></el-icon>
-            <span style="font-weight: bold">测量建议：</span>
-            {{ measurementAdvice }}
-          </el-text>
-        </div>
-      </el-card>
-  
-      <!-- 趋势图 -->
-      <el-card style="margin-bottom: 20px;">
-        <template #header>
-          <div class="card-header">
-            <span>历史趋势（近10次）</span>
-          </div>
-        </template>
-        <TrendChart :data="chartData" />
-      </el-card>
-  
-      <!-- AI 建议 -->
-      <el-card>
-        <template #header>
-          <div class="card-header">
-            <span>AI 健康建议</span>
-          </div>
-        </template>
-        <MarkdownViewer :content="aiEvaluation" />
-        <div style="margin-top: 20px;">
-          <h6>具体建议：</h6>
-          <el-card shadow="never" v-for="(item, index) in suggestions" :key="index">
-            <el-icon><Check /></el-icon>
-            {{ item }}
-          </el-card>
-        </div>
-      </el-card>
-    </el-main>
-  </el-container>
+  <BaseLayout :check-time="checkTime" :user-info="userInfo">
+    <IndicatorCard
+      title="血压指标"
+      :indicators="indicators"
+      :ranges="indicatorRanges"
+      :col-span="8" />
+    
+    <ReferenceRangeCard
+      :reference-data="referenceData"
+      :measurement-advice="measurementAdvice" />
+    
+    <TrendCard :chart-data="chartData" />
+    
+    <AiSuggestionCard
+      :evaluation="aiEvaluation"
+      :suggestions="suggestions" />
+  </BaseLayout>
 </template>
 
 <script setup name="MedicalBpDetail">
-import { onMounted, ref } from 'vue'
-import { Warning, Check } from '@element-plus/icons-vue'
-import TrendChart from '@/components/TrendChart'
-import UserInfoCard from '@/components/UserInfoCard'
-import StatusTag from '@/components/StatusTag'
+import { onMounted, ref, reactive } from 'vue'
+import BaseLayout from '@/components/HealthDetail/BaseLayout.vue'
+import IndicatorCard from '@/components/HealthDetail/IndicatorCard.vue'
+import ReferenceRangeCard from '@/components/HealthDetail/ReferenceRangeCard.vue'
+import TrendCard from '@/components/HealthDetail/TrendCard.vue'
+import AiSuggestionCard from '@/components/HealthDetail/AiSuggestionCard.vue'
 
 import { getArchiveById } from "@/api/health/archive";
 import { getBpByCheckupId, listBpByLatest } from "@/api/health/bp";
 
 import { useRoute } from 'vue-router'
-import { reactive } from 'vue';
 const route = useRoute()
-
-import MarkdownViewer from '@/components/MarkdownViewer'
 
 // 用户信息数据
 const userInfo = ref({
@@ -131,13 +42,35 @@ const userInfo = ref({
   address: ''
 })
 
+const checkTime = ref('')
+
+// 主要指标数据
+const indicators = ref([
+  { name: '收缩压', value: 0, unit: 'mmHg', status: '未知' },
+  { name: '舒张压', value: 0, unit: 'mmHg', status: '未知' },
+  { name: '心率', value: 0, unit: '次/分', status: '未知' }
+])
+
+// 指标范围配置
+const indicatorRanges = {
+  '收缩压': {
+    normal: [90, 140]
+  },
+  '舒张压': {
+    normal: [60, 90]
+  },
+  '心率': {
+    normal: [60, 100]
+  }
+}
+
 onMounted(() => {
   const stateMeta = history.state
   const checkupId = route.params.id
   const archiveId = stateMeta.archiveId
   getArchiveInfo(archiveId)
   getBpInfo(checkupId)
-  const query = {archiveId: archiveId }
+  const query = {archiveId: archiveId}
   getBpListByLatest(query)
 })
 
@@ -149,68 +82,25 @@ function getArchiveInfo(archiveId) {
 
 function getBpInfo(checkupId) {
   getBpByCheckupId(checkupId).then((response) => {
-    // 处理数据并更新 indicators 数组
     const bpInfo = response.data
     checkTime.value = bpInfo.measuredAt
     aiEvaluation.value = bpInfo.aiSuggestion
+    
+    // 更新血压指标
     indicators.value[0].value = bpInfo.systolicPressure
     indicators.value[1].value = bpInfo.diastolicPressure
     indicators.value[2].value = bpInfo.heartRate
-
-    // 根据指标值设置状态
-    indicators.value.forEach(indicator => {
-      if (indicator.name === '收缩压') {
-        indicator.status = bpInfo.systolicPressure < 90 ? '低' : bpInfo.systolicPressure > 140 ? '高' : '正常'
-      } else if (indicator.name === '舒张压') {
-        indicator.status = bpInfo.diastolicPressure < 60? '低' : bpInfo.diastolicPressure > 90? '高' : '正常'
-      } else if (indicator.name === '心率') {
-        indicator.status = bpInfo.heartRate < 60? '低' : bpInfo.heartRate > 100? '高' : '正常'
-      }
-    })
   })
 }
 
 function getBpListByLatest(query) {
   listBpByLatest(query).then((response) => {
-    // 处理数据并更新 chartData
     const bpList = response.rows
     chartData.labels = bpList.map(item => item.measuredAt)
     chartData.datasets[0].data = bpList.map(item => item.systolicPressure)
     chartData.datasets[1].data = bpList.map(item => item.diastolicPressure)
     chartData.datasets[2].data = bpList.map(item => item.heartRate)
   })
-}
-
-// 检测时间
-const checkTime = ref('')
-
-// 主要指标数据
-const indicators = ref([
-  { name: '收缩压', value: 0, unit: 'mmHg', status: '未知' },
-  { name: '舒张压', value: 0, unit: 'mmHg', status: '未知' },
-  { name: '心率', value: 0, unit: '次/分', status: '未知' }
-])
-
-// 获取不同指标的范围
-const getRange = (name) => {
-  switch(name) {
-    case '收缩压':
-      return {
-        normal: [90, 140]
-      }
-    case '舒张压':
-      return {
-        normal: [60, 90]
-      }
-    case '心率':
-      return {
-        normal: [60, 100]
-      }
-    default:
-      return {
-        normal: [0, 100]
-      }
-  }
 }
 
 // 参考范围数据
@@ -271,7 +161,6 @@ const chartData = reactive({
 </script>
 
 <style scoped>
-
 .text-center {
   text-align: center;
 }

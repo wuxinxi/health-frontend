@@ -1,121 +1,36 @@
 <template>
-  <el-container class="app-container">
-    <el-header style="height: 20px;">
-      <div style="display: flex; justify-content: end; align-items: center;">
-        <el-text class="text-muted">检测时间：{{ checkTime }}</el-text>
-      </div>
-    </el-header>
-
-    <el-main>
-      <UserInfoCard :user-info="userInfo" style="margin-bottom: 20px;" />
-      
-      <el-row :gutter="20" style="margin-bottom: 20px;">
-        <el-col :span="8" v-for="item in indicators" :key="item.name">
-          <el-card class="text-center">
-            <template #header>
-              <div class="card-header">
-                <span>{{ item.name }}</span>
-              </div>
-            </template>
-            <div style="text-align: center;">
-              <h1 style="font-size: 3rem; margin: 10px 0;">{{ item.value }}</h1>
-              <span>{{ item.unit }}</span>
-              <StatusTag 
-                :value="item.value"
-                :ranges="getRange(item.name)"
-                style="margin-left: 10px"/>
-            </div>
-          </el-card>
-        </el-col>
-      </el-row>
-  
-      <!-- 参考范围 -->
-      <el-card style="margin-bottom: 20px;">
-        <template #header>
-          <div class="card-header">
-            <span>参考范围</span>
-          </div>
-        </template>
-        <el-table :data="referenceData" border style="width: 100%" :cell-style="{ textAlign: 'center' }">
-          <el-table-column prop="index" label="指标" width="150">
-            <template #default="scope">
-              <span style="font-weight: bold">{{ scope.row.index }}</span>
-            </template>
-          </el-table-column>
-          <el-table-column label="参考范围" width="400">
-            <template #default="scope">
-              <el-row justify="space-around" align="middle">
-                <el-col :span="8">
-                  <el-tag type="danger" effect="dark">{{ scope.row.low }}</el-tag>
-                </el-col>
-                <el-col :span="8">
-                  <el-tag type="success" effect="dark">{{ scope.row.normal }}</el-tag>
-                </el-col>
-                <el-col :span="8">
-                  <el-tag type="danger" effect="dark">{{ scope.row.high }}</el-tag>
-                </el-col>
-              </el-row>
-            </template>
-          </el-table-column>
-          <el-table-column label="说明">
-            <template #default="scope">
-              <el-text type="info">{{ scope.row.description }}</el-text>
-            </template>
-          </el-table-column>
-        </el-table>
-        <div style="margin-top: 20px; background-color: var(--el-fill-color-light); padding: 15px; border-radius: 4px;">
-          <el-text type="info">
-            <el-icon style="vertical-align: middle; margin-right: 8px;"><Warning /></el-icon>
-            <span style="font-weight: bold">测量建议：</span>
-            {{ measurementAdvice }}
-          </el-text>
-        </div>
-      </el-card>
-  
-      <!-- 趋势图 -->
-      <el-card style="margin-bottom: 20px;">
-        <template #header>
-          <div class="card-header">
-            <span>历史趋势（近10次）</span>
-          </div>
-        </template>
-        <TrendChart :data="chartData" />
-      </el-card>
-  
-      <!-- AI 建议 -->
-      <el-card>
-        <template #header>
-          <div class="card-header">
-            <span>AI 健康建议</span>
-          </div>
-        </template>
-        <MarkdownViewer :content="aiEvaluation" />
-        <div style="margin-top: 20px;">
-          <h6>具体建议：</h6>
-          <el-card shadow="never" v-for="(item, index) in suggestions" :key="index">
-            <el-icon><Check /></el-icon>
-            {{ item }}
-          </el-card>
-        </div>
-      </el-card>
-    </el-main>
-  </el-container>
+  <BaseLayout :check-time="checkTime" :user-info="userInfo">
+    <IndicatorCard
+      title="体温指标"
+      :indicators="indicators"
+      :ranges="indicatorRanges"
+      :col-span="8" />
+    
+    <ReferenceRangeCard
+      :reference-data="referenceData"
+      :measurement-advice="measurementAdvice" />
+    
+    <TrendCard :chart-data="chartData" />
+    
+    <AiSuggestionCard
+      :evaluation="aiEvaluation"
+      :suggestions="suggestions" />
+  </BaseLayout>
 </template>
 
 <script setup name="MedicalTemperatureDetail">
 import { onMounted, ref, reactive } from 'vue'
-import { Warning, Check } from '@element-plus/icons-vue'
-import TrendChart from '@/components/TrendChart'
-import UserInfoCard from '@/components/UserInfoCard'
-import StatusTag from '@/components/StatusTag'
+import BaseLayout from '@/components/HealthDetail/BaseLayout.vue'
+import IndicatorCard from '@/components/HealthDetail/IndicatorCard.vue'
+import ReferenceRangeCard from '@/components/HealthDetail/ReferenceRangeCard.vue'
+import TrendCard from '@/components/HealthDetail/TrendCard.vue'
+import AiSuggestionCard from '@/components/HealthDetail/AiSuggestionCard.vue'
 
 import { getArchiveById } from "@/api/health/archive";
 import { getInfoByCheckupId, getListByLatest } from "@/api/health/temperature";
 
 import { useRoute } from 'vue-router'
 const route = useRoute()
-
-import MarkdownViewer from '@/components/MarkdownViewer'
 
 const userInfo = ref({
   avatar: 'https://placeholder.co/100',
@@ -126,56 +41,15 @@ const userInfo = ref({
   address: ''
 })
 
-onMounted(() => {
-  const stateMeta = history.state
-  const checkupId = route.params.id
-  const userId = stateMeta.userId
-  const archiveId = stateMeta.archiveId
-  getArchiveInfo(archiveId)
-  getTemperatureInfo(checkupId)
-  const query = {archiveId: archiveId}
-  getTemperatureListByLatest(query)
-})
-
-function getArchiveInfo(archiveId) {
-  getArchiveById(archiveId).then((response) => {
-    userInfo.value = response.data
-  })
-}
-
-function getTemperatureInfo(checkupId) {
-  getInfoByCheckupId(checkupId).then((response) => {
-    const tempInfo = response.data
-    checkTime.value = tempInfo.measuredAt
-    aiEvaluation.value = tempInfo.aiSuggestion
-    indicators.value[0].value = tempInfo.temperature
-  })
-}
-
-function getTemperatureListByLatest(query) {
-  getListByLatest(query).then((response) => {
-    const tempList = response.rows
-    chartData.labels = tempList.map(item => item.measuredAt)
-    chartData.datasets[0].data = tempList.map(item => item.temperature)
-  })
-}
-
 const checkTime = ref('')
 
 const indicators = ref([
-  { name: '体温', value: 0, unit: '°C', status: '未知' }
+  { name: '体温', value: 0, unit: '°C' }
 ])
 
-const getRange = (name) => {
-  switch(name) {
-    case '体温':
-      return {
-        normal: [36.3, 37.2]
-      }
-    default:
-      return {
-        normal: [0, 100]
-      }
+const indicatorRanges = {
+  '体温': {
+    normal: [36.3, 37.2]
   }
 }
 
@@ -206,18 +80,37 @@ const chartData = reactive({
     borderColor: '#FF6384'
   }]
 })
-</script>
 
-<style scoped>
-.text-center {
-  text-align: center;
+onMounted(() => {
+  const stateMeta = history.state
+  const checkupId = route.params.id
+  const archiveId = stateMeta.archiveId
+  getArchiveInfo(archiveId)
+  getTemperatureInfo(checkupId)
+  const query = {archiveId: archiveId}
+  getTemperatureListByLatest(query)
+})
+
+function getArchiveInfo(archiveId) {
+  getArchiveById(archiveId).then((response) => {
+    userInfo.value = response.data
+  })
 }
-.card-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
+
+function getTemperatureInfo(checkupId) {
+  getInfoByCheckupId(checkupId).then((response) => {
+    const tempInfo = response.data
+    checkTime.value = tempInfo.measuredAt
+    aiEvaluation.value = tempInfo.aiSuggestion
+    indicators.value[0].value = tempInfo.temperature
+  })
 }
-.el-card {
-  margin-bottom: 15px;
+
+function getTemperatureListByLatest(query) {
+  getListByLatest(query).then((response) => {
+    const tempList = response.rows
+    chartData.labels = tempList.map(item => item.measuredAt)
+    chartData.datasets[0].data = tempList.map(item => item.temperature)
+  })
 }
-</style>
+</script>

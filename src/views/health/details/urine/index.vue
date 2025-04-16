@@ -1,124 +1,36 @@
 <template>
-  <el-container class="app-container">
-    <el-header style="height: 20px;">
-      <div style="display: flex; justify-content: end; align-items: center;">
-        <el-text class="text-muted">检测时间：{{ checkTime }}</el-text>
-      </div>
-    </el-header>
-
-    <el-main>
-      <UserInfoCard :user-info="userInfo" style="margin-bottom: 20px;" />
-      
-      <!-- 尿常规指标 -->
-      <el-card class="mb-4">
-        <template #header>
-          <div class="card-header">
-            <span>尿常规指标</span>
-          </div>
-        </template>
-        <el-row :gutter="20">
-          <el-col :span="6" v-for="item in urineIndicators" :key="item.name">
-            <el-card class="text-center">
-              <div style="text-align: center;">
-                <div class="indicator-name">{{ item.name }}</div>
-                <h2 style="margin: 10px 0;">{{ item.value }} {{ item.unit }}</h2>
-                <StatusTag 
-                  :value="item.value"
-                  :ranges="getRange(item.name)"
-                  style="margin-left: 10px"/>
-              </div>
-            </el-card>
-          </el-col>
-        </el-row>
-      </el-card>
-  
-      <!-- 参考范围 -->
-      <el-card style="margin-bottom: 20px;">
-        <template #header>
-          <div class="card-header">
-            <span>参考范围</span>
-          </div>
-        </template>
-        <el-table :data="referenceData" border style="width: 100%" :cell-style="{ textAlign: 'center' }">
-          <el-table-column prop="index" label="指标" width="150">
-            <template #default="scope">
-              <span style="font-weight: bold">{{ scope.row.index }}</span>
-            </template>
-          </el-table-column>
-          <el-table-column label="参考范围" width="400">
-            <template #default="scope">
-              <el-row justify="space-around" align="middle">
-                <el-col :span="8">
-                  <el-tag type="danger" effect="dark">{{ scope.row.low }}</el-tag>
-                </el-col>
-                <el-col :span="8">
-                  <el-tag type="success" effect="dark">{{ scope.row.normal }}</el-tag>
-                </el-col>
-                <el-col :span="8">
-                  <el-tag type="danger" effect="dark">{{ scope.row.high }}</el-tag>
-                </el-col>
-              </el-row>
-            </template>
-          </el-table-column>
-          <el-table-column label="说明">
-            <template #default="scope">
-              <el-text type="info">{{ scope.row.description }}</el-text>
-            </template>
-          </el-table-column>
-        </el-table>
-        <div style="margin-top: 20px; background-color: var(--el-fill-color-light); padding: 15px; border-radius: 4px;">
-          <el-text type="info">
-            <el-icon style="vertical-align: middle; margin-right: 8px;"><Warning /></el-icon>
-            <span style="font-weight: bold">测量建议：</span>
-            {{ measurementAdvice }}
-          </el-text>
-        </div>
-      </el-card>
-  
-      <!-- 趋势图 -->
-      <el-card style="margin-bottom: 20px;">
-        <template #header>
-          <div class="card-header">
-            <span>历史趋势（近10次）</span>
-          </div>
-        </template>
-        <TrendChart :data="chartData" />
-      </el-card>
-  
-      <!-- AI 建议 -->
-      <el-card>
-        <template #header>
-          <div class="card-header">
-            <span>AI 健康建议</span>
-          </div>
-        </template>
-        <MarkdownViewer :content="aiEvaluation" />
-        <div style="margin-top: 20px;">
-          <h6>具体建议：</h6>
-          <el-card shadow="never" v-for="(item, index) in suggestions" :key="index">
-            <el-icon><Check /></el-icon>
-            {{ item }}
-          </el-card>
-        </div>
-      </el-card>
-    </el-main>
-  </el-container>
+  <BaseLayout :check-time="checkTime" :user-info="userInfo">
+    <IndicatorCard
+      title="尿常规指标"
+      :indicators="urineIndicators"
+      :ranges="indicatorRanges"
+      :col-span="6" />
+    
+    <ReferenceRangeCard
+      :reference-data="referenceData"
+      :measurement-advice="measurementAdvice" />
+    
+    <TrendCard :chart-data="chartData" />
+    
+    <AiSuggestionCard
+      :evaluation="aiEvaluation"
+      :suggestions="suggestions" />
+  </BaseLayout>
 </template>
 
 <script setup name="MedicalUrineDetail">
 import { onMounted, ref, reactive } from 'vue'
-import { Warning, Check } from '@element-plus/icons-vue'
-import TrendChart from '@/components/TrendChart'
-import UserInfoCard from '@/components/UserInfoCard'
-import StatusTag from '@/components/StatusTag'
+import BaseLayout from '@/components/HealthDetail/BaseLayout.vue'
+import IndicatorCard from '@/components/HealthDetail/IndicatorCard.vue'
+import ReferenceRangeCard from '@/components/HealthDetail/ReferenceRangeCard.vue'
+import TrendCard from '@/components/HealthDetail/TrendCard.vue'
+import AiSuggestionCard from '@/components/HealthDetail/AiSuggestionCard.vue'
 
 import { getArchiveById } from "@/api/health/archive";
 import { getInfoByCheckupId, getListByLatest } from "@/api/health/urine";
 
 import { useRoute } from 'vue-router'
 const route = useRoute()
-
-import MarkdownViewer from '@/components/MarkdownViewer'
 
 const userInfo = ref({
   avatar: 'https://placeholder.co/100',
@@ -145,73 +57,19 @@ const urineIndicators = ref([
   { name: '维生素C', value: 0, key: 'vc', unit: 'mg/dL' }
 ])
 
-onMounted(() => {
-  const stateMeta = history.state
-  const checkupId = route.params.id
-  const userId = stateMeta.userId
-  const archiveId = stateMeta.archiveId
-  getArchiveInfo(archiveId)
-  getUrineInfo(checkupId)
-  const query = {archiveId: archiveId}
-  getUrineListByLatest(query)
-})
-
-function getArchiveInfo(archiveId) {
-  getArchiveById(archiveId).then((response) => {
-    userInfo.value = response.data
-  })
-}
-
-function getUrineInfo(checkupId) {
-  getInfoByCheckupId(checkupId).then((response) => {
-    const urineInfo = response.data
-    checkTime.value = urineInfo.measuredAt
-    aiEvaluation.value = urineInfo.aiSuggestion
-    
-    // 更新尿常规指标
-    urineIndicators.value.forEach(indicator => {
-      indicator.value = urineInfo[indicator.key]
-    })
-  })
-}
-
-function getUrineListByLatest(query) {
-  getListByLatest(query).then((response) => {
-    const urineList = response.rows
-    chartData.labels = urineList.map(item => item.measuredAt)
-    // 更新所有指标的历史数据
-    chartData.datasets.forEach((dataset, index) => {
-      const key = urineIndicators.value[index].key
-      dataset.data = urineList.map(item => item[key])
-    })
-  })
-}
-
-const getRange = (name) => {
-  switch(name) {
-    case '胆红素':
-      return { normal: [0, 0.2] }
-    case '尿潜血':
-      return { normal: '阴性' }
-    case '葡萄糖':
-      return { normal: [0, 15] }
-    case '白细胞':
-      return { normal: [0, 5] }
-    case '亚硝酸盐':
-      return { normal: '阴性' }
-    case 'pH值':
-      return { normal: [4.6, 8] }
-    case '尿蛋白':
-      return { normal: [0, 20] }
-    case '比重':
-      return { normal: [1.003, 1.030] }
-    case '尿胆原':
-      return { normal: [0.1, 1.0] }
-    case '维生素C':
-      return { normal: [0, 20] }
-    default:
-      return { normal: [0, 100] }
-  }
+// 指标范围配置
+const indicatorRanges = {
+  '胆红素': { normal: [0, 0.2] },
+  '尿潜血': { normal: '阴性' },
+  '葡萄糖': { normal: [0, 15] },
+  '白细胞': { normal: [0, 5] },
+  '亚硝酸盐': { normal: '阴性' },
+  'pH值': { normal: [4.6, 8] },
+  '尿蛋白': { normal: [0, 20] },
+  '比重': { normal: [1.003, 1.030] },
+  '尿胆原': { normal: [0.1, 1.0] },
+  '维生素C': { normal: [0, 20] },
+  default: { normal: [0, 100] }
 }
 
 const referenceData = ref([
@@ -305,22 +163,45 @@ const chartData = reactive({
     borderColor: `#${Math.floor(Math.random()*16777215).toString(16)}`
   }))
 })
-</script>
 
-<style scoped>
-.text-center {
-  text-align: center;
+onMounted(() => {
+  const stateMeta = history.state
+  const checkupId = route.params.id
+  const archiveId = stateMeta.archiveId
+  getArchiveInfo(archiveId)
+  getUrineInfo(checkupId)
+  const query = {archiveId: archiveId}
+  getUrineListByLatest(query)
+})
+
+function getArchiveInfo(archiveId) {
+  getArchiveById(archiveId).then((response) => {
+    userInfo.value = response.data
+  })
 }
-.card-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
+
+function getUrineInfo(checkupId) {
+  getInfoByCheckupId(checkupId).then((response) => {
+    const urineInfo = response.data
+    checkTime.value = urineInfo.measuredAt
+    aiEvaluation.value = urineInfo.aiSuggestion
+    
+    // 更新尿常规指标
+    urineIndicators.value.forEach(indicator => {
+      indicator.value = urineInfo[indicator.key]
+    })
+  })
 }
-.el-card {
-  margin-bottom: 15px;
+
+function getUrineListByLatest(query) {
+  getListByLatest(query).then((response) => {
+    const urineList = response.rows
+    chartData.labels = urineList.map(item => item.measuredAt)
+    // 更新所有指标的历史数据
+    chartData.datasets.forEach((dataset, index) => {
+      const key = urineIndicators.value[index].key
+      dataset.data = urineList.map(item => item[key])
+    })
+  })
 }
-.indicator-name {
-  font-size: 14px;
-  color: #606266;
-}
-</style>
+</script>
