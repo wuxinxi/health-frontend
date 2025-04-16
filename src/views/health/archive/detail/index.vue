@@ -5,7 +5,7 @@
       <el-col :span="6" :xs="24">
         <el-card class="box-card">
           <div class="user-info text-center">
-            <el-avatar :size="100" :src="userInfo.avatar" />
+            <UserAvatar :src="userInfo.avatar" />
             <div class="mt-2">
               <div class="text-xl">{{ userInfo.name }}</div>
               <div class="text-gray-500">{{ userInfo.age }}岁 {{ userInfo.gender }}</div>
@@ -191,11 +191,15 @@
 <script setup name="Detail">
 import { calculateAge, desensitizePhoneNumber } from '@/utils'
 import { ref, reactive, getCurrentInstance , onMounted} from 'vue'
+import UserAvatar from '@/components/UserAvatar'
+import { getDetailByArchiveId } from '@/api/health/archive_detail'
+
 const { proxy } = getCurrentInstance();
 const { sys_user_sex } = proxy.useDict('sys_user_sex');
 
 onMounted(() => {
   const archiveMeta = history.state
+  const archiveId = archiveMeta.id
   const genderLabel = sys_user_sex.value.find(item => item.value === archiveMeta.gender+"")?.label || '未知'
   userInfo.name = archiveMeta.name
   userInfo.gender = genderLabel
@@ -205,6 +209,8 @@ onMounted(() => {
   basicInfo.gender = genderLabel
   basicInfo.birthDate = archiveMeta.birthday
   basicInfo.phone = desensitizePhoneNumber(archiveMeta.selfPhone)
+
+  getArchiveDetail(archiveId)
 })
 
 
@@ -222,10 +228,10 @@ const userInfo = reactive({
 
 // 基本信息数据
 const basicInfo = reactive({
-  name: '张三',
-  gender: '男',
-  birthDate: '1988-05-20',
-  phone: '138****6789',
+  name: '',
+  gender: '',
+  birthDate: '',
+  phone: '',
   height: null,
   weight: null,
   bmi: '',
@@ -266,7 +272,23 @@ const medicalRecords = ref([
   }
 ])
 
-// 查看病史记录详情
+// 获取档案详情信息
+function getArchiveDetail(archiveId){
+  getDetailByArchiveId(archiveId).then(response => {
+    const detail = response.data
+    userInfo.avatar  = detail.avatar
+    basicInfo.height = detail.height
+    basicInfo.weight = detail.weight
+    basicInfo.bloodType = detail.bloodType
+    // 计算BMI
+    const height = detail.height / 100; // 身高转换为米
+    const weight = detail.weight;
+    const bmi = (weight / (height * height)).toFixed(1);
+    basicInfo.bmi = bmi
+  })
+}
+
+// 查看病史记录详情`
 const viewRecord = (record) => {
   console.log('查看记录:', record)
 }
