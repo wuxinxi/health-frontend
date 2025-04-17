@@ -5,20 +5,25 @@
         <span>{{ title }}</span>
       </div>
     </template>
-    <el-row :gutter="20">
-      <el-col :span="colSpan" v-for="item in indicators" :key="item.name" style="margin-bottom: 20px;">
-        <el-card class="text-center">
-          <div style="text-align: center;">
-            <div class="indicator-name">{{ item.name }}</div>
-            <h2 style="margin: 10px 0;">{{ item.value }} {{ item.unit }}</h2>
-            <StatusTag 
-              :value="item.value"
-              :ranges="ranges[item.name]"
-              style="margin-left: 10px"/>
-          </div>
-        </el-card>
-      </el-col>
-    </el-row>
+    <!-- 这里的bottom -20px 是为了抵消 el-col 最后一行的bottom 20px-->
+    <el-row :gutter="20" style="margin-bottom: -20px;">
+    <el-col 
+      :span="colSpan" 
+      v-for="item in indicators" 
+      :key="item.name" 
+      style="margin-bottom: 20px;">
+      <el-card class="text-center hover-card">
+        <div style="text-align: center;">
+          <div class="indicator-name">{{ item.name }}</div>
+          <h2 style="margin: 10px 0;">{{ item.value }} {{ item.unit }}</h2>
+          <StatusTag 
+            :value="item.value"
+            :ranges="ranges[item.name]"
+            style="margin-left: 10px"/>
+        </div>
+      </el-card>
+    </el-col>
+</el-row>
   </el-card>
 </template>
 
@@ -49,5 +54,14 @@ defineProps({
 .indicator-name {
   font-size: 14px;
   color: #606266;
+}
+
+.hover-card {
+  transition: all 0.3s;
+}
+
+.hover-card:hover {
+  transform: scale(1.05);
+  box-shadow: 0 2px 12px 0 rgba(0, 0, 0, 0.1);
 }
 </style>

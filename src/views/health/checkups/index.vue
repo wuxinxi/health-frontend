@@ -88,14 +88,14 @@
 
     <el-table v-loading="loading" :data="checkupsList" @selection-change="handleSelectionChange" @row-click="naviagateToDetail">
       <el-table-column type="selection" width="55" align="center" />
-      <el-table-column label="ID" align="center" prop="checkupId" />
+      <el-table-column label="序号" align="center" type="index" width="60"/>
       <el-table-column label="体检内容" align="center" prop="content" />
       <el-table-column label="类体检型" align="center" prop="checkType">
         <template #default="scope">
           <dict-tag :options="sys_health_check_type" :value="scope.row.checkType"/>
         </template>
       </el-table-column>
-      <el-table-column label="设备类型" align="center" prop="deviceType" />
+      <el-table-column label="设备类型" align="center" prop="deviceType" v-if="false"/>
       <el-table-column label="设备号" align="center" prop="deviceId" />
       <el-table-column label="是否有效" align="center" prop="isValid">
         <template #default="scope">
