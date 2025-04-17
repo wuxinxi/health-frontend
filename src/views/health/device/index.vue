@@ -9,6 +9,16 @@
           @keyup.enter="handleQuery"
         />
       </el-form-item>
+      <el-form-item label="状态" prop="status">
+        <el-select v-model="queryParams.status" placeholder="请选择状态" clearable style="width: 100px;">
+          <el-option
+            v-for="dict in sys_normal_disable"
+            :key="dict.value"
+            :label="dict.label"
+            :value="dict.value"
+          />
+        </el-select>
+      </el-form-item>
       <el-form-item>
         <el-button type="primary" icon="Search" @click="handleQuery">搜索</el-button>
         <el-button icon="Refresh" @click="resetQuery">重置</el-button>
@@ -59,8 +69,24 @@
 
     <el-table v-loading="loading" :data="deviceList" @selection-change="handleSelectionChange">
       <el-table-column type="selection" width="55" align="center" />
-      <el-table-column label="ID" align="center" prop="id" />
+      <el-table-column label="序号" align="center" type="index" width="60"/>
       <el-table-column label="设备编号" align="center" prop="deviceId" />
+      <el-table-column label="状态" align="center" prop="status">
+        <template #default="scope">
+          <dict-tag :options="sys_normal_disable" :value="scope.row.status"/>
+        </template>
+      </el-table-column>
+      <el-table-column label="备注" align="center" prop="remark" show-overflow-tooltip/>
+      <el-table-column label="创建时间" align="center" prop="createTime" width="180">
+        <template #default="scope">
+          <span>{{ parseTime(scope.row.createTime, '{y}-{m}-{d} {h}:{m}:{s}') }}</span>
+        </template>
+      </el-table-column>
+      <el-table-column label="更新时间" align="center" prop="updateTime" width="180">
+        <template #default="scope">
+          <span>{{ parseTime(scope.row.updateTime, '{y}-{m}-{d} {h}:{m}:{s}') }}</span>
+        </template>
+      </el-table-column>
       <el-table-column label="操作" align="center" class-name="small-padding fixed-width">
         <template #default="scope">
           <el-button link type="primary" icon="Edit" @click="handleUpdate(scope.row)" v-hasPermi="['health:device:edit']">修改</el-button>
@@ -83,6 +109,19 @@
         <el-form-item label="设备编号" prop="deviceId">
           <el-input v-model="form.deviceId" placeholder="请输入设备编号" />
         </el-form-item>
+        <el-form-item label="状态" prop="status">
+          <el-select v-model="form.status" placeholder="请选择状态">
+            <el-option
+              v-for="dict in sys_normal_disable"
+              :key="dict.value"
+              :label="dict.label"
+              :value="parseInt(dict.value)"
+            ></el-option>
+          </el-select>
+        </el-form-item>
+        <el-form-item label="备注" prop="remark">
+          <el-input v-model="form.remark" type="textarea" placeholder="请输入内容" />
+        </el-form-item>
       </el-form>
       <template #footer>
         <div class="dialog-footer">
@@ -98,6 +137,7 @@
 import { listDevice, getDevice, delDevice, addDevice, updateDevice } from "@/api/health/device";
 
 const { proxy } = getCurrentInstance();
+const { sys_normal_disable } = proxy.useDict('sys_normal_disable');
 
 const deviceList = ref([]);
 const open = ref(false);
@@ -115,10 +155,16 @@ const data = reactive({
     pageNum: 1,
     pageSize: 10,
     deviceId: null,
+    status: null,
   },
   rules: {
     deviceId: [
-      { required: true, message: "设备编号不能为空", trigger: "blur" }
+      { required: true, message: "设备编号不能为空", trigger: "blur" },
+      { min: 8, message: '最小长度为8' },
+      { max: 20, message: '最大长度为20' },
+    ],
+    status: [
+      { required: true, message: "设备状态不能为空", trigger: "change" }
     ],
   }
 });
@@ -146,6 +192,8 @@ function reset() {
   form.value = {
     id: null,
     deviceId: null,
+    status: null,
+    remark: null,
     deptId: null,
     userId: null,
     createTime: null,
