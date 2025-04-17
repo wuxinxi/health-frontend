@@ -52,9 +52,9 @@ const lipidIndicators = ref([
 ])
 
 onMounted(() => {
-  const stateMeta = history.state
+  const stateMeta = route.query
   const checkupId = route.params.id
-  const archiveId = stateMeta.archiveId
+  const archiveId = atob(stateMeta.ARCHIVE)
   getArchiveInfo(archiveId)
   getBfInfo(checkupId)
   const query = {archiveId: archiveId}

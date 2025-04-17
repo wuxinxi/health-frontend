@@ -114,9 +114,9 @@ const chartData = reactive({
 })
 
 onMounted(() => {
-  const stateMeta = history.state
+  const stateMeta = route.query
   const checkupId = route.params.id
-  const archiveId = stateMeta.archiveId
+  const archiveId = atob(stateMeta.ARCHIVE)
   getArchiveInfo(archiveId)
   getWhrInfo(checkupId)
   const query = {archiveId: archiveId}

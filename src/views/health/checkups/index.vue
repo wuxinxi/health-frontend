@@ -221,10 +221,10 @@ const { queryParams, form, rules } = toRefs(data);
 
 function naviagateToDetail(row) {
   const id = row.checkupId
-  const archiveId = row.archiveId
-  const userId = row.userId
+  const archiveId = btoa(row.archiveId)
+  const userId = btoa(row.userId)
   const checkType = row.checkType
-  
+
   const routePath = getCheckupDetailPath(checkType, id)
   if (!routePath) {
     proxy.$modal.msgError("未知的体检类型")
@@ -233,7 +233,7 @@ function naviagateToDetail(row) {
   
   proxy.$router.push({
     path: routePath, 
-    state: { userId, archiveId }
+    query: { USER: userId, ARCHIVE: archiveId }
   })
 }
 
