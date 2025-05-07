@@ -98,6 +98,19 @@ export const constantRoutes = [
         meta: { title: getString('route.archive'), icon: 'user' }
       }
     ]
+  },{
+    path:'/history',
+    component: Layout,
+    hidden: true,
+    redirect: 'noredirect',
+    children: [
+      {
+        path: 'checkups/:id(\\d+)',
+        component: () => import('@/views/health/history/index'),
+        name: 'HealthHistory',
+        meta: { title: getString('route.archive'), icon: 'user' }
+      }
+    ]
   },
   {
     path: '/medical',

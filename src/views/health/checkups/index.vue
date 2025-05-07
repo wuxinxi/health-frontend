@@ -245,9 +245,9 @@ function naviagateToDetail(row) {
 }
 
 function navigateToHistory(row) {
-  const userId = btoa(row.userId)
+  const userId = row.userId
   proxy.$router.push({
-    path: `/health/archives/history/${userId}`,
+    path: `/history/checkups/${userId}`,
   })
 }
 
