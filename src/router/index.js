@@ -171,6 +171,12 @@ export const constantRoutes = [
         name: 'MedicalHemoglobinDetail',
         meta: { title: getString('route.hemoglobin'), icon: 'user' }
       },
+      {
+        path: 'ecg/:id(\\d+)', // 心电图
+        component: () => import('@/views/health/details/ecg/index'),
+        name: 'MedicalEcgDetail',
+        meta: { title: getString('route.ecg'), icon: 'user' }
+      },
     ]
   }
 ]
