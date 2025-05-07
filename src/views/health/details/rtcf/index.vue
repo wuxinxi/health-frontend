@@ -7,7 +7,7 @@
       :reference-data="referenceData"
       :measurement-advice="measurementAdvice" />
     
-    <TrendCard :chart-data="chartData" />
+    <TrendCard :chart-data="chartData" default-type="bar"/>
     
     <AiSuggestionCard
       :evaluation="aiEvaluation"
@@ -61,7 +61,9 @@ function getArchiveInfo(archiveId) {
 
 function getRtcfInfo(checkupId) {
   getInfoByCheckupId(checkupId).then((response) => {
+    response.data.gender = userInfo.value.gender
     rtcfData.value = response.data
+    console.log(rtcfData.value)
     checkTime.value = rtcfData.value.measuredAt
     aiEvaluation.value = rtcfData.value.aiSuggestion
   })

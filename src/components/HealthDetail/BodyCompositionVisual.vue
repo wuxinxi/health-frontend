@@ -1,8 +1,17 @@
 <template>
   <div class="body-composition-container">
+    <!-- 头部部分 -->
+    <div class="header-section">
+      <h2 class="main-title">身体成分分析</h2>
+      <p class="subtitle">此报告提供您身体各部位的肌肉和脂肪分布情况，帮助您了解身体状况</p>
+    </div>
+
     <div class="main-content-row">
       <!-- 左侧：人体模型图 -->
       <div class="human-body-visual">
+        <div class="visual-title">身体成分分布</div>
+        <div class="body-guide">点击或悬停在标记点上查看详细数据</div>
+        
         <div class="human-body-image">
           <img src="@/assets/images/body-bf.svg" alt="人体轮廓" class="body-outline" />
           
@@ -10,42 +19,106 @@
           <div class="body-markers">
             <div class="marker left-arm" v-if="hasLeftArmData">
               <div class="marker-dot" @mouseenter="showTooltip('leftArm')" @mouseleave="hideTooltip"></div>
-              <div class="marker-tooltip" v-show="activeTooltip === 'leftArm'">
-                <div v-if="data.sinewLeftArm">左臂肌肉: {{ data.sinewLeftArm }}kg</div>
-                <div v-if="data.bodyfatLeftArm">左臂脂肪: {{ data.bodyfatLeftArm }}%</div>
+              <div class="marker-label">左臂</div>
+              <div class="enhanced-tooltip" v-show="activeTooltip === 'leftArm'">
+                <div class="tooltip-header">左臂数据</div>
+                <div class="tooltip-content">
+                  <div v-if="data.sinewLeftArm" class="tooltip-item">
+                    <span class="item-label">肌肉量:</span>
+                    <span class="item-value">{{ data.sinewLeftArm }}kg</span>
+                    <span class="item-assessment" :class="getMuscleClass(data.sinewLeftArm, 'arm')">{{ getMuscleAssessment(data.sinewLeftArm, 'arm') }}</span>
+                  </div>
+                  <div v-if="data.bodyfatLeftArm" class="tooltip-item">
+                    <span class="item-label">脂肪率:</span>
+                    <span class="item-value">{{ data.bodyfatLeftArm }}%</span>
+                    <span class="item-assessment" :class="getFatClass(data.bodyfatLeftArm, 'arm')">{{ getFatAssessment(data.bodyfatLeftArm, 'arm') }}</span>
+                  </div>
+                </div>
               </div>
             </div>
             
             <div class="marker right-arm" v-if="hasRightArmData">
               <div class="marker-dot" @mouseenter="showTooltip('rightArm')" @mouseleave="hideTooltip"></div>
-              <div class="marker-tooltip" v-show="activeTooltip === 'rightArm'">
-                <div v-if="data.sinewRightArm">右臂肌肉: {{ data.sinewRightArm }}kg</div>
-                <div v-if="data.bodyfatRightArm">右臂脂肪: {{ data.bodyfatRightArm }}%</div>
+              <div class="marker-label">右臂</div>
+              <div class="enhanced-tooltip" v-show="activeTooltip === 'rightArm'">
+                <div class="tooltip-header">右臂数据</div>
+                <div class="tooltip-content">
+                  <div v-if="data.sinewRightArm" class="tooltip-item">
+                    <span class="item-label">肌肉量:</span>
+                    <span class="item-value">{{ data.sinewRightArm }}kg</span>
+                    <span class="item-assessment" :class="getMuscleClass(data.sinewRightArm, 'arm')">{{ getMuscleAssessment(data.sinewRightArm, 'arm') }}</span>
+                  </div>
+                  <div v-if="data.bodyfatRightArm" class="tooltip-item">
+                    <span class="item-label">脂肪率:</span>
+                    <span class="item-value">{{ data.bodyfatRightArm }}%</span>
+                    <span class="item-assessment" :class="getFatClass(data.bodyfatRightArm, 'arm')">{{ getFatAssessment(data.bodyfatRightArm, 'arm') }}</span>
+                  </div>
+                </div>
               </div>
             </div>
             
             <div class="marker trunk" v-if="hasTrunkData">
               <div class="marker-dot" @mouseenter="showTooltip('trunk')" @mouseleave="hideTooltip"></div>
-              <div class="marker-tooltip" v-show="activeTooltip === 'trunk'">
-                <div v-if="data.sinewTrunk">躯干肌肉: {{ data.sinewTrunk }}kg</div>
-                <div v-if="data.bodyfatTrunk">躯干脂肪: {{ data.bodyfatTrunk }}%</div>
-                <div v-if="data.visfat">内脏脂肪等级: {{ data.visfat }}</div>
+              <div class="marker-label">躯干</div>
+              <div class="enhanced-tooltip" v-show="activeTooltip === 'trunk'">
+                <div class="tooltip-header">躯干数据</div>
+                <div class="tooltip-content">
+                  <div v-if="data.sinewTrunk" class="tooltip-item">
+                    <span class="item-label">肌肉量:</span>
+                    <span class="item-value">{{ data.sinewTrunk }}kg</span>
+                    <span class="item-assessment" :class="getMuscleClass(data.sinewTrunk, 'trunk')">{{ getMuscleAssessment(data.sinewTrunk, 'trunk') }}</span>
+                  </div>
+                  <div v-if="data.bodyfatTrunk" class="tooltip-item">
+                    <span class="item-label">脂肪率:</span>
+                    <span class="item-value">{{ data.bodyfatTrunk }}%</span>
+                    <span class="item-assessment" :class="getFatClass(data.bodyfatTrunk, 'trunk')">{{ getFatAssessment(data.bodyfatTrunk, 'trunk') }}</span>
+                  </div>
+                  <div v-if="data.visfat" class="tooltip-item">
+                    <span class="item-label">内脏脂肪等级:</span>
+                    <span class="item-value">{{ data.visfat }}</span>
+                    <span class="item-assessment" :class="getVisfatClass(data.visfat)">{{ getVisfatAssessment(data.visfat) }}</span>
+                  </div>
+                </div>
               </div>
             </div>
             
             <div class="marker left-leg" v-if="hasLeftLegData">
               <div class="marker-dot" @mouseenter="showTooltip('leftLeg')" @mouseleave="hideTooltip"></div>
-              <div class="marker-tooltip" v-show="activeTooltip === 'leftLeg'">
-                <div v-if="data.sinewLeftLeg">左腿肌肉: {{ data.sinewLeftLeg }}kg</div>
-                <div v-if="data.bodyfatLeftLeg">左腿脂肪: {{ data.bodyfatLeftLeg }}%</div>
+              <div class="marker-label">左腿</div>
+              <div class="enhanced-tooltip" v-show="activeTooltip === 'leftLeg'">
+                <div class="tooltip-header">左腿数据</div>
+                <div class="tooltip-content">
+                  <div v-if="data.sinewLeftLeg" class="tooltip-item">
+                    <span class="item-label">肌肉量:</span>
+                    <span class="item-value">{{ data.sinewLeftLeg }}kg</span>
+                    <span class="item-assessment" :class="getMuscleClass(data.sinewLeftLeg, 'leg')">{{ getMuscleAssessment(data.sinewLeftLeg, 'leg') }}</span>
+                  </div>
+                  <div v-if="data.bodyfatLeftLeg" class="tooltip-item">
+                    <span class="item-label">脂肪率:</span>
+                    <span class="item-value">{{ data.bodyfatLeftLeg }}%</span>
+                    <span class="item-assessment" :class="getFatClass(data.bodyfatLeftLeg, 'leg')">{{ getFatAssessment(data.bodyfatLeftLeg, 'leg') }}</span>
+                  </div>
+                </div>
               </div>
             </div>
             
             <div class="marker right-leg" v-if="hasRightLegData">
               <div class="marker-dot" @mouseenter="showTooltip('rightLeg')" @mouseleave="hideTooltip"></div>
-              <div class="marker-tooltip" v-show="activeTooltip === 'rightLeg'">
-                <div v-if="data.sinewRightLeg">右腿肌肉: {{ data.sinewRightLeg }}kg</div>
-                <div v-if="data.bodyfatRightLeg">右腿脂肪: {{ data.bodyfatRightLeg }}%</div>
+              <div class="marker-label">右腿</div>
+              <div class="enhanced-tooltip" v-show="activeTooltip === 'rightLeg'">
+                <div class="tooltip-header">右腿数据</div>
+                <div class="tooltip-content">
+                  <div v-if="data.sinewRightLeg" class="tooltip-item">
+                    <span class="item-label">肌肉量:</span>
+                    <span class="item-value">{{ data.sinewRightLeg }}kg</span>
+                    <span class="item-assessment" :class="getMuscleClass(data.sinewRightLeg, 'leg')">{{ getMuscleAssessment(data.sinewRightLeg, 'leg') }}</span>
+                  </div>
+                  <div v-if="data.bodyfatRightLeg" class="tooltip-item">
+                    <span class="item-label">脂肪率:</span>
+                    <span class="item-value">{{ data.bodyfatRightLeg }}%</span>
+                    <span class="item-assessment" :class="getFatClass(data.bodyfatRightLeg, 'leg')">{{ getFatAssessment(data.bodyfatRightLeg, 'leg') }}</span>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
@@ -54,8 +127,42 @@
       
       <!-- 右侧：体成分比例图表 -->
       <div class="composition-chart">
-        <div class="chart-title">体成分比例</div>
+        <div class="chart-title">体成分比例分析</div>
         <div class="chart-container" ref="pieChartContainer"></div>
+        <div class="chart-legend" v-if="data.bodyFat || data.muscle || data.bone || data.water">
+          <div class="legend-item" v-if="data.bodyFat">
+            <div class="legend-color fat-color"></div>
+            <div class="legend-text">
+              <div class="legend-label">脂肪</div>
+              <div class="legend-value">{{ data.bodyFat }}%</div>
+              <div class="legend-assessment" :class="getBodyFatClass(data.bodyFat)">{{ getBodyFatAssessment(data.bodyFat) }}</div>
+            </div>
+          </div>
+          <div class="legend-item" v-if="data.muscle">
+            <div class="legend-color muscle-color"></div>
+            <div class="legend-text">
+              <div class="legend-label">肌肉</div>
+              <div class="legend-value">{{ data.muscle }}kg</div>
+              <div class="legend-assessment" :class="getTotalMuscleClass(data.muscle)">{{ getTotalMuscleAssessment(data.muscle) }}</div>
+            </div>
+          </div>
+          <div class="legend-item" v-if="data.bone">
+            <div class="legend-color bone-color"></div>
+            <div class="legend-text">
+              <div class="legend-label">骨量</div>
+              <div class="legend-value">{{ data.bone }}kg</div>
+              <div class="legend-assessment" :class="getBoneClass(data.bone)">{{ getBoneAssessment(data.bone) }}</div>
+            </div>
+          </div>
+          <div class="legend-item" v-if="data.water">
+            <div class="legend-color water-color"></div>
+            <div class="legend-text">
+              <div class="legend-label">水分</div>
+              <div class="legend-value">{{ data.water }}%</div>
+              <div class="legend-assessment" :class="getWaterClass(data.water)">{{ getWaterAssessment(data.water) }}</div>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
     
@@ -187,9 +294,146 @@ function getBmiClass(bmi) {
 // 根据体脂率获取对应的CSS类
 function getBodyFatClass(bodyFat) {
   // 假设这是男性标准，实际应根据性别区分
-  if (bodyFat < 10) return 'value-low'
-  if (bodyFat > 20) return 'value-high'
+  // 0 男 1 女
+  if (props.data.gender == 0) {
+    if (bodyFat < 10) return 'value-low'
+    if (bodyFat > 20) return 'value-high'
+  } else {
+    if (bodyFat < 20) return 'value-low'
+    if (bodyFat > 30) return 'value-high'
+  }
   return 'value-normal'
+}
+
+// 根据体脂率获取评估结果
+function getBodyFatAssessment(bodyFat) {
+  if(props.data.gender == 0) {
+    if (bodyFat < 10) return '偏低'
+    if (bodyFat > 20) return '偏高'
+  } else {
+    if (bodyFat < 20) return '偏低'
+    if (bodyFat > 30) return '偏高'
+  }
+  return '正常'
+}
+
+// 根据部位肌肉量获取对应的CSS类
+function getMuscleClass(muscle, part) {
+  // 不同部位有不同的标准，这里简化处理
+  let threshold = {
+    arm: { low: 2, high: 4 },
+    leg: { low: 5, high: 10 },
+    trunk: { low: 10, high: 20 }
+  }
+  
+  const standard = threshold[part] || { low: 5, high: 10 }
+  
+  if (muscle < standard.low) return 'value-low'
+  if (muscle > standard.high) return 'value-high'
+  return 'value-normal'
+}
+
+// 根据部位肌肉量获取评估结果
+function getMuscleAssessment(muscle, part) {
+  let threshold = {
+    arm: { low: 2, high: 4 },
+    leg: { low: 5, high: 10 },
+    trunk: { low: 10, high: 20 }
+  }
+  
+  const standard = threshold[part] || { low: 5, high: 10 }
+  
+  if (muscle < standard.low) return '偏低'
+  if (muscle > standard.high) return '偏高'
+  return '正常'
+}
+
+// 根据部位脂肪率获取对应的CSS类
+function getFatClass(fat, part) {
+  // 不同部位有不同的标准，这里简化处理
+  let threshold = {
+    arm: { low: 10, high: 25 },
+    leg: { low: 15, high: 30 },
+    trunk: { low: 12, high: 28 }
+  }
+  
+  const standard = threshold[part] || { low: 10, high: 25 }
+  
+  if (fat < standard.low) return 'value-low'
+  if (fat > standard.high) return 'value-high'
+  return 'value-normal'
+}
+
+// 根据部位脂肪率获取评估结果
+function getFatAssessment(fat, part) {
+  let threshold = {
+    arm: { low: 10, high: 25 },
+    leg: { low: 15, high: 30 },
+    trunk: { low: 12, high: 28 }
+  }
+  
+  const standard = threshold[part] || { low: 10, high: 25 }
+  
+  if (fat < standard.low) return '偏低'
+  if (fat > standard.high) return '偏高'
+  return '正常'
+}
+
+// 根据内脏脂肪等级获取对应的CSS类
+function getVisfatClass(visfat) {
+  if (visfat < 5) return 'value-normal'
+  if (visfat < 10) return 'value-medium'
+  return 'value-high'
+}
+
+// 根据内脏脂肪等级获取评估结果
+function getVisfatAssessment(visfat) {
+  if (visfat < 5) return '健康'
+  if (visfat < 10) return '警戒'
+  return '危险'
+}
+
+// 根据总肌肉量获取对应的CSS类
+function getTotalMuscleClass(muscle) {
+  // 简化处理，实际应根据性别、身高等因素区分
+  if (muscle < 25) return 'value-low'
+  if (muscle > 40) return 'value-high'
+  return 'value-normal'
+}
+
+// 根据总肌肉量获取评估结果
+function getTotalMuscleAssessment(muscle) {
+  if (muscle < 25) return '偏低'
+  if (muscle > 40) return '偏高'
+  return '正常'
+}
+
+// 根据骨量获取对应的CSS类
+function getBoneClass(bone) {
+  if (bone < 2) return 'value-low'
+  if (bone > 4) return 'value-high'
+  return 'value-normal'
+}
+
+// 根据骨量获取评估结果
+function getBoneAssessment(bone) {
+  if (bone < 2) return '偏低'
+  if (bone > 4) return '偏高'
+  return '正常'
+}
+
+// 根据水分获取对应的CSS类
+function getWaterClass(water) {
+  if (water < 50) return 'value-low'
+  if (water > 65) return 'value-high'
+  return 'value-normal'
+}
+
+// 根据水分获取评估结果
+function getWaterAssessment(water) {
+  if (water < 50) return '偏低'
+  if (water > 65) return '偏高'
+  return '正常'
 }
 
 // 初始化饼图
@@ -286,6 +530,27 @@ onMounted(() => {
   border-radius: 8px;
 }
 
+/* 头部部分样式 */
+.header-section {
+  margin-bottom: 20px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid #ebeef5;
+}
+
+.main-title {
+  font-size: 20px;
+  font-weight: bold;
+  color: #303133;
+  margin-bottom: 8px;
+  margin-top: 0;
+}
+
+.subtitle {
+  font-size: 14px;
+  color: #606266;
+  margin: 0;
+}
+
 .main-content-row {
   display: flex;
   flex-direction: row;
@@ -298,13 +563,29 @@ onMounted(() => {
   position: relative;
   width: 50%;
   display: flex;
-  justify-content: center;
+  flex-direction: column;
+  align-items: center;
+}
+
+.visual-title {
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 5px;
+  color: #333;
+  text-align: center;
+}
+
+.body-guide {
+  font-size: 12px;
+  color: #909399;
+  margin-bottom: 15px;
+  text-align: center;
 }
 
 .human-body-image {
   position: relative;
-  width: 200px;
-  height: 200px;
+  width: 220px;
+  height: 300px;
 }
 
 .body-outline {
@@ -326,11 +607,11 @@ onMounted(() => {
 }
 
 .marker-dot {
-  width: 12px;
-  height: 12px;
+  width: 14px;
+  height: 14px;
   background-color: #409EFF;
   border-radius: 50%;
-  box-shadow: 0 0 0 2px rgba(64, 158, 255, 0.3);
+  box-shadow: 0 0 0 3px rgba(64, 158, 255, 0.3);
   transition: all 0.3s;
 }
 
@@ -339,15 +620,71 @@ onMounted(() => {
   box-shadow: 0 0 0 4px rgba(64, 158, 255, 0.5);
 }
 
-.marker-tooltip {
+.marker-label {
   position: absolute;
-  background-color: rgba(0, 0, 0, 0.8);
+  font-size: 12px;
+  color: #606266;
+  white-space: nowrap;
+  top: -20px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.enhanced-tooltip {
+  position: absolute;
+  background-color: rgba(0, 0, 0, 0.85);
   color: #fff;
-  padding: 8px 12px;
-  border-radius: 4px;
+  padding: 0;
+  border-radius: 6px;
   font-size: 12px;
   white-space: nowrap;
   z-index: 10;
+  width: 180px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.2);
+  overflow: hidden;
+}
+
+.tooltip-header {
+  background-color: #409EFF;
+  color: white;
+  padding: 6px 10px;
+  font-weight: bold;
+  font-size: 13px;
+  text-align: center;
+}
+
+.tooltip-content {
+  padding: 8px 12px;
+}
+
+.tooltip-item {
+  margin-bottom: 6px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.tooltip-item:last-child {
+  margin-bottom: 0;
+}
+
+.item-label {
+  color: #e6e6e6;
+  margin-right: 5px;
+  width: 60px;
+}
+
+.item-value {
+  font-weight: 600;
+  color: white;
+  margin-right: 5px;
+}
+
+.item-assessment {
+  font-size: 11px;
+  padding: 1px 4px;
+  border-radius: 3px;
+  margin-left: auto;
 }
 
 /* 各部位标记位置 */
@@ -377,7 +714,7 @@ onMounted(() => {
   right: 38%;
 }
 
-.marker-tooltip {
+.enhanced-tooltip {
   bottom: 100%;
   left: 50%;
   transform: translateX(-50%);
@@ -444,14 +781,22 @@ onMounted(() => {
 /* 值的状态颜色 */
 .value-normal {
   color: #67c23a;
+  background-color: rgba(103, 194, 58, 0.1);
 }
 
 .value-low {
   color: #e6a23c;
+  background-color: rgba(230, 162, 60, 0.1);
 }
 
 .value-high {
   color: #f56c6c;
+  background-color: rgba(245, 108, 108, 0.1);
+}
+
+.value-medium {
+  color: #e6a23c;
+  background-color: rgba(230, 162, 60, 0.1);
 }
 
 /* 体成分比例图表 */
@@ -459,7 +804,9 @@ onMounted(() => {
   width: 50%;
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  justify-content: flex-start;
+  padding: 10px;
+  box-sizing: border-box;
 }
 
 .chart-title {
@@ -471,7 +818,71 @@ onMounted(() => {
 }
 
 .chart-container {
-  height: 300px;
+  height: 250px;
   width: 100%;
+}
+
+.chart-legend {
+  margin-top: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 10px;
+  background-color: #f5f7fa;
+  border-radius: 6px;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  padding: 5px 0;
+}
+
+.legend-color {
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+  margin-right: 10px;
+}
+
+.fat-color {
+  background-color: #f56c6c;
+}
+
+.muscle-color {
+  background-color: #409EFF;
+}
+
+.bone-color {
+  background-color: #67c23a;
+}
+
+.water-color {
+  background-color: #909399;
+}
+
+.legend-text {
+  flex: 1;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.legend-label {
+  font-size: 14px;
+  color: #606266;
+}
+
+.legend-value {
+  font-size: 14px;
+  font-weight: 600;
+  color: #303133;
+  margin: 0 10px;
+}
+
+.legend-assessment {
+  font-size: 12px;
+  padding: 2px 6px;
+  border-radius: 4px;
 }
 </style>
