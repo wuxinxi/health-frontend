@@ -8,6 +8,10 @@ export const checkupTypeRoutes = {
   'BO': '/medical/spo2',  // 血氧
   'BG': '/medical/bs',  // 血糖
   'RTCF': '/medical/rtcf',  //人体成分
+  'UA': '/medical/ua',  //尿酸
+  'ECG': '/medical/ecg',  //心电图
+  'CHO': '/medical/cho',  //胆固醇
+  'XHDB': '/medical/hemoglobin',  //血红蛋白
   // 后续可以继续添加其他设备类型的路由
 }
 
