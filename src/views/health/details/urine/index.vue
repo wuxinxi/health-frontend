@@ -1,6 +1,6 @@
 <template>
   <BaseLayout :check-time="checkTime" :user-info="userInfo">
-    <!-- 使用进度条样式展示尿常规指标 -->
+    <!-- 使用仪表盘样式展示尿常规指标 -->
     <el-card class="box-card" shadow="hover">
       <template #header>
         <div class="card-header">
@@ -13,34 +13,10 @@
         <!-- 常规指标 -->
         <div class="category-section">
           <div class="category-title">常规指标</div>
-          <div class="indicators-grid">
-            <div v-for="indicator in getIndicatorsByCategory('regular')" :key="indicator.key" class="indicator-card">
-              <div class="indicator-header">
-                <span class="indicator-name">{{ indicator.name }}</span>
-                <span class="indicator-value-container">
-                  <span class="indicator-value">{{ indicator.value }}</span>
-                  <span class="indicator-unit">{{ indicator.unit }}</span>
-                </span>
-              </div>
-              
-              <div class="progress-container">
-                <div class="progress-bar-wrapper">
-                  <div class="progress-bar-background">
-                    <div class="progress-bar-normal-range" :style="getNormalRangeStyle(indicator)"></div>
-                    <div class="progress-bar-marker" :style="getMarkerStyle(indicator)" :class="getStatusClass(indicator)"></div>
-                  </div>
-                </div>
-                <div class="progress-scale">
-                  <span class="scale-min">{{ getScaleMin(indicator) }}</span>
-                  <span class="scale-max">{{ getScaleMax(indicator) }}</span>
-                </div>
-              </div>
-              
-              <div class="indicator-status" :class="getStatusClass(indicator)">
-                {{ getStatusText(indicator) }}
-              </div>
-            </div>
-          </div>
+          <GaugeDashboard 
+            :indicators="regularIndicators" 
+            :ranges="indicatorRanges" 
+          />          
         </div>
         
         <!-- 阴阳性指标 -->
@@ -77,7 +53,7 @@
       :reference-data="referenceData"
       :measurement-advice="measurementAdvice" />
     
-    <TrendCard :chart-data="chartData" />
+    <TrendCard :chart-data="chartData" default-type="bar"/>
     
     <AiSuggestionCard
       :evaluation="aiEvaluation"
@@ -91,6 +67,7 @@ import BaseLayout from '@/components/HealthDetail/BaseLayout.vue'
 import ReferenceRangeCard from '@/components/HealthDetail/ReferenceRangeCard.vue'
 import TrendCard from '@/components/HealthDetail/TrendCard.vue'
 import AiSuggestionCard from '@/components/HealthDetail/AiSuggestionCard.vue'
+import GaugeDashboard from '@/components/HealthDetail/GaugeDashboard.vue'
 
 import { getArchiveById } from "@/api/health/archive";
 import { getInfoByCheckupId, getListByLatest } from "@/api/health/urine";
@@ -123,13 +100,19 @@ const urineIndicators = ref([
   { name: '维生素C', value: 0, key: 'vc', unit: 'mg/dL' }
 ])
 
+// 常规指标（用于仪表盘展示）
+const regularIndicators = ref([])
+
+// 阴阳性指标（用于仪表盘展示）
+const booleanIndicators = ref([])
+
 // 指标范围配置
 const indicatorRanges = {
   '胆红素': { normal: [0, 0.2] },
-  '尿潜血': { normal: '阴性' },
+  '尿潜血': { normal: [0, 1], isBoolean: true },
   '葡萄糖': { normal: [0, 15] },
   '白细胞': { normal: [0, 5] },
-  '亚硝酸盐': { normal: '阴性' },
+  '亚硝酸盐': { normal: [0, 1], isBoolean: true },
   'pH值': { normal: [4.6, 8] },
   '尿蛋白': { normal: [0, 20] },
   '比重': { normal: [1.003, 1.030] },
@@ -221,12 +204,20 @@ const suggestions = ref([
   '定期进行尿常规检查'
 ])
 
+// 预定义鲜明的颜色数组，确保颜色之间有明显区分
+const chartColors = [
+  '#FF6384', '#36A2EB', '#FFCE56', '#4BC0C0', '#9966FF', 
+  '#FF9F40', '#8AC249', '#EA5F89', '#00BFFF', '#FFA07A'
+]
+
 const chartData = reactive({
   labels: [],
-  datasets: urineIndicators.value.map(indicator => ({
+  datasets: urineIndicators.value
+  .filter(indicator => indicator.key !== 'glu' && indicator.key !== 'nit') // 过滤掉阴阳性指标
+  .map((indicator, index) => ({
     label: indicator.name,
     data: [],
-    borderColor: `#${Math.floor(Math.random()*16777215).toString(16)}`
+    borderColor: chartColors[index % chartColors.length] // 使用预定义颜色数组循环取值
   }))
 })
 
@@ -262,7 +253,35 @@ function getUrineInfo(checkupId) {
         value: urineInfo[indicator.key]
       };
     })
+    
+    // 处理常规指标数据，用于仪表盘展示
+    processRegularIndicators()
   })
+}
+
+// 处理常规指标数据，用于仪表盘展示
+function processRegularIndicators() {
+  // 过滤出常规指标（非阴阳性指标）
+  regularIndicators.value = urineIndicators.value
+    .filter(indicator => indicator.key !== 'glu' && indicator.key !== 'nit')
+    .map(indicator => ({
+      name: indicator.name,
+      value: indicator.value,
+      unit: indicator.unit,
+      key: indicator.key
+    }));
+    
+  // 过滤出阴阳性指标
+  booleanIndicators.value = urineIndicators.value
+    .filter(indicator => indicator.key === 'glu' || indicator.key === 'nit')
+    .map(indicator => ({
+      name: indicator.name,
+      // 将阴性/阳性转换为数值，以便仪表盘组件处理
+      value: indicator.value === '阴性' ? 0 : 1,
+      unit: '',
+      key: indicator.key,
+      originalValue: indicator.value // 保存原始值
+    }));
 }
 
 function getUrineListByLatest(query) {
@@ -271,7 +290,9 @@ function getUrineListByLatest(query) {
     chartData.labels = urineList.map(item => item.measuredAt)
     
     // 定义需要显示的指标及其对应的数据键名
-    const indicators = urineIndicators.value.map((indicator, index) => {
+    const indicators = urineIndicators.value
+    .filter(indicator => indicator.key !== 'glu' && indicator.key !== 'nit') // 过滤掉阴阳性指标
+    .map((indicator, index) => {
       return { index, key: indicator.key, label: indicator.name }
     })
     
