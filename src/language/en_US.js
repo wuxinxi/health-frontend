@@ -47,6 +47,10 @@ export default  {
             spo: 'spo2',
             bs: 'blood sugar',
             rtcf: 'buman body composition',
+            ua: 'urine acid',
+            ecg: 'electrocardiogram',
+            cho: 'cholesterol',
+            hemoglobin: 'hemoglobin',
         },
         common: {
             refreshPage: 'refresh page',

@@ -163,7 +163,13 @@ export const constantRoutes = [
         path: 'ua/:id(\\d+)', // 尿酸
         component: () => import('@/views/health/details/ua/index'),
         name: 'MedicalUaDetail',
-        meta: { title: getString('route.rtcf'), icon: 'user' }
+        meta: { title: getString('route.ua'), icon: 'user' }
+      },
+      {
+        path: 'hemoglobin/:id(\\d+)', // 血红蛋白
+        component: () => import('@/views/health/details/hemoglobin/index'),
+        name: 'MedicalHemoglobinDetail',
+        meta: { title: getString('route.hemoglobin'), icon: 'user' }
       },
     ]
   }
