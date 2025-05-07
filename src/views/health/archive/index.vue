@@ -75,14 +75,15 @@
 
     <el-table v-loading="loading" :data="archiveList" @selection-change="handleSelectionChange" @row-click="navigateToProfile">
       <el-table-column type="selection" width="55" align="center" />
+      <el-table-column label="序号" align="center" type="index" width="60"/>
       <el-table-column label="ID" align="center" prop="id" v-if="false"/>
+      <el-table-column :label="getString('views.name')" align="center" prop="name" />
       <el-table-column :label="getString('views.gender')" align="center" prop="gender">
         <template #default="scope">
           <dict-tag :options="sys_user_sex" :value="scope.row.gender"/>
         </template>
       </el-table-column>
       <el-table-column :label="getString('views.idCard')" align="center" prop="idCard" />
-      <el-table-column :label="getString('views.name')" align="center" prop="name" />
       <el-table-column :label="getString('views.phone')" align="center" prop="selfPhone" />
       <el-table-column :label="getString('views.operation')" align="center" class-name="small-padding fixed-width">
         <template #default="scope">
