@@ -89,6 +89,13 @@
     <el-table v-loading="loading" :data="checkupsList" @selection-change="handleSelectionChange" @row-click="naviagateToDetail">
       <el-table-column type="selection" width="55" align="center" />
       <el-table-column label="序号" align="center" type="index" width="60"/>
+      <el-table-column label="姓名" align="center" prop="archiveName" width="100">
+        <template #default="scope">
+          <span class="name-link" @click.stop="navigateToHistory(scope.row)">
+            {{ scope.row.archiveName }}
+          </span>
+        </template>
+      </el-table-column>
       <el-table-column label="体检内容" align="center" prop="content" />
       <el-table-column label="类体检型" align="center" prop="checkType">
         <template #default="scope">
@@ -237,6 +244,13 @@ function naviagateToDetail(row) {
   })
 }
 
+function navigateToHistory(row) {
+  const userId = btoa(row.userId)
+  proxy.$router.push({
+    path: `/health/archives/history/${userId}`,
+  })
+}
+
 /** 查询体检记录主表列表 */
 function getList() {
   loading.value = true;
@@ -349,3 +363,15 @@ function handleExport() {
 
 getList();
 </script>
+
+<style scoped>
+.name-link {
+  cursor: pointer;
+  color: #409EFF;
+  text-decoration: none;
+}
+
+.name-link:hover {
+  text-decoration: underline;
+}
+</style>
