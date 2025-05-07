@@ -177,6 +177,12 @@ export const constantRoutes = [
         name: 'MedicalEcgDetail',
         meta: { title: getString('route.ecg'), icon: 'user' }
       },
+      {
+        path: 'cho/:id(\\d+)', // 胆固醇
+        component: () => import('@/views/health/details/cho/index'),
+        name: 'MedicalChoDetail',
+        meta: { title: getString('route.cho'), icon: 'user' }
+      },
     ]
   }
 ]
