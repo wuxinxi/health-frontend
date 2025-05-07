@@ -294,7 +294,7 @@ function getRange(indicatorName) {
 .ecg-dashboard {
   display: flex;
   flex-wrap: wrap;
-  justify-content: space-around;
+  justify-content: flex-start;
   gap: 20px;
   padding: 10px;
 }
