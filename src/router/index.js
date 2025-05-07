@@ -147,6 +147,12 @@ export const constantRoutes = [
         name: 'MedicalSpoDetail',
         meta: { title: getString('route.spo'), icon: 'user' }
       },
+      {
+        path: 'scal90/:id(\\d+)',
+        component: () => import('@/views/health/details/scal90/index'),
+        name: 'MedicalScal90Detail',
+        meta: { title: getString('route.spo'), icon: 'user' }
+      },
     ]
   }
 ]
