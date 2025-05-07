@@ -5,7 +5,13 @@ export const checkupTypeRoutes = {
   'BF': '/medical/bf',  // 血脂
   'WAIST': '/medical/whr',  // 腰围臀比
   'UE': '/medical/urine',  // 尿常规
-  'BO': '/medical/spo2'  // 血氧
+  'BO': '/medical/spo2',  // 血氧
+  'BG': '/medical/bs',  // 血糖
+  'RTCF': '/medical/rtcf',  //人体成分
+  'UA': '/medical/ua',  //尿酸
+  'ECG': '/medical/ecg',  //心电图
+  'CHO': '/medical/cho',  //胆固醇
+  'XHDB': '/medical/hemoglobin',  //血红蛋白
   // 后续可以继续添加其他设备类型的路由
 }
 

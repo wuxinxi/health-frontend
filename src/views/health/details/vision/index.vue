@@ -1,16 +1,30 @@
 <template>
   <BaseLayout :check-time="checkTime" :user-info="userInfo">
-    <IndicatorCard
-      title="左眼视力指标"
-      :indicators="leftEyeIndicators"
-      :ranges="indicatorRanges"
-      :col-span="6"/>
-      
-    <IndicatorCard
-      title="右眼视力指标"
-      :indicators="rightEyeIndicators"
-      :ranges="indicatorRanges"
-      :col-span="6"/>
+    <!-- 左眼视力指标仪表盘 -->
+    <el-card style="margin-bottom: 20px;">
+      <template #header>
+        <div class="card-header">
+          <span>左眼视力指标</span>
+        </div>
+      </template>
+      <GaugeDashboard 
+        :indicators="leftEyeIndicators" 
+        :ranges="indicatorRanges" 
+      />
+    </el-card>
+    
+    <!-- 右眼视力指标仪表盘 -->
+    <el-card style="margin-bottom: 20px;">
+      <template #header>
+        <div class="card-header">
+          <span>右眼视力指标</span>
+        </div>
+      </template>
+      <GaugeDashboard 
+        :indicators="rightEyeIndicators" 
+        :ranges="indicatorRanges" 
+      />
+    </el-card>
     
     <ReferenceRangeCard
       :reference-data="referenceData"
@@ -27,10 +41,10 @@
 <script setup name="MedicalVisionDetail">
 import { onMounted, ref, reactive } from 'vue'
 import BaseLayout from '@/components/HealthDetail/BaseLayout.vue'
-import IndicatorCard from '@/components/HealthDetail/IndicatorCard.vue'
 import ReferenceRangeCard from '@/components/HealthDetail/ReferenceRangeCard.vue'
 import TrendCard from '@/components/HealthDetail/TrendCard.vue'
 import AiSuggestionCard from '@/components/HealthDetail/AiSuggestionCard.vue'
+import GaugeDashboard from '@/components/HealthDetail/GaugeDashboard.vue'
 
 import { getArchiveById } from "@/api/health/archive";
 import { getInfoByCheckupId, getListByLatest } from "@/api/health/vision";
@@ -49,24 +63,14 @@ const userInfo = ref({
 
 const checkTime = ref('')
 
-// 左眼指标
-const leftEyeIndicators = ref([
-  { name: '视力', value: 0, key: 'eleft' },
-  { name: '球镜', value: 0, key: 'qjsLeft' },
-  { name: '柱镜', value: 0, key: 'zdaLeft' },
-  { name: '轴角', value: 0, key: 'zjcLeft' }
-])
-
-// 右眼指标
-const rightEyeIndicators = ref([
-  { name: '视力', value: 0, key: 'eright' },
-  { name: '球镜', value: 0, key: 'qjsRight' },
-  { name: '柱镜', value: 0, key: 'zdaRight' },
-  { name: '轴角', value: 0, key: 'zjcRight' }
-])
+// 左眼仪表盘指标数据
+const leftEyeIndicators = ref([])
+// 右眼仪表盘指标数据
+const rightEyeIndicators = ref([])
 
 // 指标范围配置
 const indicatorRanges = {
+  // 指标范围（使用中文名称作为键名，与指标的name属性匹配）
   '视力': { normal: [4.8, 5.2] },
   '球镜': { normal: [-0.5, 0.5] },
   '柱镜': { normal: [-0.5, 0.5] },
@@ -153,16 +157,70 @@ function getVisionInfo(checkupId) {
     checkTime.value = visionInfo.measuredAt
     aiEvaluation.value = visionInfo.aiSuggestion
     
-    // 更新左眼指标
-    leftEyeIndicators.value.forEach(indicator => {
-      indicator.value = visionInfo[indicator.key]
-    })
-    
-    // 更新右眼指标
-    rightEyeIndicators.value.forEach(indicator => {
-      indicator.value = visionInfo[indicator.key]
-    })
+    // 处理视力数据
+    processVisionData(visionInfo)
   })
+}
+
+// 处理视力数据
+function processVisionData(data) {
+  if (!data) return
+
+  // 左眼指标
+  leftEyeIndicators.value = [
+    {
+      name: '视力',
+      value: data.eleft,
+      unit: '',
+      key: 'leftVision'
+    },
+    {
+      name: '球镜',
+      value: data.qjsLeft,
+      unit: 'D',
+      key: 'leftSph'
+    },
+    {
+      name: '柱镜',
+      value: data.zdaLeft,
+      unit: 'D',
+      key: 'leftCyl'
+    },
+    {
+      name: '轴角',
+      value: data.zjcLeft,
+      unit: '°',
+      key: 'leftAxis'
+    }
+  ];
+  
+  // 右眼指标
+  rightEyeIndicators.value = [
+    {
+      name: '视力',
+      value: data.eright,
+      unit: '',
+      key: 'rightVision'
+    },
+    {
+      name: '球镜',
+      value: data.qjsRight,
+      unit: 'D',
+      key: 'rightSph'
+    },
+    {
+      name: '柱镜',
+      value: data.zdaRight,
+      unit: 'D',
+      key: 'rightCyl'
+    },
+    {
+      name: '轴角',
+      value: data.zjcRight,
+      unit: '°',
+      key: 'rightAxis'
+    }
+  ];
 }
 
 function getVisionListByLatest(query) {
@@ -173,4 +231,317 @@ function getVisionListByLatest(query) {
     chartData.datasets[1].data = visionList.map(item => item.eright)
   })
 }
+
+
 </script>
+
+<style scoped>
+.vision-dashboard {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-around;
+  gap: 25px;
+  padding: 10px;
+}
+
+.gauge-container {
+  width: 240px;
+  padding: 20px;
+  border-radius: 12px;
+  background-color: #ffffff;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  transition: all 0.4s ease;
+  border: 1px solid #f0f0f0;
+}
+
+.gauge-container:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+  border-color: #e0e0e0;
+}
+
+.gauge-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: #303133;
+  margin-bottom: 15px;
+  text-align: center;
+  position: relative;
+  padding-bottom: 8px;
+}
+
+.gauge-title:after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 40px;
+  height: 3px;
+  background: linear-gradient(90deg, #409EFF, #67C23A);
+  border-radius: 3px;
+}
+
+.gauge-value-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.gauge-value {
+  font-size: 32px;
+  font-weight: bold;
+  margin-right: 12px;
+  background: linear-gradient(45deg, #409EFF, #67C23A);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.gauge-status {
+  font-size: 14px;
+  padding: 4px 12px;
+  border-radius: 20px;
+  color: white;
+  font-weight: 500;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.status-normal {
+  background: linear-gradient(90deg, #67C23A, #85CE61);
+}
+
+.status-low {
+  background: linear-gradient(90deg, #E6A23C, #F7B84F);
+}
+
+.status-high {
+  background: linear-gradient(90deg, #F56C6C, #F78989);
+}
+
+.progress-container {
+  margin-bottom: 15px;
+}
+
+.progress-bar {
+  height: 12px;
+  background-color: #F2F6FC;
+  border-radius: 6px;
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 8px;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: 6px;
+  transition: width 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  background-size: 20px 20px;
+  background-image: linear-gradient(
+    45deg,
+    rgba(255, 255, 255, 0.15) 25%,
+    transparent 25%,
+    transparent 50%,
+    rgba(255, 255, 255, 0.15) 50%,
+    rgba(255, 255, 255, 0.15) 75%,
+    transparent 75%,
+    transparent
+  );
+  animation: progress-animation 1s linear infinite;
+}
+
+@keyframes progress-animation {
+  0% {
+    background-position: 0 0;
+  }
+  100% {
+    background-position: 20px 0;
+  }
+}
+
+.progress-marker {
+  position: absolute;
+  top: -6px;
+  width: 6px;
+  height: 24px;
+  background-color: #303133;
+  transform: translateX(-50%);
+  border-radius: 3px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+  z-index: 2;
+}
+
+.progress-scale {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  color: #606266;
+  font-weight: 500;
+}
+
+.gauge-range {
+  font-size: 13px;
+  color: #606266;
+  text-align: center;
+  margin-top: 8px;
+  padding: 5px;
+  background-color: #F8F9FB;
+  border-radius: 4px;
+  font-weight: 500;
+}
+.vision-dashboard {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-around;
+  gap: 25px;
+  padding: 10px;
+}
+
+.gauge-container {
+  width: 240px;
+  padding: 20px;
+  border-radius: 12px;
+  background-color: #ffffff;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  transition: all 0.4s ease;
+  border: 1px solid #f0f0f0;
+}
+
+.gauge-container:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+  border-color: #e0e0e0;
+}
+
+.gauge-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: #303133;
+  margin-bottom: 15px;
+  text-align: center;
+  position: relative;
+  padding-bottom: 8px;
+}
+
+.gauge-title:after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 40px;
+  height: 3px;
+  background: linear-gradient(90deg, #409EFF, #67C23A);
+  border-radius: 3px;
+}
+
+.gauge-value-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.gauge-value {
+  font-size: 32px;
+  font-weight: bold;
+  margin-right: 12px;
+  background: linear-gradient(45deg, #409EFF, #67C23A);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.gauge-status {
+  font-size: 14px;
+  padding: 4px 12px;
+  border-radius: 20px;
+  color: white;
+  font-weight: 500;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.status-normal {
+  background: linear-gradient(90deg, #67C23A, #85CE61);
+}
+
+.status-low {
+  background: linear-gradient(90deg, #E6A23C, #F7B84F);
+}
+
+.status-high {
+  background: linear-gradient(90deg, #F56C6C, #F78989);
+}
+
+.progress-container {
+  margin-bottom: 15px;
+}
+
+.progress-bar {
+  height: 12px;
+  background-color: #F2F6FC;
+  border-radius: 6px;
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 8px;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: 6px;
+  transition: width 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  background-size: 20px 20px;
+  background-image: linear-gradient(
+    45deg,
+    rgba(255, 255, 255, 0.15) 25%,
+    transparent 25%,
+    transparent 50%,
+    rgba(255, 255, 255, 0.15) 50%,
+    rgba(255, 255, 255, 0.15) 75%,
+    transparent 75%,
+    transparent
+  );
+  animation: progress-animation 1s linear infinite;
+}
+
+@keyframes progress-animation {
+  0% {
+    background-position: 0 0;
+  }
+  100% {
+    background-position: 20px 0;
+  }
+}
+
+.progress-marker {
+  position: absolute;
+  top: -6px;
+  width: 6px;
+  height: 24px;
+  background-color: #303133;
+  transform: translateX(-50%);
+  border-radius: 3px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+  z-index: 2;
+}
+
+.progress-scale {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  color: #606266;
+  font-weight: 500;
+}
+
+.gauge-range {
+  font-size: 13px;
+  color: #606266;
+  text-align: center;
+  margin-top: 8px;
+  padding: 5px;
+  background-color: #F8F9FB;
+  border-radius: 4px;
+  font-weight: 500;
+}
+</style>

@@ -44,6 +44,12 @@ export default  {
         whr: '腰臀比',
         urine: '尿常规',
         spo: '血氧',
+        bs: '血糖',
+        rtcf: '人体成分',
+        ua: '尿酸',
+        ecg: '心电图',
+        cho: '胆固醇',
+        hemoglobin: '血红蛋白',
     },
     common: {
         refreshPage: '刷新页面',

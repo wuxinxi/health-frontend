@@ -106,43 +106,43 @@ export const constantRoutes = [
     hidden: true,
     children: [
       {
-        path: 'bp/:id(\\d+)',
+        path: 'bp/:id(\\d+)', // 血压
         component: () => import('@/views/health/details/bp/index'),
         name: 'MedicalBpDetail',
         meta: { title: getString('route.bp'), icon: 'user' }
       },
       {
-        path: 'temperature/:id(\\d+)',
+        path: 'temperature/:id(\\d+)', // 体温
         component: () => import('@/views/health/details/temperature/index'),
         name: 'MedicalTemperatureDetail',
         meta: { title: getString('route.temperature'), icon: 'user' }
       },
       {
-        path: 'vision/:id(\\d+)',
+        path: 'vision/:id(\\d+)', // 视力
         component: () => import('@/views/health/details/vision/index'),
         name: 'MedicalVisionDetail',
         meta: { title: getString('route.vision'), icon: 'user' }
       },
       {
-        path: 'bf/:id(\\d+)',
+        path: 'bf/:id(\\d+)', // 血脂
         component: () => import('@/views/health/details/bf/index'),
         name: 'MedicalBfDetail',
         meta: { title: getString('route.bf'), icon: 'user' }
       },
       {
-        path: 'whr/:id(\\d+)',
+        path: 'whr/:id(\\d+)', // 腰臀比
         component: () => import('@/views/health/details/whr/index'),
         name: 'MedicalWhrDetail',
         meta: { title: getString('route.whr'), icon: 'user' }
       },
       {
-        path: 'urine/:id(\\d+)',
+        path: 'urine/:id(\\d+)', // 尿常规
         component: () => import('@/views/health/details/urine/index'),
         name: 'MedicalUrineDetail',
         meta: { title: getString('route.urine'), icon: 'user' }
       },
       {
-        path: 'spo2/:id(\\d+)',
+        path: 'spo2/:id(\\d+)', // 血氧
         component: () => import('@/views/health/details/spo2/index'),
         name: 'MedicalSpoDetail',
         meta: { title: getString('route.spo'), icon: 'user' }
@@ -152,6 +152,41 @@ export const constantRoutes = [
         component: () => import('@/views/health/details/scal90/index'),
         name: 'MedicalScal90Detail',
         meta: { title: getString('route.spo'), icon: 'user' }
+      },{
+        path: 'bs/:id(\\d+)', // 血糖
+        component: () => import('@/views/health/details/bs/index'),
+        name: 'MedicalBsDetail',
+        meta: { title: getString('route.bs'), icon: 'user' }
+      },
+      {
+        path: 'rtcf/:id(\\d+)', // 人体成分
+        component: () => import('@/views/health/details/rtcf/index'),
+        name: 'MedicalRtcfDetail',
+        meta: { title: getString('route.rtcf'), icon: 'user' }
+      },
+      {
+        path: 'ua/:id(\\d+)', // 尿酸
+        component: () => import('@/views/health/details/ua/index'),
+        name: 'MedicalUaDetail',
+        meta: { title: getString('route.ua'), icon: 'user' }
+      },
+      {
+        path: 'hemoglobin/:id(\\d+)', // 血红蛋白
+        component: () => import('@/views/health/details/hemoglobin/index'),
+        name: 'MedicalHemoglobinDetail',
+        meta: { title: getString('route.hemoglobin'), icon: 'user' }
+      },
+      {
+        path: 'ecg/:id(\\d+)', // 心电图
+        component: () => import('@/views/health/details/ecg/index'),
+        name: 'MedicalEcgDetail',
+        meta: { title: getString('route.ecg'), icon: 'user' }
+      },
+      {
+        path: 'cho/:id(\\d+)', // 胆固醇
+        component: () => import('@/views/health/details/cho/index'),
+        name: 'MedicalChoDetail',
+        meta: { title: getString('route.cho'), icon: 'user' }
       },
     ]
   }
