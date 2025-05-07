@@ -6,7 +6,8 @@ export const checkupTypeRoutes = {
   'WAIST': '/medical/whr',  // 腰围臀比
   'UE': '/medical/urine',  // 尿常规
   'BO': '/medical/spo2',  // 血氧
-  'BG': '/medical/bs'  // 血糖
+  'BG': '/medical/bs',  // 血糖
+  'RTCF': '/medical/rtcf',  //人体成分
   // 后续可以继续添加其他设备类型的路由
 }
 

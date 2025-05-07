@@ -45,6 +45,7 @@ export default  {
         urine: '尿常规',
         spo: '血氧',
         bs: '血糖',
+        rtcf: '人体成分'
     },
     common: {
         refreshPage: '刷新页面',

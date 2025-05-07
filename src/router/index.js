@@ -153,6 +153,12 @@ export const constantRoutes = [
         name: 'MedicalBsDetail',
         meta: { title: getString('route.bs'), icon: 'user' }
       },
+      {
+        path: 'rtcf/:id(\\d+)',
+        component: () => import('@/views/health/details/rtcf/index'),
+        name: 'MedicalRtcfDetail',
+        meta: { title: getString('route.rtcf'), icon: 'user' }
+      },
     ]
   }
 ]

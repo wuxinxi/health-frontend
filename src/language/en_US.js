@@ -46,6 +46,7 @@ export default  {
             urine: 'urinalysis',
             spo: 'spo2',
             bs: 'blood sugar',
+            rtcf: 'buman body composition',
         },
         common: {
             refreshPage: 'refresh page',
