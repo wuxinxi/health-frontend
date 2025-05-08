@@ -5,6 +5,7 @@
           <el-row :gutter="20" class="metric-row">
               <el-col :xs="24" :sm="12" :md="6">
                   <el-card class="metric-card">
+                      <el-icon class="metric-icon"><User /></el-icon>
                       <div class="metric-value">
                           <count-up :end-val="metrics.totalUsers" :duration="2.5" :decimals="0" />
                       </div>
@@ -13,6 +14,7 @@
               </el-col>
               <el-col :xs="24" :sm="12" :md="6">
                   <el-card class="metric-card">
+                      <el-icon class="metric-icon"><UserFilled /></el-icon>
                       <div class="metric-value">
                           <count-up :end-val="metrics.newUsersToday" :duration="2.5" :decimals="0" />
                       </div>
@@ -24,6 +26,7 @@
               </el-col>
               <el-col :xs="24" :sm="12" :md="6">
                   <el-card class="metric-card">
+                      <el-icon class="metric-icon"><Files /></el-icon>
                       <div class="metric-value">
                           <count-up :end-val="metrics.totalCheckups" :duration="2.5" :decimals="0" />
                       </div>
@@ -32,6 +35,7 @@
               </el-col>
               <el-col :xs="24" :sm="12" :md="6">
                   <el-card class="metric-card">
+                      <el-icon class="metric-icon"><Calendar /></el-icon>
                       <div class="metric-value">
                           <count-up :end-val="metrics.todayCheckups" :duration="2.5" :decimals="0" />
                       </div>
@@ -56,7 +60,7 @@
               </el-col>
               <el-col :xs="24" :sm="24" :md="8">
                   <el-card>
-                      <template #header>热门体检项目</template>
+                      <template #header>体检项目占比</template>
                       <div ref="itemChartRef" class="chart-container"></div>
                   </el-card>
               </el-col>
@@ -93,6 +97,9 @@ import * as echarts from 'echarts'
 
 // 引入CountUp组件
 import CountUp from './components/CountUp.vue'
+
+// 引入Element Plus图标
+import { User, UserFilled, Files, Calendar } from '@element-plus/icons-vue'
 
 import { getUserHealthsStatistics, getUserAgeStatistics, getUserGenderStatistics } from '@/api/health/user_healths_statistics'
 
@@ -198,20 +205,87 @@ const initCharts = () => {
 
   // 热门体检项目图
   itemChart = echarts.init(itemChartRef.value)
+  
+  // 计算总数用于百分比
+  const itemData = [
+    { value: 7.66, name: '血压:7.66%' },
+    { value: 7.07, name: '体重:7.07%' },
+    { value: 15.13, name: '腰臀比:15.13%' },
+    { value: 7.07, name: '人体成分:7.07%' },
+    { value: 9.04, name: '血红蛋白:9.04%' },
+    { value: 25.54, name: '体温:25.54%' },
+    { value: 5.11, name: '血氧:5.11%' },
+    { value: 2.95, name: '血糖:2.95%' },
+    { value: 3.54, name: '尿常规:3.54%' },
+    { value: 4.72, name: '血脂:4.72%' },
+    { value: 12.18, name: '心电图:12.18%' }
+  ];
+  
   itemChart.setOption({
+    title: {
+      text: '',
+      left: 'center',
+      bottom: '0',
+      textStyle: {
+        color: '#606266',
+        fontSize: 16,
+        fontWeight: 'normal'
+      }
+    },
     tooltip: {
-      trigger: 'axis'
-    },
-    xAxis: {
-      type: 'value'
-    },
-    yAxis: {
-      type: 'category',
-      data: ['血压', '血常规', '尿常规', '视力', '心电图', 'B超']
+      trigger: 'item',
+      formatter: '{b}: {c}%'
     },
     series: [{
-      type: 'bar',
-      data: [8500, 7800, 7500, 6900, 6500, 6200]
+      name: '体检项目占比',
+      type: 'pie',
+      radius: ['15%', '60%'],
+      center: ['50%', '50%'],
+      startAngle: 0,
+      endAngle: 360,
+      roseType: 'radius',
+      itemStyle: {
+        borderRadius: 5,
+        borderWidth: 2,
+        borderColor: '#fff',
+        shadowBlur: 10,
+        shadowColor: 'rgba(0, 0, 0, 0.2)'
+      },
+      label: {
+        show: true,
+        position: 'outside',
+        formatter: function(params) {
+          // 显示项目名称和百分比
+          return params.name.split(':')[0] + '\n' + params.name.split(':')[1];
+        },
+        color: '#333',
+        fontSize: 10,
+        fontWeight: 'bold',
+        lineHeight: 12,
+        alignTo: 'labelLine',
+        distanceToLabelLine: 3,
+        backgroundColor: 'rgba(255, 255, 255, 0.7)',
+        padding: [2, 4],
+        borderRadius: 2
+      },
+      labelLine: {
+        show: true,
+        length: 5,
+        length2: 10,
+        smooth: true,
+        lineStyle: {
+          width: 1,
+          type: 'solid'
+        }
+      },
+      emphasis: {
+        label: {
+          show: true,
+          fontSize: 14,
+          fontWeight: 'bold'
+        }
+      },
+      data: itemData
     }]
   })
 }
@@ -312,6 +386,16 @@ onUnmounted(() => {
 .metric-card {
   height: 100%;
   margin-bottom: 0;
+  transition: all 0.3s ease;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  overflow: hidden;
+  position: relative;
+}
+
+.metric-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
 }
 
 .metric-card :deep(.el-card__body) {
@@ -321,33 +405,61 @@ onUnmounted(() => {
   justify-content: center;
   height: 150px;
   padding: 20px;
+  position: relative;
 }
+.metric-icon {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  font-size: 2em;
+  color: rgba(64, 158, 255, 0.3);
+  transition: all 0.3s ease;
+}
+
+.metric-card:hover .metric-icon {
+  transform: scale(1.1);
+  color: rgba(64, 158, 255, 0.5);
+}
+
 .metric-value {
   font-size: 2.5em;
   font-weight: bold;
-  color: #303133;
+  background: linear-gradient(45deg, #409EFF, #36D1DC);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
   margin-bottom: 5px;
   display: flex;
   justify-content: center;
   align-items: center;
 }
+
 .metric-label {
-  font-size: 0.9em;
+  font-size: 1em;
   color: #606266;
   margin-bottom: 10px;
+  font-weight: 500;
+  letter-spacing: 0.5px;
 }
+
 .metric-change {
-  font-size: 0.8em;
+  font-size: 0.85em;
   color: #909399;
   display: flex;
   align-items: center;
   justify-content: center;
+  padding: 2px 8px;
+  border-radius: 12px;
+  background-color: rgba(245, 245, 245, 0.8);
 }
+
 .positive {
   color: #67C23A;
+  background-color: rgba(103, 194, 58, 0.1);
 }
+
 .negative {
   color: #F56C6C;
+  background-color: rgba(245, 108, 108, 0.1);
 }
 .chart-container {
   position: relative;
