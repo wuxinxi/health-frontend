@@ -5,28 +5,36 @@
           <el-row :gutter="20" class="metric-row">
               <el-col :xs="24" :sm="12" :md="6">
                   <el-card class="metric-card">
-                      <div class="metric-value">{{ metrics.totalUsers }}</div>
+                      <div class="metric-value">
+                          <count-up :end-val="metrics.totalUsers" :duration="2.5" :decimals="0" />
+                      </div>
                       <div class="metric-label">系统总用户数</div>
                   </el-card>
               </el-col>
               <el-col :xs="24" :sm="12" :md="6">
                   <el-card class="metric-card">
-                      <div class="metric-value">{{ metrics.newUsersToday }}</div>
+                      <div class="metric-value">
+                          <count-up :end-val="metrics.newUsersToday" :duration="2.5" :decimals="0" />
+                      </div>
                       <div class="metric-label">今日新增用户</div>
                       <div class="metric-change" :class="metrics.newUserChange >= 0 ? 'positive' : 'negative'">
-                          较上月 {{ metrics.newUserChange >= 0 ? '+' : '' }}{{ metrics.newUserChange }}%
+                          较昨日 {{ metrics.newUserChange >= 0 ? '+' : '' }}<count-up :end-val="parseFloat(metrics.newUserChange)" :duration="2.5" :decimals="2" />%
                       </div>
                   </el-card>
               </el-col>
               <el-col :xs="24" :sm="12" :md="6">
                   <el-card class="metric-card">
-                      <div class="metric-value">{{ metrics.totalCheckups }}</div>
+                      <div class="metric-value">
+                          <count-up :end-val="metrics.totalCheckups" :duration="2.5" :decimals="0" />
+                      </div>
                       <div class="metric-label">总体检数</div>
                   </el-card>
               </el-col>
               <el-col :xs="24" :sm="12" :md="6">
                   <el-card class="metric-card">
-                      <div class="metric-value">{{ metrics.todayCheckups }}</div>
+                      <div class="metric-value">
+                          <count-up :end-val="metrics.todayCheckups" :duration="2.5" :decimals="0" />
+                      </div>
                       <div class="metric-label">今日体检数</div>
                   </el-card>
               </el-col>
@@ -83,12 +91,17 @@
 import { ref, onMounted, onUnmounted } from 'vue'
 import * as echarts from 'echarts'
 
+// 引入CountUp组件
+import CountUp from './components/CountUp.vue'
+
+import { getUserHealthsStatistics, getUserAgeStatistics, getUserGenderStatistics } from '@/api/health/user_healths_statistics'
+
 const metrics = ref({
-  totalUsers: 15678,
-  newUsersToday: 120,
-  newUserChange: 5.2, // Positive percentage
-  totalCheckups: 89540,
-  todayCheckups: 350
+  totalUsers: 0,
+  newUsersToday: 0,
+  newUserChange: 0, // Positive percentage
+  totalCheckups: 0,
+  todayCheckups: 0
 });
 
 const highRiskStats = ref([
@@ -103,6 +116,18 @@ const otherStats = ref({
   pendingReports: 55,
   archivedReports: 89485
 });
+
+const ageChartData = ref(
+ [ 0,0,0,0,0,0]
+)
+
+const genderChartData = ref(
+  [
+    { value: 0, name: '男性' },
+    { value: 0, name: '女性' },
+    { value: 0, name: '未知' }
+  ]
+)
 
 let genderChart = null
 let ageChart = null
@@ -126,11 +151,7 @@ const initCharts = () => {
     series: [{
       type: 'pie',
       radius: '50%',
-      data: [
-        { value: 45, name: '男性' },
-        { value: 53, name: '女性' },
-        { value: 2, name: '未知' }
-      ],
+      data: genderChartData.value,
       emphasis: {
         itemStyle: {
           shadowBlur: 10,
@@ -146,20 +167,27 @@ const initCharts = () => {
   ageChart.setOption({
     tooltip: {
       trigger: 'axis',
-      formatter: '{b}: {c}%'
+      formatter: '{b}: {c}人'
+    },
+    grid: {
+      left: '2%', 
+      right: '2%',
+      bottom: '2%',
+      containLabel: true
     },
     xAxis: {
       type: 'category',
-      data: ['0-18', '19-35', '36-50', '51-65', '65+']
+      data: ['0-18', '19-30', '31-45', '46-60', '61-75', '75+']
     },
     yAxis: {
       type: 'value',
       axisLabel: {
-        formatter: '{value}%'
+        formatter: '{value}',
+        margin: 16  // 增加标签与轴线的距离
       }
     },
     series: [{
-      data: [5, 35, 40, 15, 5],
+      data: ageChartData.value,
       type: 'bar',
       showBackground: true,
       backgroundStyle: {
@@ -194,6 +222,62 @@ const handleResize = () => {
   ageChart?.resize()
   itemChart?.resize()
 }
+
+function getHealthsStatistics() {
+  getUserHealthsStatistics().then(res => {
+    const statistics = res.data
+    metrics.value.totalUsers = statistics.userCount
+    metrics.value.newUsersToday = statistics.todayNewUserCount
+    metrics.value.newUserChange = (statistics.newUserRatio * 100).toFixed(2)
+    metrics.value.totalCheckups = statistics.medicalCount
+    metrics.value.todayCheckups = statistics.todayNewMedicalCount
+  })
+}
+
+function getAgeStatistics() {
+  getUserAgeStatistics().then(res => {
+    const statistics = res.data
+    const age0_18 = statistics.age0_18
+    const age19_30 = statistics.age19_30
+    const age31_45 = statistics.age31_45
+    const age46_60 = statistics.age46_60
+    const age61_75 = statistics.age61_75
+    const age75Plus = statistics.age75Plus
+
+    ageChartData.value = [ age0_18, age19_30, age31_45, age46_60, age61_75, age75Plus]
+    if (ageChart) {
+      ageChart.setOption({
+        series: [{
+          data: ageChartData.value
+        }]
+      })
+    }
+  })
+}
+
+function getGenderStatistics() {
+  getUserGenderStatistics().then(res => {
+    const statistics = res.data
+    const maleCount = statistics.maleCount
+    const femaleCount = statistics.femaleCount
+    const unknownCount = statistics.unknownCount
+    if (genderChart) {
+      genderChart.setOption({
+        series: [{
+          data: [
+            { value: maleCount, name: '男性' },
+            { value: femaleCount, name: '女性' },
+            { value: unknownCount, name: '未知' }
+          ]
+        }]
+      })
+    }
+  })
+}
+
+getHealthsStatistics()
+getAgeStatistics()
+getGenderStatistics()
 
 onMounted(() => {
   initCharts()
@@ -243,6 +327,9 @@ onUnmounted(() => {
   font-weight: bold;
   color: #303133;
   margin-bottom: 5px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
 .metric-label {
   font-size: 0.9em;
@@ -252,6 +339,9 @@ onUnmounted(() => {
 .metric-change {
   font-size: 0.8em;
   color: #909399;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 .positive {
   color: #67C23A;
