@@ -420,9 +420,9 @@ function getCheckupStatistics(range) {
 getHealthsStatistics()
 getAgeStatistics()
 getGenderStatistics()
+// 默认1月
 getCheckupStatistics(1)
 
-let timerId = null;
 
 onMounted(() => {
   initCharts()
@@ -431,9 +431,6 @@ onMounted(() => {
 
 onUnmounted(() => {
   window.removeEventListener('resize', handleResize)
-  if (timerId) {
-    clearInterval(timerId);
-  }
   genderChart?.dispose()
   ageChart?.dispose()
   itemChart?.dispose()
