@@ -100,5 +100,10 @@ export default  {
             name: '姓名不能为空',
             phone: '手机号不能为空'
         }
+    },
+    health: {
+        hypertension: '高血压',
+        hyperlipidemia: '高血脂',
+        hyperglycemia: '高血糖',
     }
 }

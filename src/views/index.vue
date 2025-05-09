@@ -77,7 +77,14 @@
 
           <!-- 三高统计 -->
           <el-card>
-              <template #header>三高人群统计</template>
+              <template #header>
+                  <div class="card-header-with-note">
+                      <span>三高人群统计</span>
+                      <span class="high-risk-note-inline">
+                          注：高血压、高血脂、高血糖的评判标准为相关指标连续3次检测均高于正常范围。
+                      </span>
+                  </div>
+              </template>
               <el-table :data="highRiskStats" style="width: 100%">
                   <el-table-column prop="name" label="指标"></el-table-column>
                   <el-table-column prop="count" label="人数"></el-table-column>
@@ -86,15 +93,7 @@
           </el-card>
 
           <!-- 其他统计信息 -->
-          <el-card>
-              <template #header>其他汇总信息</template>
-              <el-descriptions title="" :column="2" border>
-                  <el-descriptions-item label="平均体检完成时间">{{ otherStats.avgCompletionTime }} 分钟</el-descriptions-item>
-                  <el-descriptions-item label="报告异常率">{{ otherStats.abnormalRate }} %</el-descriptions-item>
-                  <el-descriptions-item label="待处理报告数">{{ otherStats.pendingReports }}</el-descriptions-item>
-                  <el-descriptions-item label="已归档报告数">{{ otherStats.archivedReports }}</el-descriptions-item>
-              </el-descriptions>
-          </el-card>
+          
 
       </el-main>
   </el-container>
@@ -104,13 +103,15 @@
 import { ref, onMounted, onUnmounted } from 'vue'
 import * as echarts from 'echarts'
 
+import { getString } from '@/language'
+
 // 引入CountUp组件
 import CountUp from './components/CountUp.vue'
 
 // 引入Element Plus图标
 import { User, UserFilled, Files, Calendar } from '@element-plus/icons-vue'
 
-import { getUserHealthsStatistics, getUserAgeStatistics, getUserGenderStatistics, getUserCheckupStatistics } from '@/api/health/user_healths_statistics'
+import { getUserHealthsStatistics, getUserAgeStatistics, getUserGenderStatistics, getUserCheckupStatistics, getUserHighRiskStatistics } from '@/api/health/user_healths_statistics'
 
 // 体检项目图表日期范围选择
 const itemChartDateRange = ref(1)
@@ -124,9 +125,9 @@ const metrics = ref({
 });
 
 const highRiskStats = ref([
-  { name: '高血压', count: 1850, percentage: 11.8 },
-  { name: '高血脂', count: 2105, percentage: 13.4 },
-  { name: '高血糖', count: 1530, percentage: 9.8 },
+  { name: getString('health.hypertension'), count: 0, percentage: 0 },
+  { name: getString('health.hyperlipidemia'), count: 0, percentage: 0 },
+  { name: getString('health.hyperglycemia'), count: 0, percentage: 0 },
 ]);
 
 const otherStats = ref({
@@ -417,11 +418,26 @@ function getCheckupStatistics(range) {
   })
 }
 
+function getHighRiskStatistics() {
+  getUserHighRiskStatistics().then(res => {
+    const statistics = res.data
+    const hypertensionPercentage = (statistics.hypertensionCount / statistics.totalUserCount * 100).toFixed(2)
+    const hyperlipidemiaPercentage = (statistics.hyperlipidemiaCount / statistics.totalUserCount * 100).toFixed(2)
+    const hyperglycemiaPercentage = (statistics.hyperglycemiaCount / statistics.totalUserCount * 100).toFixed(2)
+    highRiskStats.value = [
+      { name: getString('health.hypertension'), count: statistics.hyperglycemiaCount, percentage: hypertensionPercentage },
+      { name: getString('health.hyperlipidemia'), count: statistics.hyperlipidemiaCount, percentage: hyperlipidemiaPercentage },
+      { name: getString('health.hyperglycemia'), count: statistics.hypertensionCount, percentage: hyperglycemiaPercentage },
+    ]
+  })
+}
+
 getHealthsStatistics()
 getAgeStatistics()
 getGenderStatistics()
 // 默认1月
 getCheckupStatistics(1)
+getHighRiskStatistics()
 
 
 onMounted(() => {
@@ -448,6 +464,20 @@ onUnmounted(() => {
 .card-header-with-filter .el-radio-group {
   margin-left: 10px;
 }
+
+.card-header-with-note {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  width: 100%;
+}
+
+.high-risk-note-inline {
+  font-size: 0.8em;
+  color: #909399;
+  margin-left: 15px;
+}
+
 .chart-container {
   height: 300px;
   width: 100%;
@@ -549,6 +579,13 @@ onUnmounted(() => {
 }
 .el-table th, .el-table td {
   text-align: center;
+}
+
+.high-risk-note {
+  font-size: 0.85em;
+  color: #909399;
+  margin-bottom: 10px;
+  padding: 0 20px; /* 与卡片内容对齐 */
 }
 
 </style>

@@ -30,3 +30,11 @@ export function getUserCheckupStatistics(range) {
     method: 'get'
   })
 }
+
+export function getUserHighRiskStatistics(query) {
+  return request({
+    url: '/health/manager/dashboard/getHighRiskStatistics',
+    method: 'get',
+    params: query
+  })
+}

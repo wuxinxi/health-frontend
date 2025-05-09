@@ -101,5 +101,10 @@ export default  {
                 name: 'Name is required',
                 phone: 'Phone is required'
             }
+        },
+        health: {
+            hypertension: 'hypertension',
+            hyperlipidemia: 'hyperlipidemia',
+            hyperglycemia: 'hyperglycemia',
         }
 }
