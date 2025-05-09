@@ -23,3 +23,10 @@ export function getUserGenderStatistics(query) {
     params: query
   })
 }
+
+export function getUserCheckupStatistics(range) {
+  return request({
+    url: '/health/manager/dashboard/getCheckupStatistics/' + range,
+    method: 'get'
+  })
+}

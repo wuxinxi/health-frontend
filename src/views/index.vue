@@ -110,10 +110,10 @@ import CountUp from './components/CountUp.vue'
 // 引入Element Plus图标
 import { User, UserFilled, Files, Calendar } from '@element-plus/icons-vue'
 
-import { getUserHealthsStatistics, getUserAgeStatistics, getUserGenderStatistics } from '@/api/health/user_healths_statistics'
+import { getUserHealthsStatistics, getUserAgeStatistics, getUserGenderStatistics, getUserCheckupStatistics } from '@/api/health/user_healths_statistics'
 
 // 体检项目图表日期范围选择
-const itemChartDateRange = ref('1')
+const itemChartDateRange = ref(1)
 
 const metrics = ref({
   totalUsers: 0,
@@ -220,17 +220,21 @@ const initCharts = () => {
   
   // 计算总数用于百分比
   const itemData = [
-    { value: 7.66, name: '血压:7.66%' },
-    { value: 7.07, name: '体重:7.07%' },
-    { value: 15.13, name: '腰臀比:15.13%' },
-    { value: 7.07, name: '人体成分:7.07%' },
-    { value: 9.04, name: '血红蛋白:9.04%' },
-    { value: 25.54, name: '体温:25.54%' },
-    { value: 5.11, name: '血氧:5.11%' },
-    { value: 2.95, name: '血糖:2.95%' },
-    { value: 3.54, name: '尿常规:3.54%' },
-    { value: 4.72, name: '血脂:4.72%' },
-    { value: 12.18, name: '心电图:12.18%' }
+    { value: 0, name: '血脂:0%' },
+    { value: 0, name: '血氧:0%' },
+    { value: 0, name: '血压:0%' },
+    { value: 0, name: '体温:0%' },
+    { value: 0, name: '尿常规:0%' },
+    { value: 0, name: '视力:0%' },
+    { value: 0, name: '腰臀比:0%' },
+    { value: 0, name: '人体成分:0%' },
+    { value: 0, name: '血红蛋白:0%' },
+    { value: 0, name: '血糖:0%' },
+    { value: 0, name: '尿酸:0%' },
+    { value: 0, name: '胆固醇:0%' },
+    { value: 0, name: '心电图:0%' },
+    { value: 0, name: 'Scal90:0%' },
+    { value: 0, name: '中医体质辨识:0%' },
   ];
   
   itemChart.setOption({
@@ -246,7 +250,7 @@ const initCharts = () => {
     },
     tooltip: {
       trigger: 'item',
-      formatter: '{b}: {c}%'
+      formatter: '{b}'
     },
     series: [{
       name: '体检项目占比',
@@ -363,70 +367,62 @@ function getGenderStatistics() {
 
 // 处理体检项目图表日期范围变化
 function handleItemChartDateChange(value) {
-  // 这里可以根据选择的日期范围（1月、3月、半年）获取不同的数据
-  // 示例：根据不同时间范围模拟不同的数据
-  let newItemData = [];
-  
-  if (value === '1') {
-    // 1个月的数据
-    newItemData = [
-      { value: 7.66, name: '血压:7.66%' },
-      { value: 7.07, name: '体重:7.07%' },
-      { value: 15.13, name: '腰臀比:15.13%' },
-      { value: 7.07, name: '人体成分:7.07%' },
-      { value: 9.04, name: '血红蛋白:9.04%' },
-      { value: 25.54, name: '体温:25.54%' },
-      { value: 5.11, name: '血氧:5.11%' },
-      { value: 2.95, name: '血糖:2.95%' },
-      { value: 3.54, name: '尿常规:3.54%' },
-      { value: 4.72, name: '血脂:4.72%' },
-      { value: 12.18, name: '心电图:12.18%' }
+  getCheckupStatistics(parseInt(value))
+}
+
+function getCheckupStatistics(range) {
+  getUserCheckupStatistics(range).then(res => {
+    const statistics = res.data
+    const totalCount = statistics.checkupCount
+    const bfPercentage = (statistics.bfCount / totalCount * 100).toFixed(2) // 血脂
+    const boPercentage = (statistics.boCount / totalCount * 100).toFixed(2) // 血氧
+    const bpPercentage = (statistics.bpCount / totalCount * 100).toFixed(2) // 血压
+    const ahPercentage = (statistics.ahCount / totalCount * 100).toFixed(2) // 体温
+    const uePercentage = (statistics.ueCount / totalCount * 100).toFixed(2) //尿常规
+    const visionPercentage = (statistics.visionCount / totalCount * 100).toFixed(2) //视力
+    const waistPercentage = (statistics.waistCount / totalCount * 100).toFixed(2) //腰臀比
+    const rtcfPercentage = (statistics.rtcfCount / totalCount * 100).toFixed(2) //人体成分
+    const xhdbPercentage = (statistics.xhdbCount / totalCount * 100).toFixed(2) // 血红蛋白
+    const bgPercentage = (statistics.bgCount / totalCount * 100).toFixed(2) //血糖
+    const uaPercentage = (statistics.uaCount / totalCount * 100).toFixed(2) //尿酸
+    const choPercentage = (statistics.choCount / totalCount * 100).toFixed(2) // 胆固醇
+    const ecgPercentage = (statistics.ecgCount / totalCount * 100).toFixed(2) // 心电图
+    const scl90Percentage = (statistics.scl90Count / totalCount * 100).toFixed(2) // scal90
+    const zytzbsPercentage = (statistics.zytzbsCount / totalCount * 100).toFixed(2) // 中医体质辨识
+
+    const newItemData = [
+      { value: bfPercentage, name: '血脂:' + bfPercentage + '%' },
+      { value: boPercentage, name: '血氧:' + boPercentage + '%' },
+      { value: bpPercentage, name: '血压:' + bpPercentage + '%' },
+      { value: ahPercentage, name: '体温:' + ahPercentage + '%' },
+      { value: uePercentage, name: '尿常规:' + uePercentage + '%' },
+      { value: visionPercentage, name: '视力:' + visionPercentage + '%' },  
+      { value: waistPercentage, name: '腰臀比:' + waistPercentage + '%' },
+      { value: rtcfPercentage, name: '人体成分:' + rtcfPercentage + '%' },
+      { value: xhdbPercentage, name: '血红蛋白:' + xhdbPercentage + '%' },
+      { value: bgPercentage, name: '血糖:' + bgPercentage + '%' },
+      { value: uaPercentage, name: '尿酸:' + uaPercentage + '%' },
+      { value: choPercentage, name: '胆固醇:' + choPercentage + '%' },
+      { value: ecgPercentage, name: '心电图:' + ecgPercentage + '%' },
+      { value: scl90Percentage, name: 'Scal90:' + scl90Percentage + '%' },
+      { value: zytzbsPercentage, name: '中医体质辨识:' + zytzbsPercentage + '%' },
     ];
-  } else if (value === '3') {
-    // 3个月的数据
-    newItemData = [
-      { value: 8.5, name: '血压:8.5%' },
-      { value: 8.2, name: '体重:8.2%' },
-      { value: 14.0, name: '腰臀比:14.0%' },
-      { value: 8.0, name: '人体成分:8.0%' },
-      { value: 10.5, name: '血红蛋白:10.5%' },
-      { value: 22.0, name: '体温:22.0%' },
-      { value: 6.0, name: '血氧:6.0%' },
-      { value: 3.5, name: '血糖:3.5%' },
-      { value: 4.0, name: '尿常规:4.0%' },
-      { value: 5.3, name: '血脂:5.3%' },
-      { value: 10.0, name: '心电图:10.0%' }
-    ];
-  } else if (value === '6') {
-    // 半年的数据
-    newItemData = [
-      { value: 9.2, name: '血压:9.2%' },
-      { value: 9.0, name: '体重:9.0%' },
-      { value: 12.5, name: '腰臀比:12.5%' },
-      { value: 9.5, name: '人体成分:9.5%' },
-      { value: 11.0, name: '血红蛋白:11.0%' },
-      { value: 18.0, name: '体温:18.0%' },
-      { value: 7.5, name: '血氧:7.5%' },
-      { value: 5.0, name: '血糖:5.0%' },
-      { value: 5.8, name: '尿常规:5.8%' },
-      { value: 6.5, name: '血脂:6.5%' },
-      { value: 6.0, name: '心电图:6.0%' }
-    ];
-  }
-  
-  // 更新图表数据
-  if (itemChart) {
-    itemChart.setOption({
-      series: [{
-        data: newItemData
-      }]
-    });
-  }
+    if (itemChart) {
+      itemChart.setOption({
+        series: [{
+          data: newItemData
+        }]
+      });
+    }
+  })
 }
 
 getHealthsStatistics()
 getAgeStatistics()
 getGenderStatistics()
+getCheckupStatistics(1)
+
+let timerId = null;
 
 onMounted(() => {
   initCharts()
@@ -435,6 +431,9 @@ onMounted(() => {
 
 onUnmounted(() => {
   window.removeEventListener('resize', handleResize)
+  if (timerId) {
+    clearInterval(timerId);
+  }
   genderChart?.dispose()
   ageChart?.dispose()
   itemChart?.dispose()
