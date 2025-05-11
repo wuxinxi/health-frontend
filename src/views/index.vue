@@ -9,7 +9,7 @@
                       <div class="metric-value">
                           <count-up :end-val="metrics.totalUsers" :duration="2.5" :decimals="0" />
                       </div>
-                      <div class="metric-label">系统总用户数</div>
+                      <div class="metric-label">{{ getString('index.totalUsers') }}</div>
                   </el-card>
               </el-col>
               <el-col :xs="24" :sm="12" :md="6">
@@ -18,9 +18,9 @@
                       <div class="metric-value">
                           <count-up :end-val="metrics.newUsersToday" :duration="2.5" :decimals="0" />
                       </div>
-                      <div class="metric-label">今日新增用户</div>
+                      <div class="metric-label">{{ getString('index.newUsersToday') }}</div>
                       <div class="metric-change" :class="metrics.newUserChange >= 0 ? 'positive' : 'negative'">
-                          较昨日 {{ metrics.newUserChange >= 0 ? '+' : '' }}<count-up :end-val="parseFloat(metrics.newUserChange)" :duration="2.5" :decimals="2" />%
+                          {{ getString('index.comparedToYesterday') }} {{ metrics.newUserChange >= 0 ? '+' : '' }}<count-up :end-val="parseFloat(metrics.newUserChange)" :duration="2.5" :decimals="2" />%
                       </div>
                   </el-card>
               </el-col>
@@ -30,7 +30,7 @@
                       <div class="metric-value">
                           <count-up :end-val="metrics.totalCheckups" :duration="2.5" :decimals="0" />
                       </div>
-                      <div class="metric-label">总体检数</div>
+                      <div class="metric-label">{{ getString('index.totalCheckups') }}</div>
                   </el-card>
               </el-col>
               <el-col :xs="24" :sm="12" :md="6">
@@ -39,9 +39,9 @@
                       <div class="metric-value">
                           <count-up :end-val="metrics.todayCheckups" :duration="2.5" :decimals="0" />
                       </div>
-                      <div class="metric-label">今日体检数</div>
+                      <div class="metric-label">{{ getString('index.todayCheckups') }}</div>
                       <div class="metric-change" :class="metrics.newCheckupsChange >= 0 ? 'positive' : 'negative'">
-                          较昨日 {{ metrics.newCheckupsChange >= 0 ? '+' : '' }}<count-up :end-val="parseFloat(metrics.newCheckupsChange)" :duration="2.5" :decimals="2" />%
+                          {{ getString('index.comparedToYesterday') }} {{ metrics.newCheckupsChange >= 0 ? '+' : '' }}<count-up :end-val="parseFloat(metrics.newCheckupsChange)" :duration="2.5" :decimals="2" />%
                       </div>
                   </el-card>
               </el-col>
@@ -51,13 +51,13 @@
           <el-row :gutter="20">
               <el-col :xs="24" :sm="24" :md="8">
                   <el-card>
-                      <template #header>性别分布</template>
+                      <template #header>{{ getString('index.genderDistribution') }}</template>
                       <div ref="genderChartRef" class="chart-container"></div>
                   </el-card>
               </el-col>
               <el-col :xs="24" :sm="24" :md="8">
                   <el-card>
-                      <template #header>年龄分布</template>
+                      <template #header>{{ getString('index.ageDistribution') }}</template>
                       <div ref="ageChartRef" class="chart-container"></div>
                   </el-card>
               </el-col>
@@ -65,11 +65,11 @@
                   <el-card>
                       <template #header>
                           <div class="card-header-with-filter">
-                              <span>体检项目占比</span>
+                              <span>{{ getString('index.checkupItemProportion') }}</span>
                               <el-radio-group v-model="itemChartDateRange" size="small" @change="handleItemChartDateChange">
-                                  <el-radio-button label="1">1月</el-radio-button>
-                                  <el-radio-button label="3">3月</el-radio-button>
-                                  <el-radio-button label="6">半年</el-radio-button>
+                                  <el-radio-button label="1">{{ getString('index.oneMonth') }}</el-radio-button>
+                                  <el-radio-button label="3">{{ getString('index.threeMonths') }}</el-radio-button>
+                                  <el-radio-button label="6">{{ getString('index.halfYear') }}</el-radio-button>
                               </el-radio-group>
                           </div>
                       </template>
@@ -82,16 +82,16 @@
           <el-card>
               <template #header>
                   <div class="card-header-with-note">
-                      <span>三高人群统计</span>
+                      <span>{{ getString('index.highRiskCrowdStats') }}</span>
                       <span class="high-risk-note-inline">
-                          注：高血压、高血脂、高血糖的评判标准为相关指标连续3次检测均高于正常范围。
+                          {{ getString('index.highRiskNote') }}
                       </span>
                   </div>
               </template>
               <el-table :data="highRiskStats" style="width: 100%">
-                  <el-table-column prop="name" label="指标"></el-table-column>
-                  <el-table-column prop="count" label="人数"></el-table-column>
-                  <el-table-column prop="percentage" label="占比 (%)"></el-table-column>
+                  <el-table-column prop="name" :label="getString('index.indicator')"></el-table-column>
+                  <el-table-column prop="count" :label="getString('index.count')"></el-table-column>
+                  <el-table-column prop="percentage" :label="getString('index.proportionPercentage')"></el-table-column>
               </el-table>
           </el-card>
 
@@ -141,9 +141,9 @@ const ageChartData = ref(
 
 const genderChartData = ref(
   [
-    { value: 0, name: '男性' },
-    { value: 0, name: '女性' },
-    { value: 0, name: '未知' }
+    { value: 0, name: getString('index.male') },
+    { value: 0, name: getString('index.female') },
+    { value: 0, name: getString('index.unknown') }
   ]
 )
 
@@ -156,21 +156,21 @@ const ageChartRef = ref(null)
 const itemChartRef = ref(null)
 
 const checkupPercentageDefaultData = [
-    { value: 0, name: '血脂:0%' },
-    { value: 0, name: '血氧:0%' },
-    { value: 0, name: '血压:0%' },
-    { value: 0, name: '体温:0%' },
-    { value: 0, name: '尿常规:0%' },
-    { value: 0, name: '视力:0%' },
-    { value: 0, name: '腰臀比:0%' },
-    { value: 0, name: '人体成分:0%' },
-    { value: 0, name: '血红蛋白:0%' },
-    { value: 0, name: '血糖:0%' },
-    { value: 0, name: '尿酸:0%' },
-    { value: 0, name: '胆固醇:0%' },
-    { value: 0, name: '心电图:0%' },
-    { value: 0, name: 'Scal90:0%' },
-    { value: 0, name: '中医体质辨识:0%' },
+    { value: 0, name: getString('index.bloodFatLabel') + '0%' },
+    { value: 0, name: getString('index.bloodOxygenLabel') + '0%' },
+    { value: 0, name: getString('index.bloodPressureLabel') + '0%' },
+    { value: 0, name: getString('index.bodyTemperatureLabel') + '0%' },
+    { value: 0, name: getString('index.urineRoutineLabel') + '0%' },
+    { value: 0, name: getString('index.visionLabel') + '0%' },
+    { value: 0, name: getString('index.waistHipRatioLabel') + '0%' },
+    { value: 0, name: getString('index.bodyCompositionLabel') + '0%' },
+    { value: 0, name: getString('index.hemoglobinLabel') + '0%' },
+    { value: 0, name: getString('index.bloodSugarLabel') + '0%' },
+    { value: 0, name: getString('index.uricAcidLabel') + '0%' },
+    { value: 0, name: getString('index.cholesterolLabel') + '0%' },
+    { value: 0, name: getString('index.ecgLabel') + '0%' },
+    { value: 0, name: getString('index.scl90Label') + '0%' },
+    { value: 0, name: getString('index.tcmConstitutionLabel') + '0%' },
   ];
 
 const initCharts = () => {
@@ -203,7 +203,9 @@ const initCharts = () => {
   ageChart.setOption({
     tooltip: {
       trigger: 'axis',
-      formatter: '{b}: {c}人'
+      formatter: function(params) {
+        return params[0].name + ': ' + params[0].value + getString('index.peopleUnit');
+      }
     },
     grid: {
       left: '2%', 
@@ -379,9 +381,9 @@ function getGenderStatistics() {
       genderChart.setOption({
         series: [{
           data: [
-            { value: maleCount, name: '男性' },
-            { value: femaleCount, name: '女性' },
-            { value: unknownCount, name: '未知' }
+            { value: maleCount, name: getString('index.male') },
+            { value: femaleCount, name: getString('index.female') },
+            { value: unknownCount, name: getString('index.unknown') }
           ]
         }]
       })
@@ -401,7 +403,7 @@ function getCheckupStatistics(range) {
     if (totalCount === 0) {
         itemChart.setOption({
           title: {
-            text: '暂无数据'
+            text: getString('index.noData')
           },
           series: [{
             data: checkupPercentageDefaultData
@@ -426,21 +428,21 @@ function getCheckupStatistics(range) {
     const zytzbsPercentage = (statistics.zytzbsCount / totalCount * 100).toFixed(2) // 中医体质辨识
 
     const newItemData = [
-      { value: bfPercentage, name: '血脂:' + bfPercentage + '%' },
-      { value: boPercentage, name: '血氧:' + boPercentage + '%' },
-      { value: bpPercentage, name: '血压:' + bpPercentage + '%' },
-      { value: ahPercentage, name: '体温:' + ahPercentage + '%' },
-      { value: uePercentage, name: '尿常规:' + uePercentage + '%' },
-      { value: visionPercentage, name: '视力:' + visionPercentage + '%' },  
-      { value: waistPercentage, name: '腰臀比:' + waistPercentage + '%' },
-      { value: rtcfPercentage, name: '人体成分:' + rtcfPercentage + '%' },
-      { value: xhdbPercentage, name: '血红蛋白:' + xhdbPercentage + '%' },
-      { value: bgPercentage, name: '血糖:' + bgPercentage + '%' },
-      { value: uaPercentage, name: '尿酸:' + uaPercentage + '%' },
-      { value: choPercentage, name: '胆固醇:' + choPercentage + '%' },
-      { value: ecgPercentage, name: '心电图:' + ecgPercentage + '%' },
-      { value: scl90Percentage, name: 'Scal90:' + scl90Percentage + '%' },
-      { value: zytzbsPercentage, name: '中医体质辨识:' + zytzbsPercentage + '%' },
+      { value: bfPercentage, name: getString('index.bloodFatLabel') + bfPercentage + '%' },
+      { value: boPercentage, name: getString('index.bloodOxygenLabel') + boPercentage + '%' },
+      { value: bpPercentage, name: getString('index.bloodPressureLabel') + bpPercentage + '%' },
+      { value: ahPercentage, name: getString('index.bodyTemperatureLabel') + ahPercentage + '%' },
+      { value: uePercentage, name: getString('index.urineRoutineLabel') + uePercentage + '%' },
+      { value: visionPercentage, name: getString('index.visionLabel') + visionPercentage + '%' },  
+      { value: waistPercentage, name: getString('index.waistHipRatioLabel') + waistPercentage + '%' },
+      { value: rtcfPercentage, name: getString('index.bodyCompositionLabel') + rtcfPercentage + '%' },
+      { value: xhdbPercentage, name: getString('index.hemoglobinLabel') + xhdbPercentage + '%' },
+      { value: bgPercentage, name: getString('index.bloodSugarLabel') + bgPercentage + '%' },
+      { value: uaPercentage, name: getString('index.uricAcidLabel') + uaPercentage + '%' },
+      { value: choPercentage, name: getString('index.cholesterolLabel') + choPercentage + '%' },
+      { value: ecgPercentage, name: getString('index.ecgLabel') + ecgPercentage + '%' },
+      { value: scl90Percentage, name: getString('index.scl90Label') + scl90Percentage + '%' },
+      { value: zytzbsPercentage, name: getString('index.tcmConstitutionLabel') + zytzbsPercentage + '%' },
     ];
     if (itemChart) {
       itemChart.setOption({
