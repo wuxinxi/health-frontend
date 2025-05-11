@@ -576,6 +576,7 @@ onUnmounted(() => {
   font-size: 2.5em;
   font-weight: bold;
   background: linear-gradient(45deg, #409EFF, #36D1DC);
+  background-clip: text;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   margin-bottom: 5px;
