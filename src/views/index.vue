@@ -40,6 +40,9 @@
                           <count-up :end-val="metrics.todayCheckups" :duration="2.5" :decimals="0" />
                       </div>
                       <div class="metric-label">今日体检数</div>
+                      <div class="metric-change" :class="metrics.newCheckupsChange >= 0 ? 'positive' : 'negative'">
+                          较昨日 {{ metrics.newCheckupsChange >= 0 ? '+' : '' }}<count-up :end-val="parseFloat(metrics.newCheckupsChange)" :duration="2.5" :decimals="2" />%
+                      </div>
                   </el-card>
               </el-col>
           </el-row>
@@ -111,7 +114,7 @@ import CountUp from './components/CountUp.vue'
 // 引入Element Plus图标
 import { User, UserFilled, Files, Calendar } from '@element-plus/icons-vue'
 
-import { getUserHealthsStatistics, getUserAgeStatistics, getUserGenderStatistics, getUserCheckupStatistics, getUserHighRiskStatistics } from '@/api/health/user_healths_statistics'
+import { getUserHealthsStatistics, getUserCheckupCountStatistics, getUserAgeStatistics, getUserGenderStatistics, getUserCheckupStatistics, getUserHighRiskStatistics } from '@/api/health/user_healths_statistics'
 
 // 体检项目图表日期范围选择
 const itemChartDateRange = ref(1)
@@ -121,7 +124,8 @@ const metrics = ref({
   newUsersToday: 0,
   newUserChange: 0, // Positive percentage
   totalCheckups: 0,
-  todayCheckups: 0
+  todayCheckups: 0,
+  newCheckupsChange: 0, // Positive percentage
 });
 
 const highRiskStats = ref([
@@ -130,12 +134,6 @@ const highRiskStats = ref([
   { name: getString('health.hyperglycemia'), count: 0, percentage: 0 },
 ]);
 
-const otherStats = ref({
-  avgCompletionTime: 45,
-  abnormalRate: 8.5,
-  pendingReports: 55,
-  archivedReports: 89485
-});
 
 const ageChartData = ref(
  [ 0,0,0,0,0,0]
@@ -156,6 +154,24 @@ let itemChart = null
 const genderChartRef = ref(null)
 const ageChartRef = ref(null)
 const itemChartRef = ref(null)
+
+const checkupPercentageDefaultData = [
+    { value: 0, name: '血脂:0%' },
+    { value: 0, name: '血氧:0%' },
+    { value: 0, name: '血压:0%' },
+    { value: 0, name: '体温:0%' },
+    { value: 0, name: '尿常规:0%' },
+    { value: 0, name: '视力:0%' },
+    { value: 0, name: '腰臀比:0%' },
+    { value: 0, name: '人体成分:0%' },
+    { value: 0, name: '血红蛋白:0%' },
+    { value: 0, name: '血糖:0%' },
+    { value: 0, name: '尿酸:0%' },
+    { value: 0, name: '胆固醇:0%' },
+    { value: 0, name: '心电图:0%' },
+    { value: 0, name: 'Scal90:0%' },
+    { value: 0, name: '中医体质辨识:0%' },
+  ];
 
 const initCharts = () => {
   // 性别分布图
@@ -218,25 +234,6 @@ const initCharts = () => {
 
   // 热门体检项目图
   itemChart = echarts.init(itemChartRef.value)
-  
-  // 计算总数用于百分比
-  const itemData = [
-    { value: 0, name: '血脂:0%' },
-    { value: 0, name: '血氧:0%' },
-    { value: 0, name: '血压:0%' },
-    { value: 0, name: '体温:0%' },
-    { value: 0, name: '尿常规:0%' },
-    { value: 0, name: '视力:0%' },
-    { value: 0, name: '腰臀比:0%' },
-    { value: 0, name: '人体成分:0%' },
-    { value: 0, name: '血红蛋白:0%' },
-    { value: 0, name: '血糖:0%' },
-    { value: 0, name: '尿酸:0%' },
-    { value: 0, name: '胆固醇:0%' },
-    { value: 0, name: '心电图:0%' },
-    { value: 0, name: 'Scal90:0%' },
-    { value: 0, name: '中医体质辨识:0%' },
-  ];
   
   itemChart.setOption({
     title: {
@@ -302,7 +299,7 @@ const initCharts = () => {
           fontWeight: 'bold'
         }
       },
-      data: itemData
+      data: checkupPercentageDefaultData
     }]
   })
 }
@@ -318,10 +315,36 @@ function getHealthsStatistics() {
   getUserHealthsStatistics().then(res => {
     const statistics = res.data
     metrics.value.totalUsers = statistics.userCount
-    metrics.value.newUsersToday = statistics.todayNewUserCount
-    metrics.value.newUserChange = (statistics.newUserRatio * 100).toFixed(2)
+  
+    const todayNewUserCount = statistics.todayNewUserCount
+    const yesterdayNewUserCount = statistics.yesterdayNewUserCount
+    metrics.value.newUsersToday = todayNewUserCount
+
+    // 计算新增用户百分比
+    if (todayNewUserCount === 0 || yesterdayNewUserCount === 0) {
+      metrics.value.newUserChange = 0
+    } else {
+      const change = (todayNewUserCount - yesterdayNewUserCount) / yesterdayNewUserCount * 100
+      metrics.value.newUserChange = change.toFixed(2)
+    }
+  })
+}
+
+function getCheckupCountStatistics() {
+  getUserCheckupCountStatistics().then(res => {
+    const statistics = res.data
     metrics.value.totalCheckups = statistics.medicalCount
-    metrics.value.todayCheckups = statistics.todayNewMedicalCount
+    const todayCheckups = statistics.todayNewMedicalCount
+    const yesterdayCheckups = statistics.yesterdayNewMedicalCount
+    metrics.value.todayCheckups = todayCheckups
+    // 计算新增体检百分比
+    if (todayCheckups === 0 || yesterdayCheckups === 0) {
+      metrics.value.newCheckupsChange = 0
+    } else {
+      const change = (todayCheckups - yesterdayCheckups) / yesterdayCheckups * 100
+      metrics.value.newCheckupsChange = change.toFixed(2)
+    }
+
   })
 }
 
@@ -375,6 +398,17 @@ function getCheckupStatistics(range) {
   getUserCheckupStatistics(range).then(res => {
     const statistics = res.data
     const totalCount = statistics.checkupCount
+    if (totalCount === 0) {
+        itemChart.setOption({
+          title: {
+            text: '暂无数据'
+          },
+          series: [{
+            data: checkupPercentageDefaultData
+          }]
+        })
+      return
+    }
     const bfPercentage = (statistics.bfCount / totalCount * 100).toFixed(2) // 血脂
     const boPercentage = (statistics.boCount / totalCount * 100).toFixed(2) // 血氧
     const bpPercentage = (statistics.bpCount / totalCount * 100).toFixed(2) // 血压
@@ -410,6 +444,9 @@ function getCheckupStatistics(range) {
     ];
     if (itemChart) {
       itemChart.setOption({
+        title: {
+            text: ''
+          },
         series: [{
           data: newItemData
         }]
@@ -425,14 +462,15 @@ function getHighRiskStatistics() {
     const hyperlipidemiaPercentage = (statistics.hyperlipidemiaCount / statistics.totalUserCount * 100).toFixed(2)
     const hyperglycemiaPercentage = (statistics.hyperglycemiaCount / statistics.totalUserCount * 100).toFixed(2)
     highRiskStats.value = [
-      { name: getString('health.hypertension'), count: statistics.hyperglycemiaCount, percentage: hypertensionPercentage },
+      { name: getString('health.hypertension'), count: statistics.hypertensionCount, percentage: hypertensionPercentage },
       { name: getString('health.hyperlipidemia'), count: statistics.hyperlipidemiaCount, percentage: hyperlipidemiaPercentage },
-      { name: getString('health.hyperglycemia'), count: statistics.hypertensionCount, percentage: hyperglycemiaPercentage },
+      { name: getString('health.hyperglycemia'), count: statistics.hyperglycemiaCount, percentage: hyperglycemiaPercentage },
     ]
   })
 }
 
 getHealthsStatistics()
+getCheckupCountStatistics()
 getAgeStatistics()
 getGenderStatistics()
 // 默认1月

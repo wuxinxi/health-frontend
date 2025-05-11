@@ -2,7 +2,15 @@ import request from '@/utils/request'
 
 export function getUserHealthsStatistics(query) {
   return request({
-    url: '/health/manager/dashboard/getUserHealthStatistics',
+    url: '/health/manager/dashboard/getUserStatistics',
+    method: 'get',
+    params: query
+  })
+}
+
+export function getUserCheckupCountStatistics(query) {
+  return request({
+    url: '/health/manager/dashboard/getUserCheckupCountStatistics',
     method: 'get',
     params: query
   })
