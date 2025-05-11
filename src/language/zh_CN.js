@@ -65,7 +65,7 @@ export default  {
         submit: '提交',
         cancel: '取消',
         export: '导出',
-        searh: '搜索',
+        search: '搜索',
     },
     views: {
         idCard: '身份证',
@@ -92,6 +92,9 @@ export default  {
         editSuccess: '修改成功',
         deleteSuccess: '删除成功',
         pleaseEnterPhone: '请输入手机号',
+        serialNumber: '序号',
+        pleaseEnterIdCard: '请输入身份证',
+        pleaseEnterName: '请输入姓名',
         required: {
             address: '地址不能为空',
             birthday: '生日不能为空',
@@ -158,5 +161,38 @@ export default  {
         ecgLabel: '心电图:',
         scl90Label: 'SCL-90:',
         tcmConstitutionLabel: '中医体质辨识:'
+    },
+    checkups: {
+        checkTypeLabel: '类体检型',
+        checkTypePlaceholder: '请选择类体检型',
+        deviceTypeLabel: '设备类型',
+        deviceTypePlaceholder: '请输入设备类型',
+        deviceIdLabel: '设备号',
+        deviceIdPlaceholder: '请输入设备号',
+        isValidLabel: '是否有效',
+        isValidPlaceholder: '有效性',
+        table: {
+            serialNumber: '序号',
+            content: '体检内容',
+            checkupDate: '体检日期'
+        },
+        form: {
+            contentLabel: '体检内容',
+            contentPlaceholder: '请输入内容',
+            isValidPlaceholder: '请选择是否有效',
+            checkupDateLabel: '体检日期',
+            checkupDatePlaceholder: '请选择体检日期',
+            confirm: '确 定'
+        },
+        rules: {
+            checkTypeRequired: '类体检型不能为空',
+            deviceTypeRequired: '设备类型不能为空',
+            deviceIdRequired: '设备号不能为空',
+            checkupDateRequired: '体检日期不能为空'
+        },
+        unknownCheckupType: '未知的体检类型',
+        addTitle: '添加体检记录主表',
+        editTitle: '修改体检记录主表',
+        deleteConfirm: '是否确认删除体检记录主表编号为"{0}"的数据项？'
     }
 }

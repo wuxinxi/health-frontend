@@ -75,7 +75,7 @@
 
     <el-table v-loading="loading" :data="archiveList" @selection-change="handleSelectionChange" @row-click="navigateToProfile">
       <el-table-column type="selection" width="55" align="center" />
-      <el-table-column label="序号" align="center" type="index" width="60"/>
+      <el-table-column :label="getString('views.serialNumber')" align="center" type="index" width="60"/>
       <el-table-column label="ID" align="center" prop="id" v-if="false"/>
       <el-table-column :label="getString('views.name')" align="center" prop="name" />
       <el-table-column :label="getString('views.gender')" align="center" prop="gender">
@@ -129,10 +129,10 @@
           </el-radio-group>
         </el-form-item>
         <el-form-item :label="getString('views.idCard')" prop="idCard">
-          <el-input v-model="form.idCard" placeholder="请输入身份证" :disabled="isUpdate"/>
+          <el-input v-model="form.idCard" :placeholder="getString('views.pleaseEnterIdCard')" :disabled="isUpdate"/>
         </el-form-item>
         <el-form-item :label="getString('views.name')" prop="name">
-          <el-input v-model="form.name" placeholder="请输入姓名" :disabled="isUpdate"/>
+          <el-input v-model="form.name" :placeholder="getString('views.pleaseEnterName')" :disabled="isUpdate"/>
         </el-form-item>
         <el-form-item :label="getString('views.phone')" prop="selfPhone">
           <el-input v-model="form.selfPhone" placeholder="请输入手机号" />
@@ -187,16 +187,16 @@ const data = reactive({
       { required: true, message: getString('views.required.birthday'), trigger: "blur" }
     ],
     gender: [
-      { required: true, message: "性别不能为空", trigger: "change" }
+      { required: true, message: getString('views.required.gender'), trigger: "change" }
     ],
     idCard: [
-      { required: true, message: "身份证不能为空", trigger: "blur" }
+      { required: true, message: getString('views.required.idCard'), trigger: "blur" }
     ],
     name: [
-      { required: true, message: "姓名不能为空", trigger: "blur" }
+      { required: true, message: getString('views.required.name'), trigger: "blur" }
     ],
     selfPhone: [
-      { required: true, message: "手机号不能为空", trigger: "blur" }
+      { required: true, message: getString('views.required.phone'), trigger: "blur" }
     ],
   }
 });
@@ -289,13 +289,13 @@ function submitForm() {
     if (valid) {
       if (form.value.id != null) {
         updateArchive(form.value).then(response => {
-          proxy.$modal.msgSuccess("修改成功");
+          proxy.$modal.msgSuccess(getString('views.editSuccess'));
           open.value = false;
           getList();
         });
       } else {
         addArchive(form.value).then(response => {
-          proxy.$modal.msgSuccess("新增成功");
+          proxy.$modal.msgSuccess(getString('views.addSuccess'));
           open.value = false;
           getList();
         });

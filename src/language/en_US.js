@@ -93,6 +93,9 @@ export default  {
             editSuccess: 'Modified successfully',
             deleteSuccess: 'Deleted successfully',
             pleaseEnterPhone: 'Please enter the phone number',
+            serialNumber: 'No.',
+            pleaseEnterIdCard: 'Please enter ID Card',
+            pleaseEnterName: 'Please enter Name',
             required: {
                 address: 'Address is required',
                 birthday: 'Birthday is required',
@@ -159,5 +162,38 @@ export default  {
         ecgLabel: 'ECG:',
         scl90Label: 'SCL-90:',
         tcmConstitutionLabel: 'TCM Constitution:'
+    },
+    checkups: {
+        checkTypeLabel: 'Checkup Type',
+        checkTypePlaceholder: 'Please select checkup type',
+        deviceTypeLabel: 'Device Type',
+        deviceTypePlaceholder: 'Please enter device type',
+        deviceIdLabel: 'Device ID',
+        deviceIdPlaceholder: 'Please enter device ID',
+        isValidLabel: 'Is Valid',
+        isValidPlaceholder: 'Validity',
+        table: {
+            serialNumber: 'No.',
+            content: 'Checkup Content',
+            checkupDate: 'Checkup Date'
+        },
+        form: {
+            contentLabel: 'Checkup Content',
+            contentPlaceholder: 'Please enter content',
+            isValidPlaceholder: 'Please select if valid',
+            checkupDateLabel: 'Checkup Date',
+            checkupDatePlaceholder: 'Please select checkup date',
+            confirm: 'Confirm'
+        },
+        rules: {
+            checkTypeRequired: 'Checkup type cannot be empty',
+            deviceTypeRequired: 'Device type cannot be empty',
+            deviceIdRequired: 'Device ID cannot be empty',
+            checkupDateRequired: 'Checkup date cannot be empty'
+        },
+        unknownCheckupType: 'Unknown checkup type',
+        addTitle: 'Add Checkup Record',
+        editTitle: 'Edit Checkup Record',
+        deleteConfirm: 'Are you sure to delete the checkup record with ID "{0}"?'
     }
 }

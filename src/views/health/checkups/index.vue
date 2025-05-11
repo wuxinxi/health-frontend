@@ -1,8 +1,8 @@
 <template>
   <div class="app-container">
     <el-form :model="queryParams" ref="queryRef" :inline="true" v-show="showSearch" label-width="68px">
-      <el-form-item label="类体检型" prop="checkType">
-        <el-select v-model="queryParams.checkType" placeholder="请选择类体检型" style="width: 120px"  clearable >
+      <el-form-item :label="getString('checkups.checkTypeLabel')" prop="checkType">
+        <el-select v-model="queryParams.checkType" :placeholder="getString('checkups.checkTypePlaceholder')" style="width: 120px"  clearable >
           <el-option 
             v-for="dict in sys_health_check_type"
             :key="dict.value"
@@ -11,24 +11,24 @@
           />
         </el-select>
       </el-form-item>
-      <el-form-item label="设备类型" prop="deviceType">
+      <el-form-item :label="getString('checkups.deviceTypeLabel')" prop="deviceType">
         <el-input
           v-model="queryParams.deviceType"
-          placeholder="请输入设备类型"
+          :placeholder="getString('checkups.deviceTypePlaceholder')"
           clearable
           @keyup.enter="handleQuery"
         />
       </el-form-item>
-      <el-form-item label="设备号" prop="deviceId">
+      <el-form-item :label="getString('checkups.deviceIdLabel')" prop="deviceId">
         <el-input
           v-model="queryParams.deviceId"
-          placeholder="请输入设备号"
+          :placeholder="getString('checkups.deviceIdPlaceholder')"
           clearable
           @keyup.enter="handleQuery"
         />
       </el-form-item>
-      <el-form-item label="是否有效" prop="isValid">
-        <el-select v-model="queryParams.isValid" placeholder="有效性" style="width: 100px;" clearable>
+      <el-form-item :label="getString('checkups.isValidLabel')" prop="isValid">
+        <el-select v-model="queryParams.isValid" :placeholder="getString('checkups.isValidPlaceholder')" style="width: 100px;" clearable>
           <el-option
             v-for="dict in sys_data_status"
             :key="dict.value"
@@ -38,8 +38,8 @@
         </el-select>
       </el-form-item>
       <el-form-item>
-        <el-button type="primary" icon="Search" @click="handleQuery">搜索</el-button>
-        <el-button icon="Refresh" @click="resetQuery">重置</el-button>
+        <el-button type="primary" icon="Search" @click="handleQuery">{{ getString('common.search') }}</el-button>
+        <el-button icon="Refresh" @click="resetQuery">{{ getString('common.reset') }}</el-button>
       </el-form-item>
     </el-form>
 
@@ -52,7 +52,7 @@
           icon="Plus"
           @click="handleAdd"
           v-hasPermi="['health:checkups:add']"
-        >新增</el-button>
+        >{{ getString('common.add') }}</el-button>
       </el-col>
       <el-col :span="1.5">
         <el-button
@@ -62,7 +62,7 @@
           :disabled="single"
           @click="handleUpdate"
           v-hasPermi="['health:checkups:edit']"
-        >修改</el-button>
+        >{{ getString('common.edit') }}</el-button>
       </el-col>
       <el-col :span="1.5">
         <el-button
@@ -72,7 +72,7 @@
           :disabled="multiple"
           @click="handleDelete"
           v-hasPermi="['health:checkups:remove']"
-        >删除</el-button>
+        >{{ getString('common.delete') }}</el-button>
       </el-col>
       <el-col :span="1.5">
         <el-button
@@ -81,43 +81,43 @@
           icon="Download"
           @click="handleExport"
           v-hasPermi="['health:checkups:export']"
-        >导出</el-button>
+        >{{ getString('common.export') }}</el-button>
       </el-col>
       <right-toolbar v-model:showSearch="showSearch" @queryTable="getList"></right-toolbar>
     </el-row>
 
     <el-table v-loading="loading" :data="checkupsList" @selection-change="handleSelectionChange" @row-click="naviagateToDetail">
       <el-table-column type="selection" width="55" align="center" />
-      <el-table-column label="序号" align="center" type="index" width="60"/>
-      <el-table-column label="姓名" align="center" prop="archiveName" width="100">
+      <el-table-column :label="getString('checkups.table.serialNumber')" align="center" type="index" width="60"/>
+      <el-table-column :label="getString('views.name')" align="center" prop="archiveName" width="100">
         <template #default="scope">
           <span class="name-link" @click.stop="navigateToHistory(scope.row)">
             {{ scope.row.archiveName }}
           </span>
         </template>
       </el-table-column>
-      <el-table-column label="体检内容" align="center" prop="content" />
-      <el-table-column label="类体检型" align="center" prop="checkType">
+      <el-table-column :label="getString('checkups.table.content')" align="center" prop="content" />
+      <el-table-column :label="getString('checkups.checkTypeLabel')" align="center" prop="checkType">
         <template #default="scope">
           <dict-tag :options="sys_health_check_type" :value="scope.row.checkType"/>
         </template>
       </el-table-column>
-      <el-table-column label="设备类型" align="center" prop="deviceType" v-if="false"/>
-      <el-table-column label="设备号" align="center" prop="deviceId" />
-      <el-table-column label="是否有效" align="center" prop="isValid">
+      <el-table-column :label="getString('checkups.deviceTypeLabel')" align="center" prop="deviceType" v-if="false"/>
+      <el-table-column :label="getString('checkups.deviceIdLabel')" align="center" prop="deviceId" />
+      <el-table-column :label="getString('checkups.isValidLabel')" align="center" prop="isValid">
         <template #default="scope">
           <dict-tag :options="sys_data_status" :value="scope.row.isValid"/>
         </template>
       </el-table-column>
-      <el-table-column label="体检日期" align="center" prop="checkupDate" width="180">
+      <el-table-column :label="getString('checkups.table.checkupDate')" align="center" prop="checkupDate" width="180">
         <template #default="scope">
           <span>{{ parseTime(scope.row.checkupDate, '{y}-{m}-{d} {h}:{m}:{s}') }}</span>
         </template>
       </el-table-column>
-      <el-table-column label="操作" align="center" class-name="small-padding fixed-width">
+      <el-table-column :label="getString('views.operation')" align="center" class-name="small-padding fixed-width">
         <template #default="scope">
-          <el-button link type="primary" icon="Edit" @click.native.stop="handleUpdate(scope.row)" v-hasPermi="['health:checkups:edit']">修改</el-button>
-          <el-button link type="primary" icon="Delete" @click.native.stop="handleDelete(scope.row)" v-hasPermi="['health:checkups:remove']">删除</el-button>
+          <el-button link type="primary" icon="Edit" @click.native.stop="handleUpdate(scope.row)" v-hasPermi="['health:checkups:edit']">{{ getString('common.edit') }}</el-button>
+          <el-button link type="primary" icon="Delete" @click.native.stop="handleDelete(scope.row)" v-hasPermi="['health:checkups:remove']">{{ getString('common.delete') }}</el-button>
         </template>
       </el-table-column>
     </el-table>
@@ -133,11 +133,11 @@
     <!-- 添加或修改体检记录主表对话框 -->
     <el-dialog :title="title" v-model="open" width="500px" append-to-body>
       <el-form ref="checkupsRef" :model="form" :rules="rules" label-width="80px">
-        <el-form-item label="体检内容" prop="content">
-          <el-input v-model="form.content" type="text" placeholder="请输入内容" disabled/>
+        <el-form-item :label="getString('checkups.form.contentLabel')" prop="content">
+          <el-input v-model="form.content" type="text" :placeholder="getString('checkups.form.contentPlaceholder')" disabled/>
         </el-form-item>
-        <el-form-item label="类体检型" prop="checkType">
-          <el-select v-model="form.checkType" placeholder="请选择类体检型" disabled>
+        <el-form-item :label="getString('checkups.checkTypeLabel')" prop="checkType">
+          <el-select v-model="form.checkType" :placeholder="getString('checkups.checkTypePlaceholder')" disabled>
             <el-option
               v-for="dict in sys_health_check_type"
               :key="dict.value"
@@ -146,14 +146,14 @@
             ></el-option>
           </el-select>
         </el-form-item>
-        <el-form-item label="设备类型" prop="deviceType">
-          <el-input v-model="form.deviceType" placeholder="请输入设备类型"  disabled/>
+        <el-form-item :label="getString('checkups.deviceTypeLabel')" prop="deviceType">
+          <el-input v-model="form.deviceType" :placeholder="getString('checkups.deviceTypePlaceholder')"  disabled/>
         </el-form-item>
-        <el-form-item label="设备号" prop="deviceId">
-          <el-input v-model="form.deviceId" placeholder="请输入设备号"  disabled/>
+        <el-form-item :label="getString('checkups.deviceIdLabel')" prop="deviceId">
+          <el-input v-model="form.deviceId" :placeholder="getString('checkups.deviceIdPlaceholder')"  disabled/>
         </el-form-item>
-        <el-form-item label="是否有效" prop="isValid">
-          <el-select v-model="form.isValid" placeholder="请选择是否有效">
+        <el-form-item :label="getString('checkups.isValidLabel')" prop="isValid">
+          <el-select v-model="form.isValid" :placeholder="getString('checkups.form.isValidPlaceholder')">
             <el-option
               v-for="dict in sys_data_status"
               :key="dict.value"
@@ -162,19 +162,19 @@
             ></el-option>
           </el-select>
         </el-form-item>
-        <el-form-item label="体检日期" prop="checkupDate">
+        <el-form-item :label="getString('checkups.form.checkupDateLabel')" prop="checkupDate">
           <el-date-picker clearable disabled
             v-model="form.checkupDate"
             type="datetime"
             value-format="YYYY-MM-DD HH:mm:ss"
-            placeholder="请选择体检日期">
+            :placeholder="getString('checkups.form.checkupDatePlaceholder')">
           </el-date-picker>
         </el-form-item>
       </el-form>
       <template #footer>
         <div class="dialog-footer">
-          <el-button type="primary" @click="submitForm">确 定</el-button>
-          <el-button @click="cancel">取 消</el-button>
+          <el-button type="primary" @click="submitForm">{{ getString('checkups.form.confirm') }}</el-button>
+          <el-button @click="cancel">{{ getString('common.cancel') }}</el-button>
         </div>
       </template>
     </el-dialog>
@@ -182,6 +182,7 @@
 </template>
 
 <script setup name="Checkups">
+import { getString } from '@/language';
 import { addCheckups, delCheckups, getCheckups, listCheckups, updateCheckups } from "@/api/health/checkups";
 import { getCheckupDetailPath } from '@/config/checkupRoutes'
 
@@ -210,16 +211,16 @@ const data = reactive({
   },
   rules: {
     checkType: [
-      { required: true, message: "类体检型不能为空", trigger: "change" }
+      { required: true, message: getString('checkups.rules.checkTypeRequired'), trigger: "change" }
     ],
     deviceType: [
-      { required: true, message: "设备类型不能为空", trigger: "blur" }
+      { required: true, message: getString('checkups.rules.deviceTypeRequired'), trigger: "blur" }
     ],
     deviceId: [
-      { required: true, message: "设备号不能为空", trigger: "blur" }
+      { required: true, message: getString('checkups.rules.deviceIdRequired'), trigger: "blur" }
     ],
     checkupDate: [
-      { required: true, message: "体检日期不能为空", trigger: "blur" }
+      { required: true, message: getString('checkups.rules.checkupDateRequired'), trigger: "blur" }
     ],
   }
 });
@@ -234,7 +235,7 @@ function naviagateToDetail(row) {
 
   const routePath = getCheckupDetailPath(checkType, id)
   if (!routePath) {
-    proxy.$modal.msgError("未知的体检类型")
+    proxy.$modal.msgError(getString('checkups.unknownCheckupType'))
     return
   }
   
@@ -308,7 +309,7 @@ function handleSelectionChange(selection) {
 function handleAdd() {
   reset();
   open.value = true;
-  title.value = "添加体检记录主表";
+  title.value = getString('checkups.addTitle');
 }
 
 /** 修改按钮操作 */
@@ -318,7 +319,7 @@ function handleUpdate(row) {
   getCheckups(_checkupId).then(response => {
     form.value = response.data;
     open.value = true;
-    title.value = "修改体检记录主表";
+    title.value = getString('checkups.editTitle');
   });
 }
 
@@ -328,13 +329,13 @@ function submitForm() {
     if (valid) {
       if (form.value.checkupId != null) {
         updateCheckups(form.value).then(response => {
-          proxy.$modal.msgSuccess("修改成功");
+          proxy.$modal.msgSuccess(getString('views.editSuccess'));
           open.value = false;
           getList();
         });
       } else {
         addCheckups(form.value).then(response => {
-          proxy.$modal.msgSuccess("新增成功");
+          proxy.$modal.msgSuccess(getString('views.addSuccess'));
           open.value = false;
           getList();
         });
@@ -346,11 +347,11 @@ function submitForm() {
 /** 删除按钮操作 */
 function handleDelete(row) {
   const _checkupIds = row.checkupId || ids.value;
-  proxy.$modal.confirm('是否确认删除体检记录主表编号为"' + _checkupIds + '"的数据项？').then(function() {
+  proxy.$modal.confirm(getString('checkups.deleteConfirm', { 0: _checkupIds })).then(function() {
     return delCheckups(_checkupIds);
   }).then(() => {
     getList();
-    proxy.$modal.msgSuccess("删除成功");
+    proxy.$modal.msgSuccess(getString('views.deleteSuccess'));
   }).catch(() => {});
 }
 
