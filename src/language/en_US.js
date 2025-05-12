@@ -69,6 +69,46 @@ export default  {
             search: 'search',
         },
         views: {
+            bs: {
+                title: 'Blood Sugar Indicators',
+                indicators: {
+                    bs: 'Blood Sugar Value'
+                },
+                units: {
+                    mmolL: 'mmol/L'
+                },
+                ranges: {
+                    fasting: {
+                        title: 'Fasting Blood Sugar',
+                        low: '< 3.9',
+                        normal: '3.9-6.1',
+                        high: '> 6.1',
+                        description: 'Blood sugar measured after 8 hours of fasting'
+                    },
+                    postprandial: {
+                        title: '2-Hour Postprandial Blood Sugar',
+                        low: '< 3.9',
+                        normal: '3.9-7.8',
+                        high: '> 7.8',
+                        description: 'Blood sugar measured 2 hours after a meal'
+                    },
+                    random: {
+                        title: 'Random Blood Sugar',
+                        low: '< 3.9',
+                        normal: '3.9-11.1',
+                        high: '> 11.1',
+                        description: 'Blood sugar measured regardless of meal timing'
+                    }
+                },
+                measurementAdvice: 'It is recommended to measure fasting blood sugar after 8 hours of fasting, or postprandial blood sugar 2 hours after a meal. Avoid strenuous exercise before measurement and maintain normal routine.',
+                suggestions: {
+                    diet: 'Maintain a balanced diet, control carbohydrate intake',
+                    exercise: 'Regular exercise, perform aerobic exercises at least 3-4 times per week',
+                    lifestyle: 'Maintain good sleep habits, avoid staying up late',
+                    monitoring: 'Regular blood sugar monitoring, seek medical attention promptly if abnormalities are found',
+                    weight: 'Control weight, avoid obesity'
+                }
+            },
             bp: {
                 title: 'Blood Pressure Indicators',
                 indicators: {

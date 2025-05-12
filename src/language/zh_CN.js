@@ -68,6 +68,46 @@ export default  {
         search: '搜索',
     },
     views: {
+        bs: {
+            title: '血糖指标',
+            indicators: {
+                bs: '血糖值'
+            },
+            units: {
+                mmolL: 'mmol/L'
+            },
+            ranges: {
+                fasting: {
+                    title: '空腹血糖',
+                    low: '< 3.9',
+                    normal: '3.9-6.1',
+                    high: '> 6.1',
+                    description: '空腹8小时后测量的血糖值'
+                },
+                postprandial: {
+                    title: '餐后2小时血糖',
+                    low: '< 3.9',
+                    normal: '3.9-7.8',
+                    high: '> 7.8',
+                    description: '餐后2小时测量的血糖值'
+                },
+                random: {
+                    title: '随机血糖',
+                    low: '< 3.9',
+                    normal: '3.9-11.1',
+                    high: '> 11.1',
+                    description: '不考虑进餐时间的血糖值'
+                }
+            },
+            measurementAdvice: '建议空腹8小时后测量空腹血糖，或在餐后2小时测量餐后血糖。测量前应避免剧烈运动，保持正常作息。',
+            suggestions: {
+                diet: '保持均衡饮食，控制碳水化合物摄入',
+                exercise: '规律运动，每周至少进行3-4次有氧运动',
+                lifestyle: '保持良好的作息习惯，避免熬夜',
+                monitoring: '定期监测血糖，发现异常及时就医',
+                weight: '控制体重，避免肥胖'
+            }
+        },
         bp: {
             title: '血压指标',
             indicators: {

@@ -1,7 +1,7 @@
 <template>
   <BaseLayout :check-time="checkTime" :user-info="userInfo">
     <IndicatorCard
-      title="血糖指标"
+      :title="getString('views.bs.title')"
       :indicators="bsIndicators"
       :ranges="indicatorRanges"
       :col-span="12" />
@@ -28,6 +28,7 @@ import AiSuggestionCard from '@/components/HealthDetail/AiSuggestionCard.vue'
 
 import { getArchiveById } from "@/api/health/archive";
 import { getInfoByCheckupId, getListByLatest } from "@/api/health/bs";
+import { getString } from '@/language';
 
 import { useRoute } from 'vue-router'
 const route = useRoute()
@@ -45,7 +46,7 @@ const checkTime = ref('')
 
 // 血糖指标
 const bsIndicators = ref([
-  { name: '血糖值', value: 0, key: 'bs', unit: 'mmol/L' }
+  { name: getString('views.bs.indicators.bs'), value: 0, key: 'bs', unit: getString('views.bs.units.mmolL') }
 ])
 
 onMounted(() => {
@@ -88,44 +89,44 @@ function getBsListByLatest(query) {
 
 const referenceData = ref([
   {
-    index: '空腹血糖',
-    low: '< 3.9',
-    normal: '3.9-6.1',
-    high: '> 6.1',
-    description: '空腹8小时后测量的血糖值'
+    index: getString('views.bs.ranges.fasting.title'),
+    low: getString('views.bs.ranges.fasting.low'),
+    normal: getString('views.bs.ranges.fasting.normal'),
+    high: getString('views.bs.ranges.fasting.high'),
+    description: getString('views.bs.ranges.fasting.description')
   },
   {
-    index: '餐后2小时血糖',
-    low: '< 3.9',
-    normal: '3.9-7.8',
-    high: '> 7.8',
-    description: '餐后2小时测量的血糖值'
+    index: getString('views.bs.ranges.postprandial.title'),
+    low: getString('views.bs.ranges.postprandial.low'),
+    normal: getString('views.bs.ranges.postprandial.normal'),
+    high: getString('views.bs.ranges.postprandial.high'),
+    description: getString('views.bs.ranges.postprandial.description')
   },
   {
-    index: '随机血糖',
-    low: '< 3.9',
-    normal: '3.9-11.1',
-    high: '> 11.1',
-    description: '不考虑进餐时间的血糖值'
+    index: getString('views.bs.ranges.random.title'),
+    low: getString('views.bs.ranges.random.low'),
+    normal: getString('views.bs.ranges.random.normal'),
+    high: getString('views.bs.ranges.random.high'),
+    description: getString('views.bs.ranges.random.description')
   }
 ])
 
-const measurementAdvice = ref('建议空腹8小时后测量空腹血糖，或在餐后2小时测量餐后血糖。测量前应避免剧烈运动，保持正常作息。')
+const measurementAdvice = ref(getString('views.bs.measurementAdvice'))
 
 const aiEvaluation = ref('')
 const suggestions = ref([
-  '保持均衡饮食，控制碳水化合物摄入',
-  '规律运动，每周至少进行3-4次有氧运动',
-  '保持良好的作息习惯，避免熬夜',
-  '定期监测血糖，发现异常及时就医',
-  '控制体重，避免肥胖'
+  getString('views.bs.suggestions.diet'),
+  getString('views.bs.suggestions.exercise'),
+  getString('views.bs.suggestions.lifestyle'),
+  getString('views.bs.suggestions.monitoring'),
+  getString('views.bs.suggestions.weight')
 ])
 
 const chartData = reactive({
   labels: [],
   datasets: [
     {
-      label: '血糖值',
+      label: getString('views.bs.indicators.bs'),
       data: [],
       borderColor: '#FF6384'
     }
@@ -133,7 +134,7 @@ const chartData = reactive({
 })
 
 const indicatorRanges = {
-  '血糖值': {
+  [getString('views.bs.indicators.bs')]: {
     normal: [3.9, 6.1]
   }
 }
