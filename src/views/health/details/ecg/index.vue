@@ -17,7 +17,7 @@
             </div>
             <div class="gauge-status" :class="getStatusClass(indicator)">{{ getStatusText(indicator) }}</div>
           </div>
-          <div class="gauge-range">{{ getString('views.ecg.normalRange') }}: {{ getRange(indicator.name) }}</div>
+          <div class="gauge-range">{{ getString('views.ecg.normalRange') }}: {{ getRange(indicator.key) }}</div>
         </div>
       </div>
     </el-card>
@@ -218,29 +218,29 @@ const chartData = reactive({
 })
 
 const indicatorRanges = {
-  '心率(HR)': {
+  'hr': {
     normal: [60, 100]
   },
-  'PR间期': {
+  'pr': {
     normal: [120, 200]
   },
-  'QRS间期': {
+  'qrs': {
     normal: [70, 110]
   },
-  'QT间期': {
+  'qt': {
     normal: [350, 440]
   },
-  'QTc': {
+  'qtc': {
     normal: [350, 450]
   },
-  'P波持续时间': {
+  'pd': {
     normal: [80, 110]
   }
 }
 
 // 获取指标状态的CSS类名
 function getStatusClass(indicator) {
-  const range = indicatorRanges[indicator.name]?.normal || [0, 0]
+  const range = indicatorRanges[indicator.key]?.normal || [0, 0]
   if (!range || range.length !== 2) return 'status-unknown'
   
   const value = indicator.value
@@ -251,19 +251,19 @@ function getStatusClass(indicator) {
 
 // 获取指标状态的文本描述
 function getStatusText(indicator) {
-  const range = indicatorRanges[indicator.name]?.normal || [0, 0]
-  if (!range || range.length !== 2) return '未知'
+  const range = indicatorRanges[indicator.key]?.normal || [0, 0]
+  if (!range || range.length !== 2) return getString('common.unknown')
   
   const value = indicator.value
-  if (value < range[0]) return '偏低'
-  if (value > range[1]) return '偏高'
-  return '正常'
+  if (value < range[0]) return getString('common.low')
+  if (value > range[1]) return getString('common.high')
+  return getString('common.normal')
 }
 
 // 获取指标的正常范围文本
-function getRange(indicatorName) {
-  const range = indicatorRanges[indicatorName]?.normal || [0, 0]
-  if (!range || range.length !== 2) return '未知'
+function getRange(indicatorKey) {
+  const range = indicatorRanges[indicatorKey]?.normal || [0, 0]
+  if (!range || range.length !== 2) return getString('common.unknown')
   
   return `${range[0]}-${range[1]}`
 }

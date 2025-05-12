@@ -1,14 +1,14 @@
 <template>
   <BaseLayout :check-time="checkTime" :user-info="userInfo">
     <IndicatorCard
-      title="血红蛋白指标"
+      :title="getString('views.hemoglobin.title')"
       :indicators="indicators"
       :ranges="indicatorRanges"
       :col-span="12" />
     
     <ReferenceRangeCard
       :reference-data="referenceData"
-      :measurement-advice="measurementAdvice" />
+      :measurement-advice="getString('views.hemoglobin.measurementAdvice')" />
     
     <TrendCard :chart-data="chartData" default-type="bar"/>
     
@@ -20,6 +20,7 @@
 
 <script setup name="MedicalHemoglobinDetail">
 import { onMounted, ref, reactive } from 'vue'
+import { getString } from '@/language';
 import BaseLayout from '@/components/HealthDetail/BaseLayout.vue'
 import IndicatorCard from '@/components/HealthDetail/IndicatorCard.vue'
 import ReferenceRangeCard from '@/components/HealthDetail/ReferenceRangeCard.vue'
@@ -46,20 +47,20 @@ const checkTime = ref('')
 
 // 主要指标数据
 const indicators = ref([
-  { name: '血红蛋白(Hb)', value: 0, unit: 'g/L', status: '未知' },
-  { name: '红细胞比容(Hct)', value: 0, unit: '%', status: '未知' }
+  { name: getString('views.hemoglobin.indicators.hb'), value: 0, unit: 'g/L', status: getString('common.unknown') },
+  { name: getString('views.hemoglobin.indicators.hct'), value: 0, unit: '%', status: getString('common.unknown') }
 ])
 
 // 指标范围配置 - 男性和女性的血红蛋白正常值范围不同
 const indicatorRanges = {
-  '血红蛋白(Hb)': {
+  [getString('views.hemoglobin.indicators.hb')]: {
     normal: [130, 175], // 男性范围，女性范围为[115, 150]
     gender: {
       male: [130, 175],
       female: [115, 150]
     }
   },
-  '红细胞比容(Hct)': {
+  [getString('views.hemoglobin.indicators.hct')]: {
     normal: [40, 50], // 男性范围，女性范围为[35, 45]
     gender: {
       male: [40, 50],
@@ -83,11 +84,11 @@ function getArchiveInfo(archiveId) {
     userInfo.value = response.data
     // 根据性别调整血红蛋白正常范围
     if (userInfo.value.gender === 0) { // 男性
-      indicatorRanges['血红蛋白(Hb)'].normal = indicatorRanges['血红蛋白(Hb)'].gender.male
-      indicatorRanges['红细胞比容(Hct)'].normal = indicatorRanges['红细胞比容(Hct)'].gender.male
+      indicatorRanges[getString('views.hemoglobin.indicators.hb')].normal = indicatorRanges[getString('views.hemoglobin.indicators.hb')].gender.male
+      indicatorRanges[getString('views.hemoglobin.indicators.hct')].normal = indicatorRanges[getString('views.hemoglobin.indicators.hct')].gender.male
     } else if (userInfo.value.gender === 1) { // 女性
-      indicatorRanges['血红蛋白(Hb)'].normal = indicatorRanges['血红蛋白(Hb)'].gender.female
-      indicatorRanges['红细胞比容(Hct)'].normal = indicatorRanges['红细胞比容(Hct)'].gender.female
+      indicatorRanges[getString('views.hemoglobin.indicators.hb')].normal = indicatorRanges[getString('views.hemoglobin.indicators.hb')].gender.female
+      indicatorRanges[getString('views.hemoglobin.indicators.hct')].normal = indicatorRanges[getString('views.hemoglobin.indicators.hct')].gender.female
     }
   })
 }
@@ -116,45 +117,45 @@ function getHemoglobinListByLatest(query) {
 // 参考范围数据
 const referenceData = ref([
   {
-    index: '血红蛋白(男性)',
+    index: getString('views.hemoglobin.referenceData.male.hb.index'),
     low: '< 130 g/L',
     normal: '130-175 g/L',
     high: '> 175 g/L',
-    description: '反映红细胞携带氧气的能力，是贫血和红细胞增多症的重要指标'
+    description: getString('views.hemoglobin.referenceData.male.hb.description')
   },
   {
-    index: '血红蛋白(女性)',
+    index: getString('views.hemoglobin.referenceData.female.hb.index'),
     low: '< 115 g/L',
     normal: '115-150 g/L',
     high: '> 150 g/L',
-    description: '反映红细胞携带氧气的能力，是贫血和红细胞增多症的重要指标'
+    description: getString('views.hemoglobin.referenceData.female.hb.description')
   },
   {
-    index: '红细胞比容(男性)',
+    index: getString('views.hemoglobin.referenceData.male.hct.index'),
     low: '< 40%',
     normal: '40-50%',
     high: '> 50%',
-    description: '反映红细胞在全血中所占的体积比例，与血红蛋白共同评估贫血状况'
+    description: getString('views.hemoglobin.referenceData.male.hct.description')
   },
   {
-    index: '红细胞比容(女性)',
+    index: getString('views.hemoglobin.referenceData.female.hct.index'),
     low: '< 35%',
     normal: '35-45%',
     high: '> 45%',
-    description: '反映红细胞在全血中所占的体积比例，与血红蛋白共同评估贫血状况'
+    description: getString('views.hemoglobin.referenceData.female.hct.description')
   }
 ])
 
 // 测量建议
-const measurementAdvice = ref('建议空腹测量，避免测量前大量饮水。测量前24小时内避免剧烈运动。如有贫血症状或近期失血史，请告知医生。')
+const measurementAdvice = ref(getString('views.hemoglobin.measurementAdvice'))
 
 // AI 建议
 const aiEvaluation = ref('')
 const suggestions = ref([
-  '保持均衡饮食，摄入富含铁质的食物，如瘦肉、动物肝脏、深绿色蔬菜等',
-  '避免长期服用可能影响铁吸收的药物，如抗酸剂',
-  '定期进行血常规检查，特别是有贫血家族史的人群',
-  '如有疲劳、头晕、气短等症状，及时就医'
+  getString('views.hemoglobin.suggestions.diet'),
+  getString('views.hemoglobin.suggestions.medications'),
+  getString('views.hemoglobin.suggestions.regularCheckups'),
+  getString('views.hemoglobin.suggestions.symptoms')
 ])
 
 // 趋势图数据
@@ -162,12 +163,12 @@ const chartData = reactive({
   labels: [],
   datasets: [
     {
-      label: '血红蛋白',
+      label: getString('views.hemoglobin.chartData.hb.label'),
       data: [],
       borderColor: '#FF6384'
     },
     {
-      label: '红细胞比容',
+      label: getString('views.hemoglobin.chartData.hct.label'),
       data: [],
       borderColor: '#36A2EB'
     }

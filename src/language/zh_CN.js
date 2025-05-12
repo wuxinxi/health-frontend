@@ -66,6 +66,13 @@ export default  {
         cancel: '取消',
         export: '导出',
         search: '搜索',
+        low: '偏低',
+        normal: '正常',
+        high: '偏高',
+        unknown: '未知',
+        male: '男',
+        female: '女',
+
     },
     views: {
         ecg: {
@@ -225,6 +232,50 @@ export default  {
                 exercise: '规律运动，每周至少进行3-4次有氧运动',
                 lifestyle: '保持良好的作息习惯，避免熬夜',
                 checkup: '定期进行血脂检查，发现异常及时就医'
+            }
+        },
+        hemoglobin: {
+            title: '血红蛋白指标',
+            indicators: {
+                hb: '血红蛋白(Hb)',
+                hct: '红细胞比容(Hct)'
+            },
+            measurementAdvice: '建议空腹测量，避免测量前大量饮水。测量前24小时内避免剧烈运动。如有贫血症状或近期失血史，请告知医生。',
+            suggestions: {
+                diet: '保持均衡饮食，摄入富含铁质的食物，如瘦肉、动物肝脏、深绿色蔬菜等',
+                medications: '避免长期服用可能影响铁吸收的药物，如抗酸剂',
+                regularCheckups: '定期进行血常规检查，特别是有贫血家族史的人群',
+                symptoms: '如有疲劳、头晕、气短等症状，及时就医'
+            },
+            referenceData: {
+                male: {
+                    hb: {
+                        index: '血红蛋白(男性)',
+                        description: '反映红细胞携带氧气的能力，是贫血和红细胞增多症的重要指标'
+                    },
+                    hct: {
+                        index: '红细胞比容(男性)',
+                        description: '反映红细胞在全血中所占的体积比例，与血红蛋白共同评估贫血状况'
+                    }
+                },
+                female: {
+                    hb: {
+                        index: '血红蛋白(女性)',
+                        description: '反映红细胞携带氧气的能力，是贫血和红细胞增多症的重要指标'
+                    },
+                    hct: {
+                        index: '红细胞比容(女性)',
+                        description: '反映红细胞在全血中所占的体积比例，与血红蛋白共同评估贫血状况'
+                    }
+                }
+            },
+            chartData: {
+                hb: {
+                    label: '血红蛋白'
+                },
+                hct: {
+                    label: '红细胞比容'
+                }
             }
         },
         idCard: '身份证',

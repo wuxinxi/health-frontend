@@ -67,39 +67,45 @@ export default  {
             cancel: 'cancel',
             export: 'export',
             search: 'search',
+            low: 'LOW',
+            normal: 'NORMAL',
+            high: 'HIGH',
+            unknown: 'UNKNOWN',
+            male: 'MALE',
+            female: 'FEMALE',
         },
         views: {
-        ecg: {
-            title: 'Electrocardiogram Indicators',
-            indicators: {
-                hr: 'Heart Rate (HR)',
-                pr: 'PR Interval',
-                qrs: 'QRS Interval',
-                qt: 'QT Interval',
-                qtc: 'QTc',
-                pd: 'P Wave Duration'
+            ecg: {
+                title: 'Electrocardiogram Indicators',
+                indicators: {
+                    hr: 'Heart Rate (HR)',
+                    pr: 'PR Interval',
+                    qrs: 'QRS Interval',
+                    qt: 'QT Interval',
+                    qtc: 'QTc',
+                    pd: 'P Wave Duration'
+                },
+                units: {
+                    bpm: 'bpm',
+                    ms: 'ms'
+                },
+                normalRange: 'Normal Range',
+                measurementAdvice: 'It is recommended to take measurements after resting quietly for 5 minutes, maintain proper sitting posture during measurement, and avoid strenuous exercise or emotional excitement before measurement.',
+                suggestions: {
+                    exercise: 'Moderate exercise to enhance cardiovascular function, but avoid overexertion',
+                    diet: 'Balanced diet, control salt and fat intake',
+                    lifestyle: 'Avoid smoking and excessive alcohol consumption',
+                    checkup: 'Regular ECG checks, especially for those with a family history of heart disease'   
+                },
+                description: {
+                    hr: 'Heart rate is considered normal at 60-100 bpm, below 60 bpm is bradycardia, above 100 bpm is tachycardia.',
+                    pr: 'PR interval is considered normal at 120-200 ms, below 120 ms is PR interval shortening, above 200 ms is PR interval prolongation.',
+                    qrs: 'QRS interval is considered normal at 70-110 ms, below 70 ms is QRS interval shortening, above 110 ms is QRS interval prolongation.',
+                    qt: 'QT interval is considered normal at 350-440 ms, below 350 ms is QT interval shortening, above 440 ms is QT interval prolongation.',
+                    qtc: 'QTc is considered normal at 350-450 ms, below 350 ms is QTc shortening, above 450 ms is QTc prolongation.',
+                    pd: 'P wave duration is considered normal at 80-110 ms, below 80 ms is P wave shortening, above 110 ms is P wave prolongation.'
+                }
             },
-            units: {
-                bpm: 'bpm',
-                ms: 'ms'
-            },
-            normalRange: 'Normal Range',
-            measurementAdvice: 'It is recommended to take measurements after resting quietly for 5 minutes, maintain proper sitting posture during measurement, and avoid strenuous exercise or emotional excitement before measurement.',
-            suggestions: {
-                exercise: 'Moderate exercise to enhance cardiovascular function, but avoid overexertion',
-                diet: 'Balanced diet, control salt and fat intake',
-                lifestyle: 'Avoid smoking and excessive alcohol consumption',
-                checkup: 'Regular ECG checks, especially for those with a family history of heart disease'   
-            },
-            description: {
-                hr: 'Heart rate is considered normal at 60-100 bpm, below 60 bpm is bradycardia, above 100 bpm is tachycardia.',
-                pr: 'PR interval is considered normal at 120-200 ms, below 120 ms is PR interval shortening, above 200 ms is PR interval prolongation.',
-                qrs: 'QRS interval is considered normal at 70-110 ms, below 70 ms is QRS interval shortening, above 110 ms is QRS interval prolongation.',
-                qt: 'QT interval is considered normal at 350-440 ms, below 350 ms is QT interval shortening, above 440 ms is QT interval prolongation.',
-                qtc: 'QTc is considered normal at 350-450 ms, below 350 ms is QTc shortening, above 450 ms is QTc prolongation.',
-                pd: 'P wave duration is considered normal at 80-110 ms, below 80 ms is P wave shortening, above 110 ms is P wave prolongation.'
-            }
-        },
             cho: {
                 title: 'Cholesterol Indicators',
                 indicators: {
@@ -226,6 +232,50 @@ export default  {
                     exercise: 'Regular exercise, perform aerobic exercises at least 3-4 times per week',
                     lifestyle: 'Maintain good sleep habits, avoid staying up late',
                     checkup: 'Regular blood lipid checks, seek medical attention promptly if abnormalities are found'
+                }
+            },
+            hemoglobin: {
+                title: 'Hemoglobin Indicators',
+                indicators: {
+                    hb: 'Hemoglobin (Hb)',
+                    hct: 'Hematocrit (Hct)'
+                },
+                measurementAdvice: 'It is recommended to take the test after fasting, avoid drinking a lot of water before the test. Avoid strenuous exercise 24 hours before the test. Inform the doctor if you have symptoms of anemia or recent blood loss.',
+                suggestions: {
+                    diet: 'Maintain a balanced diet, consume iron-rich foods such as lean meat, liver, and dark green vegetables.',
+                    medications: 'Avoid long-term use of medications that may affect iron absorption, such as antacids.',
+                    regularCheckups: 'Regularly check blood tests, especially if you have a family history of anemia.',
+                    symptoms: 'Seek medical attention if you experience fatigue, dizziness, or shortness of breath.'
+                },
+                referenceData: {
+                    male: {
+                        hb: {
+                            index: 'Hemoglobin (Male)',
+                            description: 'Reflects the oxygen-carrying capacity of red blood cells, an important indicator of anemia and polycythemia.'
+                        },
+                        hct: {
+                            index: 'Hematocrit (Male)',
+                            description: 'Reflects the proportion of red blood cells in the total blood volume, assessed together with hemoglobin to evaluate anemia.'
+                        }
+                    },
+                    female: {
+                        hb: {
+                            index: 'Hemoglobin (Female)',
+                            description: 'Reflects the oxygen-carrying capacity of red blood cells, an important indicator of anemia and polycythemia.'
+                        },
+                        hct: {
+                            index: 'Hematocrit (Female)',
+                            description: 'Reflects the proportion of red blood cells in the total blood volume, assessed together with hemoglobin to evaluate anemia.'
+                        }
+                    }
+                },
+                chartData: {
+                    hb: {
+                        label: 'Hemoglobin'
+                    },
+                    hct: {
+                        label: 'Hematocrit'
+                    }
                 }
             },
             idCard: 'ID Card',
