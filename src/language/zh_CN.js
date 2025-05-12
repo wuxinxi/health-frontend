@@ -76,6 +76,24 @@ export default  {
         dangerous: '危险',
     },
     views: {
+        spo2: {
+            title: '血氧指标',
+            indicators: {
+              bloodOxygenSaturation: '血氧饱和度',
+              heartRate: '心率'
+            },
+            descriptions: {
+              bloodOxygenSaturation: '反映血液中携带氧气的能力',
+              heartRate: '反映心脏跳动的频率'
+            },
+            measurementAdvice: '测量时保持安静，避免剧烈运动后立即测量，手指要保持清洁干燥。',
+            suggestions: {
+              sleep: '保持规律作息，确保充足睡眠',
+              exercise: '适度运动，增强心肺功能',
+              lifestyle: '保持良好的生活习惯，避免吸烟',
+              checkup: '如有不适及时就医'
+            }
+          },
         rtcf: {
             title: '人体成分',
             measurementAdvice: '测量前请保持正常饮食和作息，避免剧烈运动，测量时请脱掉鞋袜，穿着轻便衣物，保持身体放松。',
@@ -322,7 +340,7 @@ export default  {
                 diet: '保持均衡饮食，摄入富含铁质的食物，如瘦肉、动物肝脏、深绿色蔬菜等',
                 medications: '避免长期服用可能影响铁吸收的药物，如抗酸剂',
                 regularCheckups: '定期进行血常规检查，特别是有贫血家族史的人群',
-                symptoms: '如有疲劳、头晕、气短等症状，及时就医'
+                symptoms: '如有疲劳、头晕、气短症状，及时就医'
             },
             referenceData: {
                 male: {

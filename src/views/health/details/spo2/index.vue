@@ -44,63 +44,64 @@ const userInfo = ref({
 const checkTime = ref('')
 
 // 血氧指标
+import { getString } from '@/language';
 const spo2Indicators = ref([
-  { name: '血氧饱和度', value: 0, key: 'bloodOxygenSaturation', unit: '%' },
-  { name: '心率', value: 0, key: 'heartRate', unit: 'bpm' }
-])
+  { name: getString('views.spo2.indicators.bloodOxygenSaturation'), value: 0, key: 'bloodOxygenSaturation', unit: '%' },
+  { name: getString('views.spo2.indicators.heartRate'), value: 0, key: 'heartRate', unit: 'bpm' }
+]);
 
 // 指标范围配置
 const indicatorRanges = {
-  '血氧饱和度': {
+  [getString('views.spo2.indicators.bloodOxygenSaturation')]: {
     normal: [95, 100]
   },
-  '心率': {
+  [getString('views.spo2.indicators.heartRate')]: {
     normal: [60, 100]
   }
-}
+};
 
 const referenceData = ref([
   {
-    index: '血氧饱和度',
+    index: getString('views.spo2.indicators.bloodOxygenSaturation'),
     low: '< 95%',
     normal: '95-100%',
     high: '-',
-    description: '反映血液中携带氧气的能力'
+    description: getString('views.spo2.descriptions.bloodOxygenSaturation')
   },
   {
-    index: '心率',
+    index: getString('views.spo2.indicators.heartRate'),
     low: '< 60',
     normal: '60-100',
     high: '> 100',
-    description: '反映心脏跳动的频率'
+    description: getString('views.spo2.descriptions.heartRate')
   }
-])
+]);
 
-const measurementAdvice = ref('测量时保持安静，避免剧烈运动后立即测量，手指要保持清洁干燥。')
+const measurementAdvice = ref(getString('views.spo2.measurementAdvice'));
 
 const aiEvaluation = ref('')
 const suggestions = ref([
-  '保持规律作息，确保充足睡眠',
-  '适度运动，增强心肺功能',
-  '保持良好的生活习惯，避免吸烟',
-  '如有不适及时就医'
+  getString('views.spo2.suggestions.sleep'),
+  getString('views.spo2.suggestions.exercise'),
+  getString('views.spo2.suggestions.lifestyle'),
+  getString('views.spo2.suggestions.checkup')
 ])
 
 const chartData = reactive({
   labels: [],
   datasets: [
     {
-      label: '血氧饱和度',
+      label: getString('views.spo2.indicators.bloodOxygenSaturation'),
       data: [],
       borderColor: '#FF6384'
     },
     {
-      label: '心率',
+      label: getString('views.spo2.indicators.heartRate'),
       data: [],
       borderColor: '#36A2EB'
     }
   ]
-})
+});
 
 onMounted(() => {
   const stateMeta = route.query

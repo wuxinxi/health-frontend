@@ -77,82 +77,100 @@ export default  {
             dangerous: 'DANGEROUS',
         },
         views: {
-        rtcf: {
-            title: 'Body Composition',
-            measurementAdvice: 'Please maintain a normal diet and rest before measurement, avoid strenuous exercise, and wear light clothing during measurement.',
-            referenceData: {
-                bmi: {
-                    index: 'BMI',
-                    description: 'Body Mass Index, assessing the ratio of weight to height'
+            spo2: {
+                title: 'SPO2 Indicators',
+                indicators: {
+                  bloodOxygenSaturation: 'Blood Oxygen Saturation',
+                  heartRate: 'Heart Rate'
                 },
-                bodyFatMale: {
-                    index: 'Body Fat Rate (Male)',
-                    description: 'Percentage of body fat in total body weight'
+                descriptions: {
+                  bloodOxygenSaturation: 'Reflects the ability of blood to carry oxygen',
+                  heartRate: 'Reflects the frequency of heartbeats'
                 },
-                bodyFatFemale: {
-                    index: 'Body Fat Rate (Female)',
-                    description: 'Percentage of body fat in total body weight'
+                measurementAdvice: 'Keep calm during measurement, avoid measuring immediately after strenuous exercise, fingers should be clean and dry.',
+                suggestions: {
+                  sleep: 'Maintain regular sleep schedule, ensure adequate sleep',
+                  exercise: 'Moderate exercise to enhance cardiopulmonary function',
+                  lifestyle: 'Maintain good lifestyle habits, avoid smoking',
+                  checkup: 'Seek medical attention promptly if discomfort occurs'
+                }
+              },
+            rtcf: {
+                title: 'Body Composition',
+                measurementAdvice: 'Please maintain a normal diet and rest before measurement, avoid strenuous exercise, and wear light clothing during measurement.',
+                referenceData: {
+                    bmi: {
+                        index: 'BMI',
+                        description: 'Body Mass Index, assessing the ratio of weight to height'
+                    },
+                    bodyFatMale: {
+                        index: 'Body Fat Rate (Male)',
+                        description: 'Percentage of body fat in total body weight'
+                    },
+                    bodyFatFemale: {
+                        index: 'Body Fat Rate (Female)',
+                        description: 'Percentage of body fat in total body weight'
+                    },
+                    muscle: {
+                        index: 'Muscle Rate',
+                        description: 'Percentage of muscle in body weight'
+                    },
+                    visceralFat: {
+                        index: 'Visceral Fat Grade',
+                        description: 'Content level of visceral fat around the abdomen'
+                    }
                 },
-                muscle: {
-                    index: 'Muscle Rate',
-                    description: 'Percentage of muscle in body weight'
+                suggestions: {
+                    diet: 'Maintain a balanced diet, intake sufficient protein',
+                    exercise: 'Regular exercise, combine aerobic and strength training',
+                    sleep: 'Maintain good sleep habits, ensure adequate sleep',
+                    weight: 'Control weight, avoid obesity',
+                    regularCheckups: 'Regular body composition checks, track health status changes'
                 },
-                visceralFat: {
-                    index: 'Visceral Fat Grade',
-                    description: 'Content level of visceral fat around the abdomen'
+                chartData: {
+                    weight: {
+                        label: 'Weight'
+                    },
+                    bodyFat: {
+                        label: 'Body Fat Rate'
+                    },
+                    muscle: {
+                        label: 'Muscle Mass'
+                    },
+                    bmi: {
+                        label: 'BMI'
+                    }
+                },
+                bodyDetail: {
+                    leftArm: 'Left Arm',
+                    leftArmData: 'Left Arm Data',
+                    rightArm: 'Right Arm',
+                    rightArmData: 'Right Arm Data',
+                    trunk: 'Trunk',
+                    trunkData: 'Trunk Data',
+                    leftLeg: 'Left Leg',
+                    leftLegData: 'Left Leg Data',
+                    rightLeg: 'Right Leg',
+                    rightLegData: 'Right Leg Data',
+                    muscleMass: 'Muscle Mass',
+                    fatRate: 'Fat Rate',
+                    visceralFatLevel: 'Visceral Fat Level',
+                    bodyCompositionAnalysis: 'Body Composition Analysis',
+                    bodyCompositionReport: 'This report provides the distribution of muscle and fat in different parts of your body, helping you understand your physical condition',
+                    compositionDistribution: 'Body Composition Distribution',
+                    clickOrHover: 'Click or hover on the markers to view detailed data',
+                    compositionRatioAnalysis: 'Body Composition Ratio Analysis',
+                    heightWeight: 'Height & Weight',
+                    bodyComposition: 'Body Composition',
+                    bodyFatRate: 'Body Fat Rate',
+                    muscleMass: 'Muscle Mass',
+                    muscleRate: 'Muscle Rate',
+                    boneMass: 'Bone Mass',
+                    waterContent: 'Water Content',
+                    protein: 'Protein Content',
+                    otherIndicators: 'Other Indicators',
                 }
             },
-            suggestions: {
-                diet: 'Maintain a balanced diet, intake sufficient protein',
-                exercise: 'Regular exercise, combine aerobic and strength training',
-                sleep: 'Maintain good sleep habits, ensure adequate sleep',
-                weight: 'Control weight, avoid obesity',
-                regularCheckups: 'Regular body composition checks, track health status changes'
-            },
-            chartData: {
-                weight: {
-                    label: 'Weight'
-                },
-                bodyFat: {
-                    label: 'Body Fat Rate'
-                },
-                muscle: {
-                    label: 'Muscle Mass'
-                },
-                bmi: {
-                    label: 'BMI'
-                }
-            },
-            bodyDetail: {
-                leftArm: 'Left Arm',
-                leftArmData: 'Left Arm Data',
-                rightArm: 'Right Arm',
-                rightArmData: 'Right Arm Data',
-                trunk: 'Trunk',
-                trunkData: 'Trunk Data',
-                leftLeg: 'Left Leg',
-                leftLegData: 'Left Leg Data',
-                rightLeg: 'Right Leg',
-                rightLegData: 'Right Leg Data',
-                muscleMass: 'Muscle Mass',
-                fatRate: 'Fat Rate',
-                visceralFatLevel: 'Visceral Fat Level',
-                bodyCompositionAnalysis: 'Body Composition Analysis',
-                bodyCompositionReport: 'This report provides the distribution of muscle and fat in different parts of your body, helping you understand your physical condition',
-                compositionDistribution: 'Body Composition Distribution',
-                clickOrHover: 'Click or hover on the markers to view detailed data',
-                compositionRatioAnalysis: 'Body Composition Ratio Analysis',
-                heightWeight: 'Height & Weight',
-                bodyComposition: 'Body Composition',
-                bodyFatRate: 'Body Fat Rate',
-                muscleMass: 'Muscle Mass',
-                muscleRate: 'Muscle Rate',
-                boneMass: 'Bone Mass',
-                waterContent: 'Water Content',
-                protein: 'Protein Content',
-                otherIndicators: 'Other Indicators',
-            }
-        },
             ecg: {
                 title: 'Electrocardiogram Indicators',
                 indicators: {
