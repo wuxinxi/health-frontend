@@ -122,6 +122,35 @@ export default  {
                 bmi: {
                     label: 'BMI'
                 }
+            },
+            bodyDetail: {
+                leftArm: 'Left Arm',
+                leftArmData: 'Left Arm Data',
+                rightArm: 'Right Arm',
+                rightArmData: 'Right Arm Data',
+                trunk: 'Trunk',
+                trunkData: 'Trunk Data',
+                leftLeg: 'Left Leg',
+                leftLegData: 'Left Leg Data',
+                rightLeg: 'Right Leg',
+                rightLegData: 'Right Leg Data',
+                muscleMass: 'Muscle Mass',
+                fatRate: 'Fat Rate',
+                visceralFatLevel: 'Visceral Fat Level',
+                bodyCompositionAnalysis: 'Body Composition Analysis',
+                bodyCompositionReport: 'This report provides the distribution of muscle and fat in different parts of your body, helping you understand your physical condition',
+                compositionDistribution: 'Body Composition Distribution',
+                clickOrHover: 'Click or hover on the markers to view detailed data',
+                compositionRatioAnalysis: 'Body Composition Ratio Analysis',
+                heightWeight: 'Height & Weight',
+                bodyComposition: 'Body Composition',
+                bodyFatRate: 'Body Fat Rate',
+                muscleMass: 'Muscle Mass',
+                muscleRate: 'Muscle Rate',
+                boneMass: 'Bone Mass',
+                waterContent: 'Water Content',
+                protein: 'Protein Content',
+                otherIndicators: 'Other Indicators',
             }
         },
             ecg: {

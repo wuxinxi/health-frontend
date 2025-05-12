@@ -2,15 +2,15 @@
   <div class="body-composition-container">
     <!-- 头部部分 -->
     <div class="header-section">
-      <h2 class="main-title">身体成分分析</h2>
-      <p class="subtitle">此报告提供您身体各部位的肌肉和脂肪分布情况，帮助您了解身体状况</p>
+      <h2 class="main-title">{{ getString('views.rtcf.bodyDetail.bodyCompositionAnalysis') }}</h2>
+      <p class="subtitle">{{ getString('views.rtcf.bodyDetail.bodyCompositionReport') }}</p>
     </div>
 
     <div class="main-content-row">
       <!-- 左侧：人体模型图 -->
       <div class="human-body-visual">
-        <div class="visual-title">身体成分分布</div>
-        <div class="body-guide">点击或悬停在标记点上查看详细数据</div>
+        <div class="visual-title">{{ getString('views.rtcf.bodyDetail.compositionDistribution') }}</div>
+        <div class="body-guide">{{ getString('views.rtcf.bodyDetail.clickOrHover') }}</div>
         
         <div class="human-body-image">
           <img src="@/assets/images/body-bf.svg" alt="人体轮廓" class="body-outline" />
@@ -19,17 +19,17 @@
           <div class="body-markers">
             <div class="marker left-arm" v-if="hasLeftArmData">
               <div class="marker-dot" @mouseenter="showTooltip('leftArm')" @mouseleave="hideTooltip"></div>
-              <div class="marker-label">左臂</div>
+              <div class="marker-label">{{ getString('views.rtcf.bodyDetail.leftArm') }}</div>
               <div class="enhanced-tooltip" v-show="activeTooltip === 'leftArm'">
-                <div class="tooltip-header">左臂数据</div>
+                <div class="tooltip-header">{{ getString('views.rtcf.bodyDetail.leftArmData') }}</div>
                 <div class="tooltip-content">
                   <div v-if="data.sinewLeftArm" class="tooltip-item">
-                    <span class="item-label">肌肉量:</span>
+                    <span class="item-label">{{ getString('views.rtcf.bodyDetail.muscleMass') }}:</span>
                     <span class="item-value">{{ data.sinewLeftArm }}kg</span>
                     <span class="item-assessment" :class="getMuscleClass(data.sinewLeftArm, 'arm')">{{ getMuscleAssessment(data.sinewLeftArm, 'arm') }}</span>
                   </div>
                   <div v-if="data.bodyfatLeftArm" class="tooltip-item">
-                    <span class="item-label">脂肪率:</span>
+                    <span class="item-label">{{ getString('views.rtcf.bodyDetail.fatRate') }}:</span>
                     <span class="item-value">{{ data.bodyfatLeftArm }}%</span>
                     <span class="item-assessment" :class="getFatClass(data.bodyfatLeftArm, 'arm')">{{ getFatAssessment(data.bodyfatLeftArm, 'arm') }}</span>
                   </div>
@@ -39,17 +39,17 @@
             
             <div class="marker right-arm" v-if="hasRightArmData">
               <div class="marker-dot" @mouseenter="showTooltip('rightArm')" @mouseleave="hideTooltip"></div>
-              <div class="marker-label">右臂</div>
+              <div class="marker-label">{{ getString('views.rtcf.bodyDetail.rightArm') }}</div>
               <div class="enhanced-tooltip" v-show="activeTooltip === 'rightArm'">
-                <div class="tooltip-header">右臂数据</div>
+                <div class="tooltip-header">{{ getString('views.rtcf.bodyDetail.rightArmData') }}</div>
                 <div class="tooltip-content">
                   <div v-if="data.sinewRightArm" class="tooltip-item">
-                    <span class="item-label">肌肉量:</span>
+                    <span class="item-label">{{ getString('views.rtcf.bodyDetail.muscleMass') }}:</span>
                     <span class="item-value">{{ data.sinewRightArm }}kg</span>
                     <span class="item-assessment" :class="getMuscleClass(data.sinewRightArm, 'arm')">{{ getMuscleAssessment(data.sinewRightArm, 'arm') }}</span>
                   </div>
                   <div v-if="data.bodyfatRightArm" class="tooltip-item">
-                    <span class="item-label">脂肪率:</span>
+                    <span class="item-label">{{ getString('views.rtcf.bodyDetail.fatRate') }}:</span>
                     <span class="item-value">{{ data.bodyfatRightArm }}%</span>
                     <span class="item-assessment" :class="getFatClass(data.bodyfatRightArm, 'arm')">{{ getFatAssessment(data.bodyfatRightArm, 'arm') }}</span>
                   </div>
@@ -59,22 +59,22 @@
             
             <div class="marker trunk" v-if="hasTrunkData">
               <div class="marker-dot" @mouseenter="showTooltip('trunk')" @mouseleave="hideTooltip"></div>
-              <div class="marker-label">躯干</div>
+              <div class="marker-label">{{ getString('views.rtcf.bodyDetail.trunk') }}</div>
               <div class="enhanced-tooltip" v-show="activeTooltip === 'trunk'">
-                <div class="tooltip-header">躯干数据</div>
+                <div class="tooltip-header">{{ getString('views.rtcf.bodyDetail.trunkData') }}</div>
                 <div class="tooltip-content">
                   <div v-if="data.sinewTrunk" class="tooltip-item">
-                    <span class="item-label">肌肉量:</span>
+                    <span class="item-label">{{ getString('views.rtcf.bodyDetail.muscleMass') }}:</span>
                     <span class="item-value">{{ data.sinewTrunk }}kg</span>
                     <span class="item-assessment" :class="getMuscleClass(data.sinewTrunk, 'trunk')">{{ getMuscleAssessment(data.sinewTrunk, 'trunk') }}</span>
                   </div>
                   <div v-if="data.bodyfatTrunk" class="tooltip-item">
-                    <span class="item-label">脂肪率:</span>
+                    <span class="item-label">{{ getString('views.rtcf.bodyDetail.fatRate') }}:</span>
                     <span class="item-value">{{ data.bodyfatTrunk }}%</span>
                     <span class="item-assessment" :class="getFatClass(data.bodyfatTrunk, 'trunk')">{{ getFatAssessment(data.bodyfatTrunk, 'trunk') }}</span>
                   </div>
                   <div v-if="data.visfat" class="tooltip-item">
-                    <span class="item-label">内脏脂肪等级:</span>
+                    <span class="item-label">{{ getString('views.rtcf.bodyDetail.visceralFatLevel') }}:</span>
                     <span class="item-value">{{ data.visfat }}</span>
                     <span class="item-assessment" :class="getVisfatClass(data.visfat)">{{ getVisfatAssessment(data.visfat) }}</span>
                   </div>
@@ -84,17 +84,17 @@
             
             <div class="marker left-leg" v-if="hasLeftLegData">
               <div class="marker-dot" @mouseenter="showTooltip('leftLeg')" @mouseleave="hideTooltip"></div>
-              <div class="marker-label">左腿</div>
+              <div class="marker-label">{{ getString('views.rtcf.bodyDetail.leftLeg') }}</div>
               <div class="enhanced-tooltip" v-show="activeTooltip === 'leftLeg'">
-                <div class="tooltip-header">左腿数据</div>
+                <div class="tooltip-header">{{ getString('views.rtcf.bodyDetail.leftLegData') }}</div>
                 <div class="tooltip-content">
                   <div v-if="data.sinewLeftLeg" class="tooltip-item">
-                    <span class="item-label">肌肉量:</span>
+                    <span class="item-label">{{ getString('views.rtcf.bodyDetail.muscleMass') }}:</span>
                     <span class="item-value">{{ data.sinewLeftLeg }}kg</span>
                     <span class="item-assessment" :class="getMuscleClass(data.sinewLeftLeg, 'leg')">{{ getMuscleAssessment(data.sinewLeftLeg, 'leg') }}</span>
                   </div>
                   <div v-if="data.bodyfatLeftLeg" class="tooltip-item">
-                    <span class="item-label">脂肪率:</span>
+                    <span class="item-label">{{ getString('views.rtcf.bodyDetail.fatRate') }}:</span>
                     <span class="item-value">{{ data.bodyfatLeftLeg }}%</span>
                     <span class="item-assessment" :class="getFatClass(data.bodyfatLeftLeg, 'leg')">{{ getFatAssessment(data.bodyfatLeftLeg, 'leg') }}</span>
                   </div>
@@ -104,17 +104,17 @@
             
             <div class="marker right-leg" v-if="hasRightLegData">
               <div class="marker-dot" @mouseenter="showTooltip('rightLeg')" @mouseleave="hideTooltip"></div>
-              <div class="marker-label">右腿</div>
+              <div class="marker-label">{{ getString('views.rtcf.bodyDetail.rightLeg') }}</div>
               <div class="enhanced-tooltip" v-show="activeTooltip === 'rightLeg'">
-                <div class="tooltip-header">右腿数据</div>
+                <div class="tooltip-header">{{ getString('views.rtcf.bodyDetail.rightLegData') }}</div>
                 <div class="tooltip-content">
                   <div v-if="data.sinewRightLeg" class="tooltip-item">
-                    <span class="item-label">肌肉量:</span>
+                    <span class="item-label">{{ getString('views.rtcf.bodyDetail.muscleMass') }}:</span>
                     <span class="item-value">{{ data.sinewRightLeg }}kg</span>
                     <span class="item-assessment" :class="getMuscleClass(data.sinewRightLeg, 'leg')">{{ getMuscleAssessment(data.sinewRightLeg, 'leg') }}</span>
                   </div>
                   <div v-if="data.bodyfatRightLeg" class="tooltip-item">
-                    <span class="item-label">脂肪率:</span>
+                    <span class="item-label">{{ getString('views.rtcf.bodyDetail.fatRate') }}:</span>
                     <span class="item-value">{{ data.bodyfatRightLeg }}%</span>
                     <span class="item-assessment" :class="getFatClass(data.bodyfatRightLeg, 'leg')">{{ getFatAssessment(data.bodyfatRightLeg, 'leg') }}</span>
                   </div>
@@ -127,13 +127,13 @@
       
       <!-- 右侧：体成分比例图表 -->
       <div class="composition-chart">
-        <div class="chart-title">体成分比例分析</div>
+        <div class="chart-title">{{ getString('views.rtcf.bodyDetail.compositionRatioAnalysis') }}</div>
         <div class="chart-container" ref="pieChartContainer"></div>
         <div class="chart-legend" v-if="data.bodyFat || data.muscle || data.bone || data.water">
           <div class="legend-item" v-if="data.bodyFat">
             <div class="legend-color fat-color"></div>
             <div class="legend-text">
-              <div class="legend-label">脂肪</div>
+              <div class="legend-label">{{ getString('views.rtcf.bodyDetail.bodyFatRate') }}</div>
               <div class="legend-value">{{ data.bodyFat }}%</div>
               <div class="legend-assessment" :class="getBodyFatClass(data.bodyFat)">{{ getBodyFatAssessment(data.bodyFat) }}</div>
             </div>
@@ -141,7 +141,7 @@
           <div class="legend-item" v-if="data.muscle">
             <div class="legend-color muscle-color"></div>
             <div class="legend-text">
-              <div class="legend-label">肌肉</div>
+              <div class="legend-label">{{ getString('views.rtcf.bodyDetail.muscleMass') }}</div>
               <div class="legend-value">{{ data.muscle }}kg</div>
               <div class="legend-assessment" :class="getTotalMuscleClass(data.muscle)">{{ getTotalMuscleAssessment(data.muscle) }}</div>
             </div>
@@ -149,7 +149,7 @@
           <div class="legend-item" v-if="data.bone">
             <div class="legend-color bone-color"></div>
             <div class="legend-text">
-              <div class="legend-label">骨量</div>
+              <div class="legend-label">{{ getString('views.rtcf.bodyDetail.boneMass') }}</div>
               <div class="legend-value">{{ data.bone }}kg</div>
               <div class="legend-assessment" :class="getBoneClass(data.bone)">{{ getBoneAssessment(data.bone) }}</div>
             </div>
@@ -157,7 +157,7 @@
           <div class="legend-item" v-if="data.water">
             <div class="legend-color water-color"></div>
             <div class="legend-text">
-              <div class="legend-label">水分</div>
+              <div class="legend-label">{{ getString('views.rtcf.bodyDetail.waterContent') }}</div>
               <div class="legend-value">{{ data.water }}%</div>
               <div class="legend-assessment" :class="getWaterClass(data.water)">{{ getWaterAssessment(data.water) }}</div>
             </div>
@@ -170,7 +170,7 @@
       <el-row :gutter="20">
         <el-col :span="8">
           <div class="metric-card">
-            <div class="metric-title">身高体重</div>
+            <div class="metric-title">{{ getString('views.rtcf.bodyDetail.heightWeight') }}</div>
             <div class="metric-content">
               <div class="metric-item" v-if="data.height">
                 <span class="metric-label">身高</span>
@@ -190,18 +190,18 @@
         
         <el-col :span="8">
           <div class="metric-card">
-            <div class="metric-title">身体成分</div>
+            <div class="metric-title">{{ getString('views.rtcf.bodyDetail.bodyComposition') }}</div>
             <div class="metric-content">
               <div class="metric-item" v-if="data.bodyFat">
-                <span class="metric-label">体脂率</span>
+                <span class="metric-label">{{ getString('views.rtcf.bodyDetail.bodyFatRate') }}</span>
                 <span class="metric-value" :class="getBodyFatClass(data.bodyFat)">{{ data.bodyFat }}<span class="metric-unit">%</span></span>
               </div>
               <div class="metric-item" v-if="data.muscle">
-                <span class="metric-label">肌肉量</span>
+                <span class="metric-label">{{ getString('views.rtcf.bodyDetail.muscleMass') }}</span>
                 <span class="metric-value">{{ data.muscle }}<span class="metric-unit">kg</span></span>
               </div>
               <div class="metric-item" v-if="data.muscleRate">
-                <span class="metric-label">肌肉率</span>
+                <span class="metric-label">{{ getString('views.rtcf.bodyDetail.muscleRate') }}</span>
                 <span class="metric-value">{{ data.muscleRate }}<span class="metric-unit">%</span></span>
               </div>
             </div>
@@ -210,18 +210,18 @@
         
         <el-col :span="8">
           <div class="metric-card">
-            <div class="metric-title">其他指标</div>
+            <div class="metric-title">{{ getString('views.rtcf.bodyDetail.otherIndicators') }}</div>
             <div class="metric-content">
               <div class="metric-item" v-if="data.bone">
-                <span class="metric-label">骨量</span>
+                <span class="metric-label">{{ getString('views.rtcf.bodyDetail.boneMass') }}</span>
                 <span class="metric-value">{{ data.bone }}<span class="metric-unit">kg</span></span>
               </div>
               <div class="metric-item" v-if="data.water">
-                <span class="metric-label">体内水分</span>
+                <span class="metric-label">{{ getString('views.rtcf.bodyDetail.waterContent') }}</span>
                 <span class="metric-value">{{ data.water }}<span class="metric-unit">%</span></span>
               </div>
               <div class="metric-item" v-if="data.protein">
-                <span class="metric-label">蛋白质</span>
+                <span class="metric-label">{{ getString('views.rtcf.bodyDetail.protein') }}</span>
                 <span class="metric-value">{{ data.protein }}<span class="metric-unit">kg</span></span>
               </div>
             </div>
@@ -328,10 +328,12 @@ function getMuscleClass(muscle, part) {
     trunk: { low: 10, high: 20 }
   }
   
-  const standard = threshold[part] || { low: 5, high: 10 }
   
+  const standard = threshold[part] || { low: 5, high: 10 }
+
   if (muscle < standard.low) return 'value-low'
   if (muscle > standard.high) return 'value-high'
+ 
   return 'value-normal'
 }
 
@@ -345,8 +347,8 @@ function getMuscleAssessment(muscle, part) {
   
   const standard = threshold[part] || { low: 5, high: 10 }
   
-  if (muscle < standard.low) getString('common.low')
-  if (muscle > standard.high) getString('common.high')
+  if (muscle < standard.low) return getString('common.low')
+  if (muscle > standard.high) return getString('common.high')
   return getString('common.normal')
 }
 
@@ -453,10 +455,10 @@ function updatePieChart() {
   const { bodyFat, muscle, bone, water } = props.data
   const data = []
   
-  if (bodyFat) data.push({ name: '脂肪', value: bodyFat })
-  if (muscle) data.push({ name: '肌肉', value: muscle })
-  if (bone) data.push({ name: '骨量', value: bone })
-  if (water) data.push({ name: '水分', value: water })
+  if (bodyFat) data.push({ name: getString('views.rtcf.bodyDetail.fatRate'), value: bodyFat })
+  if (muscle) data.push({ name: getString('views.rtcf.bodyDetail.muscleMass'), value: muscle })
+  if (bone) data.push({ name: getString('views.rtcf.bodyDetail.boneMass'), value: bone })
+  if (water) data.push({ name: getString('views.rtcf.bodyDetail.waterContent'), value: water })
   
   const option = {
     tooltip: {
@@ -641,7 +643,7 @@ onMounted(() => {
   font-size: 12px;
   white-space: nowrap;
   z-index: 10;
-  width: 180px;
+  width: 220px;
   box-shadow: 0 2px 12px rgba(0, 0, 0, 0.2);
   overflow: hidden;
 }
@@ -673,7 +675,7 @@ onMounted(() => {
 .item-label {
   color: #e6e6e6;
   margin-right: 5px;
-  width: 60px;
+  width: 78px;
 }
 
 .item-value {
