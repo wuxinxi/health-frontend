@@ -69,6 +69,30 @@ export default  {
             search: 'search',
         },
         views: {
+            cho: {
+                title: 'Cholesterol Indicators',
+                indicators: {
+                    cholesterol: 'Cholesterol'
+                },
+                units: {
+                    mmolL: 'mmol/L'
+                },
+                ranges: {
+                    cholesterol: {
+                        low: '< 3.1',
+                        normal: '3.1-5.7',
+                        high: '> 5.7',
+                        description: 'Reflects the total amount of cholesterol in the blood'
+                    }
+                },
+                measurementAdvice: 'It is recommended to take the test after fasting for 8-12 hours, avoid strenuous exercise, maintain normal routine, and avoid alcohol the day before testing.',
+                suggestions: {
+                    diet: 'Maintain a balanced diet, control intake of high-fat foods',
+                    exercise: 'Regular exercise, perform aerobic exercises at least 3-4 times per week',
+                    lifestyle: 'Maintain good sleep habits, avoid staying up late',
+                    checkup: 'Regular cholesterol checks, seek medical attention promptly if abnormalities are found'
+                }
+            },
             bs: {
                 title: 'Blood Sugar Indicators',
                 indicators: {

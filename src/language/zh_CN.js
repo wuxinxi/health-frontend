@@ -68,6 +68,30 @@ export default  {
         search: '搜索',
     },
     views: {
+        cho: {
+            title: '胆固醇指标',
+            indicators: {
+                cholesterol: '胆固醇'
+            },
+            units: {
+                mmolL: 'mmol/L'
+            },
+            ranges: {
+                cholesterol: {
+                    low: '< 3.1',
+                    normal: '3.1-5.7',
+                    high: '> 5.7',
+                    description: '反映血液中胆固醇的总量'
+                }
+            },
+            measurementAdvice: '建议空腹8-12小时后进行检测，避免剧烈运动，保持正常作息，检测前一天避免饮酒。',
+            suggestions: {
+                diet: '保持均衡饮食，控制高脂肪食物的摄入',
+                exercise: '规律运动，每周至少进行3-4次有氧运动',
+                lifestyle: '保持良好的作息习惯，避免熬夜',
+                checkup: '定期进行胆固醇检查，发现异常及时就医'
+            }
+        },
         bs: {
             title: '血糖指标',
             indicators: {

@@ -1,7 +1,7 @@
 <template>
   <BaseLayout :check-time="checkTime" :user-info="userInfo">
     <IndicatorCard
-      title="胆固醇指标"
+      :title="getString('views.cho.title')"
       :indicators="cholesterolIndicators"
       :ranges="indicatorRanges"
       :col-span="12" />
@@ -28,6 +28,7 @@ import AiSuggestionCard from '@/components/HealthDetail/AiSuggestionCard.vue'
 
 import { getArchiveById } from "@/api/health/archive";
 import { getInfoByCheckupId, getListByLatest } from "@/api/health/cholesterol";
+import { getString } from '@/language';
 
 import { useRoute } from 'vue-router'
 const route = useRoute()
@@ -45,7 +46,7 @@ const checkTime = ref('')
 
 // 胆固醇指标
 const cholesterolIndicators = ref([
-  { name: '胆固醇', value: 0, key: 'cholesterol', unit: 'mmol/L' }
+  { name: getString('views.cho.indicators.cholesterol'), value: 0, key: 'cholesterol', unit: getString('views.cho.units.mmolL') }
 ])
 
 onMounted(() => {
@@ -88,29 +89,29 @@ function getCholesterolListByLatest(query) {
 
 const referenceData = ref([
   {
-    index: '胆固醇',
-    low: '< 3.1',
-    normal: '3.1-5.7',
-    high: '> 5.7',
-    description: '反映血液中胆固醇的总量'
+    index: getString('views.cho.indicators.cholesterol'),
+    low: getString('views.cho.ranges.cholesterol.low'),
+    normal: getString('views.cho.ranges.cholesterol.normal'),
+    high: getString('views.cho.ranges.cholesterol.high'),
+    description: getString('views.cho.ranges.cholesterol.description')
   }
 ])
 
-const measurementAdvice = ref('建议空腹8-12小时后进行检测，避免剧烈运动，保持正常作息，检测前一天避免饮酒。')
+const measurementAdvice = ref(getString('views.cho.measurementAdvice'))
 
 const aiEvaluation = ref('')
 const suggestions = ref([
-  '保持均衡饮食，控制高脂肪食物的摄入',
-  '规律运动，每周至少进行3-4次有氧运动',
-  '保持良好的作息习惯，避免熬夜',
-  '定期进行胆固醇检查，发现异常及时就医'
+  getString('views.cho.suggestions.diet'),
+  getString('views.cho.suggestions.exercise'),
+  getString('views.cho.suggestions.lifestyle'),
+  getString('views.cho.suggestions.checkup')
 ])
 
 const chartData = reactive({
   labels: [],
   datasets: [
     {
-      label: '胆固醇',
+      label: getString('views.cho.indicators.cholesterol'),
       data: [],
       borderColor: '#FF6384'
     }
@@ -118,7 +119,7 @@ const chartData = reactive({
 })
 
 const indicatorRanges = {
-  '胆固醇': {
+  [getString('views.cho.indicators.cholesterol')]: {
     normal: [3.1, 5.7]
   }
 }
