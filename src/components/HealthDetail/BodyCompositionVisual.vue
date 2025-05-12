@@ -240,6 +240,8 @@ import { PieChart } from 'echarts/charts'
 import { TooltipComponent, LegendComponent } from 'echarts/components'
 import { CanvasRenderer } from 'echarts/renderers'
 
+import { getString } from '@/language';
+
 // 注册必须的组件
 echarts.use([PieChart, TooltipComponent, LegendComponent, CanvasRenderer])
 
@@ -308,13 +310,13 @@ function getBodyFatClass(bodyFat) {
 // 根据体脂率获取评估结果
 function getBodyFatAssessment(bodyFat) {
   if(props.data.gender == 0) {
-    if (bodyFat < 10) return '偏低'
-    if (bodyFat > 20) return '偏高'
+    if (bodyFat < 10) return getString('common.low')
+    if (bodyFat > 20) return getString('common.high')
   } else {
-    if (bodyFat < 20) return '偏低'
-    if (bodyFat > 30) return '偏高'
+    if (bodyFat < 20) return getString('common.low')
+    if (bodyFat > 30) return getString('common.high')
   }
-  return '正常'
+  return getString('common.normal')
 }
 
 // 根据部位肌肉量获取对应的CSS类
@@ -343,9 +345,9 @@ function getMuscleAssessment(muscle, part) {
   
   const standard = threshold[part] || { low: 5, high: 10 }
   
-  if (muscle < standard.low) return '偏低'
-  if (muscle > standard.high) return '偏高'
-  return '正常'
+  if (muscle < standard.low) getString('common.low')
+  if (muscle > standard.high) getString('common.high')
+  return getString('common.normal')
 }
 
 // 根据部位脂肪率获取对应的CSS类
@@ -374,9 +376,9 @@ function getFatAssessment(fat, part) {
   
   const standard = threshold[part] || { low: 10, high: 25 }
   
-  if (fat < standard.low) return '偏低'
-  if (fat > standard.high) return '偏高'
-  return '正常'
+  if (fat < standard.low) return getString('common.low')
+  if (fat > standard.high) return getString('common.high')
+  return getString('common.normal')
 }
 
 // 根据内脏脂肪等级获取对应的CSS类
@@ -388,9 +390,9 @@ function getVisfatClass(visfat) {
 
 // 根据内脏脂肪等级获取评估结果
 function getVisfatAssessment(visfat) {
-  if (visfat < 5) return '健康'
-  if (visfat < 10) return '警戒'
-  return '危险'
+  if (visfat < 5) return getString('common.normal')
+  if (visfat < 10) return getString('common.abnormal')
+  return getString('common.dangerous')
 }
 
 // 根据总肌肉量获取对应的CSS类
@@ -403,9 +405,9 @@ function getTotalMuscleClass(muscle) {
 
 // 根据总肌肉量获取评估结果
 function getTotalMuscleAssessment(muscle) {
-  if (muscle < 25) return '偏低'
-  if (muscle > 40) return '偏高'
-  return '正常'
+  if (muscle < 25) return getString('common.low')
+  if (muscle > 40) return getString('common.high')
+  return getString('common.normal')
 }
 
 // 根据骨量获取对应的CSS类
@@ -417,9 +419,9 @@ function getBoneClass(bone) {
 
 // 根据骨量获取评估结果
 function getBoneAssessment(bone) {
-  if (bone < 2) return '偏低'
-  if (bone > 4) return '偏高'
-  return '正常'
+  if (bone < 2) return getString('common.low')
+  if (bone > 4) return getString('common.high')
+  return getString('common.normal')
 }
 
 // 根据水分获取对应的CSS类
@@ -431,9 +433,9 @@ function getWaterClass(water) {
 
 // 根据水分获取评估结果
 function getWaterAssessment(water) {
-  if (water < 50) return '偏低'
-  if (water > 65) return '偏高'
-  return '正常'
+  if (water < 50) return getString('common.low')
+  if (water > 65) return getString('common.high')
+  return getString('common.normal')
 }
 
 // 初始化饼图

@@ -1,11 +1,10 @@
 <template>
   <BaseLayout :check-time="checkTime" :user-info="userInfo">
-    <!-- 人体成分可视化组件 -->
     <BodyCompositionVisual :data="rtcfData" />
     
     <ReferenceRangeCard
       :reference-data="referenceData"
-      :measurement-advice="measurementAdvice" />
+      :measurement-advice="getString('views.rtcf.measurementAdvice')" />
     
     <TrendCard :chart-data="chartData" default-type="bar"/>
     
@@ -25,6 +24,8 @@ import AiSuggestionCard from '@/components/HealthDetail/AiSuggestionCard.vue'
 
 import { getArchiveById } from "@/api/health/archive";
 import { getInfoByCheckupId, getListByLatest } from "@/api/health/rtcf";
+
+import { getString } from '@/language';
 
 import { useRoute } from 'vue-router'
 const route = useRoute()
@@ -84,73 +85,73 @@ function getRtcfListByLatest(query) {
 
 const referenceData = ref([
   {
-    index: 'BMI',
+    index: getString('views.rtcf.referenceData.bmi.index'),
     low: '< 18.5',
     normal: '18.5-24.9',
     high: '> 24.9',
-    description: '体重指数，评估体重与身高的比例关系'
+    description: getString('views.rtcf.referenceData.bmi.description')
   },
   {
-    index: '体脂率(男)',
+    index: getString('views.rtcf.referenceData.bodyFatMale.index'),
     low: '< 10%',
     normal: '10%-20%',
     high: '> 20%',
-    description: '体内脂肪占总体重的百分比'
+    description: getString('views.rtcf.referenceData.bodyFatMale.description')
   },
   {
-    index: '体脂率(女)',
+    index: getString('views.rtcf.referenceData.bodyFatFemale.index'),
     low: '< 20%',
     normal: '20%-30%',
     high: '> 30%',
-    description: '体内脂肪占总体重的百分比'
+    description: getString('views.rtcf.referenceData.bodyFatFemale.description')
   },
   {
-    index: '肌肉率',
+    index: getString('views.rtcf.referenceData.muscle.index'),
     low: '< 32%',
     normal: '32%-45%',
     high: '> 45%',
-    description: '肌肉占体重的百分比'
+    description: getString('views.rtcf.referenceData.muscle.description')
   },
   {
-    index: '内脏脂肪等级',
+    index: getString('views.rtcf.referenceData.visceralFat.index'),
     low: '< 1',
     normal: '1-9',
     high: '> 9',
-    description: '腹腔内脏周围脂肪的含量等级'
+    description: getString('views.rtcf.referenceData.visceralFat.description')
   }
 ])
 
-const measurementAdvice = ref('测量前请保持正常饮食和作息，避免剧烈运动，测量时请脱掉鞋袜，穿着轻便衣物，保持身体放松。')
+const measurementAdvice = ref(getString('views.rtcf.measurementAdvice'))
 
 const aiEvaluation = ref('')
 const suggestions = ref([
-  '保持均衡饮食，摄入足够的蛋白质',
-  '规律运动，结合有氧和力量训练',
-  '保持良好的作息习惯，确保充足睡眠',
-  '控制体重，避免肥胖',
-  '定期进行身体成分检测，跟踪健康状况变化'
+  getString('views.rtcf.suggestions.diet'),
+  getString('views.rtcf.suggestions.exercise'),
+  getString('views.rtcf.suggestions.sleep'),
+  getString('views.rtcf.suggestions.weight'),
+  getString('views.rtcf.suggestions.regularCheckups')
 ])
 
 const chartData = reactive({
   labels: [],
   datasets: [
     {
-      label: '体重',
+      label: getString('views.rtcf.chartData.weight.label'),
       data: [],
       borderColor: '#FF6384'
     },
     {
-      label: '体脂率',
+      label: getString('views.rtcf.chartData.bodyFat.label'),
       data: [],
       borderColor: '#36A2EB'
     },
     {
-      label: '肌肉量',
+      label: getString('views.rtcf.chartData.muscle.label'),
       data: [],
       borderColor: '#4BC0C0'
     },
     {
-      label: 'BMI',
+      label: getString('views.rtcf.chartData.bmi.label'),
       data: [],
       borderColor: '#FF9F40'
     }

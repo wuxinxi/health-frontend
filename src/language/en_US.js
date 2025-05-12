@@ -73,8 +73,57 @@ export default  {
             unknown: 'UNKNOWN',
             male: 'MALE',
             female: 'FEMALE',
+            abnormal: 'ABNORMAL',
+            dangerous: 'DANGEROUS',
         },
         views: {
+        rtcf: {
+            title: 'Body Composition',
+            measurementAdvice: 'Please maintain a normal diet and rest before measurement, avoid strenuous exercise, and wear light clothing during measurement.',
+            referenceData: {
+                bmi: {
+                    index: 'BMI',
+                    description: 'Body Mass Index, assessing the ratio of weight to height'
+                },
+                bodyFatMale: {
+                    index: 'Body Fat Rate (Male)',
+                    description: 'Percentage of body fat in total body weight'
+                },
+                bodyFatFemale: {
+                    index: 'Body Fat Rate (Female)',
+                    description: 'Percentage of body fat in total body weight'
+                },
+                muscle: {
+                    index: 'Muscle Rate',
+                    description: 'Percentage of muscle in body weight'
+                },
+                visceralFat: {
+                    index: 'Visceral Fat Grade',
+                    description: 'Content level of visceral fat around the abdomen'
+                }
+            },
+            suggestions: {
+                diet: 'Maintain a balanced diet, intake sufficient protein',
+                exercise: 'Regular exercise, combine aerobic and strength training',
+                sleep: 'Maintain good sleep habits, ensure adequate sleep',
+                weight: 'Control weight, avoid obesity',
+                regularCheckups: 'Regular body composition checks, track health status changes'
+            },
+            chartData: {
+                weight: {
+                    label: 'Weight'
+                },
+                bodyFat: {
+                    label: 'Body Fat Rate'
+                },
+                muscle: {
+                    label: 'Muscle Mass'
+                },
+                bmi: {
+                    label: 'BMI'
+                }
+            }
+        },
             ecg: {
                 title: 'Electrocardiogram Indicators',
                 indicators: {

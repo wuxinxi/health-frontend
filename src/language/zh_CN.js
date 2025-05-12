@@ -72,9 +72,60 @@ export default  {
         unknown: '未知',
         male: '男',
         female: '女',
-
+        abnormal: '警戒',
+        dangerous: '危险',
     },
     views: {
+        rtcf: {
+            title: '人体成分',
+            measurementAdvice: '测量前请保持正常饮食和作息，避免剧烈运动，测量时请脱掉鞋袜，穿着轻便衣物，保持身体放松。',
+            referenceData: {
+                bmi: {
+                    index: 'BMI',
+                    description: '体重指数，评估体重与身高的比例关系'
+                },
+                bodyFatMale: {
+                    index: '体脂率(男)',
+                    description: '体内脂肪占总体重的百分比'
+                },
+                bodyFatFemale: {
+                    index: '体脂率(女)',
+                    description: '体内脂肪占总体重的百分比'
+                },
+                muscle: {
+                    index: '肌肉率',
+                    description: '肌肉占体重的百分比'
+                },
+                visceralFat: {
+                    index: '内脏脂肪等级',
+                    description: '腹腔内脏周围脂肪的含量等级'
+                }
+            },
+            suggestions: {
+                diet: '保持均衡饮食，摄入足够的蛋白质',
+                exercise: '规律运动，结合有氧和力量训练',
+                sleep: '保持良好的作息习惯，确保充足睡眠',
+                weight: '控制体重，避免肥胖',
+                regularCheckups: '定期进行身体成分检测，跟踪健康状况变化'
+            },
+            chartData: {
+                weight: {
+                    label: '体重'
+                },
+                bodyFat: {
+                    label: '体脂率'
+                },
+                muscle: {
+                    label: '肌肉量'
+                },
+                bmi: {
+                    label: 'BMI'
+                }
+            },
+            bodyDetail: {
+
+            } 
+        },
         ecg: {
             title: '心电图指标',
             indicators: {
