@@ -1,7 +1,7 @@
 <template>
   <BaseLayout :check-time="checkTime" :user-info="userInfo">
     <IndicatorCard
-      title="血脂指标"
+      :title="getString('views.bf.title')"
       :indicators="lipidIndicators"
       :ranges="indicatorRanges"
       :col-span="6" />
@@ -28,6 +28,7 @@ import AiSuggestionCard from '@/components/HealthDetail/AiSuggestionCard.vue'
 
 import { getArchiveById } from "@/api/health/archive";
 import { getInfoByCheckupId, getListByLatest } from "@/api/health/bf";
+import { getString } from '@/language';
 
 import { useRoute } from 'vue-router'
 const route = useRoute()
@@ -45,10 +46,10 @@ const checkTime = ref('')
 
 // 血脂指标
 const lipidIndicators = ref([
-  { name: '总胆固醇', value: 0, key: 'cholesterol', unit: 'mmol/L' },
-  { name: 'HDL', value: 0, key: 'hdl', unit: 'mmol/L' },
-  { name: 'LDL', value: 0, key: 'ldl', unit: 'mmol/L' },
-  { name: '甘油三酯', value: 0, key: 'trig', unit: 'mmol/L' }
+  { name: getString('views.bf.indicators.cholesterol'), value: 0, key: 'cholesterol', unit: 'mmol/L' },
+  { name: getString('views.bf.indicators.hdl'), value: 0, key: 'hdl', unit: 'mmol/L' },
+  { name: getString('views.bf.indicators.ldl'), value: 0, key: 'ldl', unit: 'mmol/L' },
+  { name: getString('views.bf.indicators.trig'), value: 0, key: 'trig', unit: 'mmol/L' }
 ])
 
 onMounted(() => {
@@ -94,81 +95,81 @@ function getBfListByLatest(query) {
 
 const referenceData = ref([
   {
-    index: '总胆固醇',
+    index: getString('views.bf.indicators.cholesterol'),
     low: '< 3.1',
     normal: '3.1-5.7',
     high: '> 5.7',
-    description: '反映血液中胆固醇的总量'
+    description: getString('views.bf.descriptions.cholesterol')
   },
   {
-    index: 'HDL',
+    index: getString('views.bf.indicators.hdl'),
     low: '< 1.0',
     normal: '1.0-2.0',
     high: '> 2.0',
-    description: '高密度脂蛋白胆固醇，俗称"好胆固醇"'
+    description: getString('views.bf.descriptions.hdl')
   },
   {
-    index: 'LDL',
+    index: getString('views.bf.indicators.ldl'),
     low: '< 0',
     normal: '0-3.4',
     high: '> 3.4',
-    description: '低密度脂蛋白胆固醇，俗称"坏胆固醇"'
+    description: getString('views.bf.descriptions.ldl')
   },
   {
-    index: '甘油三酯',
+    index: getString('views.bf.indicators.trig'),
     low: '< 0.4',
     normal: '0.4-1.7',
     high: '> 1.7',
-    description: '反映血液中脂肪的含量'
+    description: getString('views.bf.descriptions.trig')
   }
 ])
 
-const measurementAdvice = ref('建议空腹8-12小时后进行检测，避免剧烈运动，保持正常作息，检测前一天避免饮酒。')
+const measurementAdvice = ref(getString('views.bf.measurementAdvice'))
 
 const aiEvaluation = ref('')
 const suggestions = ref([
-  '保持均衡饮食，控制高脂肪食物的摄入',
-  '规律运动，每周至少进行3-4次有氧运动',
-  '保持良好的作息习惯，避免熬夜',
-  '定期进行血脂检查，发现异常及时就医'
+  getString('views.bf.suggestions.diet'),
+  getString('views.bf.suggestions.exercise'),
+  getString('views.bf.suggestions.lifestyle'),
+  getString('views.bf.suggestions.checkup')
 ])
 
 const chartData = reactive({
   labels: [],
   datasets: [
     {
-      label: '总胆固醇',
+      label: getString('views.bf.indicators.cholesterol'),
       data: [],
       borderColor: '#FF6384'
     },
     {
-      label: 'HDL',
+      label: getString('views.bf.indicators.hdl'),
       data: [],
       borderColor: '#36A2EB'
     },
     {
-      label: 'LDL',
+      label: getString('views.bf.indicators.ldl'),
       data: [],
       borderColor: '#4BC0C0'
     },
     {
-      label: '甘油三酯',
+      label: getString('views.bf.indicators.trig'),
       data: [],
       borderColor: '#FF9F40'
     }
   ]
 })
 const indicatorRanges = {
-  '总胆固醇': {
+  [getString('views.bf.indicators.cholesterol')]: {
     normal: [3.1, 5.7]
   },
-  'HDL': {
+  [getString('views.bf.indicators.hdl')]: {
     normal: [1.0, 2.0]
   },
-  'LDL': {
+  [getString('views.bf.indicators.ldl')]: {
     normal: [0, 3.4]
   },
-  '甘油三酯': {
+  [getString('views.bf.indicators.trig')]: {
     normal: [0.4, 1.7]
   }
 }

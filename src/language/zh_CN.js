@@ -68,6 +68,70 @@ export default  {
         search: '搜索',
     },
     views: {
+        bp: {
+            title: '血压指标',
+            indicators: {
+                systolic: '收缩压',
+                diastolic: '舒张压',
+                heartRate: '心率'
+            },
+            status: {
+                unknown: '未知'
+            },
+            units: {
+                bpm: '次/分'
+            },
+            ranges: {
+                systolic: {
+                    low: '< 90 mmHg',
+                    normal: '90-140 mmHg',
+                    high: '> 140 mmHg'
+                },
+                diastolic: {
+                    low: '< 60 mmHg',
+                    normal: '60-90 mmHg',
+                    high: '> 90 mmHg'
+                },
+                heartRate: {
+                    low: '< 60 次/分',
+                    normal: '60-100 次/分',
+                    high: '> 100 次/分'
+                }
+            },
+            descriptions: {
+                systolic: '反映心脏收缩时对动脉血管壁的压力',
+                diastolic: '反映心脏舒张时动脉血管内的压力',
+                heartRate: '反映心脏跳动的频率，每分钟心跳次数'
+            },
+            measurementAdvice: '建议在安静休息5分钟后进行测量，测量时保持正确坐姿，避免测量前剧烈运动或情绪激动。',
+            suggestions: {
+                sleep: '保持规律作息，每天保证7-8小时充足睡眠',
+                exercise: '适度运动，建议每周进行3-4次有氧运动',
+                diet: '控制饮食，减少高盐、高脂食物的摄入'
+            }
+        },
+        bf: {
+            title: '血脂指标',
+            indicators: {
+                cholesterol: '总胆固醇',
+                hdl: 'HDL',
+                ldl: 'LDL',
+                trig: '甘油三酯'
+            },
+            descriptions: {
+                cholesterol: '反映血液中胆固醇的总量',
+                hdl: '高密度脂蛋白胆固醇，俗称"好胆固醇"',
+                ldl: '低密度脂蛋白胆固醇，俗称"坏胆固醇"',
+                trig: '反映血液中脂肪的含量'
+            },
+            measurementAdvice: '建议空腹8-12小时后进行检测，避免剧烈运动，保持正常作息，检测前一天避免饮酒。',
+            suggestions: {
+                diet: '保持均衡饮食，控制高脂肪食物的摄入',
+                exercise: '规律运动，每周至少进行3-4次有氧运动',
+                lifestyle: '保持良好的作息习惯，避免熬夜',
+                checkup: '定期进行血脂检查，发现异常及时就医'
+            }
+        },
         idCard: '身份证',
         name: '姓名',
         phone: '手机号',

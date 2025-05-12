@@ -69,6 +69,70 @@ export default  {
             search: 'search',
         },
         views: {
+            bp: {
+                title: 'Blood Pressure Indicators',
+                indicators: {
+                    systolic: 'Systolic',
+                    diastolic: 'Diastolic',
+                    heartRate: 'Heart Rate'
+                },
+                status: {
+                    unknown: 'Unknown'
+                },
+                units: {
+                    bpm: 'bpm'
+                },
+                ranges: {
+                    systolic: {
+                        low: '< 90 mmHg',
+                        normal: '90-140 mmHg',
+                        high: '> 140 mmHg'
+                    },
+                    diastolic: {
+                        low: '< 60 mmHg',
+                        normal: '60-90 mmHg',
+                        high: '> 90 mmHg'
+                    },
+                    heartRate: {
+                        low: '< 60 bpm',
+                        normal: '60-100 bpm',
+                        high: '> 100 bpm'
+                    }
+                },
+                descriptions: {
+                    systolic: 'Reflects the pressure on arterial walls during heart contraction',
+                    diastolic: 'Reflects the pressure in arteries during heart relaxation',
+                    heartRate: 'Reflects heart beating frequency, beats per minute'
+                },
+                measurementAdvice: 'It is recommended to take measurements after resting quietly for 5 minutes, maintain proper sitting posture during measurement, and avoid strenuous exercise or emotional excitement before measurement.',
+                suggestions: {
+                    sleep: 'Maintain regular sleep schedule, ensure 7-8 hours of adequate sleep daily',
+                    exercise: 'Moderate exercise, recommended 3-4 times of aerobic exercise per week',
+                    diet: 'Control diet, reduce intake of high-salt and high-fat foods'
+                }
+            },
+            bf: {
+                title: 'Blood Fat Indicators',
+                indicators: {
+                    cholesterol: 'Total Cholesterol',
+                    hdl: 'HDL',
+                    ldl: 'LDL',
+                    trig: 'Triglycerides'
+                },
+                descriptions: {
+                    cholesterol: 'Reflects the total amount of cholesterol in the blood',
+                    hdl: 'High-density lipoprotein cholesterol, known as "good cholesterol"',
+                    ldl: 'Low-density lipoprotein cholesterol, known as "bad cholesterol"',
+                    trig: 'Reflects the fat content in the blood'
+                },
+                measurementAdvice: 'It is recommended to take the test after fasting for 8-12 hours, avoid strenuous exercise, maintain normal routine, and avoid alcohol the day before testing.',
+                suggestions: {
+                    diet: 'Maintain a balanced diet, control intake of high-fat foods',
+                    exercise: 'Regular exercise, perform aerobic exercises at least 3-4 times per week',
+                    lifestyle: 'Maintain good sleep habits, avoid staying up late',
+                    checkup: 'Regular blood lipid checks, seek medical attention promptly if abnormalities are found'
+                }
+            },
             idCard: 'ID Card',
             name: 'Name',
             phone: 'Phone',

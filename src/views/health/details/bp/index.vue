@@ -1,7 +1,7 @@
 <template>
   <BaseLayout :check-time="checkTime" :user-info="userInfo">
     <IndicatorCard
-      title="血压指标"
+      :title="getString('views.bp.title')"
       :indicators="indicators"
       :ranges="indicatorRanges"
       :col-span="8" />
@@ -30,6 +30,7 @@ import { getArchiveById } from "@/api/health/archive";
 import { getBpByCheckupId, listBpByLatest } from "@/api/health/bp";
 
 import { useRoute } from 'vue-router'
+import { getString } from '@/language'
 const route = useRoute()
 
 // 用户信息数据
@@ -46,20 +47,20 @@ const checkTime = ref('')
 
 // 主要指标数据
 const indicators = ref([
-  { name: '收缩压', value: 0, unit: 'mmHg', status: '未知' },
-  { name: '舒张压', value: 0, unit: 'mmHg', status: '未知' },
-  { name: '心率', value: 0, unit: '次/分', status: '未知' }
+  { name: getString('views.bp.indicators.systolic'), value: 0, unit: 'mmHg', status: getString('views.bp.status.unknown') },
+  { name: getString('views.bp.indicators.diastolic'), value: 0, unit: 'mmHg', status: getString('views.bp.status.unknown') },
+  { name: getString('views.bp.indicators.heartRate'), value: 0, unit: getString('views.bp.units.bpm'), status: getString('views.bp.status.unknown') }
 ])
 
 // 指标范围配置
 const indicatorRanges = {
-  '收缩压': {
+  [getString('views.bp.indicators.systolic')]: {
     normal: [90, 140]
   },
-  '舒张压': {
+  [getString('views.bp.indicators.diastolic')]: {
     normal: [60, 90]
   },
-  '心率': {
+  [getString('views.bp.indicators.heartRate')]: {
     normal: [60, 100]
   }
 }
@@ -106,52 +107,52 @@ function getBpListByLatest(query) {
 // 参考范围数据
 const referenceData = ref([
   {
-    index: '收缩压',
-    low: '< 90 mmHg',
-    normal: '90-140 mmHg',
-    high: '> 140 mmHg',
-    description: '反映心脏收缩时对动脉血管壁的压力'
+    index: getString('views.bp.indicators.systolic'),
+    low: getString('views.bp.ranges.systolic.low'),
+    normal: getString('views.bp.ranges.systolic.normal'),
+    high: getString('views.bp.ranges.systolic.high'),
+    description: getString('views.bp.descriptions.systolic')
   },
   {
-    index: '舒张压',
-    low: '< 60 mmHg',
-    normal: '60-90 mmHg',
-    high: '> 90 mmHg',
-    description: '反映心脏舒张时动脉血管内的压力'
+    index: getString('views.bp.indicators.diastolic'),
+    low: getString('views.bp.ranges.diastolic.low'),
+    normal: getString('views.bp.ranges.diastolic.normal'),
+    high: getString('views.bp.ranges.diastolic.high'),
+    description: getString('views.bp.descriptions.diastolic')
   },
   {
-    index: '心率',
-    low: '< 60 次/分',
-    normal: '60-100 次/分',
-    high: '> 100 次/分',
-    description: '反映心脏跳动的频率，每分钟心跳次数'
+    index: getString('views.bp.indicators.heartRate'),
+    low: getString('views.bp.ranges.heartRate.low'),
+    normal: getString('views.bp.ranges.heartRate.normal'),
+    high: getString('views.bp.ranges.heartRate.high'),
+    description: getString('views.bp.descriptions.heartRate')
   }
 ])
 
 // 测量建议
-const measurementAdvice = ref('建议在安静休息5分钟后进行测量，测量时保持正确坐姿，避免测量前剧烈运动或情绪激动。')
+const measurementAdvice = ref(getString('views.bp.measurementAdvice'))
 
 // AI 建议
 const aiEvaluation = ref('')
 const suggestions = ref([
-  '保持规律作息，每天保证7-8小时充足睡眠',
-  '适度运动，建议每周进行3-4次有氧运动',
-  '控制饮食，减少高盐、高脂食物的摄入'
+  getString('views.bp.suggestions.sleep'),
+  getString('views.bp.suggestions.exercise'),
+  getString('views.bp.suggestions.diet')
 ])
 
 // 趋势图数据
 const chartData = reactive({
   labels: [],
   datasets: [{
-    label: '收缩压',
+    label: getString('views.bp.indicators.systolic'),
     data: [],
     borderColor: '#FF6384'
   }, {
-    label: '舒张压',
+    label: getString('views.bp.indicators.diastolic'),
     data: [],
     borderColor: '#36A2EB'
   }, {
-    label: '心率',
+    label: getString('views.bp.indicators.heartRate'),
     data: [],
     borderColor: '#4BC0C0'
   }]
