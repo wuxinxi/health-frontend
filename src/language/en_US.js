@@ -77,6 +77,27 @@ export default  {
             dangerous: 'DANGEROUS',
         },
         views: {
+            temperature: {
+                title: 'Temperature Indicators',
+                indicators: {
+                  temperature: 'Temperature'
+                },
+                referenceData: {
+                  low: '< 36.3°C',
+                  normal: '36.3-37.2°C',
+                  high: '> 37.2°C',
+                  description: 'Reflects the core body temperature, an important vital sign indicator'
+                },
+                measurementAdvice: 'It is recommended to measure at rest, avoid measuring immediately after strenuous exercise. Keep the measurement site dry and clean, ensure the thermometer is placed correctly.',
+                suggestions: {
+                  regular: 'Maintain regular sleep patterns, keep warm',
+                  exercise: 'Moderate exercise to enhance physical fitness',
+                  fever: 'Seek medical attention promptly if fever symptoms occur'
+                },
+                chartData: {
+                  label: 'Temperature'
+                }
+            },
             spo2: {
                 title: 'SPO2 Indicators',
                 indicators: {

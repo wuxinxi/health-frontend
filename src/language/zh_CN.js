@@ -76,6 +76,27 @@ export default  {
         dangerous: '危险',
     },
     views: {
+        temperature: {
+            title: '体温指标',
+            indicators: {
+                temperature: '体温'
+            },
+            referenceData: {
+                low: '< 36.3°C',
+                normal: '36.3-37.2°C',
+                high: '> 37.2°C',
+                description: '反映人体核心温度，是重要的生命体征指标'
+            },
+            measurementAdvice: '建议在休息状态下测量，避免剧烈运动后立即测量。测量部位保持干燥清洁，确保温度计正确放置。',
+            suggestions: {
+                regular: '保持规律作息，注意保暖',
+                exercise: '适度运动，增强体质',
+                fever: '如有发热症状，及时就医'
+            },
+            chartData: {
+                label: '体温'
+            }
+        },
         spo2: {
             title: '血氧指标',
             indicators: {

@@ -30,6 +30,7 @@ import { getArchiveById } from "@/api/health/archive";
 import { getInfoByCheckupId, getListByLatest } from "@/api/health/temperature";
 
 import { useRoute } from 'vue-router'
+import { getString } from '@/language';
 const route = useRoute()
 
 const userInfo = ref({
@@ -44,42 +45,41 @@ const userInfo = ref({
 const checkTime = ref('')
 
 const indicators = ref([
-  { name: '体温', value: 0, unit: '°C' }
-])
+  { name: getString('views.temperature.indicators.temperature'), value: 0, unit: '°C' }
+]);
 
 const indicatorRanges = {
-  '体温': {
+  [getString('views.temperature.indicators.temperature')]: {
     normal: [36.3, 37.2]
   }
-}
+};
 
 const referenceData = ref([
   {
-    index: '体温',
-    low: '< 36.3°C',
-    normal: '36.3-37.2°C',
-    high: '> 37.2°C',
-    description: '反映人体核心温度，是重要的生命体征指标'
+    index: getString('views.temperature.indicators.temperature'),
+    low: getString('views.temperature.referenceData.low'),
+    normal: getString('views.temperature.referenceData.normal'),
+    high: getString('views.temperature.referenceData.high'),
+    description: getString('views.temperature.referenceData.description')
   }
-])
+]);
 
-const measurementAdvice = ref('建议在休息状态下测量，避免剧烈运动后立即测量。测量部位保持干燥清洁，确保温度计正确放置。')
+const measurementAdvice = ref(getString('views.temperature.measurementAdvice'));
 
-const aiEvaluation = ref('')
 const suggestions = ref([
-  '保持规律作息，注意保暖',
-  '适度运动，增强体质',
-  '如有发热症状，及时就医'
-])
+  getString('views.temperature.suggestions.regular'),
+  getString('views.temperature.suggestions.exercise'),
+  getString('views.temperature.suggestions.fever')
+]);
 
 const chartData = reactive({
   labels: [],
   datasets: [{
-    label: '体温',
+    label: getString('views.temperature.chartData.label'),
     data: [],
     borderColor: '#FF6384'
   }]
-})
+});
 
 onMounted(() => {
   const stateMeta = route.query
