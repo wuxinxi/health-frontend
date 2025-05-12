@@ -69,6 +69,37 @@ export default  {
             search: 'search',
         },
         views: {
+        ecg: {
+            title: 'Electrocardiogram Indicators',
+            indicators: {
+                hr: 'Heart Rate (HR)',
+                pr: 'PR Interval',
+                qrs: 'QRS Interval',
+                qt: 'QT Interval',
+                qtc: 'QTc',
+                pd: 'P Wave Duration'
+            },
+            units: {
+                bpm: 'bpm',
+                ms: 'ms'
+            },
+            normalRange: 'Normal Range',
+            measurementAdvice: 'It is recommended to take measurements after resting quietly for 5 minutes, maintain proper sitting posture during measurement, and avoid strenuous exercise or emotional excitement before measurement.',
+            suggestions: {
+                exercise: 'Moderate exercise to enhance cardiovascular function, but avoid overexertion',
+                diet: 'Balanced diet, control salt and fat intake',
+                lifestyle: 'Avoid smoking and excessive alcohol consumption',
+                checkup: 'Regular ECG checks, especially for those with a family history of heart disease'   
+            },
+            description: {
+                hr: 'Heart rate is considered normal at 60-100 bpm, below 60 bpm is bradycardia, above 100 bpm is tachycardia.',
+                pr: 'PR interval is considered normal at 120-200 ms, below 120 ms is PR interval shortening, above 200 ms is PR interval prolongation.',
+                qrs: 'QRS interval is considered normal at 70-110 ms, below 70 ms is QRS interval shortening, above 110 ms is QRS interval prolongation.',
+                qt: 'QT interval is considered normal at 350-440 ms, below 350 ms is QT interval shortening, above 440 ms is QT interval prolongation.',
+                qtc: 'QTc is considered normal at 350-450 ms, below 350 ms is QTc shortening, above 450 ms is QTc prolongation.',
+                pd: 'P wave duration is considered normal at 80-110 ms, below 80 ms is P wave shortening, above 110 ms is P wave prolongation.'
+            }
+        },
             cho: {
                 title: 'Cholesterol Indicators',
                 indicators: {

@@ -4,7 +4,7 @@
     <el-card class="box-card" shadow="hover">
       <template #header>
         <div class="card-header">
-          <span class="card-title">心电图指标</span>
+          <span class="card-title">{{ getString('views.ecg.title') }}</span>
         </div>
       </template>
       <div class="ecg-dashboard">
@@ -17,7 +17,7 @@
             </div>
             <div class="gauge-status" :class="getStatusClass(indicator)">{{ getStatusText(indicator) }}</div>
           </div>
-          <div class="gauge-range">正常范围: {{ getRange(indicator.name) }}</div>
+          <div class="gauge-range">{{ getString('views.ecg.normalRange') }}: {{ getRange(indicator.name) }}</div>
         </div>
       </div>
     </el-card>
@@ -45,6 +45,8 @@ import AiSuggestionCard from '@/components/HealthDetail/AiSuggestionCard.vue'
 import { getArchiveById } from "@/api/health/archive";
 import { getInfoByCheckupId, getListByLatest } from "@/api/health/ecg";
 
+import { getString } from '@/language';
+
 import { useRoute } from 'vue-router'
 const route = useRoute()
 
@@ -61,12 +63,12 @@ const checkTime = ref('')
 
 // 心电图指标
 const ecgIndicators = ref([
-  { name: '心率(HR)', value: 0, key: 'hr', unit: '次/分' },
-  { name: 'PR间期', value: 0, key: 'pr', unit: 'ms' },
-  { name: 'QRS间期', value: 0, key: 'qrs', unit: 'ms' },
-  { name: 'QT间期', value: 0, key: 'qt', unit: 'ms' },
-  { name: 'QTc', value: 0, key: 'qtc', unit: 'ms' },
-  { name: 'P波持续时间', value: 0, key: 'pd', unit: 'ms' }
+  { name: getString('views.ecg.indicators.hr'), value: 0, key: 'hr', unit: getString('views.ecg.units.bpm') },
+  { name: getString('views.ecg.indicators.pr'), value: 0, key: 'pr', unit: getString('views.ecg.units.ms') },
+  { name: getString('views.ecg.indicators.qrs'), value: 0, key: 'qrs', unit: getString('views.ecg.units.ms') },
+  { name: getString('views.ecg.indicators.qt'), value: 0, key: 'qt', unit: getString('views.ecg.units.ms') },
+  { name: getString('views.ecg.indicators.qtc'), value: 0, key: 'qtc', unit: getString('views.ecg.units.ms') },
+  { name: getString('views.ecg.indicators.pd'), value: 0, key: 'pd', unit: getString('views.ecg.units.ms') }
 ])
 
 onMounted(() => {
@@ -111,10 +113,10 @@ function getEcgListByLatest(query) {
     
     // 定义需要显示的指标及其对应的数据键名
     const indicators = [
-      { index: 0, key: 'hr', label: '心率(HR)' },
-      { index: 1, key: 'pr', label: 'PR间期' },
-      { index: 2, key: 'qrs', label: 'QRS间期' },
-      { index: 3, key: 'qtc', label: 'QTc' }
+      { index: 0, key: 'hr', label: getString('views.ecg.indicators.hr') },
+      { index: 1, key: 'pr', label: getString('views.ecg.indicators.pr') },
+      { index: 2, key: 'qrs', label: getString('views.ecg.indicators.qrs') },
+      { index: 3, key: 'qtc', label: getString('views.ecg.indicators.qtc') }
     ]
     
     // 更新主要指标的历史数据，过滤掉空值
@@ -136,80 +138,79 @@ function getEcgListByLatest(query) {
 
 const referenceData = ref([
   {
-    index: '心率(HR)',
+    index: getString('views.ecg.indicators.hr'),
     low: '< 60',
     normal: '60-100',
     high: '> 100',
-    description: '每分钟心跳次数，反映心脏的基本功能状态'
+    description: getString('views.ecg.description.hr')
   },
   {
-    index: 'PR间期',
+    index: getString('views.ecg.indicators.pr'),
     low: '< 120',
     normal: '120-200',
     high: '> 200',
-    description: '从P波开始到QRS波群开始的时间间隔，反映心房到心室的传导时间'
+    description: getString('views.ecg.description.pr')
   },
   {
-    index: 'QRS间期',
+    index: getString('views.ecg.indicators.qrs'),
     low: '< 70',
     normal: '70-110',
     high: '> 110',
-    description: 'QRS波群的持续时间，反映心室内传导时间'
+    description: getString('views.ecg.description.qrs')
   },
   {
-    index: 'QT间期',
+    index: getString('views.ecg.indicators.qt'),
     low: '< 350',
     normal: '350-440',
     high: '> 440',
-    description: '从QRS波群开始到T波结束的时间间隔，反映心室的去极化和复极化时间'
+    description: getString('views.ecg.description.qt')
   },
   {
-    index: 'QTc',
+    index: getString('views.ecg.indicators.qtc'),
     low: '< 350',
     normal: '350-450',
     high: '> 450',
-    description: '经心率校正后的QT间期，更准确地反映心室复极化时间'
+    description: getString('views.ecg.description.qtc')
   },
   {
-    index: 'P波持续时间',
+    index: getString('views.ecg.indicators.pd'),
     low: '< 80',
     normal: '80-110',
     high: '> 110',
-    description: 'P波的持续时间，反映心房的去极化时间'
+    description: getString('views.ecg.description.pd')
   }
 ])
 
-const measurementAdvice = ref('心电图检查前应保持安静，避免剧烈运动和情绪激动。检查时需要平躺，放松肌肉，保持正常呼吸。检查前24小时内避免饮酒和咖啡因摄入。')
+const measurementAdvice = ref(getString('views.ecg.measurementAdvice'))
 
 const aiEvaluation = ref('')
 const suggestions = ref([
-  '保持规律的生活作息，避免熬夜和过度疲劳',
-  '适度运动，增强心肺功能，但避免过度运动',
-  '均衡饮食，控制盐分和脂肪摄入',
-  '避免吸烟和过量饮酒',
-  '定期进行心电图检查，特别是有心脏病家族史的人群'
+  getString('views.ecg.suggestions.exercise'),
+  getString('views.ecg.suggestions.diet'),
+  getString('views.ecg.suggestions.lifestyle'),
+  getString('views.ecg.suggestions.checkup'),
 ])
 
 const chartData = reactive({
   labels: [],
   datasets: [
     {
-      label: '心率(HR)',
+      label: getString('views.ecg.indicators.hr'),
       data: [],
       borderColor: '#FF6384'
     },
     {
-      label: 'PR间期',
+      label: getString('views.ecg.indicators.pr'),
       data: [],
       borderColor: '#36A2EB'
     },
     {
-      label: 'QRS间期',
+      label: getString('views.ecg.indicators.qrs'),
       data: [],
       borderColor: '#4BC0C0'
     },
     {
-      label: 'QTc',
+      label: getString('views.ecg.indicators.qtc'),
       data: [],
       borderColor: '#FF9F40'
     }
