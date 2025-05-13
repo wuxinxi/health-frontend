@@ -90,23 +90,23 @@ function getBsListByLatest(query) {
 const referenceData = ref([
   {
     index: getString('views.bs.ranges.fasting.title'),
-    low: getString('views.bs.ranges.fasting.low'),
-    normal: getString('views.bs.ranges.fasting.normal'),
-    high: getString('views.bs.ranges.fasting.high'),
+    low: '< 3.9',
+    normal: '3.9-6.1',
+    high: '> 6.1',
     description: getString('views.bs.ranges.fasting.description')
   },
   {
     index: getString('views.bs.ranges.postprandial.title'),
-    low: getString('views.bs.ranges.postprandial.low'),
-    normal: getString('views.bs.ranges.postprandial.normal'),
-    high: getString('views.bs.ranges.postprandial.high'),
+    low: '< 3.9',
+    normal: '3.9-7.8',
+    high: '> 7.8',
     description: getString('views.bs.ranges.postprandial.description')
   },
   {
     index: getString('views.bs.ranges.random.title'),
-    low: getString('views.bs.ranges.random.low'),
-    normal: getString('views.bs.ranges.random.normal'),
-    high: getString('views.bs.ranges.random.high'),
+    low: '< 3.9',
+    normal: '3.9-11.1',
+    high: '> 11.1',
     description: getString('views.bs.ranges.random.description')
   }
 ])

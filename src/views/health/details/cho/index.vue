@@ -90,9 +90,9 @@ function getCholesterolListByLatest(query) {
 const referenceData = ref([
   {
     index: getString('views.cho.indicators.cholesterol'),
-    low: getString('views.cho.ranges.cholesterol.low'),
-    normal: getString('views.cho.ranges.cholesterol.normal'),
-    high: getString('views.cho.ranges.cholesterol.high'),
+    low: '< 3.1',
+    normal: '3.1-5.7',
+    high: '> 5.7',
     description: getString('views.cho.ranges.cholesterol.description')
   }
 ])

@@ -57,9 +57,9 @@ const indicatorRanges = {
 const referenceData = ref([
   {
     index: getString('views.temperature.indicators.temperature'),
-    low: getString('views.temperature.referenceData.low'),
-    normal: getString('views.temperature.referenceData.normal'),
-    high: getString('views.temperature.referenceData.high'),
+    low: '< 36.3°C',
+    normal: '36.3-37.2°C',
+    high: '> 37.2°C',
     description: getString('views.temperature.referenceData.description')
   }
 ]);

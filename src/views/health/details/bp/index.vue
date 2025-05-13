@@ -108,23 +108,23 @@ function getBpListByLatest(query) {
 const referenceData = ref([
   {
     index: getString('views.bp.indicators.systolic'),
-    low: getString('views.bp.ranges.systolic.low'),
-    normal: getString('views.bp.ranges.systolic.normal'),
-    high: getString('views.bp.ranges.systolic.high'),
+    low: '< 90 mmHg',
+    normal: '90-140 mmHg',
+     high: '> 140 mmHg',
     description: getString('views.bp.descriptions.systolic')
   },
   {
     index: getString('views.bp.indicators.diastolic'),
-    low: getString('views.bp.ranges.diastolic.low'),
-    normal: getString('views.bp.ranges.diastolic.normal'),
-    high: getString('views.bp.ranges.diastolic.high'),
+    low: '< 60 mmHg',
+    normal: '60-90 mmHg',
+    high: '> 90 mmHg',
     description: getString('views.bp.descriptions.diastolic')
   },
   {
     index: getString('views.bp.indicators.heartRate'),
-    low: getString('views.bp.ranges.heartRate.low'),
-    normal: getString('views.bp.ranges.heartRate.normal'),
-    high: getString('views.bp.ranges.heartRate.high'),
+    low: '< 60 '+getString('views.bp.units.bpm'),
+    normal: '60-100 '+getString('views.bp.units.bpm'),
+    high: '> 100 '+getString('views.bp.units.bpm'),
     description: getString('views.bp.descriptions.heartRate')
   }
 ])

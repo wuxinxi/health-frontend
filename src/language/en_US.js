@@ -150,16 +150,10 @@ export default  {
                 },
                 referenceData: {
                     male: {
-                        index: 'Uric Acid (Male)',
-                        low: '< 210 μmol/L',
-                        normal: '210-420 μmol/L',
-                        high: '> 420 μmol/L'
+                        index: 'Uric Acid (Male)'
                     },
                     female: {
-                        index: 'Uric Acid (Female)',
-                        low: '< 150 μmol/L',
-                        normal: '150-360 μmol/L',
-                        high: '> 360 μmol/L'
+                        index: 'Uric Acid (Female)'
                     },
                     description: 'Reflects the level of purine metabolites in the body, an important indicator for gout and kidney stones'
                 },
@@ -177,9 +171,6 @@ export default  {
                   temperature: 'Temperature'
                 },
                 referenceData: {
-                  low: '< 36.3°C',
-                  normal: '36.3-37.2°C',
-                  high: '> 37.2°C',
                   description: 'Reflects the core body temperature, an important vital sign indicator'
                 },
                 measurementAdvice: 'It is recommended to measure at rest, avoid measuring immediately after strenuous exercise. Keep the measurement site dry and clean, ensure the thermometer is placed correctly.',
@@ -327,9 +318,6 @@ export default  {
                 },
                 ranges: {
                     cholesterol: {
-                        low: '< 3.1',
-                        normal: '3.1-5.7',
-                        high: '> 5.7',
                         description: 'Reflects the total amount of cholesterol in the blood'
                     }
                 },
@@ -352,23 +340,14 @@ export default  {
                 ranges: {
                     fasting: {
                         title: 'Fasting Blood Sugar',
-                        low: '< 3.9',
-                        normal: '3.9-6.1',
-                        high: '> 6.1',
                         description: 'Blood sugar measured after 8 hours of fasting'
                     },
                     postprandial: {
                         title: '2-Hour Postprandial Blood Sugar',
-                        low: '< 3.9',
-                        normal: '3.9-7.8',
-                        high: '> 7.8',
                         description: 'Blood sugar measured 2 hours after a meal'
                     },
                     random: {
                         title: 'Random Blood Sugar',
-                        low: '< 3.9',
-                        normal: '3.9-11.1',
-                        high: '> 11.1',
                         description: 'Blood sugar measured regardless of meal timing'
                     }
                 },
@@ -393,23 +372,6 @@ export default  {
                 },
                 units: {
                     bpm: 'bpm'
-                },
-                ranges: {
-                    systolic: {
-                        low: '< 90 mmHg',
-                        normal: '90-140 mmHg',
-                        high: '> 140 mmHg'
-                    },
-                    diastolic: {
-                        low: '< 60 mmHg',
-                        normal: '60-90 mmHg',
-                        high: '> 90 mmHg'
-                    },
-                    heartRate: {
-                        low: '< 60 bpm',
-                        normal: '60-100 bpm',
-                        high: '> 100 bpm'
-                    }
                 },
                 descriptions: {
                     systolic: 'Reflects the pressure on arterial walls during heart contraction',

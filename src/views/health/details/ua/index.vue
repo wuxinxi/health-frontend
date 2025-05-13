@@ -106,16 +106,16 @@ function getUaListByLatest(query) {
 const referenceData = ref([
   {
     index: getString('views.ua.referenceData.male.index'),
-    low: getString('views.ua.referenceData.male.low'),
-    normal: getString('views.ua.referenceData.male.normal'),
-    high: getString('views.ua.referenceData.male.high'),
+    low: '< 210 μmol/L',
+    normal: '210-420 μmol/L',
+    high: '> 420 μmol/L',
     description: getString('views.ua.referenceData.description')
   },
   {
     index: getString('views.ua.referenceData.female.index'),
-    low: getString('views.ua.referenceData.female.low'),
-    normal: getString('views.ua.referenceData.female.normal'),
-    high: getString('views.ua.referenceData.female.high'),
+    low: '< 150 μmol/L',
+    normal: '150-360 μmol/L',
+    high: '> 360 μmol/L',
     description: getString('views.ua.referenceData.description')
   }
 ])

@@ -150,16 +150,10 @@ export default  {
             },
             referenceData: {
                 male: {
-                    index: '尿酸(男性)',
-                    low: '< 210 μmol/L',
-                    normal: '210-420 μmol/L',
-                    high: '> 420 μmol/L'
+                    index: '尿酸(男性)'
                 },
                 female: {
-                    index: '尿酸(女性)',
-                    low: '< 150 μmol/L',
-                    normal: '150-360 μmol/L',
-                    high: '> 360 μmol/L'
+                    index: '尿酸(女性)'
                 },
                 description: '反映体内嘌呤代谢产物的水平，是痛风和肾结石的重要指标'
             },
@@ -177,9 +171,6 @@ export default  {
                 temperature: '体温'
             },
             referenceData: {
-                low: '< 36.3°C',
-                normal: '36.3-37.2°C',
-                high: '> 37.2°C',
                 description: '反映人体核心温度，是重要的生命体征指标'
             },
             measurementAdvice: '建议在休息状态下测量，避免剧烈运动后立即测量。测量部位保持干燥清洁，确保温度计正确放置。',
@@ -327,9 +318,6 @@ export default  {
             },
             ranges: {
                 cholesterol: {
-                    low: '< 3.1',
-                    normal: '3.1-5.7',
-                    high: '> 5.7',
                     description: '反映血液中胆固醇的总量'
                 }
             },
@@ -352,23 +340,14 @@ export default  {
             ranges: {
                 fasting: {
                     title: '空腹血糖',
-                    low: '< 3.9',
-                    normal: '3.9-6.1',
-                    high: '> 6.1',
                     description: '空腹8小时后测量的血糖值'
                 },
                 postprandial: {
                     title: '餐后2小时血糖',
-                    low: '< 3.9',
-                    normal: '3.9-7.8',
-                    high: '> 7.8',
                     description: '餐后2小时测量的血糖值'
                 },
                 random: {
                     title: '随机血糖',
-                    low: '< 3.9',
-                    normal: '3.9-11.1',
-                    high: '> 11.1',
                     description: '不考虑进餐时间的血糖值'
                 }
             },
@@ -393,23 +372,6 @@ export default  {
             },
             units: {
                 bpm: '次/分'
-            },
-            ranges: {
-                systolic: {
-                    low: '< 90 mmHg',
-                    normal: '90-140 mmHg',
-                    high: '> 140 mmHg'
-                },
-                diastolic: {
-                    low: '< 60 mmHg',
-                    normal: '60-90 mmHg',
-                    high: '> 90 mmHg'
-                },
-                heartRate: {
-                    low: '< 60 次/分',
-                    normal: '60-100 次/分',
-                    high: '> 100 次/分'
-                }
             },
             descriptions: {
                 systolic: '反映心脏收缩时对动脉血管壁的压力',
