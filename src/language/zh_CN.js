@@ -76,6 +76,45 @@ export default  {
         dangerous: '危险',
     },
     views: {
+        vision: {
+        leftEye: {
+            title: '左眼视力指标'
+        },
+        rightEye: {
+            title: '右眼视力指标'
+        },
+        indicators: {
+            vision: '视力',
+            sphere: '球镜',
+            cylinder: '柱镜',
+            axis: '轴角'
+        },
+        ranges: {
+            vision: {
+                description: '反映眼睛的视觉清晰度'
+            },
+            sphere: {
+                description: '反映近视或远视程度'
+            },
+            cylinder: {
+                description: '反映散光程度'
+            },
+            axis: {
+                description: '反映散光轴向'
+            }
+        },
+        measurementAdvice: '建议在光线充足的环境下进行测量，保持正确的坐姿和适当的测试距离。测量前请保持眼睛充分休息。',
+        suggestions: {
+            habit: '保持正确的用眼习惯，注意工作学习时的环境光线',
+            rest: '每隔45分钟用眼，建议休息10分钟',
+            diet: '保持均衡饮食，多吃含维生素A的食物',
+            checkup: '定期进行视力检查，发现问题及时就医'
+        },
+        chart: {
+            leftEye: '左眼视力',
+            rightEye: '右眼视力'
+        }
+        },
         ua: {
             title: '尿酸指标',
             indicators: {

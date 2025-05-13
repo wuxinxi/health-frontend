@@ -77,6 +77,57 @@ export default  {
             dangerous: 'DANGEROUS',
         },
         views: {
+            vision: {
+            leftEye: {
+                title: 'Left Eye Vision Indicators'
+            },
+            rightEye: {
+                title: 'Right Eye Vision Indicators'
+            },
+            indicators: {
+                vision: 'Vision',
+                sphere: 'Sphere',
+                cylinder: 'Cylinder',
+                axis: 'Axis'
+            },
+            ranges: {
+                vision: {
+                low: '< 4.8',
+                normal: '4.8-5.2',
+                high: '> 5.2',
+                description: 'Reflects visual acuity'
+                },
+                sphere: {
+                low: '< -0.5',
+                normal: '-0.5~0.5',
+                high: '> 0.5',
+                description: 'Indicates degree of myopia or hyperopia'
+                },
+                cylinder: {
+                low: '< -0.5',
+                normal: '-0.5~0.5',
+                high: '> 0.5',
+                description: 'Indicates degree of astigmatism'
+                },
+                axis: {
+                low: '0°',
+                normal: '0-180°',
+                high: '> 180°',
+                description: 'Indicates axis of astigmatism'
+                }
+            },
+            measurementAdvice: 'Please measure in well-lit environment, maintain proper posture and appropriate testing distance. Rest your eyes sufficiently before measurement.',
+            suggestions: {
+                habit: 'Maintain proper eye habits and pay attention to lighting during work and study',
+                rest: 'Take a 10-minute break every 45 minutes of eye use',
+                diet: 'Maintain a balanced diet with foods rich in vitamin A',
+                checkup: 'Regular vision check-ups and seek medical attention when problems arise'
+            },
+            chart: {
+                leftEye: 'Left Eye Vision',
+                rightEye: 'Right Eye Vision'
+            }
+            },
             ua: {
                 title: 'Uric Acid Indicators',
                 indicators: {

@@ -4,7 +4,7 @@
     <el-card style="margin-bottom: 20px;">
       <template #header>
         <div class="card-header">
-          <span>左眼视力指标</span>
+          <span>{{ getString('views.vision.leftEye.title') }}</span>
         </div>
       </template>
       <GaugeDashboard 
@@ -17,7 +17,7 @@
     <el-card style="margin-bottom: 20px;">
       <template #header>
         <div class="card-header">
-          <span>右眼视力指标</span>
+          <span>{{ getString('views.vision.rightEye.title') }}</span>
         </div>
       </template>
       <GaugeDashboard 
@@ -45,6 +45,7 @@ import ReferenceRangeCard from '@/components/HealthDetail/ReferenceRangeCard.vue
 import TrendCard from '@/components/HealthDetail/TrendCard.vue'
 import AiSuggestionCard from '@/components/HealthDetail/AiSuggestionCard.vue'
 import GaugeDashboard from '@/components/HealthDetail/GaugeDashboard.vue'
+import { getString } from '@/language'
 
 import { getArchiveById } from "@/api/health/archive";
 import { getInfoByCheckupId, getListByLatest } from "@/api/health/vision";
@@ -71,64 +72,64 @@ const rightEyeIndicators = ref([])
 // 指标范围配置
 const indicatorRanges = {
   // 指标范围（使用中文名称作为键名，与指标的name属性匹配）
-  '视力': { normal: [4.8, 5.2] },
-  '球镜': { normal: [-0.5, 0.5] },
-  '柱镜': { normal: [-0.5, 0.5] },
-  '轴角': { normal: [0, 180] },
+  [getString('views.vision.indicators.vision')]: { normal: [4.8, 5.2] },
+  [getString('views.vision.indicators.sphere')]: { normal: [-0.5, 0.5] },
+  [getString('views.vision.indicators.cylinder')]: { normal: [-0.5, 0.5] },
+  [getString('views.vision.indicators.axis')]: { normal: [0, 180] },
   default: { normal: [0, 100] }
 }
 
 const referenceData = ref([
   {
-    index: '视力',
+    index: getString('views.vision.indicators.vision'),
     low: '< 4.8',
     normal: '4.8-5.2',
     high: '> 5.2',
-    description: '反映眼睛的视觉清晰度'
+    description: getString('views.vision.ranges.vision.description')
   },
   {
-    index: '球镜',
+    index: getString('views.vision.indicators.sphere'),
     low: '< -0.5',
     normal: '-0.5~0.5',
     high: '> 0.5',
-    description: '反映近视或远视程度'
+    description: getString('views.vision.ranges.sphere.description')
   },
   {
-    index: '柱镜',
+    index: getString('views.vision.indicators.cylinder'),
     low: '< -0.5',
     normal: '-0.5~0.5',
     high: '> 0.5',
-    description: '反映散光程度'
+    description: getString('views.vision.ranges.cylinder.description')
   },
   {
-    index: '轴角',
+    index: getString('views.vision.indicators.axis'),
     low: '0°',
     normal: '0-180°',
     high: '> 180°',
-    description: '反映散光轴向'
+    description: getString('views.vision.ranges.axis.description')
   }
 ])
 
-const measurementAdvice = ref('建议在光线充足的环境下进行测量，保持正确的坐姿和适当的测试距离。测量前请保持眼睛充分休息。')
+const measurementAdvice = ref(getString('views.vision.measurementAdvice'))
 
 const aiEvaluation = ref('')
 const suggestions = ref([
-  '保持正确的用眼习惯，注意工作学习时的环境光线',
-  '每隔45分钟用眼，建议休息10分钟',
-  '保持均衡饮食，多吃含维生素A的食物',
-  '定期进行视力检查，发现问题及时就医'
+  getString('views.vision.suggestions.habit'),
+  getString('views.vision.suggestions.rest'),
+  getString('views.vision.suggestions.diet'),
+  getString('views.vision.suggestions.checkup')
 ])
 
 const chartData = reactive({
   labels: [],
   datasets: [
     {
-      label: '左眼视力',
+      label: getString('views.vision.chart.leftEye'),
       data: [],
       borderColor: '#FF6384'
     },
     {
-      label: '右眼视力',
+      label: getString('views.vision.chart.rightEye'),
       data: [],
       borderColor: '#36A2EB'
     }
@@ -169,25 +170,25 @@ function processVisionData(data) {
   // 左眼指标
   leftEyeIndicators.value = [
     {
-      name: '视力',
+      name: getString('views.vision.indicators.vision'),
       value: data.eleft,
       unit: '',
       key: 'leftVision'
     },
     {
-      name: '球镜',
+      name: getString('views.vision.indicators.sphere'),
       value: data.qjsLeft,
       unit: 'D',
       key: 'leftSph'
     },
     {
-      name: '柱镜',
+      name: getString('views.vision.indicators.cylinder'),
       value: data.zdaLeft,
       unit: 'D',
       key: 'leftCyl'
     },
     {
-      name: '轴角',
+      name: getString('views.vision.indicators.axis'),
       value: data.zjcLeft,
       unit: '°',
       key: 'leftAxis'
@@ -197,25 +198,25 @@ function processVisionData(data) {
   // 右眼指标
   rightEyeIndicators.value = [
     {
-      name: '视力',
+      name: getString('views.vision.indicators.vision'),
       value: data.eright,
       unit: '',
       key: 'rightVision'
     },
     {
-      name: '球镜',
+      name: getString('views.vision.indicators.sphere'),
       value: data.qjsRight,
       unit: 'D',
       key: 'rightSph'
     },
     {
-      name: '柱镜',
+      name: getString('views.vision.indicators.cylinder'),
       value: data.zdaRight,
       unit: 'D',
       key: 'rightCyl'
     },
     {
-      name: '轴角',
+      name: getString('views.vision.indicators.axis'),
       value: data.zjcRight,
       unit: '°',
       key: 'rightAxis'
