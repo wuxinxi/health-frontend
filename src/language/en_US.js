@@ -77,7 +77,27 @@ export default  {
             dangerous: 'DANGEROUS',
         },
         views: {
-            vision: {
+        whr: {
+            title: 'Body Measurements',
+            indicators: {
+                waistLine: 'Waist Circumference',
+                hipLine: 'Hip Circumference',
+                ratio: 'Waist-Hip Ratio'
+            },
+            descriptions: {
+                waistLine: 'Reflects abdominal fat accumulation',
+                hipLine: 'Reflects hip development',
+                ratio: 'Reflects body fat distribution'
+            },
+            measurementAdvice: 'Please maintain a natural standing position, ensure accurate measurement positions, and maintain normal breathing during measurement.',
+            suggestions: {
+                diet: 'Maintain a balanced diet and control total calorie intake',
+                exercise: 'Engage in moderate aerobic exercise and strength training',
+                lifestyle: 'Maintain good sleep habits and avoid prolonged sitting',
+                checkup: 'Regular body measurements to monitor changes'
+            }
+        },
+        vision: {
             leftEye: {
                 title: 'Left Eye Vision Indicators'
             },
@@ -91,29 +111,17 @@ export default  {
                 axis: 'Axis'
             },
             ranges: {
-                vision: {
-                low: '< 4.8',
-                normal: '4.8-5.2',
-                high: '> 5.2',
-                description: 'Reflects visual acuity'
+                 vision: {
+                    description: 'Reflects visual acuity'
                 },
                 sphere: {
-                low: '< -0.5',
-                normal: '-0.5~0.5',
-                high: '> 0.5',
-                description: 'Indicates degree of myopia or hyperopia'
+                    description: 'Indicates degree of myopia or hyperopia'
                 },
                 cylinder: {
-                low: '< -0.5',
-                normal: '-0.5~0.5',
-                high: '> 0.5',
-                description: 'Indicates degree of astigmatism'
+                    description: 'Indicates degree of astigmatism'
                 },
                 axis: {
-                low: '0°',
-                normal: '0-180°',
-                high: '> 180°',
-                description: 'Indicates axis of astigmatism'
+                    description: 'Indicates axis of astigmatism'
                 }
             },
             measurementAdvice: 'Please measure in well-lit environment, maintain proper posture and appropriate testing distance. Rest your eyes sufficiently before measurement.',

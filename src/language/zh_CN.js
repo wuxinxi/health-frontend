@@ -76,6 +76,26 @@ export default  {
         dangerous: '危险',
     },
     views: {
+        whr: {
+            title: '身体指标',
+            indicators: {
+                waistLine: '腰围',
+                hipLine: '臀围',
+                ratio: '腰臀比'
+            },
+            descriptions: {
+                waistLine: '反映腹部脂肪堆积情况',
+                hipLine: '反映臀部发育情况',
+                ratio: '反映身体脂肪分布情况'
+            },
+            measurementAdvice: '测量时请保持自然站立，测量位置准确，测量时不要屏住呼吸，保持正常呼吸状态。',
+            suggestions: {
+                diet: '保持均衡饮食，控制总热量摄入',
+                exercise: '进行适度的有氧运动和力量训练',
+                lifestyle: '保持良好的作息习惯，避免久坐',
+                checkup: '定期进行体测，关注身体变化'
+            }
+        },
         vision: {
         leftEye: {
             title: '左眼视力指标'
@@ -90,7 +110,7 @@ export default  {
             axis: '轴角'
         },
         ranges: {
-            vision: {
+             vision: {
                 description: '反映眼睛的视觉清晰度'
             },
             sphere: {
