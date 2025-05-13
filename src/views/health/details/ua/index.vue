@@ -1,7 +1,7 @@
 <template>
   <BaseLayout :check-time="checkTime" :user-info="userInfo">
     <IndicatorCard
-      title="尿酸指标"
+      :title="getString('views.ua.title')"
       :indicators="indicators"
       :ranges="indicatorRanges"
       :col-span="12" />
@@ -25,6 +25,7 @@ import IndicatorCard from '@/components/HealthDetail/IndicatorCard.vue'
 import ReferenceRangeCard from '@/components/HealthDetail/ReferenceRangeCard.vue'
 import TrendCard from '@/components/HealthDetail/TrendCard.vue'
 import AiSuggestionCard from '@/components/HealthDetail/AiSuggestionCard.vue'
+import { getString } from '@/language'
 
 import { getArchiveById } from "@/api/health/archive";
 import { getUaByCheckupId, listUaByLatest } from "@/api/health/ua";
@@ -46,12 +47,12 @@ const checkTime = ref('')
 
 // 主要指标数据
 const indicators = ref([
-  { name: '尿酸', value: 0, unit: 'μmol/L', status: '未知' }
+  { name: getString('views.ua.indicators.ua'), value: 0, unit: 'μmol/L', status: getString('common.unknown') }
 ])
 
 // 指标范围配置 - 男性和女性的尿酸正常值范围不同
 const indicatorRanges = {
-  '尿酸': {
+  [getString('views.ua.indicators.ua')]: {
     normal: [210, 420], // 男性范围，女性范围为[150, 360]
     gender: {
       male: [210, 420],
@@ -104,38 +105,38 @@ function getUaListByLatest(query) {
 // 参考范围数据
 const referenceData = ref([
   {
-    index: '尿酸(男性)',
-    low: '< 210 μmol/L',
-    normal: '210-420 μmol/L',
-    high: '> 420 μmol/L',
-    description: '反映体内嘌呤代谢产物的水平，是痛风和肾结石的重要指标'
+    index: getString('views.ua.referenceData.male.index'),
+    low: getString('views.ua.referenceData.male.low'),
+    normal: getString('views.ua.referenceData.male.normal'),
+    high: getString('views.ua.referenceData.male.high'),
+    description: getString('views.ua.referenceData.description')
   },
   {
-    index: '尿酸(女性)',
-    low: '< 150 μmol/L',
-    normal: '150-360 μmol/L',
-    high: '> 360 μmol/L',
-    description: '反映体内嘌呤代谢产物的水平，是痛风和肾结石的重要指标'
+    index: getString('views.ua.referenceData.female.index'),
+    low: getString('views.ua.referenceData.female.low'),
+    normal: getString('views.ua.referenceData.female.normal'),
+    high: getString('views.ua.referenceData.female.high'),
+    description: getString('views.ua.referenceData.description')
   }
 ])
 
 // 测量建议
-const measurementAdvice = ref('建议空腹测量，避免测量前大量进食高嘌呤食物（如动物内脏、海鲜等）。测量前24小时内避免剧烈运动和饮酒。')
+const measurementAdvice = ref(getString('views.ua.measurementAdvice'))
 
 // AI 建议
 const aiEvaluation = ref('')
 const suggestions = ref([
-  '控制高嘌呤食物摄入，如动物内脏、海鲜、啤酒等',
-  '保持充足的水分摄入，每天至少2000ml水',
-  '适度运动，控制体重',
-  '减少酒精摄入，特别是啤酒'
+  getString('views.ua.suggestions.diet'),
+  getString('views.ua.suggestions.water'),
+  getString('views.ua.suggestions.exercise'),
+  getString('views.ua.suggestions.alcohol')
 ])
 
 // 趋势图数据
 const chartData = reactive({
   labels: [],
   datasets: [{
-    label: '尿酸',
+    label: getString('views.ua.indicators.ua'),
     data: [],
     borderColor: '#FF6384'
   }]

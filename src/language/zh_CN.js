@@ -76,6 +76,34 @@ export default  {
         dangerous: '危险',
     },
     views: {
+        ua: {
+            title: '尿酸指标',
+            indicators: {
+                ua: '尿酸'
+            },
+            referenceData: {
+                male: {
+                    index: '尿酸(男性)',
+                    low: '< 210 μmol/L',
+                    normal: '210-420 μmol/L',
+                    high: '> 420 μmol/L'
+                },
+                female: {
+                    index: '尿酸(女性)',
+                    low: '< 150 μmol/L',
+                    normal: '150-360 μmol/L',
+                    high: '> 360 μmol/L'
+                },
+                description: '反映体内嘌呤代谢产物的水平，是痛风和肾结石的重要指标'
+            },
+            measurementAdvice: '建议空腹测量，避免测量前大量进食高嘌呤食物（如动物内脏、海鲜等）。测量前24小时内避免剧烈运动和饮酒。',
+            suggestions: {
+                diet: '控制高嘌呤食物摄入，如动物内脏、海鲜、啤酒等',
+                water: '保持充足的水分摄入，每天至少2000ml水',
+                exercise: '适度运动，控制体重',
+                alcohol: '减少酒精摄入，特别是啤酒'
+            }
+        },
         temperature: {
             title: '体温指标',
             indicators: {

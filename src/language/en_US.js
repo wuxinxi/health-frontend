@@ -77,6 +77,34 @@ export default  {
             dangerous: 'DANGEROUS',
         },
         views: {
+            ua: {
+                title: 'Uric Acid Indicators',
+                indicators: {
+                    ua: 'Uric Acid'
+                },
+                referenceData: {
+                    male: {
+                        index: 'Uric Acid (Male)',
+                        low: '< 210 μmol/L',
+                        normal: '210-420 μmol/L',
+                        high: '> 420 μmol/L'
+                    },
+                    female: {
+                        index: 'Uric Acid (Female)',
+                        low: '< 150 μmol/L',
+                        normal: '150-360 μmol/L',
+                        high: '> 360 μmol/L'
+                    },
+                    description: 'Reflects the level of purine metabolites in the body, an important indicator for gout and kidney stones'
+                },
+                measurementAdvice: 'It is recommended to measure on an empty stomach and avoid consuming large amounts of high-purine foods (such as animal organs, seafood, etc.) before measurement. Avoid strenuous exercise and alcohol within 24 hours before measurement.',
+                suggestions: {
+                    diet: 'Control intake of high-purine foods, such as animal organs, seafood, beer, etc.',
+                    water: 'Maintain adequate water intake, at least 2000ml per day',
+                    exercise: 'Exercise moderately and control weight',
+                    alcohol: 'Reduce alcohol intake, especially beer'
+                }
+            },
             temperature: {
                 title: 'Temperature Indicators',
                 indicators: {
