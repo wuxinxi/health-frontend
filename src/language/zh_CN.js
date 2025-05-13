@@ -74,6 +74,14 @@ export default  {
         female: '女',
         abnormal: '警戒',
         dangerous: '危险',
+        checkupTime: '检测时间',
+    },
+    user: {
+        name: '姓名',
+        age: '年龄',
+        ageSuffix: '岁',
+        phone: '手机号码',
+        address: '家庭住址',
     },
     views: {
         whr: {

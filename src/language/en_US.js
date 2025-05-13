@@ -76,6 +76,13 @@ export default  {
             abnormal: 'ABNORMAL',
             dangerous: 'DANGEROUS',
         },
+        user: {
+            name: 'Name',
+            age: 'Age',
+            ageSuffix: 'years old',
+            phone: 'Phone',
+            address: 'Address',
+        },
         views: {
         whr: {
             title: 'Body Measurements',
