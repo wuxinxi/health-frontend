@@ -43,6 +43,7 @@ const i18n = createI18n({
   legacy: false,
   globalInjection: true,
   locale: getCurrentLang(),
+  fallbackLocale: 'zh_CN',
   messages: {
     zh_CN: languageConfig['zh_CN'].i18n,
     en_US: languageConfig['en_US'].i18n
@@ -57,6 +58,11 @@ export function menusTitle(item) {
   }
 
 export function getString(name){
+  if (i18n.global.te('menus.' + name)) {
+    return i18n.global.t('menus.' + name);
+  }
+  // 这样才会触发fallbackLocale
+  return i18n.global.t(name)
   if (i18n.global.te(name)){
     return i18n.global.t(name)
   }
