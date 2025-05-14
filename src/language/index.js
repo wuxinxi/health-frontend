@@ -1,6 +1,6 @@
 import { createI18n } from 'vue-i18n'
-import zh_CN from './zh_CN.js'
-import en_US from './en_US.js'
+import zh_CN from './zh_CN.json'
+import en_US from './en_US.json'
 import cn from 'element-plus/es/locale/lang/zh-cn'
 import en from 'element-plus/es/locale/lang/en'
 
@@ -43,7 +43,7 @@ const i18n = createI18n({
   legacy: false,
   globalInjection: true,
   locale: getCurrentLang(),
-  fallbackLocale: 'zh_CN',
+  fallbackLocale: zh_CN,
   messages: {
     zh_CN: languageConfig['zh_CN'].i18n,
     en_US: languageConfig['en_US'].i18n

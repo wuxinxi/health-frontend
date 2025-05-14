@@ -9,7 +9,7 @@
                       <div class="metric-value">
                           <count-up :end-val="metrics.totalUsers" :duration="2.5" :decimals="0" />
                       </div>
-                      <div class="metric-label">{{ getString('index.totalUsers') }}</div>
+                      <div class="metric-label">{{ $t('index.totalUsers') }}</div>
                   </el-card>
               </el-col>
               <el-col :xs="24" :sm="12" :md="6">
@@ -18,9 +18,9 @@
                       <div class="metric-value">
                           <count-up :end-val="metrics.newUsersToday" :duration="2.5" :decimals="0" />
                       </div>
-                      <div class="metric-label">{{ getString('index.newUsersToday') }}</div>
+                      <div class="metric-label">{{ $t('index.newUsersToday') }}</div>
                       <div class="metric-change" :class="metrics.newUserChange >= 0 ? 'positive' : 'negative'">
-                          {{ getString('index.comparedToYesterday') }} {{ metrics.newUserChange >= 0 ? '+' : '' }}<count-up :end-val="parseFloat(metrics.newUserChange)" :duration="2.5" :decimals="2" />%
+                          {{ $t('index.comparedToYesterday') }} {{ metrics.newUserChange >= 0 ? '+' : '' }}<count-up :end-val="parseFloat(metrics.newUserChange)" :duration="2.5" :decimals="2" />%
                       </div>
                   </el-card>
               </el-col>
@@ -30,7 +30,7 @@
                       <div class="metric-value">
                           <count-up :end-val="metrics.totalCheckups" :duration="2.5" :decimals="0" />
                       </div>
-                      <div class="metric-label">{{ getString('index.totalCheckups') }}</div>
+                      <div class="metric-label">{{ $t('index.totalCheckups') }}</div>
                   </el-card>
               </el-col>
               <el-col :xs="24" :sm="12" :md="6">
@@ -39,9 +39,9 @@
                       <div class="metric-value">
                           <count-up :end-val="metrics.todayCheckups" :duration="2.5" :decimals="0" />
                       </div>
-                      <div class="metric-label">{{ getString('index.todayCheckups') }}</div>
+                      <div class="metric-label">{{ $t('index.todayCheckups') }}</div>
                       <div class="metric-change" :class="metrics.newCheckupsChange >= 0 ? 'positive' : 'negative'">
-                          {{ getString('index.comparedToYesterday') }} {{ metrics.newCheckupsChange >= 0 ? '+' : '' }}<count-up :end-val="parseFloat(metrics.newCheckupsChange)" :duration="2.5" :decimals="2" />%
+                          {{ $t('index.comparedToYesterday') }} {{ metrics.newCheckupsChange >= 0 ? '+' : '' }}<count-up :end-val="parseFloat(metrics.newCheckupsChange)" :duration="2.5" :decimals="2" />%
                       </div>
                   </el-card>
               </el-col>
@@ -51,13 +51,13 @@
           <el-row :gutter="20">
               <el-col :xs="24" :sm="24" :md="8">
                   <el-card>
-                      <template #header>{{ getString('index.genderDistribution') }}</template>
+                      <template #header>{{ $t('index.genderDistribution') }}</template>
                       <div ref="genderChartRef" class="chart-container"></div>
                   </el-card>
               </el-col>
               <el-col :xs="24" :sm="24" :md="8">
                   <el-card>
-                      <template #header>{{ getString('index.ageDistribution') }}</template>
+                      <template #header>{{ $t('index.ageDistribution') }}</template>
                       <div ref="ageChartRef" class="chart-container"></div>
                   </el-card>
               </el-col>
@@ -65,11 +65,11 @@
                   <el-card>
                       <template #header>
                           <div class="card-header-with-filter">
-                              <span>{{ getString('index.checkupItemProportion') }}</span>
+                              <span>{{ $t('index.checkupItemProportion') }}</span>
                               <el-radio-group v-model="itemChartDateRange" size="small" @change="handleItemChartDateChange">
-                                  <el-radio-button label="1">{{ getString('index.oneMonth') }}</el-radio-button>
-                                  <el-radio-button label="3">{{ getString('index.threeMonths') }}</el-radio-button>
-                                  <el-radio-button label="6">{{ getString('index.halfYear') }}</el-radio-button>
+                                  <el-radio-button label="1">{{ $t('index.oneMonth') }}</el-radio-button>
+                                  <el-radio-button label="3">{{ $t('index.threeMonths') }}</el-radio-button>
+                                  <el-radio-button label="6">{{ $t('index.halfYear') }}</el-radio-button>
                               </el-radio-group>
                           </div>
                       </template>
@@ -82,16 +82,16 @@
           <el-card>
               <template #header>
                   <div class="card-header-with-note">
-                      <span>{{ getString('index.highRiskCrowdStats') }}</span>
+                      <span>{{ $t('index.highRiskCrowdStats') }}</span>
                       <span class="high-risk-note-inline">
-                          {{ getString('index.highRiskNote') }}
+                          {{ $t('index.highRiskNote') }}
                       </span>
                   </div>
               </template>
               <el-table :data="highRiskStats" style="width: 100%">
-                  <el-table-column prop="name" :label="getString('index.indicator')"></el-table-column>
-                  <el-table-column prop="count" :label="getString('index.count')"></el-table-column>
-                  <el-table-column prop="percentage" :label="getString('index.proportionPercentage')"></el-table-column>
+                  <el-table-column prop="name" :label="$t('index.indicator')"></el-table-column>
+                  <el-table-column prop="count" :label="$t('index.count')"></el-table-column>
+                  <el-table-column prop="percentage" :label="$t('index.proportionPercentage')"></el-table-column>
               </el-table>
           </el-card>
 
@@ -106,7 +106,7 @@
 import { ref, onMounted, onUnmounted } from 'vue'
 import * as echarts from 'echarts'
 
-import { getString } from '@/language'
+import i18n from '@/language'
 
 // 引入CountUp组件
 import CountUp from './components/CountUp.vue'
@@ -129,9 +129,9 @@ const metrics = ref({
 });
 
 const highRiskStats = ref([
-  { name: getString('health.hypertension'), count: 0, percentage: 0 },
-  { name: getString('health.hyperlipidemia'), count: 0, percentage: 0 },
-  { name: getString('health.hyperglycemia'), count: 0, percentage: 0 },
+  { name: i18n.global.t('health.hypertension'), count: 0, percentage: 0 },
+  { name: i18n.global.t('health.hyperlipidemia'), count: 0, percentage: 0 },
+  { name: i18n.global.t('health.hyperglycemia'), count: 0, percentage: 0 },
 ]);
 
 
@@ -141,9 +141,9 @@ const ageChartData = ref(
 
 const genderChartData = ref(
   [
-    { value: 0, name: getString('index.male') },
-    { value: 0, name: getString('index.female') },
-    { value: 0, name: getString('index.unknown') }
+    { value: 0, name: i18n.global.t('index.male') },
+    { value: 0, name: i18n.global.t('index.female') },
+    { value: 0, name: i18n.global.t('index.unknown') }
   ]
 )
 
@@ -156,21 +156,21 @@ const ageChartRef = ref(null)
 const itemChartRef = ref(null)
 
 const checkupPercentageDefaultData = [
-    { value: 0, name: getString('index.bloodFatLabel') + '0%' },
-    { value: 0, name: getString('index.bloodOxygenLabel') + '0%' },
-    { value: 0, name: getString('index.bloodPressureLabel') + '0%' },
-    { value: 0, name: getString('index.bodyTemperatureLabel') + '0%' },
-    { value: 0, name: getString('index.urineRoutineLabel') + '0%' },
-    { value: 0, name: getString('index.visionLabel') + '0%' },
-    { value: 0, name: getString('index.waistHipRatioLabel') + '0%' },
-    { value: 0, name: getString('index.bodyCompositionLabel') + '0%' },
-    { value: 0, name: getString('index.hemoglobinLabel') + '0%' },
-    { value: 0, name: getString('index.bloodSugarLabel') + '0%' },
-    { value: 0, name: getString('index.uricAcidLabel') + '0%' },
-    { value: 0, name: getString('index.cholesterolLabel') + '0%' },
-    { value: 0, name: getString('index.ecgLabel') + '0%' },
-    { value: 0, name: getString('index.scl90Label') + '0%' },
-    { value: 0, name: getString('index.tcmConstitutionLabel') + '0%' },
+    { value: 0, name: i18n.global.t('index.bloodFatLabel') + '0%' },
+    { value: 0, name: i18n.global.t('index.bloodOxygenLabel') + '0%' },
+    { value: 0, name: i18n.global.t('index.bloodPressureLabel') + '0%' },
+    { value: 0, name: i18n.global.t('index.bodyTemperatureLabel') + '0%' },
+    { value: 0, name: i18n.global.t('index.urineRoutineLabel') + '0%' },
+    { value: 0, name: i18n.global.t('index.visionLabel') + '0%' },
+    { value: 0, name: i18n.global.t('index.waistHipRatioLabel') + '0%' },
+    { value: 0, name: i18n.global.t('index.bodyCompositionLabel') + '0%' },
+    { value: 0, name: i18n.global.t('index.hemoglobinLabel') + '0%' },
+    { value: 0, name: i18n.global.t('index.bloodSugarLabel') + '0%' },
+    { value: 0, name: i18n.global.t('index.uricAcidLabel') + '0%' },
+    { value: 0, name: i18n.global.t('index.cholesterolLabel') + '0%' },
+    { value: 0, name: i18n.global.t('index.ecgLabel') + '0%' },
+    { value: 0, name: i18n.global.t('index.scl90Label') + '0%' },
+    { value: 0, name: i18n.global.t('index.tcmConstitutionLabel') + '0%' },
   ];
 
 const initCharts = () => {
@@ -204,7 +204,7 @@ const initCharts = () => {
     tooltip: {
       trigger: 'axis',
       formatter: function(params) {
-        return params[0].name + ': ' + params[0].value + getString('index.peopleUnit');
+        return params[0].name + ': ' + params[0].value + ' ' + i18n.global.t('index.peopleUnit');
       }
     },
     grid: {
@@ -381,9 +381,9 @@ function getGenderStatistics() {
       genderChart.setOption({
         series: [{
           data: [
-            { value: maleCount, name: getString('index.male') },
-            { value: femaleCount, name: getString('index.female') },
-            { value: unknownCount, name: getString('index.unknown') }
+            { value: maleCount, name: i18n.global.t('index.male') },
+            { value: femaleCount, name: i18n.global.t('index.female') },
+            { value: unknownCount, name: i18n.global.t('index.unknown') }
           ]
         }]
       })
@@ -403,7 +403,7 @@ function getCheckupStatistics(range) {
     if (totalCount === 0) {
         itemChart.setOption({
           title: {
-            text: getString('index.noData')
+            text: i18n.global.t('index.noData')
           },
           series: [{
             data: checkupPercentageDefaultData
@@ -428,21 +428,21 @@ function getCheckupStatistics(range) {
     const zytzbsPercentage = (statistics.zytzbsCount / totalCount * 100).toFixed(2) // 中医体质辨识
 
     const newItemData = [
-      { value: bfPercentage, name: getString('index.bloodFatLabel') + bfPercentage + '%' },
-      { value: boPercentage, name: getString('index.bloodOxygenLabel') + boPercentage + '%' },
-      { value: bpPercentage, name: getString('index.bloodPressureLabel') + bpPercentage + '%' },
-      { value: ahPercentage, name: getString('index.bodyTemperatureLabel') + ahPercentage + '%' },
-      { value: uePercentage, name: getString('index.urineRoutineLabel') + uePercentage + '%' },
-      { value: visionPercentage, name: getString('index.visionLabel') + visionPercentage + '%' },  
-      { value: waistPercentage, name: getString('index.waistHipRatioLabel') + waistPercentage + '%' },
-      { value: rtcfPercentage, name: getString('index.bodyCompositionLabel') + rtcfPercentage + '%' },
-      { value: xhdbPercentage, name: getString('index.hemoglobinLabel') + xhdbPercentage + '%' },
-      { value: bgPercentage, name: getString('index.bloodSugarLabel') + bgPercentage + '%' },
-      { value: uaPercentage, name: getString('index.uricAcidLabel') + uaPercentage + '%' },
-      { value: choPercentage, name: getString('index.cholesterolLabel') + choPercentage + '%' },
-      { value: ecgPercentage, name: getString('index.ecgLabel') + ecgPercentage + '%' },
-      { value: scl90Percentage, name: getString('index.scl90Label') + scl90Percentage + '%' },
-      { value: zytzbsPercentage, name: getString('index.tcmConstitutionLabel') + zytzbsPercentage + '%' },
+      { value: bfPercentage, name: i18n.global.t('index.bloodFatLabel') + bfPercentage + '%' },
+      { value: boPercentage, name: i18n.global.t('index.bloodOxygenLabel') + boPercentage + '%' },
+      { value: bpPercentage, name: i18n.global.t('index.bloodPressureLabel') + bpPercentage + '%' },
+      { value: ahPercentage, name: i18n.global.t('index.bodyTemperatureLabel') + ahPercentage + '%' },
+      { value: uePercentage, name: i18n.global.t('index.urineRoutineLabel') + uePercentage + '%' },
+      { value: visionPercentage, name: i18n.global.t('index.visionLabel') + visionPercentage + '%' },  
+      { value: waistPercentage, name: i18n.global.t('index.waistHipRatioLabel') + waistPercentage + '%' },
+      { value: rtcfPercentage, name: i18n.global.t('index.bodyCompositionLabel') + rtcfPercentage + '%' },
+      { value: xhdbPercentage, name: i18n.global.t('index.hemoglobinLabel') + xhdbPercentage + '%' },
+      { value: bgPercentage, name: i18n.global.t('index.bloodSugarLabel') + bgPercentage + '%' },
+      { value: uaPercentage, name: i18n.global.t('index.uricAcidLabel') + uaPercentage + '%' },
+      { value: choPercentage, name: i18n.global.t('index.cholesterolLabel') + choPercentage + '%' },
+      { value: ecgPercentage, name: i18n.global.t('index.ecgLabel') + ecgPercentage + '%' },
+      { value: scl90Percentage, name: i18n.global.t('index.scl90Label') + scl90Percentage + '%' },
+      { value: zytzbsPercentage, name: i18n.global.t('index.tcmConstitutionLabel') + zytzbsPercentage + '%' },
     ];
     if (itemChart) {
       itemChart.setOption({
@@ -464,9 +464,9 @@ function getHighRiskStatistics() {
     const hyperlipidemiaPercentage = (statistics.hyperlipidemiaCount / statistics.totalUserCount * 100).toFixed(2)
     const hyperglycemiaPercentage = (statistics.hyperglycemiaCount / statistics.totalUserCount * 100).toFixed(2)
     highRiskStats.value = [
-      { name: getString('health.hypertension'), count: statistics.hypertensionCount, percentage: hypertensionPercentage },
-      { name: getString('health.hyperlipidemia'), count: statistics.hyperlipidemiaCount, percentage: hyperlipidemiaPercentage },
-      { name: getString('health.hyperglycemia'), count: statistics.hyperglycemiaCount, percentage: hyperglycemiaPercentage },
+      { name: i18n.global.t('health.hypertension'), count: statistics.hypertensionCount, percentage: hypertensionPercentage },
+      { name: i18n.global.t('health.hyperlipidemia'), count: statistics.hyperlipidemiaCount, percentage: hyperlipidemiaPercentage },
+      { name: i18n.global.t('health.hyperglycemia'), count: statistics.hyperglycemiaCount, percentage: hyperglycemiaPercentage },
     ]
   })
 }

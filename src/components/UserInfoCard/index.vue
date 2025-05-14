@@ -6,13 +6,13 @@
       </el-col>
       <el-col :span="22">
         <el-descriptions :column="3" border size="large">
-          <el-descriptions-item :label="getString('user.name')">
+          <el-descriptions-item :label="$t('user.name')">
             {{ userInfo.name }} 
             <el-tag size="small" type="info" style="margin-left: 8px">{{ getGender(userInfo.gender) }}</el-tag>
           </el-descriptions-item>
-          <el-descriptions-item :label="getString('user.age')">{{ calculateAge(userInfo.birthday) }}{{ getString('user.ageSuffix') }}</el-descriptions-item>
-          <el-descriptions-item :label="getString('user.phone')">{{ desensitizePhoneNumber(userInfo.selfPhone) }}</el-descriptions-item>
-          <el-descriptions-item :label="getString('user.address')" :span="3">{{ userInfo.address }}</el-descriptions-item>
+          <el-descriptions-item :label="$t('user.age')">{{ calculateAge(userInfo.birthday) }}{{ $t('user.ageSuffix') }}</el-descriptions-item>
+          <el-descriptions-item :label="$t('user.phone')">{{ desensitizePhoneNumber(userInfo.selfPhone) }}</el-descriptions-item>
+          <el-descriptions-item :label="$t('user.address')" :span="3">{{ userInfo.address }}</el-descriptions-item>
         </el-descriptions>
       </el-col>
     </el-row>
@@ -23,7 +23,7 @@
 const { proxy } = getCurrentInstance();
 const { sys_user_sex } = proxy.useDict('sys_user_sex');
 import { calculateAge, desensitizePhoneNumber } from '@/utils'
-import { getString } from '@/language';
+
 const props = defineProps({
   userInfo: {
     type: Object,

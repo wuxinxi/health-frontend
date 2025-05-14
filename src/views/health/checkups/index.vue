@@ -1,8 +1,8 @@
 <template>
   <div class="app-container">
     <el-form :model="queryParams" ref="queryRef" :inline="true" v-show="showSearch" label-width="68px">
-      <el-form-item :label="getString('checkups.checkTypeLabel')" prop="checkType">
-        <el-select v-model="queryParams.checkType" :placeholder="getString('checkups.checkTypePlaceholder')" style="width: 120px"  clearable >
+      <el-form-item :label="$t('checkups.checkTypeLabel')" prop="checkType">
+        <el-select v-model="queryParams.checkType" :placeholder="$t('checkups.checkTypePlaceholder')" style="width: 120px"  clearable >
           <el-option 
             v-for="dict in sys_health_check_type"
             :key="dict.value"
@@ -11,24 +11,24 @@
           />
         </el-select>
       </el-form-item>
-      <el-form-item :label="getString('checkups.deviceTypeLabel')" prop="deviceType">
+      <el-form-item :label="$t('checkups.deviceTypeLabel')" prop="deviceType">
         <el-input
           v-model="queryParams.deviceType"
-          :placeholder="getString('checkups.deviceTypePlaceholder')"
+          :placeholder="$t('checkups.deviceTypePlaceholder')"
           clearable
           @keyup.enter="handleQuery"
         />
       </el-form-item>
-      <el-form-item :label="getString('checkups.deviceIdLabel')" prop="deviceId">
+      <el-form-item :label="$t('checkups.deviceIdLabel')" prop="deviceId">
         <el-input
           v-model="queryParams.deviceId"
-          :placeholder="getString('checkups.deviceIdPlaceholder')"
+          :placeholder="$t('checkups.deviceIdPlaceholder')"
           clearable
           @keyup.enter="handleQuery"
         />
       </el-form-item>
-      <el-form-item :label="getString('checkups.isValidLabel')" prop="isValid">
-        <el-select v-model="queryParams.isValid" :placeholder="getString('checkups.isValidPlaceholder')" style="width: 100px;" clearable>
+      <el-form-item :label="$t('checkups.isValidLabel')" prop="isValid">
+        <el-select v-model="queryParams.isValid" :placeholder="$t('checkups.isValidPlaceholder')" style="width: 100px;" clearable>
           <el-option
             v-for="dict in sys_data_status"
             :key="dict.value"
@@ -38,8 +38,8 @@
         </el-select>
       </el-form-item>
       <el-form-item>
-        <el-button type="primary" icon="Search" @click="handleQuery">{{ getString('common.search') }}</el-button>
-        <el-button icon="Refresh" @click="resetQuery">{{ getString('common.reset') }}</el-button>
+        <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.search') }}</el-button>
+        <el-button icon="Refresh" @click="resetQuery">{{ $t('common.reset') }}</el-button>
       </el-form-item>
     </el-form>
 
@@ -52,7 +52,7 @@
           icon="Plus"
           @click="handleAdd"
           v-hasPermi="['health:checkups:add']"
-        >{{ getString('common.add') }}</el-button>
+        >{{ $t('common.add') }}</el-button>
       </el-col>
       <el-col :span="1.5">
         <el-button
@@ -62,7 +62,7 @@
           :disabled="single"
           @click="handleUpdate"
           v-hasPermi="['health:checkups:edit']"
-        >{{ getString('common.edit') }}</el-button>
+        >{{ $t('common.edit') }}</el-button>
       </el-col>
       <el-col :span="1.5">
         <el-button
@@ -72,7 +72,7 @@
           :disabled="multiple"
           @click="handleDelete"
           v-hasPermi="['health:checkups:remove']"
-        >{{ getString('common.delete') }}</el-button>
+        >{{ $t('common.delete') }}</el-button>
       </el-col>
       <el-col :span="1.5">
         <el-button
@@ -81,43 +81,43 @@
           icon="Download"
           @click="handleExport"
           v-hasPermi="['health:checkups:export']"
-        >{{ getString('common.export') }}</el-button>
+        >{{ $t('common.export') }}</el-button>
       </el-col>
       <right-toolbar v-model:showSearch="showSearch" @queryTable="getList"></right-toolbar>
     </el-row>
 
     <el-table v-loading="loading" :data="checkupsList" @selection-change="handleSelectionChange" @row-click="naviagateToDetail">
       <el-table-column type="selection" width="55" align="center" />
-      <el-table-column :label="getString('checkups.table.serialNumber')" align="center" type="index" width="60"/>
-      <el-table-column :label="getString('views.name')" align="center" prop="archiveName" width="100">
+      <el-table-column :label="$t('checkups.table.serialNumber')" align="center" type="index" width="60"/>
+      <el-table-column :label="$t('views.name')" align="center" prop="archiveName" width="100">
         <template #default="scope">
           <span class="name-link" @click.stop="navigateToHistory(scope.row)">
             {{ scope.row.archiveName }}
           </span>
         </template>
       </el-table-column>
-      <el-table-column :label="getString('checkups.table.content')" align="center" prop="content" />
-      <el-table-column :label="getString('checkups.checkTypeLabel')" align="center" prop="checkType">
+      <el-table-column :label="$t('checkups.table.content')" align="center" prop="content" />
+      <el-table-column :label="$t('checkups.checkTypeLabel')" align="center" prop="checkType">
         <template #default="scope">
           <dict-tag :options="sys_health_check_type" :value="scope.row.checkType"/>
         </template>
       </el-table-column>
-      <el-table-column :label="getString('checkups.deviceTypeLabel')" align="center" prop="deviceType" v-if="false"/>
-      <el-table-column :label="getString('checkups.deviceIdLabel')" align="center" prop="deviceId" />
-      <el-table-column :label="getString('checkups.isValidLabel')" align="center" prop="isValid">
+      <el-table-column :label="$t('checkups.deviceTypeLabel')" align="center" prop="deviceType" v-if="false"/>
+      <el-table-column :label="$t('checkups.deviceIdLabel')" align="center" prop="deviceId" />
+      <el-table-column :label="$t('checkups.isValidLabel')" align="center" prop="isValid">
         <template #default="scope">
           <dict-tag :options="sys_data_status" :value="scope.row.isValid"/>
         </template>
       </el-table-column>
-      <el-table-column :label="getString('checkups.table.checkupDate')" align="center" prop="checkupDate" width="180">
+      <el-table-column :label="$t('checkups.table.checkupDate')" align="center" prop="checkupDate" width="180">
         <template #default="scope">
           <span>{{ parseTime(scope.row.checkupDate, '{y}-{m}-{d} {h}:{m}:{s}') }}</span>
         </template>
       </el-table-column>
-      <el-table-column :label="getString('views.operation')" align="center" class-name="small-padding fixed-width">
+      <el-table-column :label="$t('views.operation')" align="center" class-name="small-padding fixed-width">
         <template #default="scope">
-          <el-button link type="primary" icon="Edit" @click.native.stop="handleUpdate(scope.row)" v-hasPermi="['health:checkups:edit']">{{ getString('common.edit') }}</el-button>
-          <el-button link type="primary" icon="Delete" @click.native.stop="handleDelete(scope.row)" v-hasPermi="['health:checkups:remove']">{{ getString('common.delete') }}</el-button>
+          <el-button link type="primary" icon="Edit" @click.native.stop="handleUpdate(scope.row)" v-hasPermi="['health:checkups:edit']">{{ $t('common.edit') }}</el-button>
+          <el-button link type="primary" icon="Delete" @click.native.stop="handleDelete(scope.row)" v-hasPermi="['health:checkups:remove']">{{ $t('common.delete') }}</el-button>
         </template>
       </el-table-column>
     </el-table>
@@ -133,11 +133,11 @@
     <!-- 添加或修改体检记录主表对话框 -->
     <el-dialog :title="title" v-model="open" width="500px" append-to-body>
       <el-form ref="checkupsRef" :model="form" :rules="rules" label-width="80px">
-        <el-form-item :label="getString('checkups.form.contentLabel')" prop="content">
-          <el-input v-model="form.content" type="text" :placeholder="getString('checkups.form.contentPlaceholder')" disabled/>
+        <el-form-item :label="$t('checkups.form.contentLabel')" prop="content">
+          <el-input v-model="form.content" type="text" :placeholder="$t('checkups.form.contentPlaceholder')" disabled/>
         </el-form-item>
-        <el-form-item :label="getString('checkups.checkTypeLabel')" prop="checkType">
-          <el-select v-model="form.checkType" :placeholder="getString('checkups.checkTypePlaceholder')" disabled>
+        <el-form-item :label="$t('checkups.checkTypeLabel')" prop="checkType">
+          <el-select v-model="form.checkType" :placeholder="$t('checkups.checkTypePlaceholder')" disabled>
             <el-option
               v-for="dict in sys_health_check_type"
               :key="dict.value"
@@ -146,14 +146,14 @@
             ></el-option>
           </el-select>
         </el-form-item>
-        <el-form-item :label="getString('checkups.deviceTypeLabel')" prop="deviceType">
-          <el-input v-model="form.deviceType" :placeholder="getString('checkups.deviceTypePlaceholder')"  disabled/>
+        <el-form-item :label="$t('checkups.deviceTypeLabel')" prop="deviceType">
+          <el-input v-model="form.deviceType" :placeholder="$t('checkups.deviceTypePlaceholder')"  disabled/>
         </el-form-item>
-        <el-form-item :label="getString('checkups.deviceIdLabel')" prop="deviceId">
-          <el-input v-model="form.deviceId" :placeholder="getString('checkups.deviceIdPlaceholder')"  disabled/>
+        <el-form-item :label="$t('checkups.deviceIdLabel')" prop="deviceId">
+          <el-input v-model="form.deviceId" :placeholder="$t('checkups.deviceIdPlaceholder')"  disabled/>
         </el-form-item>
-        <el-form-item :label="getString('checkups.isValidLabel')" prop="isValid">
-          <el-select v-model="form.isValid" :placeholder="getString('checkups.form.isValidPlaceholder')">
+        <el-form-item :label="$t('checkups.isValidLabel')" prop="isValid">
+          <el-select v-model="form.isValid" :placeholder="$t('checkups.form.isValidPlaceholder')">
             <el-option
               v-for="dict in sys_data_status"
               :key="dict.value"
@@ -162,19 +162,19 @@
             ></el-option>
           </el-select>
         </el-form-item>
-        <el-form-item :label="getString('checkups.form.checkupDateLabel')" prop="checkupDate">
+        <el-form-item :label="$t('checkups.form.checkupDateLabel')" prop="checkupDate">
           <el-date-picker clearable disabled
             v-model="form.checkupDate"
             type="datetime"
             value-format="YYYY-MM-DD HH:mm:ss"
-            :placeholder="getString('checkups.form.checkupDatePlaceholder')">
+            :placeholder="$t('checkups.form.checkupDatePlaceholder')">
           </el-date-picker>
         </el-form-item>
       </el-form>
       <template #footer>
         <div class="dialog-footer">
-          <el-button type="primary" @click="submitForm">{{ getString('checkups.form.confirm') }}</el-button>
-          <el-button @click="cancel">{{ getString('common.cancel') }}</el-button>
+          <el-button type="primary" @click="submitForm">{{ $t('checkups.form.confirm') }}</el-button>
+          <el-button @click="cancel">{{ $t('common.cancel') }}</el-button>
         </div>
       </template>
     </el-dialog>
@@ -182,7 +182,7 @@
 </template>
 
 <script setup name="Checkups">
-import { getString } from '@/language';
+import i18n from '@/language';
 import { addCheckups, delCheckups, getCheckups, listCheckups, updateCheckups } from "@/api/health/checkups";
 import { getCheckupDetailPath } from '@/config/checkupRoutes'
 
@@ -211,16 +211,16 @@ const data = reactive({
   },
   rules: {
     checkType: [
-      { required: true, message: getString('checkups.rules.checkTypeRequired'), trigger: "change" }
+      { required: true, message: i18n.global.t('checkups.rules.checkTypeRequired'), trigger: "change" }
     ],
     deviceType: [
-      { required: true, message: getString('checkups.rules.deviceTypeRequired'), trigger: "blur" }
+      { required: true, message: i18n.global.t('checkups.rules.deviceTypeRequired'), trigger: "blur" }
     ],
     deviceId: [
-      { required: true, message: getString('checkups.rules.deviceIdRequired'), trigger: "blur" }
+      { required: true, message: i18n.global.t('checkups.rules.deviceIdRequired'), trigger: "blur" }
     ],
     checkupDate: [
-      { required: true, message: getString('checkups.rules.checkupDateRequired'), trigger: "blur" }
+      { required: true, message: i18n.global.t('checkups.rules.checkupDateRequired'), trigger: "blur" }
     ],
   }
 });
@@ -235,7 +235,7 @@ function naviagateToDetail(row) {
 
   const routePath = getCheckupDetailPath(checkType, id)
   if (!routePath) {
-    proxy.$modal.msgError(getString('checkups.unknownCheckupType'))
+    proxy.$modal.msgError(i18n.global.t('checkups.unknownCheckupType'))
     return
   }
   
@@ -309,7 +309,7 @@ function handleSelectionChange(selection) {
 function handleAdd() {
   reset();
   open.value = true;
-  title.value = getString('checkups.addTitle');
+  title.value = i18n.global.t('checkups.addTitle');
 }
 
 /** 修改按钮操作 */
@@ -319,7 +319,7 @@ function handleUpdate(row) {
   getCheckups(_checkupId).then(response => {
     form.value = response.data;
     open.value = true;
-    title.value = getString('checkups.editTitle');
+    title.value = i18n.global.t('checkups.editTitle');
   });
 }
 
@@ -329,13 +329,13 @@ function submitForm() {
     if (valid) {
       if (form.value.checkupId != null) {
         updateCheckups(form.value).then(response => {
-          proxy.$modal.msgSuccess(getString('views.editSuccess'));
+          proxy.$modal.msgSuccess(i18n.global.t('views.editSuccess'));
           open.value = false;
           getList();
         });
       } else {
         addCheckups(form.value).then(response => {
-          proxy.$modal.msgSuccess(getString('views.addSuccess'));
+          proxy.$modal.msgSuccess(i18n.global.t('views.addSuccess'));
           open.value = false;
           getList();
         });
@@ -347,11 +347,11 @@ function submitForm() {
 /** 删除按钮操作 */
 function handleDelete(row) {
   const _checkupIds = row.checkupId || ids.value;
-  proxy.$modal.confirm(getString('checkups.deleteConfirm', { 0: _checkupIds })).then(function() {
+  proxy.$modal.confirm(i18n.global.t('checkups.deleteConfirm', { id: _checkupIds })).then(function() {
     return delCheckups(_checkupIds);
   }).then(() => {
     getList();
-    proxy.$modal.msgSuccess(getString('views.deleteSuccess'));
+    proxy.$modal.msgSuccess(i18n.global.t('views.deleteSuccess'));
   }).catch(() => {});
 }
 
