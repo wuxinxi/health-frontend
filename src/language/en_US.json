@@ -4,6 +4,7 @@
     "welcome": "Welcome to Ruoyi"
   },
   "menus": {
+    "首页": "index",
     "体检中心": "health center",
     "设备管理": "device",
     "用户档案": "archive",
