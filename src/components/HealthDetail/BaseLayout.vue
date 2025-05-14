@@ -2,7 +2,7 @@
   <el-container class="app-container">
     <el-header style="height: 20px;">
       <div style="display: flex; justify-content: end; align-items: center;">
-        <el-text class="text-muted">{{ getString('common.checkupTime') }}：{{ checkTime }}</el-text>
+        <el-text class="text-muted">{{ $t('common.checkupTime') }}：{{ checkTime }}</el-text>
       </div>
     </el-header>
 
@@ -15,7 +15,6 @@
 
 <script setup>
 import UserInfoCard from '@/components/UserInfoCard'
-import { getString } from '@/language';
 
 defineProps({
   checkTime: {
