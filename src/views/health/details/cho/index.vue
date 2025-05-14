@@ -1,7 +1,7 @@
 <template>
   <BaseLayout :check-time="checkTime" :user-info="userInfo">
     <IndicatorCard
-      :title="getString('views.cho.title')"
+      :title="$t('views.cho.title')"
       :indicators="cholesterolIndicators"
       :ranges="indicatorRanges"
       :col-span="12" />
@@ -28,7 +28,7 @@ import AiSuggestionCard from '@/components/HealthDetail/AiSuggestionCard.vue'
 
 import { getArchiveById } from "@/api/health/archive";
 import { getInfoByCheckupId, getListByLatest } from "@/api/health/cholesterol";
-import { getString } from '@/language';
+import i18n from '@/language';
 
 import { useRoute } from 'vue-router'
 const route = useRoute()
@@ -46,7 +46,7 @@ const checkTime = ref('')
 
 // 胆固醇指标
 const cholesterolIndicators = ref([
-  { name: getString('views.cho.indicators.cholesterol'), value: 0, key: 'cholesterol', unit: getString('views.cho.units.mmolL') }
+  { name: i18n.global.t('views.cho.indicators.cholesterol'), value: 0, key: 'cholesterol', unit: i18n.global.t('views.cho.units.mmolL') }
 ])
 
 onMounted(() => {
@@ -89,29 +89,29 @@ function getCholesterolListByLatest(query) {
 
 const referenceData = ref([
   {
-    index: getString('views.cho.indicators.cholesterol'),
+    index: i18n.global.t('views.cho.indicators.cholesterol'),
     low: '< 3.1',
     normal: '3.1-5.7',
     high: '> 5.7',
-    description: getString('views.cho.ranges.cholesterol.description')
+    description: i18n.global.t('views.cho.ranges.cholesterol.description')
   }
 ])
 
-const measurementAdvice = ref(getString('views.cho.measurementAdvice'))
+const measurementAdvice = ref(i18n.global.t('views.cho.measurementAdvice'))
 
 const aiEvaluation = ref('')
 const suggestions = ref([
-  getString('views.cho.suggestions.diet'),
-  getString('views.cho.suggestions.exercise'),
-  getString('views.cho.suggestions.lifestyle'),
-  getString('views.cho.suggestions.checkup')
+  i18n.global.t('views.cho.suggestions.diet'),
+  i18n.global.t('views.cho.suggestions.exercise'),
+  i18n.global.t('views.cho.suggestions.lifestyle'),
+  i18n.global.t('views.cho.suggestions.checkup')
 ])
 
 const chartData = reactive({
   labels: [],
   datasets: [
     {
-      label: getString('views.cho.indicators.cholesterol'),
+      label: i18n.global.t('views.cho.indicators.cholesterol'),
       data: [],
       borderColor: '#FF6384'
     }
@@ -119,7 +119,7 @@ const chartData = reactive({
 })
 
 const indicatorRanges = {
-  [getString('views.cho.indicators.cholesterol')]: {
+  [i18n.global.t('views.cho.indicators.cholesterol')]: {
     normal: [3.1, 5.7]
   }
 }

@@ -4,7 +4,7 @@
     <el-card class="box-card" shadow="hover">
       <template #header>
         <div class="card-header">
-          <span class="card-title">{{ getString('views.ecg.title') }}</span>
+          <span class="card-title">{{ $t('views.ecg.title') }}</span>
         </div>
       </template>
       <div class="ecg-dashboard">
@@ -17,7 +17,7 @@
             </div>
             <div class="gauge-status" :class="getStatusClass(indicator)">{{ getStatusText(indicator) }}</div>
           </div>
-          <div class="gauge-range">{{ getString('views.ecg.normalRange') }}: {{ getRange(indicator.key) }}</div>
+          <div class="gauge-range">{{ $t('views.ecg.normalRange') }}: {{ getRange(indicator.key) }}</div>
         </div>
       </div>
     </el-card>
@@ -45,7 +45,7 @@ import AiSuggestionCard from '@/components/HealthDetail/AiSuggestionCard.vue'
 import { getArchiveById } from "@/api/health/archive";
 import { getInfoByCheckupId, getListByLatest } from "@/api/health/ecg";
 
-import { getString } from '@/language';
+import i18n from '@/language';
 
 import { useRoute } from 'vue-router'
 const route = useRoute()
@@ -63,12 +63,12 @@ const checkTime = ref('')
 
 // 心电图指标
 const ecgIndicators = ref([
-  { name: getString('views.ecg.indicators.hr'), value: 0, key: 'hr', unit: getString('views.ecg.units.bpm') },
-  { name: getString('views.ecg.indicators.pr'), value: 0, key: 'pr', unit: getString('views.ecg.units.ms') },
-  { name: getString('views.ecg.indicators.qrs'), value: 0, key: 'qrs', unit: getString('views.ecg.units.ms') },
-  { name: getString('views.ecg.indicators.qt'), value: 0, key: 'qt', unit: getString('views.ecg.units.ms') },
-  { name: getString('views.ecg.indicators.qtc'), value: 0, key: 'qtc', unit: getString('views.ecg.units.ms') },
-  { name: getString('views.ecg.indicators.pd'), value: 0, key: 'pd', unit: getString('views.ecg.units.ms') }
+  { name: i18n.global.t('views.ecg.indicators.hr'), value: 0, key: 'hr', unit: i18n.global.t('views.ecg.units.bpm') },
+  { name: i18n.global.t('views.ecg.indicators.pr'), value: 0, key: 'pr', unit: i18n.global.t('views.ecg.units.ms') },
+  { name: i18n.global.t('views.ecg.indicators.qrs'), value: 0, key: 'qrs', unit: i18n.global.t('views.ecg.units.ms') },
+  { name: i18n.global.t('views.ecg.indicators.qt'), value: 0, key: 'qt', unit: i18n.global.t('views.ecg.units.ms') },
+  { name: i18n.global.t('views.ecg.indicators.qtc'), value: 0, key: 'qtc', unit: i18n.global.t('views.ecg.units.ms') },
+  { name: i18n.global.t('views.ecg.indicators.pd'), value: 0, key: 'pd', unit: i18n.global.t('views.ecg.units.ms') }
 ])
 
 onMounted(() => {
@@ -113,10 +113,10 @@ function getEcgListByLatest(query) {
     
     // 定义需要显示的指标及其对应的数据键名
     const indicators = [
-      { index: 0, key: 'hr', label: getString('views.ecg.indicators.hr') },
-      { index: 1, key: 'pr', label: getString('views.ecg.indicators.pr') },
-      { index: 2, key: 'qrs', label: getString('views.ecg.indicators.qrs') },
-      { index: 3, key: 'qtc', label: getString('views.ecg.indicators.qtc') }
+      { index: 0, key: 'hr', label: i18n.global.t('views.ecg.indicators.hr') },
+      { index: 1, key: 'pr', label: i18n.global.t('views.ecg.indicators.pr') },
+      { index: 2, key: 'qrs', label: i18n.global.t('views.ecg.indicators.qrs') },
+      { index: 3, key: 'qtc', label: i18n.global.t('views.ecg.indicators.qtc') }
     ]
     
     // 更新主要指标的历史数据，过滤掉空值
@@ -138,79 +138,79 @@ function getEcgListByLatest(query) {
 
 const referenceData = ref([
   {
-    index: getString('views.ecg.indicators.hr'),
+    index: i18n.global.t('views.ecg.indicators.hr'),
     low: '< 60',
     normal: '60-100',
     high: '> 100',
-    description: getString('views.ecg.description.hr')
+    description: i18n.global.t('views.ecg.description.hr')
   },
   {
-    index: getString('views.ecg.indicators.pr'),
+    index: i18n.global.t('views.ecg.indicators.pr'),
     low: '< 120',
     normal: '120-200',
     high: '> 200',
-    description: getString('views.ecg.description.pr')
+    description: i18n.global.t('views.ecg.description.pr')
   },
   {
-    index: getString('views.ecg.indicators.qrs'),
+    index: i18n.global.t('views.ecg.indicators.qrs'),
     low: '< 70',
     normal: '70-110',
     high: '> 110',
-    description: getString('views.ecg.description.qrs')
+    description: i18n.global.t('views.ecg.description.qrs')
   },
   {
-    index: getString('views.ecg.indicators.qt'),
+    index: i18n.global.t('views.ecg.indicators.qt'),
     low: '< 350',
     normal: '350-440',
     high: '> 440',
-    description: getString('views.ecg.description.qt')
+    description: i18n.global.t('views.ecg.description.qt')
   },
   {
-    index: getString('views.ecg.indicators.qtc'),
+    index: i18n.global.t('views.ecg.indicators.qtc'),
     low: '< 350',
     normal: '350-450',
     high: '> 450',
-    description: getString('views.ecg.description.qtc')
+    description: i18n.global.t('views.ecg.description.qtc')
   },
   {
-    index: getString('views.ecg.indicators.pd'),
+    index: i18n.global.t('views.ecg.indicators.pd'),
     low: '< 80',
     normal: '80-110',
     high: '> 110',
-    description: getString('views.ecg.description.pd')
+    description: i18n.global.t('views.ecg.description.pd')
   }
 ])
 
-const measurementAdvice = ref(getString('views.ecg.measurementAdvice'))
+const measurementAdvice = ref(i18n.global.t('views.ecg.measurementAdvice'))
 
 const aiEvaluation = ref('')
 const suggestions = ref([
-  getString('views.ecg.suggestions.exercise'),
-  getString('views.ecg.suggestions.diet'),
-  getString('views.ecg.suggestions.lifestyle'),
-  getString('views.ecg.suggestions.checkup'),
+  i18n.global.t('views.ecg.suggestions.exercise'),
+  i18n.global.t('views.ecg.suggestions.diet'),
+  i18n.global.t('views.ecg.suggestions.lifestyle'),
+  i18n.global.t('views.ecg.suggestions.checkup'),
 ])
 
 const chartData = reactive({
   labels: [],
   datasets: [
     {
-      label: getString('views.ecg.indicators.hr'),
+      label: i18n.global.t('views.ecg.indicators.hr'),
       data: [],
       borderColor: '#FF6384'
     },
     {
-      label: getString('views.ecg.indicators.pr'),
+      label: i18n.global.t('views.ecg.indicators.pr'),
       data: [],
       borderColor: '#36A2EB'
     },
     {
-      label: getString('views.ecg.indicators.qrs'),
+      label: i18n.global.t('views.ecg.indicators.qrs'),
       data: [],
       borderColor: '#4BC0C0'
     },
     {
-      label: getString('views.ecg.indicators.qtc'),
+      label: i18n.global.t('views.ecg.indicators.qtc'),
       data: [],
       borderColor: '#FF9F40'
     }
@@ -252,18 +252,18 @@ function getStatusClass(indicator) {
 // 获取指标状态的文本描述
 function getStatusText(indicator) {
   const range = indicatorRanges[indicator.key]?.normal || [0, 0]
-  if (!range || range.length !== 2) return getString('common.unknown')
+  if (!range || range.length !== 2) return i18n.global.t('common.unknown')
   
   const value = indicator.value
-  if (value < range[0]) return getString('common.low')
-  if (value > range[1]) return getString('common.high')
-  return getString('common.normal')
+  if (value < range[0]) return i18n.global.t('common.low')
+  if (value > range[1]) return i18n.global.t('common.high')
+  return i18n.global.t('common.normal')
 }
 
 // 获取指标的正常范围文本
 function getRange(indicatorKey) {
   const range = indicatorRanges[indicatorKey]?.normal || [0, 0]
-  if (!range || range.length !== 2) return getString('common.unknown')
+  if (!range || range.length !== 2) return i18n.global.t('common.unknown')
   
   return `${range[0]}-${range[1]}`
 }

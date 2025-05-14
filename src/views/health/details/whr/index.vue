@@ -1,7 +1,7 @@
 <template>
   <BaseLayout :check-time="checkTime" :user-info="userInfo">
     <IndicatorCard
-      :title="getString('views.whr.title')"
+      :title="$t('views.whr.title')"
       :indicators="whrIndicators"
       :ranges="indicatorRanges"
       :col-span="8" />
@@ -26,7 +26,7 @@ import ReferenceRangeCard from '@/components/HealthDetail/ReferenceRangeCard.vue
 import TrendCard from '@/components/HealthDetail/TrendCard.vue'
 import AiSuggestionCard from '@/components/HealthDetail/AiSuggestionCard.vue'
 
-import { getString } from '@/language'
+import i18n from '@/language'
 
 import { getArchiveById } from "@/api/health/archive";
 import { getInfoByCheckupId, getListByLatest } from "@/api/health/whr";
@@ -47,68 +47,68 @@ const checkTime = ref('')
 
 // 腰臀比指标
 const whrIndicators = ref([
-  { name: getString('views.whr.indicators.waistLine'), value: 0, key: 'waistLine', unit: 'cm' },
-  { name: getString('views.whr.indicators.hipLine'), value: 0, key: 'hipLine', unit: 'cm' },
-  { name: getString('views.whr.indicators.ratio'), value: 0, key: 'ratio', unit: '' }
+  { name: i18n.global.t('views.whr.indicators.waistLine'), value: 0, key: 'waistLine', unit: 'cm' },
+  { name: i18n.global.t('views.whr.indicators.hipLine'), value: 0, key: 'hipLine', unit: 'cm' },
+  { name: i18n.global.t('views.whr.indicators.ratio'), value: 0, key: 'ratio', unit: '' }
 ])
 
 // 指标范围配置
 const indicatorRanges = {
-  [getString('views.whr.indicators.waistLine')]: { normal: [70, 85] },
-  [getString('views.whr.indicators.hipLine')]: { normal: [90, 100] },
-  [getString('views.whr.indicators.ratio')]: { normal: [0.75, 0.85] },
+  [i18n.global.t('views.whr.indicators.waistLine')]: { normal: [70, 85] },
+  [i18n.global.t('views.whr.indicators.hipLine')]: { normal: [90, 100] },
+  [i18n.global.t('views.whr.indicators.ratio')]: { normal: [0.75, 0.85] },
   default: { normal: [0, 100] }
 }
 
 const referenceData = ref([
   {
-    index: getString('views.whr.indicators.waistLine'),
+    index: i18n.global.t('views.whr.indicators.waistLine'),
     low: '< 70',
     normal: '70-85',
     high: '> 85',
-    description: getString('views.whr.descriptions.waistLine')
+    description: i18n.global.t('views.whr.descriptions.waistLine')
   },
   {
-    index: getString('views.whr.indicators.hipLine'),
+    index: i18n.global.t('views.whr.indicators.hipLine'),
     low: '< 90',
     normal: '90-100',
     high: '> 100',
-    description: getString('views.whr.descriptions.hipLine')
+    description: i18n.global.t('views.whr.descriptions.hipLine')
   },
   {
-    index: getString('views.whr.indicators.ratio'),
+    index: i18n.global.t('views.whr.indicators.ratio'),
     low: '< 0.75',
     normal: '0.75-0.85',
     high: '> 0.85',
-    description: getString('views.whr.descriptions.ratio')
+    description: i18n.global.t('views.whr.descriptions.ratio')
   }
 ])
 
-const measurementAdvice = ref(getString('views.whr.measurementAdvice'))
+const measurementAdvice = ref(i18n.global.t('views.whr.measurementAdvice'))
 
 const aiEvaluation = ref('')
 const suggestions = ref([
-  getString('views.whr.suggestions.diet'),
-  getString('views.whr.suggestions.exercise'),
-  getString('views.whr.suggestions.lifestyle'),
-  getString('views.whr.suggestions.checkup')
+  i18n.global.t('views.whr.suggestions.diet'),
+  i18n.global.t('views.whr.suggestions.exercise'),
+  i18n.global.t('views.whr.suggestions.lifestyle'),
+  i18n.global.t('views.whr.suggestions.checkup')
 ])
 
 const chartData = reactive({
   labels: [],
   datasets: [
     {
-      label: getString('views.whr.indicators.waistLine'),
+      label: i18n.global.t('views.whr.indicators.waistLine'),
       data: [],
       borderColor: '#FF6384'
     },
     {
-      label: getString('views.whr.indicators.hipLine'),
+      label: i18n.global.t('views.whr.indicators.hipLine'),
       data: [],
       borderColor: '#36A2EB'
     },
     {
-      label: getString('views.whr.indicators.ratio'),
+      label: i18n.global.t('views.whr.indicators.ratio'),
       data: [],
       borderColor: '#4BC0C0'
     }

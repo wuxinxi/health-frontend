@@ -1,7 +1,7 @@
 <template>
   <BaseLayout :check-time="checkTime" :user-info="userInfo">
     <IndicatorCard
-      :title="getString('views.ua.title')"
+      :title="$t('views.ua.title')"
       :indicators="indicators"
       :ranges="indicatorRanges"
       :col-span="12" />
@@ -25,7 +25,7 @@ import IndicatorCard from '@/components/HealthDetail/IndicatorCard.vue'
 import ReferenceRangeCard from '@/components/HealthDetail/ReferenceRangeCard.vue'
 import TrendCard from '@/components/HealthDetail/TrendCard.vue'
 import AiSuggestionCard from '@/components/HealthDetail/AiSuggestionCard.vue'
-import { getString } from '@/language'
+import i18n from '@/language'
 
 import { getArchiveById } from "@/api/health/archive";
 import { getUaByCheckupId, listUaByLatest } from "@/api/health/ua";
@@ -47,12 +47,12 @@ const checkTime = ref('')
 
 // 主要指标数据
 const indicators = ref([
-  { name: getString('views.ua.indicators.ua'), value: 0, unit: 'μmol/L', status: getString('common.unknown') }
+  { name: i18n.global.t('views.ua.indicators.ua'), value: 0, unit: 'μmol/L', status: i18n.global.t('common.unknown') }
 ])
 
 // 指标范围配置 - 男性和女性的尿酸正常值范围不同
 const indicatorRanges = {
-  [getString('views.ua.indicators.ua')]: {
+  [i18n.global.t('views.ua.indicators.ua')]: {
     normal: [210, 420], // 男性范围，女性范围为[150, 360]
     gender: {
       male: [210, 420],
@@ -105,38 +105,38 @@ function getUaListByLatest(query) {
 // 参考范围数据
 const referenceData = ref([
   {
-    index: getString('views.ua.referenceData.male.index'),
+    index: i18n.global.t('views.ua.referenceData.male.index'),
     low: '< 210 μmol/L',
     normal: '210-420 μmol/L',
     high: '> 420 μmol/L',
-    description: getString('views.ua.referenceData.description')
+    description: i18n.global.t('views.ua.referenceData.description')
   },
   {
-    index: getString('views.ua.referenceData.female.index'),
+    index: i18n.global.t('views.ua.referenceData.female.index'),
     low: '< 150 μmol/L',
     normal: '150-360 μmol/L',
     high: '> 360 μmol/L',
-    description: getString('views.ua.referenceData.description')
+    description: i18n.global.t('views.ua.referenceData.description')
   }
 ])
 
 // 测量建议
-const measurementAdvice = ref(getString('views.ua.measurementAdvice'))
+const measurementAdvice = ref(i18n.global.t('views.ua.measurementAdvice'))
 
 // AI 建议
 const aiEvaluation = ref('')
 const suggestions = ref([
-  getString('views.ua.suggestions.diet'),
-  getString('views.ua.suggestions.water'),
-  getString('views.ua.suggestions.exercise'),
-  getString('views.ua.suggestions.alcohol')
+  i18n.global.t('views.ua.suggestions.diet'),
+  i18n.global.t('views.ua.suggestions.water'),
+  i18n.global.t('views.ua.suggestions.exercise'),
+  i18n.global.t('views.ua.suggestions.alcohol')
 ])
 
 // 趋势图数据
 const chartData = reactive({
   labels: [],
   datasets: [{
-    label: getString('views.ua.indicators.ua'),
+    label: i18n.global.t('views.ua.indicators.ua'),
     data: [],
     borderColor: '#FF6384'
   }]

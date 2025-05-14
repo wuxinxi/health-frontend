@@ -4,7 +4,7 @@
     <el-card style="margin-bottom: 20px;">
       <template #header>
         <div class="card-header">
-          <span>{{ getString('views.vision.leftEye.title') }}</span>
+          <span>{{ $t('views.vision.leftEye.title') }}</span>
         </div>
       </template>
       <GaugeDashboard 
@@ -17,7 +17,7 @@
     <el-card style="margin-bottom: 20px;">
       <template #header>
         <div class="card-header">
-          <span>{{ getString('views.vision.rightEye.title') }}</span>
+          <span>{{ $t('views.vision.rightEye.title') }}</span>
         </div>
       </template>
       <GaugeDashboard 
@@ -45,7 +45,7 @@ import ReferenceRangeCard from '@/components/HealthDetail/ReferenceRangeCard.vue
 import TrendCard from '@/components/HealthDetail/TrendCard.vue'
 import AiSuggestionCard from '@/components/HealthDetail/AiSuggestionCard.vue'
 import GaugeDashboard from '@/components/HealthDetail/GaugeDashboard.vue'
-import { getString } from '@/language'
+import i18n from '@/language'
 
 import { getArchiveById } from "@/api/health/archive";
 import { getInfoByCheckupId, getListByLatest } from "@/api/health/vision";
@@ -72,64 +72,64 @@ const rightEyeIndicators = ref([])
 // 指标范围配置
 const indicatorRanges = {
   // 指标范围（使用中文名称作为键名，与指标的name属性匹配）
-  [getString('views.vision.indicators.vision')]: { normal: [4.8, 5.2] },
-  [getString('views.vision.indicators.sphere')]: { normal: [-0.5, 0.5] },
-  [getString('views.vision.indicators.cylinder')]: { normal: [-0.5, 0.5] },
-  [getString('views.vision.indicators.axis')]: { normal: [0, 180] },
+  [i18n.global.t('views.vision.indicators.vision')]: { normal: [4.8, 5.2] },
+  [i18n.global.t('views.vision.indicators.sphere')]: { normal: [-0.5, 0.5] },
+  [i18n.global.t('views.vision.indicators.cylinder')]: { normal: [-0.5, 0.5] },
+  [i18n.global.t('views.vision.indicators.axis')]: { normal: [0, 180] },
   default: { normal: [0, 100] }
 }
 
 const referenceData = ref([
   {
-    index: getString('views.vision.indicators.vision'),
+    index: i18n.global.t('views.vision.indicators.vision'),
     low: '< 4.8',
     normal: '4.8-5.2',
     high: '> 5.2',
-    description: getString('views.vision.ranges.vision.description')
+    description: i18n.global.t('views.vision.ranges.vision.description')
   },
   {
-    index: getString('views.vision.indicators.sphere'),
+    index: i18n.global.t('views.vision.indicators.sphere'),
     low: '< -0.5',
     normal: '-0.5~0.5',
     high: '> 0.5',
-    description: getString('views.vision.ranges.sphere.description')
+    description: i18n.global.t('views.vision.ranges.sphere.description')
   },
   {
-    index: getString('views.vision.indicators.cylinder'),
+    index: i18n.global.t('views.vision.indicators.cylinder'),
     low: '< -0.5',
     normal: '-0.5~0.5',
     high: '> 0.5',
-    description: getString('views.vision.ranges.cylinder.description')
+    description: i18n.global.t('views.vision.ranges.cylinder.description')
   },
   {
-    index: getString('views.vision.indicators.axis'),
+    index: i18n.global.t('views.vision.indicators.axis'),
     low: '0°',
     normal: '0-180°',
     high: '> 180°',
-    description: getString('views.vision.ranges.axis.description')
+    description: i18n.global.t('views.vision.ranges.axis.description')
   }
 ])
 
-const measurementAdvice = ref(getString('views.vision.measurementAdvice'))
+const measurementAdvice = ref(i18n.global.t('views.vision.measurementAdvice'))
 
 const aiEvaluation = ref('')
 const suggestions = ref([
-  getString('views.vision.suggestions.habit'),
-  getString('views.vision.suggestions.rest'),
-  getString('views.vision.suggestions.diet'),
-  getString('views.vision.suggestions.checkup')
+  i18n.global.t('views.vision.suggestions.habit'),
+  i18n.global.t('views.vision.suggestions.rest'),
+  i18n.global.t('views.vision.suggestions.diet'),
+  i18n.global.t('views.vision.suggestions.checkup')
 ])
 
 const chartData = reactive({
   labels: [],
   datasets: [
     {
-      label: getString('views.vision.chart.leftEye'),
+      label: i18n.global.t('views.vision.chart.leftEye'),
       data: [],
       borderColor: '#FF6384'
     },
     {
-      label: getString('views.vision.chart.rightEye'),
+      label: i18n.global.t('views.vision.chart.rightEye'),
       data: [],
       borderColor: '#36A2EB'
     }
@@ -170,25 +170,25 @@ function processVisionData(data) {
   // 左眼指标
   leftEyeIndicators.value = [
     {
-      name: getString('views.vision.indicators.vision'),
+      name: i18n.global.t('views.vision.indicators.vision'),
       value: data.eleft,
       unit: '',
       key: 'leftVision'
     },
     {
-      name: getString('views.vision.indicators.sphere'),
+      name: i18n.global.t('views.vision.indicators.sphere'),
       value: data.qjsLeft,
       unit: 'D',
       key: 'leftSph'
     },
     {
-      name: getString('views.vision.indicators.cylinder'),
+      name: i18n.global.t('views.vision.indicators.cylinder'),
       value: data.zdaLeft,
       unit: 'D',
       key: 'leftCyl'
     },
     {
-      name: getString('views.vision.indicators.axis'),
+      name: i18n.global.t('views.vision.indicators.axis'),
       value: data.zjcLeft,
       unit: '°',
       key: 'leftAxis'
@@ -198,25 +198,25 @@ function processVisionData(data) {
   // 右眼指标
   rightEyeIndicators.value = [
     {
-      name: getString('views.vision.indicators.vision'),
+      name: i18n.global.t('views.vision.indicators.vision'),
       value: data.eright,
       unit: '',
       key: 'rightVision'
     },
     {
-      name: getString('views.vision.indicators.sphere'),
+      name: i18n.global.t('views.vision.indicators.sphere'),
       value: data.qjsRight,
       unit: 'D',
       key: 'rightSph'
     },
     {
-      name: getString('views.vision.indicators.cylinder'),
+      name: i18n.global.t('views.vision.indicators.cylinder'),
       value: data.zdaRight,
       unit: 'D',
       key: 'rightCyl'
     },
     {
-      name: getString('views.vision.indicators.axis'),
+      name: i18n.global.t('views.vision.indicators.axis'),
       value: data.zjcRight,
       unit: '°',
       key: 'rightAxis'

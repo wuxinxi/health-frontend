@@ -4,7 +4,7 @@
     
     <ReferenceRangeCard
       :reference-data="referenceData"
-      :measurement-advice="getString('views.rtcf.measurementAdvice')" />
+      :measurement-advice="$t('views.rtcf.measurementAdvice')" />
     
     <TrendCard :chart-data="chartData" default-type="bar"/>
     
@@ -25,7 +25,7 @@ import AiSuggestionCard from '@/components/HealthDetail/AiSuggestionCard.vue'
 import { getArchiveById } from "@/api/health/archive";
 import { getInfoByCheckupId, getListByLatest } from "@/api/health/rtcf";
 
-import { getString } from '@/language';
+import i18n from '@/language';
 
 import { useRoute } from 'vue-router'
 const route = useRoute()
@@ -85,73 +85,73 @@ function getRtcfListByLatest(query) {
 
 const referenceData = ref([
   {
-    index: getString('views.rtcf.referenceData.bmi.index'),
+    index: i18n.global.t('views.rtcf.referenceData.bmi.index'),
     low: '< 18.5',
     normal: '18.5-24.9',
     high: '> 24.9',
-    description: getString('views.rtcf.referenceData.bmi.description')
+    description: i18n.global.t('views.rtcf.referenceData.bmi.description')
   },
   {
-    index: getString('views.rtcf.referenceData.bodyFatMale.index'),
+    index: i18n.global.t('views.rtcf.referenceData.bodyFatMale.index'),
     low: '< 10%',
     normal: '10%-20%',
     high: '> 20%',
-    description: getString('views.rtcf.referenceData.bodyFatMale.description')
+    description: i18n.global.t('views.rtcf.referenceData.bodyFatMale.description')
   },
   {
-    index: getString('views.rtcf.referenceData.bodyFatFemale.index'),
+    index: i18n.global.t('views.rtcf.referenceData.bodyFatFemale.index'),
     low: '< 20%',
     normal: '20%-30%',
     high: '> 30%',
-    description: getString('views.rtcf.referenceData.bodyFatFemale.description')
+    description: i18n.global.t('views.rtcf.referenceData.bodyFatFemale.description')
   },
   {
-    index: getString('views.rtcf.referenceData.muscle.index'),
+    index: i18n.global.t('views.rtcf.referenceData.muscle.index'),
     low: '< 32%',
     normal: '32%-45%',
     high: '> 45%',
-    description: getString('views.rtcf.referenceData.muscle.description')
+    description: i18n.global.t('views.rtcf.referenceData.muscle.description')
   },
   {
-    index: getString('views.rtcf.referenceData.visceralFat.index'),
+    index: i18n.global.t('views.rtcf.referenceData.visceralFat.index'),
     low: '< 1',
     normal: '1-9',
     high: '> 9',
-    description: getString('views.rtcf.referenceData.visceralFat.description')
+    description: i18n.global.t('views.rtcf.referenceData.visceralFat.description')
   }
 ])
 
-const measurementAdvice = ref(getString('views.rtcf.measurementAdvice'))
+const measurementAdvice = ref(i18n.global.t('views.rtcf.measurementAdvice'))
 
 const aiEvaluation = ref('')
 const suggestions = ref([
-  getString('views.rtcf.suggestions.diet'),
-  getString('views.rtcf.suggestions.exercise'),
-  getString('views.rtcf.suggestions.sleep'),
-  getString('views.rtcf.suggestions.weight'),
-  getString('views.rtcf.suggestions.regularCheckups')
+  i18n.global.t('views.rtcf.suggestions.diet'),
+  i18n.global.t('views.rtcf.suggestions.exercise'),
+  i18n.global.t('views.rtcf.suggestions.sleep'),
+  i18n.global.t('views.rtcf.suggestions.weight'),
+  i18n.global.t('views.rtcf.suggestions.regularCheckups')
 ])
 
 const chartData = reactive({
   labels: [],
   datasets: [
     {
-      label: getString('views.rtcf.chartData.weight.label'),
+      label: i18n.global.t('views.rtcf.chartData.weight.label'),
       data: [],
       borderColor: '#FF6384'
     },
     {
-      label: getString('views.rtcf.chartData.bodyFat.label'),
+      label: i18n.global.t('views.rtcf.chartData.bodyFat.label'),
       data: [],
       borderColor: '#36A2EB'
     },
     {
-      label: getString('views.rtcf.chartData.muscle.label'),
+      label: i18n.global.t('views.rtcf.chartData.muscle.label'),
       data: [],
       borderColor: '#4BC0C0'
     },
     {
-      label: getString('views.rtcf.chartData.bmi.label'),
+      label: i18n.global.t('views.rtcf.chartData.bmi.label'),
       data: [],
       borderColor: '#FF9F40'
     }

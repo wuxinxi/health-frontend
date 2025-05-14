@@ -1,7 +1,7 @@
 <template>
   <BaseLayout :check-time="checkTime" :user-info="userInfo">
     <IndicatorCard
-      :title="getString('views.bs.title')"
+      :title="$t('views.bs.title')"
       :indicators="bsIndicators"
       :ranges="indicatorRanges"
       :col-span="12" />
@@ -28,7 +28,7 @@ import AiSuggestionCard from '@/components/HealthDetail/AiSuggestionCard.vue'
 
 import { getArchiveById } from "@/api/health/archive";
 import { getInfoByCheckupId, getListByLatest } from "@/api/health/bs";
-import { getString } from '@/language';
+import i18n from '@/language';
 
 import { useRoute } from 'vue-router'
 const route = useRoute()
@@ -46,7 +46,7 @@ const checkTime = ref('')
 
 // 血糖指标
 const bsIndicators = ref([
-  { name: getString('views.bs.indicators.bs'), value: 0, key: 'bs', unit: getString('views.bs.units.mmolL') }
+  { name: i18n.global.t('views.bs.indicators.bs'), value: 0, key: 'bs', unit: i18n.global.t('views.bs.units.mmolL') }
 ])
 
 onMounted(() => {
@@ -89,44 +89,44 @@ function getBsListByLatest(query) {
 
 const referenceData = ref([
   {
-    index: getString('views.bs.ranges.fasting.title'),
+    index: i18n.global.t('views.bs.ranges.fasting.title'),
     low: '< 3.9',
     normal: '3.9-6.1',
     high: '> 6.1',
-    description: getString('views.bs.ranges.fasting.description')
+    description: i18n.global.t('views.bs.ranges.fasting.description')
   },
   {
-    index: getString('views.bs.ranges.postprandial.title'),
+    index: i18n.global.t('views.bs.ranges.postprandial.title'),
     low: '< 3.9',
     normal: '3.9-7.8',
     high: '> 7.8',
-    description: getString('views.bs.ranges.postprandial.description')
+    description: i18n.global.t('views.bs.ranges.postprandial.description')
   },
   {
-    index: getString('views.bs.ranges.random.title'),
+    index: i18n.global.t('views.bs.ranges.random.title'),
     low: '< 3.9',
     normal: '3.9-11.1',
     high: '> 11.1',
-    description: getString('views.bs.ranges.random.description')
+    description: i18n.global.t('views.bs.ranges.random.description')
   }
 ])
 
-const measurementAdvice = ref(getString('views.bs.measurementAdvice'))
+const measurementAdvice = ref(i18n.global.t('views.bs.measurementAdvice'))
 
 const aiEvaluation = ref('')
 const suggestions = ref([
-  getString('views.bs.suggestions.diet'),
-  getString('views.bs.suggestions.exercise'),
-  getString('views.bs.suggestions.lifestyle'),
-  getString('views.bs.suggestions.monitoring'),
-  getString('views.bs.suggestions.weight')
+  i18n.global.t('views.bs.suggestions.diet'),
+  i18n.global.t('views.bs.suggestions.exercise'),
+  i18n.global.t('views.bs.suggestions.lifestyle'),
+  i18n.global.t('views.bs.suggestions.monitoring'),
+  i18n.global.t('views.bs.suggestions.weight')
 ])
 
 const chartData = reactive({
   labels: [],
   datasets: [
     {
-      label: getString('views.bs.indicators.bs'),
+      label: i18n.global.t('views.bs.indicators.bs'),
       data: [],
       borderColor: '#FF6384'
     }
@@ -134,7 +134,7 @@ const chartData = reactive({
 })
 
 const indicatorRanges = {
-  [getString('views.bs.indicators.bs')]: {
+  [i18n.global.t('views.bs.indicators.bs')]: {
     normal: [3.9, 6.1]
   }
 }

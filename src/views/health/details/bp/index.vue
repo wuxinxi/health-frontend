@@ -1,7 +1,7 @@
 <template>
   <BaseLayout :check-time="checkTime" :user-info="userInfo">
     <IndicatorCard
-      :title="getString('views.bp.title')"
+      :title="$t('views.bp.title')"
       :indicators="indicators"
       :ranges="indicatorRanges"
       :col-span="8" />
@@ -30,7 +30,7 @@ import { getArchiveById } from "@/api/health/archive";
 import { getBpByCheckupId, listBpByLatest } from "@/api/health/bp";
 
 import { useRoute } from 'vue-router'
-import { getString } from '@/language'
+import i18n from '@/language'
 const route = useRoute()
 
 // 用户信息数据
@@ -47,20 +47,20 @@ const checkTime = ref('')
 
 // 主要指标数据
 const indicators = ref([
-  { name: getString('views.bp.indicators.systolic'), value: 0, unit: 'mmHg', status: getString('views.bp.status.unknown') },
-  { name: getString('views.bp.indicators.diastolic'), value: 0, unit: 'mmHg', status: getString('views.bp.status.unknown') },
-  { name: getString('views.bp.indicators.heartRate'), value: 0, unit: getString('views.bp.units.bpm'), status: getString('views.bp.status.unknown') }
+  { name: i18n.global.t('views.bp.indicators.systolic'), value: 0, unit: 'mmHg', status: i18n.global.t('views.bp.status.unknown') },
+  { name: i18n.global.t('views.bp.indicators.diastolic'), value: 0, unit: 'mmHg', status: i18n.global.t('views.bp.status.unknown') },
+  { name: i18n.global.t('views.bp.indicators.heartRate'), value: 0, unit: i18n.global.t('views.bp.units.bpm'), status: i18n.global.t('views.bp.status.unknown') }
 ])
 
 // 指标范围配置
 const indicatorRanges = {
-  [getString('views.bp.indicators.systolic')]: {
+  [i18n.global.t('views.bp.indicators.systolic')]: {
     normal: [90, 140]
   },
-  [getString('views.bp.indicators.diastolic')]: {
+  [i18n.global.t('views.bp.indicators.diastolic')]: {
     normal: [60, 90]
   },
-  [getString('views.bp.indicators.heartRate')]: {
+  [i18n.global.t('views.bp.indicators.heartRate')]: {
     normal: [60, 100]
   }
 }
@@ -107,52 +107,52 @@ function getBpListByLatest(query) {
 // 参考范围数据
 const referenceData = ref([
   {
-    index: getString('views.bp.indicators.systolic'),
+    index: i18n.global.t('views.bp.indicators.systolic'),
     low: '< 90 mmHg',
     normal: '90-140 mmHg',
      high: '> 140 mmHg',
-    description: getString('views.bp.descriptions.systolic')
+    description: i18n.global.t('views.bp.descriptions.systolic')
   },
   {
-    index: getString('views.bp.indicators.diastolic'),
+    index: i18n.global.t('views.bp.indicators.diastolic'),
     low: '< 60 mmHg',
     normal: '60-90 mmHg',
     high: '> 90 mmHg',
-    description: getString('views.bp.descriptions.diastolic')
+    description: i18n.global.t('views.bp.descriptions.diastolic')
   },
   {
-    index: getString('views.bp.indicators.heartRate'),
-    low: '< 60 '+getString('views.bp.units.bpm'),
-    normal: '60-100 '+getString('views.bp.units.bpm'),
-    high: '> 100 '+getString('views.bp.units.bpm'),
-    description: getString('views.bp.descriptions.heartRate')
+    index: i18n.global.t('views.bp.indicators.heartRate'),
+    low: '< 60 '+i18n.global.t('views.bp.units.bpm'),
+    normal: '60-100 '+i18n.global.t('views.bp.units.bpm'),
+    high: '> 100 '+i18n.global.t('views.bp.units.bpm'),
+    description: i18n.global.t('views.bp.descriptions.heartRate')
   }
 ])
 
 // 测量建议
-const measurementAdvice = ref(getString('views.bp.measurementAdvice'))
+const measurementAdvice = ref(i18n.global.t('views.bp.measurementAdvice'))
 
 // AI 建议
 const aiEvaluation = ref('')
 const suggestions = ref([
-  getString('views.bp.suggestions.sleep'),
-  getString('views.bp.suggestions.exercise'),
-  getString('views.bp.suggestions.diet')
+  i18n.global.t('views.bp.suggestions.sleep'),
+  i18n.global.t('views.bp.suggestions.exercise'),
+  i18n.global.t('views.bp.suggestions.diet')
 ])
 
 // 趋势图数据
 const chartData = reactive({
   labels: [],
   datasets: [{
-    label: getString('views.bp.indicators.systolic'),
+    label: i18n.global.t('views.bp.indicators.systolic'),
     data: [],
     borderColor: '#FF6384'
   }, {
-    label: getString('views.bp.indicators.diastolic'),
+    label: i18n.global.t('views.bp.indicators.diastolic'),
     data: [],
     borderColor: '#36A2EB'
   }, {
-    label: getString('views.bp.indicators.heartRate'),
+    label: i18n.global.t('views.bp.indicators.heartRate'),
     data: [],
     borderColor: '#4BC0C0'
   }]

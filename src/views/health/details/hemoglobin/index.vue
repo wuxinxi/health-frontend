@@ -1,14 +1,14 @@
 <template>
   <BaseLayout :check-time="checkTime" :user-info="userInfo">
     <IndicatorCard
-      :title="getString('views.hemoglobin.title')"
+      :title="$t('views.hemoglobin.title')"
       :indicators="indicators"
       :ranges="indicatorRanges"
       :col-span="12" />
     
     <ReferenceRangeCard
       :reference-data="referenceData"
-      :measurement-advice="getString('views.hemoglobin.measurementAdvice')" />
+      :measurement-advice="$t('views.hemoglobin.measurementAdvice')" />
     
     <TrendCard :chart-data="chartData" default-type="bar"/>
     
@@ -20,7 +20,7 @@
 
 <script setup name="MedicalHemoglobinDetail">
 import { onMounted, ref, reactive } from 'vue'
-import { getString } from '@/language';
+import i18n from '@/language';
 import BaseLayout from '@/components/HealthDetail/BaseLayout.vue'
 import IndicatorCard from '@/components/HealthDetail/IndicatorCard.vue'
 import ReferenceRangeCard from '@/components/HealthDetail/ReferenceRangeCard.vue'
@@ -47,20 +47,20 @@ const checkTime = ref('')
 
 // 主要指标数据
 const indicators = ref([
-  { name: getString('views.hemoglobin.indicators.hb'), value: 0, unit: 'g/L', status: getString('common.unknown') },
-  { name: getString('views.hemoglobin.indicators.hct'), value: 0, unit: '%', status: getString('common.unknown') }
+  { name: i18n.global.t('views.hemoglobin.indicators.hb'), value: 0, unit: 'g/L', status: i18n.global.t('common.unknown') },
+  { name: i18n.global.t('views.hemoglobin.indicators.hct'), value: 0, unit: '%', status: i18n.global.t('common.unknown') }
 ])
 
 // 指标范围配置 - 男性和女性的血红蛋白正常值范围不同
 const indicatorRanges = {
-  [getString('views.hemoglobin.indicators.hb')]: {
+  [i18n.global.t('views.hemoglobin.indicators.hb')]: {
     normal: [130, 175], // 男性范围，女性范围为[115, 150]
     gender: {
       male: [130, 175],
       female: [115, 150]
     }
   },
-  [getString('views.hemoglobin.indicators.hct')]: {
+  [i18n.global.t('views.hemoglobin.indicators.hct')]: {
     normal: [40, 50], // 男性范围，女性范围为[35, 45]
     gender: {
       male: [40, 50],
@@ -84,11 +84,11 @@ function getArchiveInfo(archiveId) {
     userInfo.value = response.data
     // 根据性别调整血红蛋白正常范围
     if (userInfo.value.gender === 0) { // 男性
-      indicatorRanges[getString('views.hemoglobin.indicators.hb')].normal = indicatorRanges[getString('views.hemoglobin.indicators.hb')].gender.male
-      indicatorRanges[getString('views.hemoglobin.indicators.hct')].normal = indicatorRanges[getString('views.hemoglobin.indicators.hct')].gender.male
+      indicatorRanges[i18n.global.t('views.hemoglobin.indicators.hb')].normal = indicatorRanges[i18n.global.t('views.hemoglobin.indicators.hb')].gender.male
+      indicatorRanges[i18n.global.t('views.hemoglobin.indicators.hct')].normal = indicatorRanges[i18n.global.t('views.hemoglobin.indicators.hct')].gender.male
     } else if (userInfo.value.gender === 1) { // 女性
-      indicatorRanges[getString('views.hemoglobin.indicators.hb')].normal = indicatorRanges[getString('views.hemoglobin.indicators.hb')].gender.female
-      indicatorRanges[getString('views.hemoglobin.indicators.hct')].normal = indicatorRanges[getString('views.hemoglobin.indicators.hct')].gender.female
+      indicatorRanges[i18n.global.t('views.hemoglobin.indicators.hb')].normal = indicatorRanges[i18n.global.t('views.hemoglobin.indicators.hb')].gender.female
+      indicatorRanges[i18n.global.t('views.hemoglobin.indicators.hct')].normal = indicatorRanges[i18n.global.t('views.hemoglobin.indicators.hct')].gender.female
     }
   })
 }
@@ -117,45 +117,45 @@ function getHemoglobinListByLatest(query) {
 // 参考范围数据
 const referenceData = ref([
   {
-    index: getString('views.hemoglobin.referenceData.male.hb.index'),
+    index: i18n.global.t('views.hemoglobin.referenceData.male.hb.index'),
     low: '< 130 g/L',
     normal: '130-175 g/L',
     high: '> 175 g/L',
-    description: getString('views.hemoglobin.referenceData.male.hb.description')
+    description: i18n.global.t('views.hemoglobin.referenceData.male.hb.description')
   },
   {
-    index: getString('views.hemoglobin.referenceData.female.hb.index'),
+    index: i18n.global.t('views.hemoglobin.referenceData.female.hb.index'),
     low: '< 115 g/L',
     normal: '115-150 g/L',
     high: '> 150 g/L',
-    description: getString('views.hemoglobin.referenceData.female.hb.description')
+    description: i18n.global.t('views.hemoglobin.referenceData.female.hb.description')
   },
   {
-    index: getString('views.hemoglobin.referenceData.male.hct.index'),
+    index: i18n.global.t('views.hemoglobin.referenceData.male.hct.index'),
     low: '< 40%',
     normal: '40-50%',
     high: '> 50%',
-    description: getString('views.hemoglobin.referenceData.male.hct.description')
+    description: i18n.global.t('views.hemoglobin.referenceData.male.hct.description')
   },
   {
-    index: getString('views.hemoglobin.referenceData.female.hct.index'),
+    index: i18n.global.t('views.hemoglobin.referenceData.female.hct.index'),
     low: '< 35%',
     normal: '35-45%',
     high: '> 45%',
-    description: getString('views.hemoglobin.referenceData.female.hct.description')
+    description: i18n.global.t('views.hemoglobin.referenceData.female.hct.description')
   }
 ])
 
 // 测量建议
-const measurementAdvice = ref(getString('views.hemoglobin.measurementAdvice'))
+const measurementAdvice = ref(i18n.global.t('views.hemoglobin.measurementAdvice'))
 
 // AI 建议
 const aiEvaluation = ref('')
 const suggestions = ref([
-  getString('views.hemoglobin.suggestions.diet'),
-  getString('views.hemoglobin.suggestions.medications'),
-  getString('views.hemoglobin.suggestions.regularCheckups'),
-  getString('views.hemoglobin.suggestions.symptoms')
+  i18n.global.t('views.hemoglobin.suggestions.diet'),
+  i18n.global.t('views.hemoglobin.suggestions.medications'),
+  i18n.global.t('views.hemoglobin.suggestions.regularCheckups'),
+  i18n.global.t('views.hemoglobin.suggestions.symptoms')
 ])
 
 // 趋势图数据
@@ -163,12 +163,12 @@ const chartData = reactive({
   labels: [],
   datasets: [
     {
-      label: getString('views.hemoglobin.chartData.hb.label'),
+      label: i18n.global.t('views.hemoglobin.chartData.hb.label'),
       data: [],
       borderColor: '#FF6384'
     },
     {
-      label: getString('views.hemoglobin.chartData.hct.label'),
+      label: i18n.global.t('views.hemoglobin.chartData.hct.label'),
       data: [],
       borderColor: '#36A2EB'
     }

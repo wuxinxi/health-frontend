@@ -1,7 +1,7 @@
 <template>
   <BaseLayout :check-time="checkTime" :user-info="userInfo">
     <IndicatorCard
-      title="血氧指标"
+      title="$t('views.spo2.title')"
       :indicators="spo2Indicators"
       :ranges="indicatorRanges"
       :col-span="12" />
@@ -44,59 +44,59 @@ const userInfo = ref({
 const checkTime = ref('')
 
 // 血氧指标
-import { getString } from '@/language';
+import i18n from '@/language';
 const spo2Indicators = ref([
-  { name: getString('views.spo2.indicators.bloodOxygenSaturation'), value: 0, key: 'bloodOxygenSaturation', unit: '%' },
-  { name: getString('views.spo2.indicators.heartRate'), value: 0, key: 'heartRate', unit: 'bpm' }
+  { name: i18n.global.t('views.spo2.indicators.bloodOxygenSaturation'), value: 0, key: 'bloodOxygenSaturation', unit: '%' },
+  { name: i18n.global.t('views.spo2.indicators.heartRate'), value: 0, key: 'heartRate', unit: 'bpm' }
 ]);
 
 // 指标范围配置
 const indicatorRanges = {
-  [getString('views.spo2.indicators.bloodOxygenSaturation')]: {
+  [i18n.global.t('views.spo2.indicators.bloodOxygenSaturation')]: {
     normal: [95, 100]
   },
-  [getString('views.spo2.indicators.heartRate')]: {
+  [i18n.global.t('views.spo2.indicators.heartRate')]: {
     normal: [60, 100]
   }
 };
 
 const referenceData = ref([
   {
-    index: getString('views.spo2.indicators.bloodOxygenSaturation'),
+    index: i18n.global.t('views.spo2.indicators.bloodOxygenSaturation'),
     low: '< 95%',
     normal: '95-100%',
     high: '-',
-    description: getString('views.spo2.descriptions.bloodOxygenSaturation')
+    description: i18n.global.t('views.spo2.descriptions.bloodOxygenSaturation')
   },
   {
-    index: getString('views.spo2.indicators.heartRate'),
+    index: i18n.global.t('views.spo2.indicators.heartRate'),
     low: '< 60',
     normal: '60-100',
     high: '> 100',
-    description: getString('views.spo2.descriptions.heartRate')
+    description: i18n.global.t('views.spo2.descriptions.heartRate')
   }
 ]);
 
-const measurementAdvice = ref(getString('views.spo2.measurementAdvice'));
+const measurementAdvice = ref(i18n.global.t('views.spo2.measurementAdvice'));
 
 const aiEvaluation = ref('')
 const suggestions = ref([
-  getString('views.spo2.suggestions.sleep'),
-  getString('views.spo2.suggestions.exercise'),
-  getString('views.spo2.suggestions.lifestyle'),
-  getString('views.spo2.suggestions.checkup')
+  i18n.global.t('views.spo2.suggestions.sleep'),
+  i18n.global.t('views.spo2.suggestions.exercise'),
+  i18n.global.t('views.spo2.suggestions.lifestyle'),
+  i18n.global.t('views.spo2.suggestions.checkup')
 ])
 
 const chartData = reactive({
   labels: [],
   datasets: [
     {
-      label: getString('views.spo2.indicators.bloodOxygenSaturation'),
+      label: i18n.global.t('views.spo2.indicators.bloodOxygenSaturation'),
       data: [],
       borderColor: '#FF6384'
     },
     {
-      label: getString('views.spo2.indicators.heartRate'),
+      label: i18n.global.t('views.spo2.indicators.heartRate'),
       data: [],
       borderColor: '#36A2EB'
     }

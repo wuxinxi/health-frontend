@@ -1,7 +1,7 @@
 <template>
   <BaseLayout :check-time="checkTime" :user-info="userInfo">
     <IndicatorCard
-      title="体温指标"
+      title="$t('views.temperature.title')"
       :indicators="indicators"
       :ranges="indicatorRanges"
       :col-span="8" />
@@ -30,7 +30,7 @@ import { getArchiveById } from "@/api/health/archive";
 import { getInfoByCheckupId, getListByLatest } from "@/api/health/temperature";
 
 import { useRoute } from 'vue-router'
-import { getString } from '@/language';
+import i18n from '@/language';
 const route = useRoute()
 
 const userInfo = ref({
@@ -45,37 +45,37 @@ const userInfo = ref({
 const checkTime = ref('')
 
 const indicators = ref([
-  { name: getString('views.temperature.indicators.temperature'), value: 0, unit: '°C' }
+  { name: i18n.global.t('views.temperature.indicators.temperature'), value: 0, unit: '°C' }
 ]);
 
 const indicatorRanges = {
-  [getString('views.temperature.indicators.temperature')]: {
+  [i18n.global.t('views.temperature.indicators.temperature')]: {
     normal: [36.3, 37.2]
   }
 };
 
 const referenceData = ref([
   {
-    index: getString('views.temperature.indicators.temperature'),
+    index: i18n.global.t('views.temperature.indicators.temperature'),
     low: '< 36.3°C',
     normal: '36.3-37.2°C',
     high: '> 37.2°C',
-    description: getString('views.temperature.referenceData.description')
+    description: i18n.global.t('views.temperature.referenceData.description')
   }
 ]);
 
-const measurementAdvice = ref(getString('views.temperature.measurementAdvice'));
+const measurementAdvice = ref(i18n.global.t('views.temperature.measurementAdvice'));
 
 const suggestions = ref([
-  getString('views.temperature.suggestions.regular'),
-  getString('views.temperature.suggestions.exercise'),
-  getString('views.temperature.suggestions.fever')
+  i18n.global.t('views.temperature.suggestions.regular'),
+  i18n.global.t('views.temperature.suggestions.exercise'),
+  i18n.global.t('views.temperature.suggestions.fever')
 ]);
 
 const chartData = reactive({
   labels: [],
   datasets: [{
-    label: getString('views.temperature.chartData.label'),
+    label: i18n.global.t('views.temperature.chartData.label'),
     data: [],
     borderColor: '#FF6384'
   }]
