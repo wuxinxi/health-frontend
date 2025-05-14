@@ -43,7 +43,7 @@ const i18n = createI18n({
   legacy: false,
   globalInjection: true,
   locale: getCurrentLang(),
-  fallbackLocale: zh_CN,
+  fallbackLocale: 'zh_CN',
   messages: {
     zh_CN: languageConfig['zh_CN'].i18n,
     en_US: languageConfig['en_US'].i18n

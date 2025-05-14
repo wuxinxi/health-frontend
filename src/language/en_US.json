@@ -57,14 +57,14 @@
       "closeRight": "close right",
       "closeLeft": "close left",
       "closeAll": "close all",
-      "add": "add",
-      "edit": "edit",
-      "delete": "delete",
-      "reset": "reset",
-      "submit": "submit",
-      "cancel": "cancel",
-      "export": "export",
-      "search": "search",
+      "add": "Add",
+      "edit": "Edit",
+      "delete": "Delete",
+      "reset": "Reset",
+      "submit": "Submit",
+      "cancel": "Cancel",
+      "export": "Export",
+      "search": "Search",
       "low": "LOW",
       "normal": "NORMAL",
       "high": "HIGH",
@@ -72,7 +72,8 @@
       "male": "MALE",
       "female": "FEMALE",
       "abnormal": "ABNORMAL",
-      "dangerous": "DANGEROUS"
+      "dangerous": "DANGEROUS",
+      "status": "Status"
     },
     "user": {
       "name": "Name",
@@ -574,6 +575,24 @@
       "addTitle": "Add Checkup Record",
       "editTitle": "Edit Checkup Record",
       "deleteConfirm": "Are you sure to delete the checkup record with ID \"{0}\"?"
-    }
+    },
+    "device": {
+        "deviceId": "Device ID",
+        "enterDeviceId": "Enter Device ID",
+        "selectStatus": "Select Status",
+        "remark": "Remark",
+        "createTime": "Create Time",
+        "updateTime": "Update Time",
+        "deviceIdRequired": "Device ID is required",
+        "deviceIdMinLength": "Device ID must be at least 8 characters",
+        "deviceIdMaxLength": "Device ID must be at most 20 characters",
+        "statusRequired": "Status is required",
+        "addDevice": "Add Device",
+        "editDevice": "Edit Device",
+        "editSuccess": "Edit successful",
+        "addSuccess": "Add successful",
+        "deleteConfirm": "Are you sure you want to delete device {id}?",
+        "deleteSuccess": "Delete successful"
+      }
   }
   
