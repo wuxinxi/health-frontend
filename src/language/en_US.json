@@ -93,6 +93,38 @@
     "address": "Address"
   },
   "views": {
+    "urine": {
+      "title": "Urinalysis Indicators",
+      "regularIndicators": "Regular Indicators",
+      "booleanIndicators": "Boolean Indicators",
+      "bilirubin": "Bilirubin",
+      "occultBlood": "Occult Blood",
+      "glucose": "Glucose",
+      "leukocytes": "Leukocytes",
+      "nitrite": "Nitrite",
+      "ph": "pH",
+      "protein": "Protein",
+      "specificGravity": "Specific Gravity",
+      "urobilinogen": "Urobilinogen",
+      "vitaminC": "Vitamin C",
+      "bilirubinDescription": "Reflects bilirubin metabolism",
+      "occultBloodDescription": "Reflects urinary system bleeding",
+      "glucoseDescription": "Reflects blood sugar levels and kidney glucose reabsorption",
+      "leukocytesDescription": "Reflects urinary system inflammation",
+      "nitriteDescription": "Reflects urinary system bacterial infection",
+      "phDescription": "Reflects urine acidity",
+      "proteinDescription": "Reflects kidney function",
+      "specificGravityDescription": "Reflects kidney concentration function",
+      "urobilinogenDescription": "Reflects bilirubin metabolism and liver function",
+      "vitaminCDescription": "Reflects vitamin C nutritional status",
+      "measurementAdvice": "It is recommended to use the first morning urine, midstream urine, avoid testing during menstruation, and avoid strenuous exercise before testing.",
+      "suggestion1": "Maintain adequate water intake",
+      "suggestion2": "Maintain good personal hygiene habits",
+      "suggestion3": "Avoid holding urine",
+      "suggestion4": "Regular urinalysis checks",
+      "negative": "Negative",
+      "positive": "Positive"
+    },
     "whr": {
       "title": "Body Measurements",
       "indicators": {

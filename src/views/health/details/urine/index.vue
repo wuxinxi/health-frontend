@@ -4,7 +4,7 @@
     <el-card class="box-card" shadow="hover">
       <template #header>
         <div class="card-header">
-          <span class="card-title">尿常规指标</span>
+          <span class="card-title">{{ $t('views.urine.title') }}</span>
         </div>
       </template>
       
@@ -12,7 +12,7 @@
       <div class="category-container">
         <!-- 常规指标 -->
         <div class="category-section">
-          <div class="category-title">常规指标</div>
+          <div class="category-title">{{ $t('views.urine.regularIndicators') }}</div>
           <GaugeDashboard 
             :indicators="regularIndicators" 
             :ranges="indicatorRanges" 
@@ -21,27 +21,27 @@
         
         <!-- 阴阳性指标 -->
         <div class="category-section">
-          <div class="category-title">阴阳性指标</div>
+          <div class="category-title">{{ $t('views.urine.booleanIndicators') }}</div>
           <div class="indicators-grid">
             <div v-for="indicator in getIndicatorsByCategory('boolean')" :key="indicator.key" class="indicator-card">
               <div class="indicator-header">
                 <span class="indicator-name">{{ indicator.name }}</span>
                 <span class="indicator-value-container">
-                  <span class="indicator-value">{{ indicator.value }}</span>
+                  <span class="indicator-value">{{ getNegativeOrPositiveTranslation(indicator.value) }}</span>
                 </span>
               </div>
               
               <div class="boolean-indicator">
-                <div class="boolean-option" :class="{ 'active': indicator.value === '阴性' }">
-                  阴性
+                <div class="boolean-option" :class="{ 'active': getNegativeOrPositiveTranslation(indicator.value) === $t('views.urine.negative') }">
+                  {{ $t('views.urine.negative') }}
                 </div>
-                <div class="boolean-option" :class="{ 'active': indicator.value === '阳性' }">
-                  阳性
+                <div class="boolean-option" :class="{ 'active': getNegativeOrPositiveTranslation(indicator.value) === $t('views.urine.positive') }">
+                  {{ $t('views.urine.positive') }}
                 </div>
               </div>
               
-              <div class="indicator-status" :class="getStatusClass(indicator)">
-                {{ getStatusText(indicator) }}
+              <div class="indicator-status" :class="getBooleanStatusClass(getNegativeOrPositiveTranslation(indicator.value))">
+                {{ getBooleanStatusText(getNegativeOrPositiveTranslation(indicator.value)) }}
               </div>
             </div>
           </div>
@@ -71,7 +71,7 @@ import GaugeDashboard from '@/components/HealthDetail/GaugeDashboard.vue'
 
 import { getArchiveById } from "@/api/health/archive";
 import { getInfoByCheckupId, getListByLatest } from "@/api/health/urine";
-
+import i18n from '@/language'
 import { useRoute } from 'vue-router'
 const route = useRoute()
 
@@ -88,16 +88,16 @@ const checkTime = ref('')
 
 // 尿常规指标
 const urineIndicators = ref([
-  { name: '胆红素', value: 0, key: 'bil', unit: 'mg/dL' },
-  { name: '尿潜血', value: 0, key: 'glu', unit: '' },
-  { name: '葡萄糖', value: 0, key: 'ket', unit: 'mg/dL' },
-  { name: '白细胞', value: 0, key: 'leu', unit: '/HPF' },
-  { name: '亚硝酸盐', value: 0, key: 'nit', unit: '' },
-  { name: 'pH值', value: 0, key: 'ph', unit: '' },
-  { name: '尿蛋白', value: 0, key: 'pro', unit: 'mg/dL' },
-  { name: '比重', value: 0, key: 'sg', unit: '' },
-  { name: '尿胆原', value: 0, key: 'uro', unit: 'mg/dL' },
-  { name: '维生素C', value: 0, key: 'vc', unit: 'mg/dL' }
+  { name: i18n.global.t('views.urine.bilirubin'), value: 0, key: 'bil', unit: 'mg/dL' },
+  { name: i18n.global.t('views.urine.occultBlood'), value: 0, key: 'glu', unit: '' },
+  { name: i18n.global.t('views.urine.glucose'), value: 0, key: 'ket', unit: 'mg/dL' },
+  { name: i18n.global.t('views.urine.leukocytes'), value: 0, key: 'leu', unit: '/HPF' },
+  { name: i18n.global.t('views.urine.nitrite'), value: 0, key: 'nit', unit: '' },
+  { name: i18n.global.t('views.urine.ph'), value: 0, key: 'ph', unit: '' },
+  { name: i18n.global.t('views.urine.protein'), value: 0, key: 'pro', unit: 'mg/dL' },
+  { name: i18n.global.t('views.urine.specificGravity'), value: 0, key: 'sg', unit: '' },
+  { name: i18n.global.t('views.urine.urobilinogen'), value: 0, key: 'uro', unit: 'mg/dL' },
+  { name: i18n.global.t('views.urine.vitaminC'), value: 0, key: 'vc', unit: 'mg/dL' }
 ])
 
 // 常规指标（用于仪表盘展示）
@@ -108,100 +108,100 @@ const booleanIndicators = ref([])
 
 // 指标范围配置
 const indicatorRanges = {
-  '胆红素': { normal: [0, 0.2] },
-  '尿潜血': { normal: [0, 1], isBoolean: true },
-  '葡萄糖': { normal: [0, 15] },
-  '白细胞': { normal: [0, 5] },
-  '亚硝酸盐': { normal: [0, 1], isBoolean: true },
-  'pH值': { normal: [4.6, 8] },
-  '尿蛋白': { normal: [0, 20] },
-  '比重': { normal: [1.003, 1.030] },
-  '尿胆原': { normal: [0.1, 1.0] },
-  '维生素C': { normal: [0, 20] },
+  [i18n.global.t('views.urine.bilirubin')]: { normal: [0, 0.2] },
+  [i18n.global.t('views.urine.occultBlood')]: { normal: i18n.global.t('views.urine.nitrite'), isBoolean: true },
+  [i18n.global.t('views.urine.glucose')]: { normal: [0, 15] },
+  [i18n.global.t('views.urine.leukocytes')]: { normal: [0, 5] },
+  [i18n.global.t('views.urine.nitrite')]: { normal: i18n.global.t('views.urine.nitrite'), isBoolean: true },
+  [i18n.global.t('views.urine.ph')]: { normal: [4.6, 8] },
+  [i18n.global.t('views.urine.protein')]: { normal: [0, 20] },
+  [i18n.global.t('views.urine.specificGravity')]: { normal: [1.003, 1.030] },
+  [i18n.global.t('views.urine.urobilinogen')]: { normal: [0.1, 1.0] },
+  [i18n.global.t('views.urine.vitaminC')]: { normal: [0, 20] },
   default: { normal: [0, 100] }
 }
 
 const referenceData = ref([
   {
-    index: '胆红素',
+    index: i18n.global.t('views.urine.bilirubin'),
     low: '< 0',
     normal: '0-0.2',
     high: '> 0.2',
-    description: '反映胆红素代谢情况'
+    description: i18n.global.t('views.urine.bilirubinDescription')
   },
   {
-    index: '尿潜血',
+    index: i18n.global.t('views.urine.occultBlood'),
     low: '-',
-    normal: '阴性',
-    high: '阳性',
-    description: '反映泌尿系统出血情况'
+    normal: i18n.global.t('views.urine.negative'),
+    high: i18n.global.t('views.urine.positive'),
+    description: i18n.global.t('views.urine.occultBloodDescription')
   },
   {
-    index: '葡萄糖',
+    index: i18n.global.t('views.urine.glucose'),
     low: '< 0',
     normal: '0-15',
     high: '> 15',
-    description: '反映血糖水平和肾脏对糖的重吸收功能'
+    description: i18n.global.t('views.urine.glucoseDescription')
   },
   {
-    index: '白细胞',
+    index: i18n.global.t('views.urine.leukocytes'),
     low: '< 0',
     normal: '0-5',
     high: '> 5',
-    description: '反映泌尿系统炎症情况'
+    description: i18n.global.t('views.urine.leukocytesDescription')
   },
   {
-    index: '亚硝酸盐',
+    index: i18n.global.t('views.urine.nitrite'),
     low: '-',
-    normal: '阴性',
-    high: '阳性',
-    description: '反映泌尿系统细菌感染情况'
+    normal: i18n.global.t('views.urine.negative'),
+    high: i18n.global.t('views.urine.positive'),
+    description: i18n.global.t('views.urine.nitriteDescription')
   },
   {
-    index: 'pH值',
+    index: i18n.global.t('views.urine.ph'),
     low: '< 4.6',
     normal: '4.6-8.0',
     high: '> 8.0',
-    description: '反映尿液酸碱度'
+    description: i18n.global.t('views.urine.phDescription')
   },
   {
-    index: '尿蛋白',
+    index: i18n.global.t('views.urine.protein'),
     low: '< 0',
     normal: '0-20',
     high: '> 20',
-    description: '反映肾脏功能状况'
+    description: i18n.global.t('views.urine.proteinDescription')
   },
   {
-    index: '比重',
+    index: i18n.global.t('views.urine.specificGravity'),
     low: '< 1.003',
     normal: '1.003-1.030',
     high: '> 1.030',
-    description: '反映肾脏浓缩功能'
+    description: i18n.global.t('views.urine.specificGravityDescription')
   },
   {
-    index: '尿胆原',
+    index: i18n.global.t('views.urine.urobilinogen'),
     low: '< 0.1',
     normal: '0.1-1.0',
     high: '> 1.0',
-    description: '反映胆红素代谢和肝功能状况'
+    description: i18n.global.t('views.urine.urobilinogenDescription')
   },
   {
-    index: '维生素C',
+    index: i18n.global.t('views.urine.vitaminC'),
     low: '< 0',
     normal: '0-20',
     high: '> 20',
-    description: '反映维生素C营养状况'
+    description: i18n.global.t('views.urine.vitaminCDescription')
   }
 ])
 
-const measurementAdvice = ref('建议清晨第一次尿液，中段尿，避免月经期检查，检查前避免剧烈运动。')
+const measurementAdvice = ref(i18n.global.t('views.urine.measurementAdvice'))
 
 const aiEvaluation = ref('')
 const suggestions = ref([
-  '保持充足的水分摄入',
-  '保持良好的个人卫生习惯',
-  '避免憋尿',
-  '定期进行尿常规检查'
+  i18n.global.t('views.urine.suggestion1'),
+  i18n.global.t('views.urine.suggestion2'),
+  i18n.global.t('views.urine.suggestion3'),
+  i18n.global.t('views.urine.suggestion4')
 ])
 
 // 预定义鲜明的颜色数组，确保颜色之间有明显区分
@@ -277,7 +277,7 @@ function processRegularIndicators() {
     .map(indicator => ({
       name: indicator.name,
       // 将阴性/阳性转换为数值，以便仪表盘组件处理
-      value: indicator.value === '阴性' ? 0 : 1,
+      value: indicator.value === i18n.global.t('views.urine.negative') ? 0 : 1,
       unit: '',
       key: indicator.key,
       originalValue: indicator.value // 保存原始值
@@ -312,21 +312,25 @@ function getUrineListByLatest(query) {
     })
   })
 }
-// 获取指标状态的CSS类名
-function getStatusClass(indicator) {
-  const range = indicatorRanges[indicator.name]?.normal || [0, 0]
-  
-  // 处理特殊情况：阴性/阳性指标
-  if (typeof range === 'string') {
-    return indicator.value === range ? 'status-normal' : 'status-high'
+
+function getBooleanStatusClass(value) {
+  if (value === i18n.global.t('views.urine.positive')) {
+    return 'status-high'
   }
-  
-  if (!range || range.length !== 2) return 'status-unknown'
-  
-  const value = indicator.value
-  if (value < range[0]) return 'status-low'
-  if (value > range[1]) return 'status-high'
-  return 'status-normal'
+  if (value === i18n.global.t('views.urine.negative')) {
+    return'status-normal'
+  }
+  return'status-unknown'
+}
+
+function getBooleanStatusText(value) {
+  if (value === i18n.global.t('views.urine.positive')) {
+    return i18n.global.t('common.abnormal')
+  }
+  if (value === i18n.global.t('views.urine.negative')) {
+    return i18n.global.t('common.normal')
+  }
+  return i18n.global.t('common.unknown')
 }
 
 // 获取指标状态的文本描述
@@ -364,12 +368,12 @@ function getIndicatorsByCategory(category) {
   if (category === 'boolean') {
     // 阴阳性指标
     return urineIndicators.value.filter(indicator => 
-      indicator.name === '尿潜血' || indicator.name === '亚硝酸盐'
+      indicator.name === i18n.global.t('views.urine.occultBlood') || indicator.name === i18n.global.t('views.urine.nitrite')
     );
   } else if (category === 'regular') {
     // 常规指标
     return urineIndicators.value.filter(indicator => 
-      indicator.name !== '尿潜血' && indicator.name !== '亚硝酸盐'
+      indicator.name !== i18n.global.t('views.urine.occultBlood') && indicator.name !== i18n.global.t('views.urine.nitrite')
     );
   }
   return [];
@@ -448,6 +452,14 @@ function getScaleMax(indicator) {
   // 保留最多1位小数
   return Math.round(maxValue * 10) / 10;
 }
+
+function getNegativeOrPositiveTranslation(value) {
+  if (value === '阳性') {
+    return i18n.global.t('views.urine.positive')
+  }
+  return i18n.global.t('views.urine.negative')
+}
+
 </script>
 
 <style scoped>

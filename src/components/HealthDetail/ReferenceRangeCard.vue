@@ -6,12 +6,12 @@
       </div>
     </template>
     <el-table :data="referenceData" border style="width: 100%" :cell-style="{ textAlign: 'center' }">
-      <el-table-column prop="index" label="{{ $t('common.metricName') }}" width="150">
+      <el-table-column prop="index" :label="$t('common.metricName')" width="150">
         <template #default="scope">
           <span style="font-weight: bold">{{ scope.row.index }}</span>
         </template>
       </el-table-column>
-      <el-table-column label="{{ $t('common.referenceRange') }}" width="400">
+      <el-table-column :label="$t('common.referenceRange')" width="400">
         <template #default="scope">
           <el-row justify="space-around" align="middle">
             <el-col :span="8">
@@ -26,7 +26,7 @@
           </el-row>
         </template>
       </el-table-column>
-      <el-table-column label="{{ $t('common.describe') }}">
+      <el-table-column :label="$t('common.describe')">
         <template #default="scope">
           <el-text type="info">{{ scope.row.description }}</el-text>
         </template>
