@@ -295,6 +295,7 @@ function getVisionListByLatest(query) {
   font-weight: bold;
   margin-right: 12px;
   background: linear-gradient(45deg, #409EFF, #67C23A);
+  background-clip: text;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
@@ -449,6 +450,7 @@ function getVisionListByLatest(query) {
   font-weight: bold;
   margin-right: 12px;
   background: linear-gradient(45deg, #409EFF, #67C23A);
+  background-clip: text;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
