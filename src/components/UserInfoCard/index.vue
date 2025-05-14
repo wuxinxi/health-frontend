@@ -10,7 +10,7 @@
             {{ userInfo.name }} 
             <el-tag size="small" type="info" style="margin-left: 8px">{{ getGender(userInfo.gender) }}</el-tag>
           </el-descriptions-item>
-          <el-descriptions-item :label="$t('user.age')">{{ calculateAge(userInfo.birthday) }}{{ $t('user.ageSuffix') }}</el-descriptions-item>
+          <el-descriptions-item :label="$t('user.age')">{{ calculateAge(userInfo.birthday) }} {{ $t('user.ageSuffix') }}</el-descriptions-item>
           <el-descriptions-item :label="$t('user.phone')">{{ desensitizePhoneNumber(userInfo.selfPhone) }}</el-descriptions-item>
           <el-descriptions-item :label="$t('user.address')" :span="3">{{ userInfo.address }}</el-descriptions-item>
         </el-descriptions>

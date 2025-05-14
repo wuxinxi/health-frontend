@@ -167,6 +167,7 @@ function getRange(name) {
   font-weight: bold;
   margin-right: 12px;
   background: linear-gradient(45deg, #409EFF, #67C23A);
+  background-clip: text;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
@@ -181,15 +182,15 @@ function getRange(name) {
 }
 
 .status-normal {
-  background: linear-gradient(90deg, #67C23A, #85CE61);
+  background: linear-gradient(#67C23A, #85CE61);
 }
 
 .status-low {
-  background: linear-gradient(90deg, #E6A23C, #F7B84F);
+  background: linear-gradient(#E6A23C, #F7B84F);
 }
 
 .status-high {
-  background: linear-gradient(90deg, #F56C6C, #F78989);
+  background: linear-gradient(#F56C6C, #F78989);
 }
 
 .progress-container {
@@ -211,7 +212,7 @@ function getRange(name) {
   border-radius: 6px;
   transition: width 0.8s cubic-bezier(0.22, 1, 0.36, 1);
   background-size: 20px 20px;
-  background-image: linear-gradient(
+  /* background-image: linear-gradient(
     45deg,
     rgba(255, 255, 255, 0.15) 25%,
     transparent 25%,
@@ -220,8 +221,8 @@ function getRange(name) {
     rgba(255, 255, 255, 0.15) 75%,
     transparent 75%,
     transparent
-  );
-  animation: progress-animation 1s linear infinite;
+  ); */
+  /* animation: progress-animation 1s linear infinite; */
 }
 
 @keyframes progress-animation {
