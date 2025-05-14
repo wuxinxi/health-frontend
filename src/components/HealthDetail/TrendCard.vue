@@ -2,12 +2,12 @@
   <el-card style="margin-bottom: 20px;">
     <template #header>
       <div class="card-header d-flex justify-between align-center">
-        <span>历史趋势（近10次）</span>
+        <span>{{ $t('common.historyTrends') }}</span>
         <el-switch
           v-if="switchable"
           v-model="isBarChart"
-          :active-text="'柱状图'"
-          :inactive-text="'折线图'"
+          :active-text="$t('common.barChart')"
+          :inactive-text="$t('common.lineChart')"
           @change="handleChartTypeChange"
         />
       </div>

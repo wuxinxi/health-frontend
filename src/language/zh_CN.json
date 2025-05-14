@@ -75,7 +75,16 @@
         "abnormal": "警戒",
         "dangerous": "危险",
         "checkupTime": "检测时间",
-        "status": "状态"
+        "status": "状态",
+        "aiSuggestion": "AI健康建议",
+        "suggestionDetail": "具体建议",
+        "referenceRange": "参考范围",
+        "metricName": "指标",
+        "describe": "说明",
+        "measurementSuggestions": "测量建议",
+        "historyTrends": "历史趋势（近10次）",
+        "barChart": "柱状图",
+        "lineChart": "折线图"
     },
     "user": {
         "name": "姓名",

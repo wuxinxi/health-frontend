@@ -22,13 +22,14 @@
           <span>{{ getScaleMax(item.name) }}</span>
         </div>
       </div>
-      <div class="gauge-range">正常范围: {{ getRange(item.name) }}</div>
+      <div class="gauge-range">{{ $t('views.ecg.normalRange') }}: {{ getRange(item.name) }}</div>
     </div>
   </div>
 </template>
 
 <script setup>
 import { defineProps } from 'vue'
+import i18n from '@/language'
 
 const props = defineProps({
   indicators: {
@@ -57,11 +58,11 @@ function getStatusClass(name, value) {
 function getStatusText(name, value) {
   const ranges = props.ranges[name] || props.ranges.default
   if (value < ranges.normal[0]) {
-    return '偏低'
+    return i18n.global.t('common.low')
   } else if (value > ranges.normal[1]) {
-    return '偏高'
+    return i18n.global.t('common.high')
   } else {
-    return '正常'
+    return i18n.global.t('common.normal')
   }
 }
 

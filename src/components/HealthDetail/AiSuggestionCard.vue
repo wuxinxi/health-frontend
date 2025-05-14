@@ -2,12 +2,12 @@
   <el-card>
     <template #header>
       <div class="card-header">
-        <span>AI 健康建议</span>
+        <span>{{ $t('common.aiSuggestion') }}</span>
       </div>
     </template>
     <MarkdownViewer :content="evaluation" />
     <div style="margin-top: 20px;">
-      <h6>具体建议：</h6>
+      <h6>{{ $t('common.suggestionDetail') }}：</h6>
       <el-card shadow="never" v-for="(item, index) in suggestions" :key="index">
         <el-icon><Check /></el-icon>
         {{ item }}

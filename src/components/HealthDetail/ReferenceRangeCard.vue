@@ -2,16 +2,16 @@
   <el-card style="margin-bottom: 20px;">
     <template #header>
       <div class="card-header">
-        <span>参考范围</span>
+        <span>{{ $t('common.referenceRange') }}</span>
       </div>
     </template>
     <el-table :data="referenceData" border style="width: 100%" :cell-style="{ textAlign: 'center' }">
-      <el-table-column prop="index" label="指标" width="150">
+      <el-table-column prop="index" label="{{ $t('common.metricName') }}" width="150">
         <template #default="scope">
           <span style="font-weight: bold">{{ scope.row.index }}</span>
         </template>
       </el-table-column>
-      <el-table-column label="参考范围" width="400">
+      <el-table-column label="{{ $t('common.referenceRange') }}" width="400">
         <template #default="scope">
           <el-row justify="space-around" align="middle">
             <el-col :span="8">
@@ -26,7 +26,7 @@
           </el-row>
         </template>
       </el-table-column>
-      <el-table-column label="说明">
+      <el-table-column label="{{ $t('common.describe') }}">
         <template #default="scope">
           <el-text type="info">{{ scope.row.description }}</el-text>
         </template>
@@ -35,7 +35,7 @@
     <div style="margin-top: 20px; background-color: var(--el-fill-color-light); padding: 15px; border-radius: 4px;">
       <el-text type="info">
         <el-icon style="vertical-align: middle; margin-right: 8px;"><Warning /></el-icon>
-        <span style="font-weight: bold">测量建议：</span>
+        <span style="font-weight: bold">{{ $t('common.measurementSuggestions') }}：</span>
         {{ measurementAdvice }}
       </el-text>
     </div>

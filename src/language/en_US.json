@@ -74,7 +74,16 @@
     "abnormal": "ABNORMAL",
     "dangerous": "DANGEROUS",
     "checkupTime": "Check Time",
-    "status": "Status"
+    "status": "Status",
+    "aiSuggestion": "AI Suggestion",
+    "suggestionDetail": "Suggestion Detail",
+    "referenceRange": "Reference range",
+    "metricName": "Metric Name",
+    "describe": "Describe",
+    "measurementSuggestions": "Measurement Suggestions",
+     "historyTrends": "Historical Trends (Last 10 Times)",
+     "barChart": "Bar Chart",
+      "lineChart": "Line Chart"
   },
   "user": {
     "name": "Name",
