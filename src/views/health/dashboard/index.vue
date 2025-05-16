@@ -6,6 +6,11 @@
       <div class="main-title-container">
         <h1 class="main-title">互联网+医疗大健康管理系统</h1>
       </div>
+      <div class="header-stats-top">
+        <span>总检测数 617</span>
+        <span>今日检测数 0</span>
+        <span class="datetime">{{ currentDateTime }}</span>
+      </div>
     </div>
 
     <!-- Content Sections -->
@@ -75,11 +80,7 @@
                 </tbody>
               </table>
             </div>
-            <div class="header-stats">
-              <span>总检测数 617</span>
-              <span>今日检测数 0</span>
-              <span class="datetime">{{ currentDateTime }}</span>
-            </div>
+            <!-- Stats moved to top -->
           </div>
         </div>
       </div>
@@ -202,7 +203,7 @@ onUnmounted(() => {
 
 .main-header {
   width: 100%;
-  height: 80px; /* Adjust as needed */
+  height: 130px; /* Adjust as needed */
   position: relative;
   display: flex;
   justify-content: center;
@@ -226,10 +227,32 @@ onUnmounted(() => {
 }
 
 .main-title {
-  font-size: 2.5em; /* Adjust as needed */
+  font-size: 1.8em; /* Adjusted for better presence */
   color: #ffffff;
   font-weight: bold;
   text-shadow: 0 0 10px rgba(0, 123, 255, 0.7);
+  /* The title text is centered by text-align: center on .main-title-container */
+}
+
+.header-stats-top {
+  position: absolute;
+  bottom: 10px; /* Adjust as needed */
+  left: 15px; /* Corresponds to content-grid padding */
+  right: 15px; /* Corresponds to content-grid padding */
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.9em;
+  color: #7ec6ff; /* Theme color for text */
+  z-index: 2;
+}
+
+.header-stats-top span {
+  margin: 0 10px;
+}
+
+.header-stats-top .datetime {
+  margin-left: auto; /* Pushes datetime to the right */
 }
 
 .content-grid {
@@ -344,6 +367,7 @@ tbody tr:nth-child(even) {
   border-top: 1px solid #0f3460;
   margin-top: auto; /* Pushes to the bottom of the flex container */
   background-color: rgba(10, 36, 80, 0.7);
+  /* This class is no longer used for the top stats, but kept for potential other uses or if the old one is restored */
 }
 
 .header-stats span {
