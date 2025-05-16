@@ -1,6 +1,7 @@
 <template>
- <el-config-provider :locale="language">
+  <el-config-provider :locale="language">
     <router-view/>
+    <AIFloatingWindow />
   </el-config-provider>
 </template>
 
@@ -8,6 +9,7 @@
 import useSettingsStore from '@/store/modules/settings'
 import { handleThemeStyle } from '@/utils/theme'
 import { getCurrentLang, getElementLang } from '@/language'
+import AIFloatingWindow from '@/components/AIFloatingWindow.vue'
 
 const language = ref(getElementLang(getCurrentLang()))
 
