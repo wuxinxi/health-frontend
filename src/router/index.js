@@ -202,6 +202,11 @@ export const constantRoutes = [
         meta: { title: getString('route.cho'), icon: 'user' }
       },
     ]
+  },
+  {
+    path: "/dashboard",
+    component: () => import('@/views/health/dashboard/index'),
+    hidden: true
   }
 ]
 
