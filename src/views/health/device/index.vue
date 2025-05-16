@@ -1,6 +1,6 @@
 <template>
   <div class="app-container">
-    <el-form :model="queryParams" ref="queryRef" :inline="true" v-show="showSearch" label-width="68px">
+    <el-form :model="queryParams" ref="queryRef" :inline="true" v-show="showSearch" min-width="68px">
       <el-form-item :label="$t('device.deviceId')" prop="deviceId">
         <el-input
           v-model="queryParams.deviceId"
@@ -105,7 +105,7 @@
 
     <!-- 添加或修改设备管理对话框 -->
     <el-dialog :title="title" v-model="open" width="500px" append-to-body>
-      <el-form ref="deviceRef" :model="form" :rules="rules" label-width="80px">
+      <el-form ref="deviceRef" :model="form" :rules="rules" min-width="80px">
         <el-form-item :label="$t('device.deviceId')" prop="deviceId">
           <el-input v-model="form.deviceId" :placeholder="$t('device.enterDeviceId')" :disabled="form.id != null"/>
         </el-form-item>

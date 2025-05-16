@@ -1,6 +1,6 @@
 <template>
   <div class="app-container">
-    <el-form :model="queryParams" ref="queryRef" :inline="true" v-show="showSearch" label-width="68px">
+    <el-form :model="queryParams" ref="queryRef" :inline="true" v-show="showSearch" min-width="68px">
       <el-form-item :label="$t('checkups.checkTypeLabel')" prop="checkType">
         <el-select v-model="queryParams.checkType" :placeholder="$t('checkups.checkTypePlaceholder')" style="width: 120px"  clearable >
           <el-option 
@@ -132,7 +132,7 @@
 
     <!-- 添加或修改体检记录主表对话框 -->
     <el-dialog :title="title" v-model="open" width="500px" append-to-body>
-      <el-form ref="checkupsRef" :model="form" :rules="rules" label-width="80px">
+      <el-form ref="checkupsRef" :model="form" :rules="rules" min-width="80px">
         <el-form-item :label="$t('checkups.form.contentLabel')" prop="content">
           <el-input v-model="form.content" type="text" :placeholder="$t('checkups.form.contentPlaceholder')" disabled/>
         </el-form-item>
