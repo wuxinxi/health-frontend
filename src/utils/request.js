@@ -6,6 +6,7 @@ import { tansParams, blobValidate } from '@/utils/ruoyi'
 import cache from '@/plugins/cache'
 import { saveAs } from 'file-saver'
 import useUserStore from '@/store/modules/user'
+import { getCurrentLang } from '@/language'
 
 let downloadLoadingInstance;
 // 是否显示重新登录
@@ -22,6 +23,9 @@ const service = axios.create({
 
 // request拦截器
 service.interceptors.request.use(config => {
+  // 统一配置 languageCode header
+  config.headers['LanguageCode'] = getCurrentLang()
+
   // 是否需要设置 token
   const isToken = (config.headers || {}).isToken === false
   // 是否需要防止数据重复提交

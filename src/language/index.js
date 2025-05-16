@@ -51,11 +51,15 @@ const i18n = createI18n({
 })
 
 export function menusTitle(item) {
-    if (i18n.global.te('menus.' + item)){
-      return i18n.global.t('menus.' + item);
-    }
-    return item;
+  if (i18n.global.te('menus.' + item)) {
+    return i18n.global.t('menus.' + item);
   }
+  return item;
+}
+
+export function getDictTranslation(item) {
+  return i18n.global.t('dicts.' + item);
+}
 
 export function getString(name){
   if (i18n.global.te('menus.' + name)) {
