@@ -1,7 +1,7 @@
 <template>
   <el-config-provider :locale="language">
     <router-view/>
-    <AIFloatingWindow />
+    <AIFloatingWindow v-if="$route.meta.showAIFloatingWindow===undefined"/>
   </el-config-provider>
 </template>
 

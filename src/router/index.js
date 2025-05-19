@@ -41,7 +41,8 @@ export const constantRoutes = [
   {
     path: '/login',
     component: () => import('@/views/login'),
-    hidden: true
+    hidden: true,
+    meta: { showAIFloatingWindow: false }
   },
   // {
   //   path: '/register',
@@ -51,12 +52,14 @@ export const constantRoutes = [
   {
     path: "/:pathMatch(.*)*",
     component: () => import('@/views/error/404'),
-    hidden: true
+    hidden: true,
+    meta: { showAIFloatingWindow: false }
   },
   {
     path: '/401',
     component: () => import('@/views/error/401'),
-    hidden: true
+    hidden: true,
+    meta: { showAIFloatingWindow: false }
   },
   {
     path: '',
