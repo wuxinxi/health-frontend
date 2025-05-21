@@ -108,7 +108,7 @@ export const constantRoutes = [
     redirect: 'noredirect',
     children: [
       {
-        path: 'checkups/:id(\\d+)',
+        path: 'checkups/:id(\\d+)/:userId(\\d+)',
         component: () => import('@/views/health/history/index'),
         name: 'HealthHistory',
         meta: { title: getString('route.archive'), icon: 'user' }

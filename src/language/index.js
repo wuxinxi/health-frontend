@@ -97,5 +97,40 @@ export function joinStrings(...names) {
   }).join('');
 }
 
+export function deviceTypeTitle(item) {
+  switch (item) {
+    case 'BF':
+      return i18n.global.t('route.bf')
+    case 'BO':
+      return i18n.global.t('route.spo')
+    case 'BP':
+      return i18n.global.t('route.bp')
+    case 'AH':
+      return i18n.global.t('route.temperature')
+    case 'UE':
+      return i18n.global.t('route.urine')
+    case 'VISION':
+      return i18n.global.t('route.vision')
+    case 'WAIST':
+      return i18n.global.t('route.whr')
+    case 'RTCF':
+      return i18n.global.t('route.rtcf')
+    case 'XHDB':
+      return i18n.global.t('route.hemoglobin')
+    case 'BG':
+      return i18n.global.t('route.bs')
+    case 'UA':
+      return i18n.global.t('route.bs')
+    case 'CHO':
+      return i18n.global.t('route.cho')
+    case 'SCL90':
+      return i18n.global.t('route.scl90')
+    case 'ECG':
+      return i18n.global.t('route.ecg')
+    case 'ZYTZBS':
+      return i18n.global.t('route.zytzbs')
+  }
+  return item;
+}
 
 export default i18n

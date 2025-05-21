@@ -246,9 +246,10 @@ function naviagateToDetail(row) {
 }
 
 function navigateToHistory(row) {
+  const id = row.archiveId
   const userId = row.userId
   proxy.$router.push({
-    path: `/history/checkups/${userId}`,
+    path: `/history/checkups/${id}/${userId}`,
   })
 }
 

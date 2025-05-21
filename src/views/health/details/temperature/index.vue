@@ -1,7 +1,7 @@
 <template>
   <BaseLayout :check-time="checkTime" :user-info="userInfo">
     <IndicatorCard
-      title="$t('views.temperature.title')"
+      :title="$t('views.temperature.title')"
       :indicators="indicators"
       :ranges="indicatorRanges"
       :col-span="8" />

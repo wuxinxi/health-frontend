@@ -95,7 +95,9 @@
     "ua": "Urine acid",
     "ecg": "Electrocardiogram",
     "cho": "Cholesterol",
-    "hemoglobin": "Hemoglobin"
+    "hemoglobin": "Hemoglobin",
+    "scl90": "Scl90",
+    "zytzbs": "Traditional Chinese Medicine"
   },
   "common": {
     "refreshPage": "refresh page",

@@ -1,77 +1,78 @@
 <template>
     <div class="app-container">
-      <el-card>
+      <el-card v-loading="loading">
         <template #header>
           <div class="card-header">
             <span>健康档案历史记录</span>
           </div>
         </template>
-        <el-timeline>
+        <el-timeline v-if="historyList.length > 0">
           <el-timeline-item
             v-for="(item, index) in historyList"
             :key="index"
-            :timestamp="item.checkTime"
+            :timestamp="item.checkupDate"
             placement="top"
           >
             <el-card>
-              <h4>{{ item.title }}</h4>
-              <p>{{ item.summary }}</p>
-              <el-button type="primary" size="small" @click="goToDetail(item)">查看详情</el-button>
+              <h4>{{ deviceTypeTitle(item.checkType) }}</h4>
+              <p>{{ item.content }}</p>
+              <el-button type="primary" size="small" @click="naviagateToDetail(item)">查看详情</el-button>
             </el-card>
           </el-timeline-item>
         </el-timeline>
+        <el-empty v-else-if="!loading" :description="$t('index.noData')" :image-size="200"></el-empty>
       </el-card>
     </div>
   </template>
   
   <script setup name="HealthHistory">
-  import { ref } from 'vue';
-  import { useRouter } from 'vue-router';
+  import { ref, onMounted } from 'vue';
+  import { getHistoryList } from '@/api/health/history';
+  import { getCheckupDetailPath } from '@/config/checkupRoutes'
+  import { deviceTypeTitle } from '@/language';
+  const { proxy } = getCurrentInstance();
+  import { useRoute } from 'vue-router'
+  const route = useRoute()
+
+  const loading = ref(true);
+  const historyList = ref([]);
+
+  onMounted(() => {
+    fetchHistoryData();
+  })
   
-  const router = useRouter();
-  
-  const historyList = ref([
-    {
-      id: '1',
-      type: 'bf', // 血脂
-      title: '血脂检查',
-      checkTime: '2023-10-26 08:30',
-      summary: '总胆固醇: 5.2 mmol/L, 甘油三酯: 1.5 mmol/L',
-      archiveId: 'archive_id_1' // 模拟的档案ID
-    },
-    {
-      id: '2',
-      type: 'bp', // 血压
-      title: '血压测量',
-      checkTime: '2023-10-25 14:00',
-      summary: '收缩压: 120 mmHg, 舒张压: 80 mmHg',
-      archiveId: 'archive_id_1'
-    },
-    {
-      id: '3',
-      type: 'bs', // 血糖
-      title: '血糖检测',
-      checkTime: '2023-10-24 09:00',
-      summary: '空腹血糖: 5.8 mmol/L',
-      archiveId: 'archive_id_1'
-    },
-    {
-      id: '4',
-      type: 'scl90', // SCL-90
-      title: 'SCL-90症状自评',
-      checkTime: '2023-10-23 10:00',
-      summary: '总分: 120, 阳性项目数: 10',
-      archiveId: 'archive_id_1'
-    }
-  ]);
-  
-  function goToDetail(item) {
-    // 根据 item.type 导航到不同的详情页
-    // 例如: /health/details/bf/:id?ARCHIVE=xxx
-    // ARCHIVE 需要 base64 编码
-    const archiveQuery = btoa(item.archiveId);
-    router.push(`/health/details/${item.type}/${item.id}?ARCHIVE=${archiveQuery}`);
+  function fetchHistoryData() {
+    loading.value = true;
+    // 获取路由path 参数
+    const archiveId = route.params.id
+    const query = {
+      archiveId: archiveId
+    };
+    getHistoryList(query).then((response) => {
+      historyList.value = response.rows || [];
+      loading.value = false;
+    }).catch(() => {
+      loading.value = false;
+    });
   }
+
+  function naviagateToDetail(item) {
+  const id = item.checkupId
+  const archiveId = btoa(route.params.id)
+  const userId = btoa(route.params.userId)
+  const checkType = item.checkType
+
+  const routePath = getCheckupDetailPath(checkType, id)
+  if (!routePath) {
+    proxy.$modal.msgError(i18n.global.t('checkups.unknownCheckupType'))
+    return
+  }
+  
+  proxy.$router.push({
+    path: routePath, 
+    query: { USER: userId, ARCHIVE: archiveId }
+  })
+}
   </script>
   
   <style scoped>
