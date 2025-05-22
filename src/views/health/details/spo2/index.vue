@@ -1,7 +1,7 @@
 <template>
   <BaseLayout :check-time="checkTime" :user-info="userInfo">
     <IndicatorCard
-      title="$t('views.spo2.title')"
+      :title="$t('views.spo2.title')"
       :indicators="spo2Indicators"
       :ranges="indicatorRanges"
       :col-span="12" />

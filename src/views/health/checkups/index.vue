@@ -11,10 +11,10 @@
           />
         </el-select>
       </el-form-item>
-      <el-form-item :label="$t('checkups.deviceTypeLabel')" prop="deviceType">
+      <el-form-item :label="$t('user.name')" prop="archiveName">
         <el-input
-          v-model="queryParams.deviceType"
-          :placeholder="$t('checkups.deviceTypePlaceholder')"
+          v-model="queryParams.archiveName"
+          :placeholder="$t('views.pleaseEnterName')"
           clearable
           @keyup.enter="handleQuery"
         />
@@ -205,16 +205,13 @@ const data = reactive({
     pageNum: 1,
     pageSize: 10,
     checkType: null,
-    deviceType: null,
+    archiveName: null,
     deviceId: null,
     isValid: null,
   },
   rules: {
     checkType: [
       { required: true, message: i18n.global.t('checkups.rules.checkTypeRequired'), trigger: "change" }
-    ],
-    deviceType: [
-      { required: true, message: i18n.global.t('checkups.rules.deviceTypeRequired'), trigger: "blur" }
     ],
     deviceId: [
       { required: true, message: i18n.global.t('checkups.rules.deviceIdRequired'), trigger: "blur" }
@@ -275,7 +272,7 @@ function reset() {
     checkupId: null,
     content: null,
     checkType: null,
-    deviceType: null,
+    archiveName: null,
     deviceId: null,
     isValid: null,
     archiveId: null,
