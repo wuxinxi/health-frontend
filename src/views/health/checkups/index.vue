@@ -96,7 +96,14 @@
           </span>
         </template>
       </el-table-column>
-      <el-table-column :label="$t('checkups.table.content')" align="center" prop="content" />
+      <el-table-column :label="$t('checkups.table.content')" align="center">
+          <template #default="scope">
+            <div v-if="scope.row.content" class="content-cell">
+              {{ getContentSummary(scope.row.content) }}
+            </div>
+            <div v-else>{{ scope.row.content }}</div>
+          </template>
+        </el-table-column>
       <el-table-column :label="$t('checkups.checkTypeLabel')" align="center" prop="checkType">
         <template #default="scope">
           <dict-tag :options="sys_health_check_type" :value="scope.row.checkType"/>
@@ -361,6 +368,21 @@ function handleExport() {
 }
 
 getList();
+
+function getContentSummary(content) {
+  if (!content) return '';
+  try {
+    const parsedContent = JSON.parse(content);
+    return parsedContent.map(item => {
+      const key = i18n.global.t(item.key) || item.key;
+      const value = item.value || '';
+      const unit = item.unit || '';
+      return `${key}: ${value}${unit}`;
+    }).join('; ');
+  } catch (e) {
+    return content; // 如果解析失败，返回原始内容
+  }
+}
 </script>
 
 <style scoped>
@@ -372,5 +394,12 @@ getList();
 
 .name-link:hover {
   text-decoration: underline;
+}
+
+.content-cell {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  width: 100%; /* or a specific max-width if needed */
 }
 </style>
