@@ -2,11 +2,13 @@
   <div class="mobile-checkups-container">
     <div class="header">
       <div class="language-switch">
-        <button @click="switchLanguage('zh')" :class="{ active: currentLang === 'zh' }">中</button>
-        <button @click="switchLanguage('en')" :class="{ active: currentLang === 'en' }">EN</button>
+        <button v-for="item of languageOptions" :key="item.value" :disabled="currentLang === item.value"
+          :class="{ active: currentLang === item.value }" @click="handleSetLanguage(item.value)">
+          {{ item.label }}
+        </button>
       </div>
       <div class="user-info">
-        <UserAvatar :src="userInfo.avatar" class="avatar"/>
+        <UserAvatar :src="userInfo.avatar" class="avatar" />
         <div class="info-details">
           <div class="user-name">{{ userInfo.name }}</div>
           <div class="user-details">{{ userInfo.gender }} | {{ userInfo.age }}岁 | {{ userInfo.idCard }}</div>
@@ -15,7 +17,7 @@
     </div>
     <div class="grid-container">
       <div class="grid-item" v-for="item in healthItems" :key="item.name">
-        <img :src="item.icon" :alt="item.name" class="item-icon"/>
+        <img :src="item.icon" :alt="item.name" class="item-icon" />
         <div class="item-name">{{ item.name }}</div>
       </div>
     </div>
@@ -33,6 +35,7 @@
 <script setup>
 import { ref } from 'vue';
 import UserAvatar from '@/components/UserAvatar'
+import i18n, { getCurrentLang, languageOptions } from '@/language'
 
 import bp_icon from '@/assets/mobile/bp_icon.png';
 import bs_icon from '@/assets/mobile/bs_icon.png';
@@ -46,19 +49,19 @@ import heart_rate_icon from '@/assets/mobile/heart_rate_icon.png';
 import ecg_icon from '@/assets/mobile/ecg_icon.png';
 import hemoglobin_icon from '@/assets/mobile/hemoglobin_icon.png';
 
+const currentLang = ref(getCurrentLang())
+
 const healthItems = ref([
-  { name: '血压', icon: bp_icon },
-  { name: '血糖', icon: bs_icon },
-  { name: 'BMI', icon: bmi_icon },
-  { name: '血氧', icon: spo2_icon },
-  { name: '体温', icon: temperature_icon },
-  { name: '血脂', icon: bf_icon },
-  { name: '尿酸', icon: ua_icon },
-  { name: '人体成分', icon: rtcf_icon },
-  { name: '心率', icon: heart_rate_icon },
-  { name: '心电图', icon: ecg_icon },
-  { name: '血红蛋白', icon: hemoglobin_icon },
-  { name: '尿常规', icon: bs_icon },
+  { name: i18n.global.t('route.bp'), icon: bp_icon },
+  { name: i18n.global.t('route.bs'), icon: bs_icon },
+  { name: i18n.global.t('route.spo'), icon: spo2_icon },
+  { name: i18n.global.t('route.temperature'), icon: temperature_icon },
+  { name: i18n.global.t('route.bf'), icon: bf_icon },
+  { name: i18n.global.t('route.ua'), icon: ua_icon },
+  { name: i18n.global.t('route.rtcf'), icon: rtcf_icon },
+  { name: i18n.global.t('route.ecg'), icon: ecg_icon },
+  { name: i18n.global.t('route.hemoglobin'), icon: hemoglobin_icon },
+  { name: i18n.global.t('route.urine'), icon: bs_icon },
 ]);
 
 const recentRecords = ref([
@@ -69,8 +72,6 @@ const recentRecords = ref([
   { date: '2025-05-20 16:00:00', type: '体温检查', result: '正常' }
 ]);
 
-const currentLang = ref('zh');
-
 const userInfo = ref({
   name: '吴新喜',
   gender: '男',
@@ -79,24 +80,10 @@ const userInfo = ref({
   avatar: 'https://xxstudy.cn/images/avatar_15.png'
 });
 
-const switchLanguage = (lang) => {
-  currentLang.value = lang;
-  if (lang === 'en') {
-    // 切换到英文
-    userInfo.value = {
-      ...userInfo.value,
-      gender: 'Male'
-    };
-    // 这里可以添加更多的语言切换逻辑
-  } else {
-    // 切换到中文
-    userInfo.value = {
-      ...userInfo.value,
-      gender: '男'
-    };
-  }
-  console.log(`Switched to ${lang}`);
-};
+function handleSetLanguage(lang) {
+  localStorage.setItem('lang', lang)
+  location.reload()
+}
 
 // Add methods for item click and data loading if needed
 </script>
@@ -176,8 +163,10 @@ const switchLanguage = (lang) => {
 .grid-container {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 1px; /* Simulate grid lines */
-  background-color: #ccc; /* Simulate grid lines */
+  gap: 1px;
+  /* Simulate grid lines */
+  /* background-color: #ccc; */
+  /* Simulate grid lines */
   border: 1px solid #ccc;
   margin-bottom: 20px;
 }
