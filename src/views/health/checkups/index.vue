@@ -96,10 +96,12 @@
           </span>
         </template>
       </el-table-column>
-      <el-table-column :label="$t('checkups.table.content')" align="center">
+      <el-table-column :label="$t('checkups.table.content')" align="center" >
           <template #default="scope">
-            <div v-if="scope.row.content" class="content-cell">
-              {{ getContentSummary(scope.row.content) }}
+            <div v-if="scope.row.content" class="content-container" @mouseenter="startMarquee(scope.$index, scope.row.content)" @mouseleave="stopMarquee(scope.$index)">
+              <div class="marquee-text" :ref="el => { if (el) marqueeRefs[scope.$index] = el }">
+                {{ getContentSummary(scope.row.content) }}
+              </div>
             </div>
             <div v-else>{{ scope.row.content }}</div>
           </template>
@@ -230,6 +232,47 @@ const data = reactive({
 });
 
 const { queryParams, form, rules } = toRefs(data);
+
+const marqueeRefs = ref({});
+
+function startMarquee(index) {
+  const textElement = marqueeRefs.value[index];
+  if (!textElement) return;
+
+  // Clear any existing animation for this element
+  stopMarquee(index);
+
+  // Use requestAnimationFrame to ensure layout is updated before calculating width
+  requestAnimationFrame(() => {
+    const containerWidth = textElement.parentElement.offsetWidth;
+    const textWidth = textElement.scrollWidth;
+
+    if (textWidth > containerWidth) {
+      const scrollDistance = textWidth - containerWidth;
+      const duration = scrollDistance * 30; // Adjust duration for speed
+
+      // Set initial position and transition
+      textElement.style.transition = 'none';
+      textElement.style.transform = 'translateX(0)';
+
+      // Force reflow
+      textElement.offsetHeight;
+
+      // Start the animation
+      textElement.style.transition = `transform ${duration}ms linear`;
+      textElement.style.transform = `translateX(-${scrollDistance}px)`;
+    }
+  });
+}
+
+function stopMarquee(index) {
+  const textElement = marqueeRefs.value[index];
+  if (textElement) {
+    // Stop animation and reset position immediately
+    textElement.style.transition = 'none';
+    textElement.style.transform = 'translateX(0)';
+  }
+}
 
 function naviagateToDetail(row) {
   const id = row.checkupId
@@ -394,6 +437,21 @@ function getContentSummary(content) {
 
 .name-link:hover {
   text-decoration: underline;
+}
+
+.content-container {
+  position: relative;
+  width: 100%; /* Or a fixed width if needed */
+  overflow: hidden;
+  white-space: nowrap; /* Ensure text stays in one line */
+}
+
+.marquee-text {
+  display: inline-block;
+  white-space: nowrap;
+  /* Initial position */
+  transform: translateX(0);
+  /* Transition will be added by JavaScript */
 }
 
 .content-cell {
