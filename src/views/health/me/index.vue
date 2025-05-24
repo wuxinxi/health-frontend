@@ -1,0 +1,240 @@
+<template>
+  <div class="mobile-checkups-container">
+    <div class="header">
+      <div class="language-switch">
+        <button @click="switchLanguage('zh')" :class="{ active: currentLang === 'zh' }">中</button>
+        <button @click="switchLanguage('en')" :class="{ active: currentLang === 'en' }">EN</button>
+      </div>
+      <div class="user-info">
+        <UserAvatar :src="userInfo.avatar" class="avatar"/>
+        <div class="info-details">
+          <div class="user-name">{{ userInfo.name }}</div>
+          <div class="user-details">{{ userInfo.gender }} | {{ userInfo.age }}岁 | {{ userInfo.idCard }}</div>
+        </div>
+      </div>
+    </div>
+    <div class="grid-container">
+      <div class="grid-item" v-for="item in healthItems" :key="item.name">
+        <img :src="item.icon" :alt="item.name" class="item-icon"/>
+        <div class="item-name">{{ item.name }}</div>
+      </div>
+    </div>
+    <div class="recent-records">
+      <div class="records-title">-近期记录-</div>
+      <div class="record-item" v-for="record in recentRecords" :key="record.date">
+        <div class="record-date">{{ record.date }}</div>
+        <div class="record-content">{{ record.type }}, {{ record.result }}, {{ record.date }}</div>
+      </div>
+      <!-- More records can be added here -->
+    </div>
+  </div>
+</template>
+
+<script setup>
+import { ref } from 'vue';
+import UserAvatar from '@/components/UserAvatar'
+
+import bp_icon from '@/assets/mobile/bp_icon.png';
+import bs_icon from '@/assets/mobile/bs_icon.png';
+import bmi_icon from '@/assets/mobile/bmi_icon.png';
+import spo2_icon from '@/assets/mobile/spo2_icon.png';
+import temperature_icon from '@/assets/mobile/temperature_icon.png';
+import bf_icon from '@/assets/mobile/bf_icon.png';
+import ua_icon from '@/assets/mobile/ua_icon.png';
+import rtcf_icon from '@/assets/mobile/rtcf_icon.png';
+import heart_rate_icon from '@/assets/mobile/heart_rate_icon.png';
+import ecg_icon from '@/assets/mobile/ecg_icon.png';
+import hemoglobin_icon from '@/assets/mobile/hemoglobin_icon.png';
+
+const healthItems = ref([
+  { name: '血压', icon: bp_icon },
+  { name: '血糖', icon: bs_icon },
+  { name: 'BMI', icon: bmi_icon },
+  { name: '血氧', icon: spo2_icon },
+  { name: '体温', icon: temperature_icon },
+  { name: '血脂', icon: bf_icon },
+  { name: '尿酸', icon: ua_icon },
+  { name: '人体成分', icon: rtcf_icon },
+  { name: '心率', icon: heart_rate_icon },
+  { name: '心电图', icon: ecg_icon },
+  { name: '血红蛋白', icon: hemoglobin_icon },
+  { name: '尿常规', icon: bs_icon },
+]);
+
+const recentRecords = ref([
+  { date: '2025-05-24 13:03:52', type: '血压检查', result: '正常' },
+  { date: '2025-05-23 09:15:45', type: '血糖检查', result: '正常' },
+  { date: '2025-05-22 14:30:00', type: 'BMI检查', result: '正常' },
+  { date: '2025-05-21 11:45:30', type: '血氧检查', result: '正常' },
+  { date: '2025-05-20 16:00:00', type: '体温检查', result: '正常' }
+]);
+
+const currentLang = ref('zh');
+
+const userInfo = ref({
+  name: '吴新喜',
+  gender: '男',
+  age: 42,
+  idCard: '341281********9234',
+  avatar: 'https://xxstudy.cn/images/avatar_15.png'
+});
+
+const switchLanguage = (lang) => {
+  currentLang.value = lang;
+  if (lang === 'en') {
+    // 切换到英文
+    userInfo.value = {
+      ...userInfo.value,
+      gender: 'Male'
+    };
+    // 这里可以添加更多的语言切换逻辑
+  } else {
+    // 切换到中文
+    userInfo.value = {
+      ...userInfo.value,
+      gender: '男'
+    };
+  }
+  console.log(`Switched to ${lang}`);
+};
+
+// Add methods for item click and data loading if needed
+</script>
+
+<style scoped>
+.mobile-checkups-container {
+  padding: 10px;
+  background-color: #f0f2f5;
+  min-height: 100vh;
+}
+
+.header {
+  background: linear-gradient(135deg, #4a90e2, #1e50a2);
+  color: white;
+  padding: 15px;
+  margin-bottom: 15px;
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  position: relative;
+}
+
+.language-switch {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: flex;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.language-switch button {
+  background: none;
+  border: none;
+  color: white;
+  padding: 5px 10px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.language-switch button.active {
+  background: white;
+  color: #4a90e2;
+}
+
+.user-info {
+  display: flex;
+  align-items: center;
+  padding-top: 10px;
+}
+
+.avatar {
+  margin-right: 15px;
+  width: 55px;
+  height: 55px;
+  border-radius: 50%;
+  border: 2px solid white;
+}
+
+.info-details {
+  flex: 1;
+  text-align: left;
+}
+
+.user-name {
+  font-size: 18px;
+  font-weight: bold;
+  margin-bottom: 5px;
+}
+
+.user-details {
+  font-size: 12px;
+  opacity: 0.9;
+}
+
+.grid-container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px; /* Simulate grid lines */
+  background-color: #ccc; /* Simulate grid lines */
+  border: 1px solid #ccc;
+  margin-bottom: 20px;
+}
+
+.grid-item {
+  background-color: white;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 15px 0;
+  text-align: center;
+}
+
+.item-icon {
+  width: 40px;
+  height: 40px;
+  margin-bottom: 5px;
+}
+
+.item-name {
+  font-size: 14px;
+  color: #333;
+}
+
+.recent-records {
+  background-color: white;
+  padding: 15px;
+  border-radius: 5px;
+}
+
+.records-title {
+  text-align: center;
+  font-size: 16px;
+  color: #666;
+  margin-bottom: 15px;
+}
+
+.record-item {
+  border-bottom: 1px solid #eee;
+  padding-bottom: 10px;
+  margin-bottom: 10px;
+}
+
+.record-item:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+.record-date {
+  font-size: 12px;
+  color: #999;
+  margin-bottom: 5px;
+}
+
+.record-content {
+  font-size: 14px;
+  color: #333;
+}
+</style>
