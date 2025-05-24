@@ -132,7 +132,8 @@
         "measurementSuggestions": "测量建议",
         "historyTrends": "历史趋势（近10次）",
         "barChart": "柱状图",
-        "lineChart": "折线图"
+        "lineChart": "折线图",
+        "viewDetail":"查看详情"
     },
     "user": {
         "name": "姓名",

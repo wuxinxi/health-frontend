@@ -195,6 +195,8 @@ import i18n from '@/language';
 import { addCheckups, delCheckups, getCheckups, listCheckups, updateCheckups } from "@/api/health/checkups";
 import { getCheckupDetailPath } from '@/config/checkupRoutes'
 
+import { getContentSummary } from '@/utils/checkups'
+
 const { proxy } = getCurrentInstance();
 const { sys_health_check_type, sys_data_status } = proxy.useDict('sys_health_check_type', 'sys_data_status');
 
@@ -412,20 +414,6 @@ function handleExport() {
 
 getList();
 
-function getContentSummary(content) {
-  if (!content) return '';
-  try {
-    const parsedContent = JSON.parse(content);
-    return parsedContent.map(item => {
-      const key = i18n.global.t(item.key) || item.key;
-      const value = item.value || '';
-      const unit = item.unit || '';
-      return `${key}: ${value}${unit}`;
-    }).join('; ');
-  } catch (e) {
-    return content; // 如果解析失败，返回原始内容
-  }
-}
 </script>
 
 <style scoped>

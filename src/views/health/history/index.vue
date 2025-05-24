@@ -15,8 +15,8 @@
           >
             <el-card>
               <h4>{{ deviceTypeTitle(item.checkType) }}</h4>
-              <p>{{ item.content }}</p>
-              <el-button type="primary" size="small" @click="naviagateToDetail(item)">查看详情</el-button>
+              <p>{{ getContentSummary(item.content) }}</p>
+              <el-button type="primary" size="small" @click="naviagateToDetail(item)">{{ $t('common.viewDetail') }}</el-button>
             </el-card>
           </el-timeline-item>
         </el-timeline>
@@ -30,6 +30,7 @@
   import { getHistoryList } from '@/api/health/history';
   import { getCheckupDetailPath } from '@/config/checkupRoutes'
   import { deviceTypeTitle } from '@/language';
+  import { getContentSummary } from '@/utils/checkups'
   const { proxy } = getCurrentInstance();
   import { useRoute } from 'vue-router'
   const route = useRoute()

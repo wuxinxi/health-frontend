@@ -120,7 +120,7 @@ export function deviceTypeTitle(item) {
     case 'BG':
       return i18n.global.t('route.bs')
     case 'UA':
-      return i18n.global.t('route.bs')
+      return i18n.global.t('route.ua')
     case 'CHO':
       return i18n.global.t('route.cho')
     case 'SCL90':
