@@ -41,7 +41,7 @@ async function handleVerify() {
     errorMessage.value = '请输入正确的身份证后四位';
     return;
   }
-  h5Store.validate(29, idCardLastFour.value).then(res => {
+  h5Store.validate(route.params.id, idCardLastFour.value).then(res => {
     router.push({ path: redirect.value || "/h5/me"});
   })
 }

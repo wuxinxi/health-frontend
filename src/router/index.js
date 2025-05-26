@@ -223,7 +223,7 @@ const h5Routes = [
     beforeEnter: h5Guard,
     children: [
       {
-        path: 'auth',
+        path: 'auth/:id(\\d+)',
         component: () => import('@/views/health/h5/identity_auth'),
         hidden: true,
       },
