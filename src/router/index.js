@@ -3,6 +3,8 @@ import { createWebHistory, createRouter } from 'vue-router'
 import Layout from '@/layout'
 import { getString } from '@/language'
 
+import h5Guard from '@/router/h5_guard'
+
 /**
  * Note: 路由配置项
  *
@@ -211,11 +213,26 @@ export const constantRoutes = [
     component: () => import('@/views/health/dashboard/index'),
     hidden: true
   },
+]
+
+const h5Routes = [
   {
-    path: "/me",
-    component: () => import('@/views/health/me/index'),
+    path: "/h5",
     hidden: true,
-    meta: { showAIFloatingWindow: false }
+    meta: { showAIFloatingWindow: false },
+    beforeEnter: h5Guard,
+    children: [
+      {
+        path: 'auth',
+        component: () => import('@/views/health/h5/identity_auth'),
+        hidden: true,
+      },
+      {
+        path: 'me',
+        component: () => import('@/views/health/h5/index'),
+        hidden: true,
+      },
+    ]
   }
 ]
 
@@ -295,7 +312,7 @@ export const dynamicRoutes = [
 
 const router = createRouter({
   history: createWebHistory(),
-  routes: constantRoutes,
+  routes: [...constantRoutes, ...h5Routes],
   scrollBehavior(to, from, savedPosition) {
     if (savedPosition) {
       return savedPosition

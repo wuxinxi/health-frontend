@@ -11,14 +11,23 @@ import usePermissionStore from '@/store/modules/permission'
 
 NProgress.configure({ showSpinner: false })
 
-const whiteList = ['/login', '/register', '/me']
+const whiteList = ['/login', '/register']
+const h5WhiteList = ['/h5/auth']
 
 const isWhiteList = (path) => {
   return whiteList.some(pattern => isPathMatch(pattern, path))
 }
 
+const isH5Route = (path) => {
+  return path.startsWith('/h5')
+}
+
 router.beforeEach((to, from, next) => {
   NProgress.start()
+  if(isH5Route(to.path)) {
+    next()
+    return
+  }
   if (getToken()) {
     to.meta.title && useSettingsStore().setTitle(to.meta.title)
     /* has token*/

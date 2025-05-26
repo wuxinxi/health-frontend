@@ -1,0 +1,20 @@
+import request from '@/utils/request'
+import { getH5Token } from '@/utils/auth'
+
+export function validateIdCardLastFour(data) {
+  return request({
+    url: '/h5/health/validate',
+    method: 'post',
+    data: data
+  })
+}
+
+export function getInfo() {
+  return request({
+    url: '/h5/health/getInfo',
+    method: 'get',
+    headers: {
+      'H5-Token': getH5Token()
+    },
+  })
+}

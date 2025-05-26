@@ -11,7 +11,7 @@
         <UserAvatar :src="userInfo.avatar" class="avatar" />
         <div class="info-details">
           <div class="user-name">{{ userInfo.name }}</div>
-          <div class="user-details">{{ userInfo.gender }} | {{ userInfo.age }}岁 | {{ userInfo.idCard }}</div>
+          <div class="user-details">{{ getGenderLabel(userInfo.gender) }} | {{ userInfo.age }} {{ $t('user.ageSuffix') }} | {{ userInfo.idCard }}</div>
         </div>
       </div>
     </div>
@@ -33,23 +33,24 @@
 </template>
 
 <script setup>
-import { ref } from 'vue';
+import { ref, onMounted } from 'vue';
 import UserAvatar from '@/components/UserAvatar'
 import i18n, { getCurrentLang, languageOptions } from '@/language'
+import useH5Store from '@/store/modules/h5'
+import { calculateAge, getGenderLabel } from '@/utils'
 
 import bp_icon from '@/assets/mobile/bp_icon.png';
 import bs_icon from '@/assets/mobile/bs_icon.png';
-import bmi_icon from '@/assets/mobile/bmi_icon.png';
 import spo2_icon from '@/assets/mobile/spo2_icon.png';
 import temperature_icon from '@/assets/mobile/temperature_icon.png';
 import bf_icon from '@/assets/mobile/bf_icon.png';
 import ua_icon from '@/assets/mobile/ua_icon.png';
 import rtcf_icon from '@/assets/mobile/rtcf_icon.png';
-import heart_rate_icon from '@/assets/mobile/heart_rate_icon.png';
 import ecg_icon from '@/assets/mobile/ecg_icon.png';
 import hemoglobin_icon from '@/assets/mobile/hemoglobin_icon.png';
 
 const currentLang = ref(getCurrentLang())
+const h5Store = useH5Store()
 
 const healthItems = ref([
   { name: i18n.global.t('route.bp'), icon: bp_icon },
@@ -73,10 +74,10 @@ const recentRecords = ref([
 ]);
 
 const userInfo = ref({
-  name: '吴新喜',
-  gender: '男',
-  age: 42,
-  idCard: '341281********9234',
+  name: '',
+  gender: '',
+  age: 0,
+  idCard: '',
   avatar: 'https://xxstudy.cn/images/avatar_15.png'
 });
 
@@ -84,6 +85,14 @@ function handleSetLanguage(lang) {
   localStorage.setItem('lang', lang)
   location.reload()
 }
+
+onMounted(() => {
+  currentLang.value = getCurrentLang()
+  userInfo.value.name = h5Store.userInfo.name
+  userInfo.value.idCard = h5Store.userInfo.idCard
+  userInfo.value.gender = h5Store.userInfo.gender
+  userInfo.value.age = calculateAge(h5Store.userInfo.birthday)
+})
 
 // Add methods for item click and data loading if needed
 </script>

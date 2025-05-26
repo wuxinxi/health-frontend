@@ -1,4 +1,5 @@
 import { parseTime } from './ruoyi'
+import i18n from '@/language'
 
 /**
  * 表格时间格式化
@@ -416,4 +417,14 @@ export function desensitizeIdCard(idCard) {
   }
   const pattern = /^(\d{4})\d{10}(\w{4})$/;
   return idCard.replace(pattern, '$1**********$2');
+}
+
+// 性别
+export function getGenderLabel(gender) {
+  if (gender === 0) {
+    return i18n.global.t('common.male');
+  } else if (gender === 1) {
+    return i18n.global.t('common.female');;
+  }
+  return '';
 }
