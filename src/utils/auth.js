@@ -26,3 +26,15 @@ export function setH5Token(token) {
 export function removeH5Token() {
   return Cookies.remove(H5TokenKey)
 }
+
+export function createCookie(key, value) {
+  return Cookies.set(key, value)
+}
+
+export function getCookie(key) {
+  return Cookies.get(key)
+}
+
+export function removeCookie(key) {
+  return Cookies.remove(key)
+}

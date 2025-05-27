@@ -8,6 +8,7 @@ import { saveAs } from 'file-saver'
 import useUserStore from '@/store/modules/user'
 import useH5Store from '@/store/modules/h5'
 import { getCurrentLang } from '@/language'
+import { getCookie } from '@/utils/auth'
 
 let downloadLoadingInstance;
 // 是否显示重新登录
@@ -97,7 +98,8 @@ service.interceptors.response.use(res => {
           isRelogin.show = false;
           if (hasH5TokenRequest) {
             useH5Store().logout().then(() => {
-              location.href = '/h5/auth';
+              const id = getCookie('id')
+              location.href = '/h5/auth/' + id;
             })
           } else {
             useUserStore().logOut().then(() => {

@@ -1,4 +1,4 @@
-import { getH5Token, setH5Token, removeH5Token } from '@/utils/auth'
+import { getH5Token, setH5Token, removeH5Token, createCookie } from '@/utils/auth'
 import { validateIdCardLastFour, getInfo } from '@/api/health/h5'
 
 const useH5Store = defineStore(
@@ -6,6 +6,7 @@ const useH5Store = defineStore(
   {
     state: () => ({
       token: getH5Token(),
+      archiveId: '',
       userInfo: null,
     }),
     actions: {
@@ -14,6 +15,7 @@ const useH5Store = defineStore(
         return new Promise((resolve, reject) => {
           validateIdCardLastFour({ archiveId, lastFour }).then(response => {
             setH5Token(response.data.token)
+            createCookie('id', response.data.archiveId)
             this.userInfo = response.data
             resolve(response)
           }).catch(error => {
@@ -28,6 +30,7 @@ const useH5Store = defineStore(
         return new Promise((resolve, reject) => {
           getInfo().then(response => {
             this.userInfo = response.data
+            createCookie('id', response.data.archiveId)
             resolve(response)
           }).catch(error => {
             reject(error)

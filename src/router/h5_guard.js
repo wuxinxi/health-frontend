@@ -1,5 +1,5 @@
 import useH5Store from '@/store/modules/h5'
-import { getH5Token } from '@/utils/auth'
+import { getH5Token, getCookie } from '@/utils/auth'
 import NProgress from 'nprogress'
 
 export default function h5Guard(to, from, next) {
@@ -16,14 +16,16 @@ export default function h5Guard(to, from, next) {
                 })
                 .catch(() => {
                     useH5Store().logout()
-                    next(`/h5/auth?redirect=${to.fullPath}`) // 否则全部重定向到登录页
+                    const id = getCookie('id')
+                    next(`/h5/auth/${id}?redirect=${to.fullPath}`) // 否则全部重定向到登录页
                     NProgress.done()
                 })
         } else {
             next()
         }
     } else {
-        next(`/h5/auth?redirect=${to.fullPath}`) // 否则全部重定向到登录页
+        const id = getCookie('id')
+        next(`/h5/auth/${id}?redirect=${to.fullPath}`) // 否则全部重定向到登录页
         NProgress.done()
     }
 }
