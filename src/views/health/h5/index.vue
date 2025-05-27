@@ -16,7 +16,7 @@
       </div>
     </div>
     <div class="grid-container">
-      <div class="grid-item" v-for="item in healthItems" :key="item.name">
+      <div class="grid-item" v-for="item in healthItems" :key="item.name" @click="handleClick(item)">
         <img :src="item.icon" :alt="item.name" class="item-icon" />
         <div class="item-name">{{ item.name }}</div>
       </div>
@@ -39,6 +39,7 @@ import i18n, { getCurrentLang, languageOptions, deviceTypeTitle } from '@/langua
 import useH5Store from '@/store/modules/h5'
 import { calculateAge, getGenderLabel } from '@/utils'
 import { getRecentCheckupList } from '@/api/health/h5'
+const { proxy } = getCurrentInstance();
 
 import bp_icon from '@/assets/mobile/bp_icon.png';
 import bs_icon from '@/assets/mobile/bs_icon.png';
@@ -54,25 +55,19 @@ const currentLang = ref(getCurrentLang())
 const h5Store = useH5Store()
 
 const healthItems = ref([
-  { name: i18n.global.t('route.bp'), icon: bp_icon },
-  { name: i18n.global.t('route.bs'), icon: bs_icon },
-  { name: i18n.global.t('route.spo'), icon: spo2_icon },
-  { name: i18n.global.t('route.temperature'), icon: temperature_icon },
-  { name: i18n.global.t('route.bf'), icon: bf_icon },
-  { name: i18n.global.t('route.ua'), icon: ua_icon },
-  { name: i18n.global.t('route.rtcf'), icon: rtcf_icon },
-  { name: i18n.global.t('route.ecg'), icon: ecg_icon },
-  { name: i18n.global.t('route.hemoglobin'), icon: hemoglobin_icon },
-  { name: i18n.global.t('route.urine'), icon: bs_icon },
+  { name: i18n.global.t('route.bp'), icon: bp_icon, routePath: '/h5/me/bp' },
+  { name: i18n.global.t('route.bs'), icon: bs_icon, routePath: '/h5/me/bp' },
+  { name: i18n.global.t('route.spo'), icon: spo2_icon, routePath: '/h5/me/bp' },
+  { name: i18n.global.t('route.temperature'), icon: temperature_icon, routePath: '/h5/me/bp' },
+  { name: i18n.global.t('route.bf'), icon: bf_icon, routePath: '/h5/me/bp' },
+  { name: i18n.global.t('route.ua'), icon: ua_icon, routePath: '/h5/me/bp' },
+  { name: i18n.global.t('route.rtcf'), icon: rtcf, routePath: '/h5/me/bp' },
+  { name: i18n.global.t('route.ecg'), icon: ecg_icon, routePath: '/h5/me/bp' },
+  { name: i18n.global.t('route.hemoglobin'), icon: hemoglobin_icon, routePath: '/h5/me/bp' },
+  { name: i18n.global.t('route.urine'), icon: bs_icon, routePath: '/h5/me/bp' },
 ]);
 
-const recentRecords = ref([
-  { date: '2025-05-24 13:03:52', type: '血压检查', result: '正常' },
-  { date: '2025-05-23 09:15:45', type: '血糖检查', result: '正常' },
-  { date: '2025-05-22 14:30:00', type: 'BMI检查', result: '正常' },
-  { date: '2025-05-21 11:45:30', type: '血氧检查', result: '正常' },
-  { date: '2025-05-20 16:00:00', type: '体温检查', result: '正常' }
-]);
+const recentRecords = ref([]);
 
 const userInfo = ref({
   name: '',
@@ -87,6 +82,10 @@ function handleSetLanguage(lang) {
   location.reload()
 }
 
+function handleClick(item) {
+  proxy.$router.push({path:item.routePath})
+}
+
 onMounted(() => {
   currentLang.value = getCurrentLang()
   userInfo.value.name = h5Store.userInfo.name
@@ -94,7 +93,6 @@ onMounted(() => {
   userInfo.value.gender = h5Store.userInfo.gender
   userInfo.value.age = calculateAge(h5Store.userInfo.birthday)
 
-  console.log('h5Store', h5Store)
   getRecentCheckupList(h5Store.archiveId).then(res => {
     const data = res.data
     recentRecords.value = data.map(item => {
