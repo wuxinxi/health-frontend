@@ -31,3 +31,13 @@ export function getRecentCheckupList(archiveId) {
     },
   })
 }
+
+export function getRecentCheckupListByCheckType(archiveId, checkType) {
+  return request({
+    url: `/h5/health/recent/${archiveId}/${checkType}`,
+    method: 'get',
+    headers: {
+      'H5-Token': getH5Token()
+    },
+  })
+}

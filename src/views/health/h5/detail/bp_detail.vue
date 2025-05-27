@@ -1,27 +1,54 @@
 <template>
   <div class="bp-detail-container">
-    <div class="header">
-      <div class="title">高血压的诊断标准</div>
-      <div class="criteria">
-        <div class="criteria-item">
-          <div class="criteria-title">一、一级高血压：</div>
-          <div class="criteria-content">收缩压140-159mmHg；舒张压90-99mmHg；</div>
-        </div>
-        <div class="criteria-item">
-          <div class="criteria-title">二、二级高血压：</div>
-          <div class="criteria-content">收缩压160-179mmHg；舒张压100-109mmHg；</div>
-        </div>
-        <div class="criteria-item">
-          <div class="criteria-title">三、三级高血压：</div>
-          <div class="criteria-content">收缩压>=180mmHg</div>
-        </div>
+    <div class="header-card" :class="{ 'collapsed': isCollapsed }">
+      <div class="header-title" @click="toggleCollapse">
+        <span>高血压的诊断标准</span>
+        <el-icon class="collapse-icon" :class="{ 'is-collapsed': isCollapsed }">
+          <ArrowDown />
+        </el-icon>
       </div>
-      <div class="measurement-advice">
-        高血压患者，应该每天（6:00-9:00）和晚（18:00-21:00）各测一次。
-        测量前要：安静休息、定时、定体位、定臂压计、测量前应休息10-15分钟，血压计应与心脏、肱动脉在同一水平位，坐位时动脉平肘部助软垫，卧位时肱动脉应与胸骨同一水平。
+      <div class="header-content" v-show="!isCollapsed">
+        <div class="criteria">
+          <div class="criteria-item">
+            <div class="criteria-title">一级高血压</div>
+            <div class="criteria-content">
+              <div class="pressure-value">收缩压：140-159 mmHg</div>
+              <div class="pressure-value">舒张压：90-99 mmHg</div>
+            </div>
+          </div>
+          <div class="criteria-item">
+            <div class="criteria-title">二级高血压</div>
+            <div class="criteria-content">
+              <div class="pressure-value">收缩压：160-179 mmHg</div>
+              <div class="pressure-value">舒张压：100-109 mmHg</div>
+            </div>
+          </div>
+          <div class="criteria-item">
+            <div class="criteria-title">三级高血压</div>
+            <div class="criteria-content">
+              <div class="pressure-value">收缩压：≥180 mmHg</div>
+            </div>
+          </div>
+        </div>
+        <div class="measurement-advice">
+          <div class="advice-title">测量建议</div>
+          <div class="advice-content">
+            <div class="advice-item">
+              <el-icon><Timer /></el-icon>
+              <span>测量时间：每天早晨（6:00-9:00）和晚上（18:00-21:00）各测一次</span>
+            </div>
+            <div class="advice-item">
+              <el-icon><Warning /></el-icon>
+              <span>测量前：安静休息10-15分钟</span>
+            </div>
+            <div class="advice-item">
+              <el-icon><Position /></el-icon>
+              <span>测量姿势：血压计与心脏、肱动脉保持同一水平</span>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
-    
     <div class="chart-container">
       <div class="chart-title">血压趋势图</div>
       <div class="chart">
@@ -69,9 +96,12 @@
 
 <script setup>
 import { ref, reactive, onMounted } from 'vue';
+import { ArrowDown, Timer, Warning, Position } from '@element-plus/icons-vue';
 import { useRoute } from 'vue-router';
 import i18n from '@/language';
 import TrendChart from '@/components/TrendChart';
+
+import { getRecentCheckupListByCheckType } from '@/api/health/h5';
 
 const route = useRoute();
 
@@ -118,7 +148,16 @@ onMounted(() => {
   chartData.datasets[0].data = records.value.map(item => item.systolic);
   chartData.datasets[1].data = records.value.map(item => item.diastolic);
   chartData.datasets[2].data = records.value.map(item => item.heartRate);
+
+  getRecentCheckupListByCheckType(1,'BP').then(res => {
+    
+  })
 });
+
+const isCollapsed = ref(true);
+const toggleCollapse = () => {
+  isCollapsed.value = !isCollapsed.value;
+};
 </script>
 
 <style scoped>
@@ -272,5 +311,106 @@ onMounted(() => {
   text-align: center;
   font-size: 14px;
   color: #606266;
+}
+
+.header-card {
+  background: linear-gradient(135deg, #f5f7fa 0%, #ffffff 100%);
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  margin-bottom: 16px;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.header-title {
+  padding: 16px;
+  font-size: 18px;
+  font-weight: 600;
+  color: #303133;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  user-select: none;
+}
+
+.collapse-icon {
+  transition: transform 0.3s ease;
+  font-size: 20px;
+  color: #909399;
+}
+
+.collapse-icon.is-collapsed {
+  transform: rotate(-180deg);
+}
+
+.header-content {
+  padding: 0 16px 16px;
+}
+
+.criteria {
+  margin-bottom: 20px;
+}
+
+.criteria-item {
+  background: rgba(255, 255, 255, 0.8);
+  border-radius: 8px;
+  padding: 12px 16px;
+  margin-bottom: 12px;
+  border: 1px solid #ebeef5;
+}
+
+.criteria-title {
+  color: #409eff;
+  font-weight: 600;
+  margin-bottom: 8px;
+  font-size: 16px;
+}
+
+.criteria-content {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.pressure-value {
+  color: #606266;
+  font-size: 14px;
+}
+
+.measurement-advice {
+  background: #f0f9eb;
+  border-radius: 8px;
+  padding: 16px;
+}
+
+.advice-title {
+  color: #67c23a;
+  font-weight: 600;
+  margin-bottom: 12px;
+  font-size: 16px;
+}
+
+.advice-content {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.advice-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #606266;
+  font-size: 14px;
+}
+
+.advice-item .el-icon {
+  color: #67c23a;
+  font-size: 18px;
+}
+
+.collapsed {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
 }
 </style>
