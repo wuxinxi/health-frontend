@@ -15,7 +15,8 @@ const useH5Store = defineStore(
         return new Promise((resolve, reject) => {
           validateIdCardLastFour({ archiveId, lastFour }).then(response => {
             setH5Token(response.data.token)
-            createCookie('id', response.data.archiveId)
+            this.archiveId = response.data.archiveId
+            createCookie('id', this.archiveId)
             this.userInfo = response.data
             resolve(response)
           }).catch(error => {
@@ -30,7 +31,8 @@ const useH5Store = defineStore(
         return new Promise((resolve, reject) => {
           getInfo().then(response => {
             this.userInfo = response.data
-            createCookie('id', response.data.archiveId)
+            this.archiveId = response.data.archiveId
+            createCookie('id', this.archiveId)
             resolve(response)
           }).catch(error => {
             reject(error)

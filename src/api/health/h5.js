@@ -18,3 +18,16 @@ export function getInfo() {
     },
   })
 }
+
+export function getRecentCheckupList(archiveId) {
+  return request({
+    url: '/h5/health/recent',
+    method: 'post',
+    data: {
+      archiveId: archiveId
+    },
+    headers: {
+      'H5-Token': getH5Token()
+    },
+  })
+}

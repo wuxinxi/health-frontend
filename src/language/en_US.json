@@ -571,6 +571,7 @@
     "serialNumber": "No.",
     "pleaseEnterIdCard": "Please enter ID Card",
     "pleaseEnterName": "Please enter Name",
+    "recentList": "Recent Records",
     "required": {
       "address": "Address is required",
       "birthday": "Birthday is required",

@@ -571,6 +571,7 @@
         "serialNumber": "序号",
         "pleaseEnterIdCard": "请输入身份证",
         "pleaseEnterName": "请输入姓名",
+        "recentList": "近期记录",
         "required": {
             "address": "地址不能为空",
             "birthday": "生日不能为空",

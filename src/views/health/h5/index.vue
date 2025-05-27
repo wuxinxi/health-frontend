@@ -22,10 +22,10 @@
       </div>
     </div>
     <div class="recent-records">
-      <div class="records-title">-近期记录-</div>
+      <div class="records-title">-{{ $t('views.recentList') }}-</div>
       <div class="record-item" v-for="record in recentRecords" :key="record.date">
         <div class="record-date">{{ record.date }}</div>
-        <div class="record-content">{{ record.type }}, {{ record.result }}, {{ record.date }}</div>
+        <div class="record-content">{{ record.type }}, {{ record.result }}</div>
       </div>
       <!-- More records can be added here -->
     </div>
@@ -35,9 +35,10 @@
 <script setup>
 import { ref, onMounted } from 'vue';
 import UserAvatar from '@/components/UserAvatar'
-import i18n, { getCurrentLang, languageOptions } from '@/language'
+import i18n, { getCurrentLang, languageOptions, deviceTypeTitle } from '@/language'
 import useH5Store from '@/store/modules/h5'
 import { calculateAge, getGenderLabel } from '@/utils'
+import { getRecentCheckupList } from '@/api/health/h5'
 
 import bp_icon from '@/assets/mobile/bp_icon.png';
 import bs_icon from '@/assets/mobile/bs_icon.png';
@@ -92,6 +93,18 @@ onMounted(() => {
   userInfo.value.idCard = h5Store.userInfo.idCard
   userInfo.value.gender = h5Store.userInfo.gender
   userInfo.value.age = calculateAge(h5Store.userInfo.birthday)
+
+  console.log('h5Store', h5Store)
+  getRecentCheckupList(h5Store.archiveId).then(res => {
+    const data = res.data
+    recentRecords.value = data.map(item => {
+      return {
+        date: item.checkupDate,
+        type: deviceTypeTitle(item.checkType),
+        result: item.content
+      }
+    })
+  })
 })
 
 // Add methods for item click and data loading if needed
