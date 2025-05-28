@@ -25,7 +25,17 @@
       <div class="records-title">-{{ $t('views.recentList') }}-</div>
       <div class="record-item" v-for="record in recentRecords" :key="record.date">
         <div class="record-date">{{ record.date }}</div>
-        <div class="record-content">{{ record.type }}, {{ record.result }}</div>
+        <div class="record-content">
+          <span>{{ record.type }}</span>
+          <template v-if="record.result">
+            <template v-for="(item, index) in parseResult(record.result)" :key="index">
+              <div class="result-item">
+                <span class="result-label">{{ $t(item.key) }}</span>
+                <span class="result-value">{{ item.value }}{{ item.unit }}</span>
+              </div>
+            </template>
+          </template>
+        </div>
       </div>
       <!-- More records can be added here -->
     </div>
@@ -107,6 +117,17 @@ onMounted(() => {
 })
 
 // Add methods for item click and data loading if needed
+
+function parseResult(result) {
+  try {
+    if (!result) return [];
+    const parsed = JSON.parse(result);
+    return Array.isArray(parsed) ? parsed : [];
+  } catch (error) {
+    console.error('Failed to parse result:', error);
+    return [];
+  }
+}
 </script>
 
 <style scoped>
@@ -226,9 +247,17 @@ onMounted(() => {
 }
 
 .record-item {
-  border-bottom: 1px solid #eee;
-  padding-bottom: 10px;
-  margin-bottom: 10px;
+  background-color: white;
+  padding: 15px;
+  margin-bottom: 12px;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  transition: all 0.3s ease;
+}
+
+.record-item:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
 }
 
 .record-item:last-child {
@@ -238,13 +267,50 @@ onMounted(() => {
 }
 
 .record-date {
-  font-size: 12px;
-  color: #999;
-  margin-bottom: 5px;
+  font-size: 13px;
+  color: #4a90e2;
+  font-weight: 500;
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+}
+
+.record-date::before {
+  content: '';
+  display: inline-block;
+  width: 4px;
+  height: 4px;
+  background-color: #4a90e2;
+  border-radius: 50%;
+  margin-right: 6px;
 }
 
 .record-content {
   font-size: 14px;
+  color: #666;
+  margin-top: 8px;
+}
+
+.result-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 4px 0;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.result-item:last-child {
+  border-bottom: none;
+}
+
+.result-label {
+  color: #999;
+  font-size: 13px;
+}
+
+.result-value {
   color: #333;
+  font-weight: 500;
+  font-size: 14px;
 }
 </style>
