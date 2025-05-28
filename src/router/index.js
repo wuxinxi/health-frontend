@@ -276,6 +276,11 @@ const h5Routes = [
         path:'me/hemoglobin',
         component: () => import('@/views/health/h5/detail/hemoglobin_detail'),
         hidden: true,
+      },
+      {
+        path:'me/urine',
+        component: () => import('@/views/health/h5/detail/urine_detail'),
+        hidden: true,
       }
     ]
   }

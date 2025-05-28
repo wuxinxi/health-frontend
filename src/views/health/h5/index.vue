@@ -64,7 +64,7 @@ const healthItems = ref([
   { name: i18n.global.t('route.rtcf'), icon: rtcf_icon, routePath: '/h5/me/rtcf' },
   { name: i18n.global.t('route.ecg'), icon: ecg_icon, routePath: '/h5/me/ecg' },
   { name: i18n.global.t('route.hemoglobin'), icon: hemoglobin_icon, routePath: '/h5/me/hemoglobin' },
-  { name: i18n.global.t('route.urine'), icon: bs_icon, routePath: '/h5/me/bp' },
+  { name: i18n.global.t('route.urine'), icon: bs_icon, routePath: '/h5/me/urine' },
 ]);
 
 const recentRecords = ref([]);
