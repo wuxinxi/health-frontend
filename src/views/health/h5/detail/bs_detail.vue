@@ -76,7 +76,9 @@ import i18n from '@/language';
 import TrendChart from '@/components/TrendChart';
 import { CHECK_TYPE } from '@/constants/check_type_constants';
 import { getRecentCheckupListByCheckType } from '@/api/health/h5';
+import useH5Store from '@/store/modules/h5'
 
+const h5Store = useH5Store()
 const records = ref([]);
 
 // 趋势图数据
@@ -90,7 +92,7 @@ const chartData = reactive({
 });
 
 onMounted(() => {
-  getRecentCheckupListByCheckType(1, CHECK_TYPE.BG).then(res => {
+  getRecentCheckupListByCheckType(h5Store.archiveId, CHECK_TYPE.BG).then(res => {
     records.value = res.data;
 
     chartData.labels = records.value.map(item => item.measuredAt);

@@ -241,6 +241,11 @@ const h5Routes = [
         path:'me/bs',
         component: () => import('@/views/health/h5/detail/bs_detail'),
         hidden: true,
+      },
+      {
+        path:'me/bo',
+        component: () => import('@/views/health/h5/detail/bo_detail'),
+        hidden: true,
       }
     ]
   }

@@ -79,12 +79,13 @@
 <script setup>
 import { ref, reactive, onMounted } from 'vue';
 import { ArrowDown, Timer, Warning, Position } from '@element-plus/icons-vue';
-import { useRoute } from 'vue-router';
 import i18n from '@/language';
 import TrendChart from '@/components/TrendChart';
 import { CHECK_TYPE } from '@/constants/check_type_constants';
 import { getRecentCheckupListByCheckType } from '@/api/health/h5';
+import useH5Store from '@/store/modules/h5'
 
+const h5Store = useH5Store()
 const records = ref([]);
 
 // 趋势图数据
@@ -108,7 +109,7 @@ const chartData = reactive({
 onMounted(() => {
   chartData.labels = records.value.map(item => item.time);
 
-  getRecentCheckupListByCheckType(1,CHECK_TYPE.BP).then(res => {
+  getRecentCheckupListByCheckType(h5Store.archiveId, CHECK_TYPE.BP).then(res => {
     records.value = res.data
 
     chartData.datasets[0].data = records.value.map(item => item.systolicPressure);
