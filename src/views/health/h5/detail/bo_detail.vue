@@ -28,7 +28,7 @@
           </div>
         </div>
         <div class="measurement-advice">
-          <div class="advice-title">测量建议</div>
+          <div class="advice-title">{{ $t('common.measurementSuggestions') }}</div>
           <div class="advice-content">
             <div class="advice-item">
               <el-icon><Timer /></el-icon>

@@ -256,6 +256,16 @@ const h5Routes = [
         path:'me/ua',
         component: () => import('@/views/health/h5/detail/ua_detail'),
         hidden: true,
+      },
+      {
+        path:'me/bf',
+        component: () => import('@/views/health/h5/detail/bf_detail'),
+        hidden: true,
+      },
+      {
+        path:'me/rtcf',
+        component: () => import('@/views/health/h5/detail/rtcf_detail'),
+        hidden: true,
       }
     ]
   }
