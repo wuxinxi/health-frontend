@@ -3,6 +3,7 @@ import zh_CN from './zh_CN.json'
 import en_US from './en_US.json'
 import cn from 'element-plus/es/locale/lang/zh-cn'
 import en from 'element-plus/es/locale/lang/en'
+import { CHECK_TYPE } from '@/constants/check_type_constants'
 
 // 语言选项配置
 export const languageOptions = [
@@ -97,37 +98,37 @@ export function joinStrings(...names) {
   }).join('');
 }
 
-export function deviceTypeTitle(item) {
+export function checkTypeLabel(item) {
   switch (item) {
-    case 'BF':
+    case CHECK_TYPE.BF:
       return i18n.global.t('route.bf')
-    case 'BO':
+    case CHECK_TYPE.BO:
       return i18n.global.t('route.spo')
-    case 'BP':
+    case CHECK_TYPE.BP:
       return i18n.global.t('route.bp')
-    case 'AH':
+    case CHECK_TYPE.AH:
       return i18n.global.t('route.temperature')
-    case 'UE':
+    case CHECK_TYPE.UE:
       return i18n.global.t('route.urine')
-    case 'VISION':
+    case CHECK_TYPE.VISION:
       return i18n.global.t('route.vision')
-    case 'WAIST':
+    case CHECK_TYPE.WAIST:
       return i18n.global.t('route.whr')
-    case 'RTCF':
+    case CHECK_TYPE.RTCF:
       return i18n.global.t('route.rtcf')
-    case 'XHDB':
+    case CHECK_TYPE.XHDB:
       return i18n.global.t('route.hemoglobin')
-    case 'BG':
+    case CHECK_TYPE.BG:
       return i18n.global.t('route.bs')
-    case 'UA':
+    case CHECK_TYPE.UA:
       return i18n.global.t('route.ua')
-    case 'CHO':
+    case CHECK_TYPE.CHO:
       return i18n.global.t('route.cho')
-    case 'SCL90':
+    case CHECK_TYPE.SCL90:
       return i18n.global.t('route.scl90')
-    case 'ECG':
+    case CHECK_TYPE.ECG:
       return i18n.global.t('route.ecg')
-    case 'ZYTZBS':
+    case CHECK_TYPE.ZYTZBS:
       return i18n.global.t('route.zytzbs')
   }
   return item;

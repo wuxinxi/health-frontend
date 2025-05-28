@@ -50,43 +50,25 @@
       </div>
     </div>
     <div class="chart-container">
-      <div class="chart-title">血压趋势图</div>
-      <div class="chart">
-        <div class="chart-canvas">
-          <TrendChart :data="chartData" />
-        </div>
-      </div>
-      <div class="chart-info" v-if="latestRecord">
-        <div class="info-item">
-          <div class="info-label">{{ $t('views.bp.indicators.systolic') }}</div>
-          <div class="info-value">{{ latestRecord.systolic }}</div>
-        </div>
-        <div class="info-item">
-          <div class="info-label">{{ $t('views.bp.indicators.diastolic') }}</div>
-          <div class="info-value">{{ latestRecord.diastolic }}</div>
-        </div>
-        <div class="info-item">
-          <div class="info-label">{{ $t('views.bp.indicators.heartRate') }}</div>
-          <div class="info-value">{{ latestRecord.heartRate }}</div>
-        </div>
-      </div>
+      <div class="chart-title">{{ $t('common.historyTrends') }}</div>
+      <TrendChart :data="chartData" />
     </div>
     
     <div class="records-container">
-      <div class="records-title">历史记录</div>
+      <div class="records-title">{{ $t('views.recentList') }}</div>
       <div class="records-table">
         <div class="table-header">
-          <div class="header-cell">收缩压</div>
-          <div class="header-cell">舒张压</div>
-          <div class="header-cell">心率</div>
-          <div class="header-cell">时间</div>
+          <div class="header-cell">{{ $t('views.bp.indicators.systolic') }}</div>
+          <div class="header-cell">{{ $t('views.bp.indicators.diastolic') }}</div>
+          <div class="header-cell">{{ $t('views.bp.indicators.heartRate') }}</div>
+          <div class="header-cell">{{ $t('common.checkupTime') }}</div>
         </div>
         <div class="table-body">
           <div class="table-row" v-for="(record, index) in records" :key="index">
-            <div class="body-cell">{{ record.systolic }}</div>
-            <div class="body-cell">{{ record.diastolic }}</div>
+            <div class="body-cell">{{ record.systolicPressure }}</div>
+            <div class="body-cell">{{ record.diastolicPressure }}</div>
             <div class="body-cell">{{ record.heartRate }}</div>
-            <div class="body-cell">{{ record.time }}</div>
+            <div class="body-cell">{{ record.measuredAt }}</div>
           </div>
         </div>
       </div>
@@ -100,27 +82,13 @@ import { ArrowDown, Timer, Warning, Position } from '@element-plus/icons-vue';
 import { useRoute } from 'vue-router';
 import i18n from '@/language';
 import TrendChart from '@/components/TrendChart';
-
+import { CHECK_TYPE } from '@/constants/check_type_constants';
 import { getRecentCheckupListByCheckType } from '@/api/health/h5';
 
 const route = useRoute();
 
-// 模拟数据 - 实际应用中应该从API获取
-const latestRecord = ref({
-  systolic: 140,
-  diastolic: 95,
-  heartRate: 90,
-  time: '2025-02-16 20:14:47'
-});
-
 const records = ref([
-  { systolic: 0, diastolic: 0, heartRate: 0, time: '2025-05-24 13:03' },
-  { systolic: 0, diastolic: 0, heartRate: 0, time: '2025-05-24 13:03' },
-  { systolic: 140, diastolic: 35, heartRate: 90, time: '2025-02-16 20:14:47' },
-  { systolic: 112, diastolic: 95, heartRate: 92, time: '2025-02-16 20:14:47' },
-  { systolic: 140, diastolic: 35, heartRate: 90, time: '2024-11-19 20:43:09' },
-  { systolic: 112, diastolic: 95, heartRate: 92, time: '2024-11-19 20:43:09' },
-  { systolic: 112, diastolic: 95, heartRate: 92, time: '2025-04-07 15:56:18' }
+ 
 ]);
 
 // 趋势图数据
@@ -142,15 +110,14 @@ const chartData = reactive({
 });
 
 onMounted(() => {
-  // 在实际应用中，这里应该调用API获取数据
-  // 模拟从记录中生成图表数据
   chartData.labels = records.value.map(item => item.time);
-  chartData.datasets[0].data = records.value.map(item => item.systolic);
-  chartData.datasets[1].data = records.value.map(item => item.diastolic);
-  chartData.datasets[2].data = records.value.map(item => item.heartRate);
 
-  getRecentCheckupListByCheckType(1,'BP').then(res => {
-    
+  getRecentCheckupListByCheckType(1,CHECK_TYPE.BP).then(res => {
+    records.value = res.data
+
+    chartData.datasets[0].data = records.value.map(item => item.systolicPressure);
+    chartData.datasets[1].data = records.value.map(item => item.diastolicPressure);
+    chartData.datasets[2].data = records.value.map(item => item.heartRate);
   })
 });
 
@@ -224,24 +191,6 @@ const toggleCollapse = () => {
   color: #303133;
   margin-bottom: 15px;
   text-align: center;
-}
-
-.chart {
-  height: 200px;
-  margin-bottom: 15px;
-}
-
-.chart-image {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-}
-
-.chart-info {
-  display: flex;
-  justify-content: space-around;
-  padding-top: 10px;
-  border-top: 1px solid #ebeef5;
 }
 
 .info-item {

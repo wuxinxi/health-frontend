@@ -35,7 +35,7 @@
 <script setup>
 import { ref, onMounted } from 'vue';
 import UserAvatar from '@/components/UserAvatar'
-import i18n, { getCurrentLang, languageOptions, deviceTypeTitle } from '@/language'
+import i18n, { getCurrentLang, languageOptions, checkTypeLabel } from '@/language'
 import useH5Store from '@/store/modules/h5'
 import { calculateAge, getGenderLabel } from '@/utils'
 import { getRecentCheckupList } from '@/api/health/h5'
@@ -61,7 +61,7 @@ const healthItems = ref([
   { name: i18n.global.t('route.temperature'), icon: temperature_icon, routePath: '/h5/me/bp' },
   { name: i18n.global.t('route.bf'), icon: bf_icon, routePath: '/h5/me/bp' },
   { name: i18n.global.t('route.ua'), icon: ua_icon, routePath: '/h5/me/bp' },
-  { name: i18n.global.t('route.rtcf'), icon: rtcf, routePath: '/h5/me/bp' },
+  { name: i18n.global.t('route.rtcf'), icon: rtcf_icon, routePath: '/h5/me/bp' },
   { name: i18n.global.t('route.ecg'), icon: ecg_icon, routePath: '/h5/me/bp' },
   { name: i18n.global.t('route.hemoglobin'), icon: hemoglobin_icon, routePath: '/h5/me/bp' },
   { name: i18n.global.t('route.urine'), icon: bs_icon, routePath: '/h5/me/bp' },
@@ -98,7 +98,8 @@ onMounted(() => {
     recentRecords.value = data.map(item => {
       return {
         date: item.checkupDate,
-        type: deviceTypeTitle(item.checkType),
+        type: checkTypeLabel(item.checkType),
+        type: checkTypeLabel(item.checkType),
         result: item.content
       }
     })

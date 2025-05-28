@@ -14,7 +14,7 @@
             placement="top"
           >
             <el-card>
-              <h4>{{ deviceTypeTitle(item.checkType) }}</h4>
+              <h4>{{ checkTypeLabel(item.checkType) }}</h4>
               <p>{{ getContentSummary(item.content) }}</p>
               <el-button type="primary" size="small" @click="naviagateToDetail(item)">{{ $t('common.viewDetail') }}</el-button>
             </el-card>
@@ -29,7 +29,7 @@
   import { ref, onMounted } from 'vue';
   import { getHistoryList } from '@/api/health/history';
   import { getCheckupDetailPath } from '@/config/checkupRoutes'
-  import { deviceTypeTitle } from '@/language';
+  import { checkTypeLabel } from '@/language';
   import { getContentSummary } from '@/utils/checkups'
   const { proxy } = getCurrentInstance();
   import { useRoute } from 'vue-router'
