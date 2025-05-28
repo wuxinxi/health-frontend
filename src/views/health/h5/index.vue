@@ -309,8 +309,10 @@ function parseResult(result) {
 }
 
 .result-label {
-  color: #999;
+  color: #666;
   font-size: 13px;
+  font-weight: 500;
+  text-transform: capitalize;
 }
 
 .result-value {
