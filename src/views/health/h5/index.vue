@@ -56,7 +56,7 @@ const h5Store = useH5Store()
 
 const healthItems = ref([
   { name: i18n.global.t('route.bp'), icon: bp_icon, routePath: '/h5/me/bp' },
-  { name: i18n.global.t('route.bs'), icon: bs_icon, routePath: '/h5/me/bp' },
+  { name: i18n.global.t('route.bs'), icon: bs_icon, routePath: '/h5/me/bs' },
   { name: i18n.global.t('route.spo'), icon: spo2_icon, routePath: '/h5/me/bp' },
   { name: i18n.global.t('route.temperature'), icon: temperature_icon, routePath: '/h5/me/bp' },
   { name: i18n.global.t('route.bf'), icon: bf_icon, routePath: '/h5/me/bp' },

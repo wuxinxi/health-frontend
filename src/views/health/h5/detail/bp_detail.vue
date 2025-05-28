@@ -85,11 +85,7 @@ import TrendChart from '@/components/TrendChart';
 import { CHECK_TYPE } from '@/constants/check_type_constants';
 import { getRecentCheckupListByCheckType } from '@/api/health/h5';
 
-const route = useRoute();
-
-const records = ref([
- 
-]);
+const records = ref([]);
 
 // 趋势图数据
 const chartData = reactive({
