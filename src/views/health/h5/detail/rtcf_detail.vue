@@ -70,11 +70,10 @@ const chartData = reactive({
 });
 
 onMounted(() => {
-  chartData.labels = records.value.map(item => item.time);
-
   getRecentCheckupListByCheckType(h5Store.archiveId, CHECK_TYPE.RTCF).then(res => {
     records.value = res.data
-
+    
+    chartData.labels = records.value.map(item => item.measuredAt);
     chartData.datasets[0].data = records.value.map(item => item.bodyFat);
   })
 });

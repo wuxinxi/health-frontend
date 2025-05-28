@@ -133,7 +133,8 @@
     "historyTrends": "Historical Trends (Last 10 Times)",
     "barChart": "Bar Chart",
     "lineChart": "Line Chart",
-     "viewDetail":"View details"
+    "viewDetail":"View details",
+    "result": "Result"
   },
   "user": {
     "name": "Name",

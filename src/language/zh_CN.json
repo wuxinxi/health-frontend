@@ -133,7 +133,8 @@
         "historyTrends": "历史趋势（近10次）",
         "barChart": "柱状图",
         "lineChart": "折线图",
-        "viewDetail":"查看详情"
+        "viewDetail":"查看详情",
+        "result": "结论"
     },
     "user": {
         "name": "姓名",

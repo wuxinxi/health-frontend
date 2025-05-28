@@ -266,6 +266,11 @@ const h5Routes = [
         path:'me/rtcf',
         component: () => import('@/views/health/h5/detail/rtcf_detail'),
         hidden: true,
+      },
+      {
+        path:'me/ecg',
+        component: () => import('@/views/health/h5/detail/ecg_detail'),
+        hidden: true,
       }
     ]
   }

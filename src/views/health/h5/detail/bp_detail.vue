@@ -107,11 +107,10 @@ const chartData = reactive({
 });
 
 onMounted(() => {
-  chartData.labels = records.value.map(item => item.time);
-
   getRecentCheckupListByCheckType(h5Store.archiveId, CHECK_TYPE.BP).then(res => {
     records.value = res.data
 
+    chartData.labels = records.value.map(item => item.measuredAt);
     chartData.datasets[0].data = records.value.map(item => item.systolicPressure);
     chartData.datasets[1].data = records.value.map(item => item.diastolicPressure);
     chartData.datasets[2].data = records.value.map(item => item.heartRate);
