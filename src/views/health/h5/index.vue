@@ -51,15 +51,18 @@ import { calculateAge, getGenderLabel } from '@/utils'
 import { getRecentCheckupList } from '@/api/health/h5'
 const { proxy } = getCurrentInstance();
 
-import bp_icon from '@/assets/mobile/bp_icon.png';
-import bs_icon from '@/assets/mobile/bs_icon.png';
-import spo2_icon from '@/assets/mobile/spo2_icon.png';
-import temperature_icon from '@/assets/mobile/temperature_icon.png';
-import bf_icon from '@/assets/mobile/bf_icon.png';
-import ua_icon from '@/assets/mobile/ua_icon.png';
-import rtcf_icon from '@/assets/mobile/rtcf_icon.png';
-import ecg_icon from '@/assets/mobile/ecg_icon.png';
-import hemoglobin_icon from '@/assets/mobile/hemoglobin_icon.png';
+import bp_icon from '@/assets/h5/bp_icon.png';
+import bs_icon from '@/assets/h5/bs_icon.png';
+import spo2_icon from '@/assets/h5/bo_icon.png';
+import temperature_icon from '@/assets/h5/temperature_icon.png';
+import bf_icon from '@/assets/h5/bf_icon.png';
+import ua_icon from '@/assets/h5/ua_icon.png';
+import rtcf_icon from '@/assets/h5/rtcf_icon.png';
+import ecg_icon from '@/assets/h5/ecg_icon.png';
+import hemoglobin_icon from '@/assets/h5/hemoglobin_icon.png';
+import whr_icon from '@/assets/h5/whr_icon.png';
+import urine_icon from '@/assets/h5/urine_icon.png';
+import vision_icon from '@/assets/h5/vision_icon.png';
 
 const currentLang = ref(getCurrentLang())
 const h5Store = useH5Store()
@@ -74,7 +77,9 @@ const healthItems = ref([
   { name: i18n.global.t('route.rtcf'), icon: rtcf_icon, routePath: '/h5/me/rtcf' },
   { name: i18n.global.t('route.ecg'), icon: ecg_icon, routePath: '/h5/me/ecg' },
   { name: i18n.global.t('route.hemoglobin'), icon: hemoglobin_icon, routePath: '/h5/me/hemoglobin' },
-  { name: i18n.global.t('route.urine'), icon: bs_icon, routePath: '/h5/me/urine' },
+  { name: i18n.global.t('route.urine'), icon: urine_icon, routePath: '/h5/me/urine' },
+  { name: i18n.global.t('route.whr'), icon: whr_icon, routePath: '/h5/me/whr' },
+  { name: i18n.global.t('route.vision'), icon: vision_icon, routePath: '/h5/me/vision' },
 ]);
 
 const recentRecords = ref([]);
@@ -225,6 +230,7 @@ function parseResult(result) {
 .item-icon {
   width: 40px;
   height: 40px;
+  object-fit: contain;
   margin-bottom: 5px;
 }
 

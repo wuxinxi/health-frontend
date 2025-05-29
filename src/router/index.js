@@ -281,6 +281,16 @@ const h5Routes = [
         path:'me/urine',
         component: () => import('@/views/health/h5/detail/urine_detail'),
         hidden: true,
+      },
+      {
+        path:'me/whr',
+        component: () => import('@/views/health/h5/detail/whr_detail'),
+        hidden: true,
+      },
+      {
+        path:'me/vision',
+        component: () => import('@/views/health/h5/detail/vision_detail'),
+        hidden: true,
       }
     ]
   }

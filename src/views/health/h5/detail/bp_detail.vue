@@ -99,10 +99,6 @@ const chartData = reactive({
     label: i18n.global.t('views.bp.indicators.diastolic'),
     data: [],
     borderColor: '#36A2EB'
-  }, {
-    label: i18n.global.t('views.bp.indicators.heartRate'),
-    data: [],
-    borderColor: '#4BC0C0'
   }]
 });
 
@@ -113,7 +109,7 @@ onMounted(() => {
     chartData.labels = records.value.map(item => item.measuredAt);
     chartData.datasets[0].data = records.value.map(item => item.systolicPressure);
     chartData.datasets[1].data = records.value.map(item => item.diastolicPressure);
-    chartData.datasets[2].data = records.value.map(item => item.heartRate);
+  
   })
 });
 
