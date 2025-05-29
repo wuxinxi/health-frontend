@@ -2,7 +2,7 @@
   <div class="bs-detail-container">
     <div class="header-card" :class="{ 'collapsed': isCollapsed }">
       <div class="header-title" @click="toggleCollapse">
-        <span>心电图</span>
+        <span>{{ $t('route.ecg') }}</span>
         <el-icon class="collapse-icon" :class="{ 'is-collapsed': isCollapsed }">
           <ArrowDown />
         </el-icon>
@@ -12,19 +12,21 @@
           <div class="advice-title">{{ $t('common.measurementSuggestions') }}</div>
           <div class="advice-content">
             <div class="advice-item">
-              <el-icon><Position /></el-icon>
+              <el-icon>
+                <Position />
+              </el-icon>
               <span>{{ $t('views.ecg.measurementAdvice') }}</span>
             </div>
           </div>
         </div>
       </div>
     </div>
-    
+
     <div class="chart-container">
       <div class="chart-title">{{ $t('common.historyTrends') }}</div>
       <TrendChart :data="chartData" />
     </div>
-    
+
     <div class="records-container">
       <div class="records-title">{{ $t('views.recentList') }}</div>
       <div class="records-table">
@@ -36,7 +38,12 @@
         <div class="table-body">
           <div class="table-row" v-for="(record, index) in records" :key="index">
             <div class="body-cell">{{ record.hr }}</div>
-            <div class="body-cell">{{ record.result }}</div>
+            <el-popover placement="bottom" :width="200" trigger="click"
+              :content="record.result">
+              <template #reference>
+                <el-button size="small" @click="">{{ $t('common.viewDetail') }}</el-button>
+              </template>
+            </el-popover>
             <div class="body-cell">{{ record.measuredAt }}</div>
           </div>
         </div>
@@ -246,6 +253,7 @@ const toggleCollapse = () => {
 .table-row {
   display: flex;
   padding: 10px 0;
+  align-items: center;
   border-bottom: 1px solid #ebeef5;
 }
 
@@ -254,9 +262,6 @@ const toggleCollapse = () => {
   text-align: center;
   font-size: 14px;
   color: #606266;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap
 }
 
 .collapsed {
