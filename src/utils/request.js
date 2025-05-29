@@ -106,7 +106,8 @@ service.interceptors.response.use(res => {
               location.href = '/index';
             })
           }
-      }).catch(() => {
+      }).catch((e) => {
+        console.log(e);
         isRelogin.show = false;
       });
     }

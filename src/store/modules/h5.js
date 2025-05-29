@@ -42,8 +42,11 @@ const useH5Store = defineStore(
 
       // token 过期
       logout() {
+       return new Promise((resolve, _) => {
         removeH5Token()
         this.userInfo = null
+        resolve()
+       })
       }
     }
   }

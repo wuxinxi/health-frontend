@@ -18,7 +18,7 @@ export default function h5Guard(to, from, next) {
                 .catch(() => {
                     useH5Store().logout()
                     const id = getCookie('id')
-                    next(`/h5/auth/${id}?redirect=${redirect}/${id}`)
+                    next(`/h5/auth/${id}?redirect=/h5/me`)
                     NProgress.done()
                 })
         } else {
