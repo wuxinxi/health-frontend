@@ -1,56 +1,63 @@
 <template>
   <div class="urine-detail-container">
     <div class="records-container">
-      <div class="records-title">{{ $t('views.recentList') }}</div>
+      <div class="records-title">{{ $t('route.urine') }} {{ $t('views.recentList') }}</div>
       <div class="record-list">
-        <div class="record-card" v-for="(record, index) in records" :key="index">
-          <div class="record-header">
-            <span class="header-title">{{ $t('common.checkupTime') }}:</span>
-            <span class="header-value">{{ record.measuredAt }}</span>
+        <template v-if="records.length > 0">
+          <div class="record-card" v-for="(record, index) in records" :key="index">
+            <div class="record-header">
+              <span class="header-title">{{ $t('common.checkupTime') }}:</span>
+              <span class="header-value">{{ record.measuredAt }}</span>
+            </div>
+            <div class="record-body">
+              <div class="record-item" v-if="record.uro">
+                <span class="item-label">{{ $t('views.urine.urobilinogen') }}:</span>
+                <span class="item-value">{{ record.uro }}</span>
+              </div>
+              <div class="record-item" v-if="record.bld">
+                <span class="item-label">{{ $t('views.urine.occultBlood') }}:</span>
+                <span class="item-value">{{ record.bld }}</span>
+              </div>
+              <div class="record-item" v-if="record.bil">
+                <span class="item-label">{{ $t('views.urine.bilirubin') }}:</span>
+                <span class="item-value">{{ record.bil }}</span>
+              </div>
+              <div class="record-item" v-if="record.ket">
+                <span class="item-label">{{ $t('views.urine.ket') }}:</span>
+                <span class="item-value">{{ record.ket }}</span>
+              </div>
+              <div class="record-item" v-if="record.leu">
+                <span class="item-label">{{ $t('views.urine.leukocytes') }}:</span>
+                <span class="item-value">{{ record.leu }}</span>
+              </div>
+              <div class="record-item" v-if="record.glu">
+                <span class="item-label">{{ $t('views.urine.glucose') }}:</span>
+                <span class="item-value">{{ record.glu }}</span>
+              </div>
+              <div class="record-item" v-if="record.pro">
+                <span class="item-label">{{ $t('views.urine.protein') }}:</span>
+                <span class="item-value">{{ record.pro }}</span>
+              </div>
+              <div class="record-item" v-if="record.ph">
+                <span class="item-label">PH:</span>
+                <span class="item-value">{{ record.ph }}</span>
+              </div>
+              <div class="record-item" v-if="record.nit">
+                <span class="item-label">{{ $t('views.urine.nitrite') }}:</span>
+                <span class="item-value">{{ record.nit }}</span>
+              </div>
+              <div class="record-item" v-if="record.vc">
+                <span class="item-label">{{ $t('views.urine.vitaminC') }}:</span>
+                <span class="item-value">{{ record.vc }}</span>
+              </div>
+            </div>
           </div>
-          <div class="record-body">
-            <div class="record-item" v-if="record.uro">
-              <span class="item-label">{{ $t('views.urine.urobilinogen') }}:</span>
-              <span class="item-value">{{ record.uro }}</span>
-            </div>
-            <div class="record-item" v-if="record.bld">
-              <span class="item-label">{{ $t('views.urine.occultBlood') }}:</span>
-              <span class="item-value">{{ record.bld }}</span>
-            </div>
-            <div class="record-item" v-if="record.bil">
-              <span class="item-label">{{ $t('views.urine.bilirubin') }}:</span>
-              <span class="item-value">{{ record.bil }}</span>
-            </div>
-            <div class="record-item" v-if="record.ket">
-              <span class="item-label">{{ $t('views.urine.ket') }}:</span>
-              <span class="item-value">{{ record.ket }}</span>
-            </div>
-            <div class="record-item" v-if="record.leu">
-              <span class="item-label">{{ $t('views.urine.leukocytes') }}:</span>
-              <span class="item-value">{{ record.leu }}</span>
-            </div>
-            <div class="record-item" v-if="record.glu">
-              <span class="item-label">{{ $t('views.urine.glucose') }}:</span>
-              <span class="item-value">{{ record.glu }}</span>
-            </div>
-            <div class="record-item" v-if="record.pro">
-              <span class="item-label">{{ $t('views.urine.protein') }}:</span>
-              <span class="item-value">{{ record.pro }}</span>
-            </div>
-            <div class="record-item" v-if="record.ph">
-              <span class="item-label">PH:</span>
-              <span class="item-value">{{ record.ph }}</span>
-            </div>
-            <div class="record-item" v-if="record.nit">
-              <span class="item-label">{{ $t('views.urine.nitrite') }}:</span>
-              <span class="item-value">{{ record.nit }}</span>
-            </div>
-            <div class="record-item" v-if="record.vc">
-              <span class="item-label">{{ $t('views.urine.vitaminC') }}:</span>
-              <span class="item-value">{{ record.vc }}</span>
-            </div>
+        </template>
+        <template v-else>
+          <div class="no-data-message">
+            {{ $t('index.noData') }}
           </div>
-        </div>
+        </template>
       </div>
     </div>
   </div>
@@ -58,15 +65,15 @@
 
 <script setup>
 import { ref, onMounted } from 'vue';
-import { useRoute } from 'vue-router';
 import { CHECK_TYPE } from '@/constants/check_type_constants';
 import { getRecentCheckupListByCheckType } from '@/api/health/h5';
+import useH5Store from '@/store/modules/h5'
 
-const route = useRoute();
+const h5Store = useH5Store()
 const records = ref([]);
 
 onMounted(() => {
-  getRecentCheckupListByCheckType(1, CHECK_TYPE.UE).then(res => {
+  getRecentCheckupListByCheckType(h5Store.archiveId, CHECK_TYPE.UE).then(res => {
     records.value = res.data;
   });
 });
@@ -152,5 +159,11 @@ onMounted(() => {
   .record-body {
     grid-template-columns: 1fr;
   }
+}
+.no-data-message {
+  text-align: center;
+  color: #909399;
+  font-size: 16px;
+  margin-top: 20px;
 }
 </style>
