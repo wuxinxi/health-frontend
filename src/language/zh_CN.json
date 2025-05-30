@@ -97,7 +97,8 @@
         "cho": "胆固醇",
         "hemoglobin": "血红蛋白",
         "scl90": "Scl90",
-        "zytzbs": "中医体质辨识"
+        "zytzbs": "中医体质辨识",
+        "report": "健康报告"
     },
     "common": {
         "refreshPage": "刷新页面",

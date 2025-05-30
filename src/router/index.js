@@ -1,7 +1,7 @@
-import { createWebHistory, createRouter } from 'vue-router'
+import { createRouter, createWebHistory } from 'vue-router'
 /* Layout */
-import Layout from '@/layout'
 import { getString } from '@/language'
+import Layout from '@/layout'
 
 import h5Guard from '@/router/h5_guard'
 
@@ -114,6 +114,20 @@ export const constantRoutes = [
         component: () => import('@/views/health/history/index'),
         name: 'HealthHistory',
         meta: { title: getString('route.archive'), icon: 'user' }
+      }
+    ]
+  },
+  {
+    path:'/report',
+    component: Layout,
+    hidden: true,
+    redirect: 'noredirect',
+    children: [
+      {
+        path: 'checkups',
+        component: () => import('@/views/health/report/index'),
+        name: 'HealthReport',
+        meta: { title: getString('route.report'), icon: 'user' }
       }
     ]
   },

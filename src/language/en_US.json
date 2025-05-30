@@ -97,7 +97,8 @@
     "cho": "Cholesterol",
     "hemoglobin": "Hemoglobin",
     "scl90": "Scl90",
-    "zytzbs": "Traditional Chinese Medicine"
+    "zytzbs": "Traditional Chinese Medicine",
+    "report": "Health report"
   },
   "common": {
     "refreshPage": "refresh page",
