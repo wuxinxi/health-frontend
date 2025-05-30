@@ -10,15 +10,15 @@
       <el-table-column prop="ai_suggestion" label="AI建议"></el-table-column>
     </el-table>
     <div class="chart-container">
-      <h4>历史趋势</h4>
-      <div ref="bloodFatChart" style="width: 100%; height: 300px;"></div>
+      <TrendCard :chart-data="chartData" />
     </div>
   </div>
 </template>
 
 <script setup>
-import { ref, onMounted, watch } from 'vue';
-import * as echarts from 'echarts';
+import { onMounted } from 'vue';
+import TrendCard from '@/components/HealthDetail/TrendCard.vue'
+import i18n from '@/language';
 
 const props = defineProps({
   data: {
@@ -27,72 +27,40 @@ const props = defineProps({
   },
 });
 
-const bloodFatChart = ref(null);
-let chartInstance = null;
-
-const initChart = () => {
-  if (bloodFatChart.value) {
-    chartInstance = echarts.init(bloodFatChart.value);
-    updateChart();
-  }
-};
-
-const updateChart = () => {
-  if (!chartInstance) return;
-
-  const dates = props.data.map(item => item.measured_at.split(' ')[0]);
-  const cholesterolData = props.data.map(item => item.cholesterol);
-  const hdlData = props.data.map(item => item.hdl);
-  const ldlData = props.data.map(item => item.ldl);
-  const trigData = props.data.map(item => item.trig);
-
-  const option = {
-    tooltip: {
-      trigger: 'axis',
+const chartData = reactive({
+  labels: [],
+  datasets: [
+    {
+      label: i18n.global.t('views.bf.indicators.cholesterol'),
+      data: [],
+      borderColor: '#FF6384'
     },
-    legend: {
-      data: ['胆固醇', 'HDL', 'LDL', '甘油三酯'],
+    {
+      label: i18n.global.t('views.bf.indicators.hdl'),
+      data: [],
+      borderColor: '#36A2EB'
     },
-    xAxis: {
-      type: 'category',
-      data: dates,
+    {
+      label: i18n.global.t('views.bf.indicators.ldl'),
+      data: [],
+      borderColor: '#4BC0C0'
     },
-    yAxis: {
-      type: 'value',
-    },
-    series: [
-      {
-        name: '胆固醇',
-        type: 'line',
-        data: cholesterolData,
-      },
-      {
-        name: 'HDL',
-        type: 'line',
-        data: hdlData,
-      },
-      {
-        name: 'LDL',
-        type: 'line',
-        data: ldlData,
-      },
-      {
-        name: '甘油三酯',
-        type: 'line',
-        data: trigData,
-      },
-    ],
-  };
-  chartInstance.setOption(option);
-};
+    {
+      label: i18n.global.t('views.bf.indicators.trig'),
+      data: [],
+      borderColor: '#FF9F40'
+    }
+  ]
+})
 
 onMounted(() => {
-  initChart();
+  const lipidsList = props.data
+  chartData.labels = lipidsList.map(item => item.measuredAt)
+  chartData.datasets[0].data = lipidsList.map(item => item.cholesterol)
+  chartData.datasets[1].data = lipidsList.map(item => item.hdl)
+  chartData.datasets[2].data = lipidsList.map(item => item.ldl)
+  chartData.datasets[3].data = lipidsList.map(item => item.trig)
 });
-
-watch(() => props.data, () => {
-  updateChart();
-}, { deep: true });
 
 </script>
 
