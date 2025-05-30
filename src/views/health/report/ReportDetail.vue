@@ -1,7 +1,7 @@
 <template>
   <div class="report-detail-container">
     <h2>体检报告详情</h2>
-    <el-card class="report-card" shadow="hover">
+    <el-card class="report-card" shadow="hover" v-if="mockData.bf">
       <template #header>
         <div class="card-header">
           <span>血脂报告</span>
@@ -10,7 +10,7 @@
       <BloodFatReport :data="mockData.bf" />
     </el-card>
 
-    <el-card class="report-card" shadow="hover">
+    <el-card class="report-card" shadow="hover" v-if="mockData.bo">
       <template #header>
         <div class="card-header">
           <span>血氧报告</span>
@@ -19,7 +19,7 @@
       <BloodOxygenReport :data="mockData.bo" />
     </el-card>
 
-    <el-card class="report-card" shadow="hover">
+    <el-card class="report-card" shadow="hover" v-if="mockData.bp">
       <template #header>
         <div class="card-header">
           <span>血压报告</span>
@@ -28,7 +28,7 @@
       <BloodPressureReport :data="mockData.bp" />
     </el-card>
 
-    <el-card class="report-card" shadow="hover">
+    <el-card class="report-card" shadow="hover" v-if="mockData.temperature">
       <template #header>
         <div class="card-header">
           <span>体温报告</span>
@@ -37,7 +37,7 @@
       <TemperatureReport :data="mockData.temperature" />
     </el-card>
 
-    <el-card class="report-card" shadow="hover">
+    <el-card class="report-card" shadow="hover" v-if="mockData.ue">
       <template #header>
         <div class="card-header">
           <span>尿常规报告</span>
@@ -46,7 +46,7 @@
       <UrineReport :data="mockData.ue" />
     </el-card>
 
-    <el-card class="report-card" shadow="hover">
+    <el-card class="report-card" shadow="hover" v-if="mockData.vision">
       <template #header>
         <div class="card-header">
           <span>视力报告</span>
@@ -55,7 +55,7 @@
       <VisionReport :data="mockData.vision" />
     </el-card>
 
-    <el-card class="report-card" shadow="hover">
+    <el-card class="report-card" shadow="hover" v-if="mockData.waist_hip_rate">
       <template #header>
         <div class="card-header">
           <span>腰臀比报告</span>
@@ -64,7 +64,7 @@
       <WaistHipRateReport :data="mockData.waist_hip_rate" />
     </el-card>
 
-    <el-card class="report-card" shadow="hover">
+    <el-card class="report-card" shadow="hover" v-if="mockData.rtcf">
       <template #header>
         <div class="card-header">
           <span>人体成分报告</span>
@@ -73,7 +73,7 @@
       <BodyCompositionReport :data="mockData.rtcf" />
     </el-card>
 
-    <el-card class="report-card" shadow="hover">
+    <el-card class="report-card" shadow="hover" v-if="mockData.hemoglobin">
       <template #header>
         <div class="card-header">
           <span>血红蛋白报告</span>
@@ -82,7 +82,7 @@
       <HemoglobinReport :data="mockData.hemoglobin" />
     </el-card>
 
-    <el-card class="report-card" shadow="hover">
+    <el-card class="report-card" shadow="hover" v-if="mockData.bs">
       <template #header>
         <div class="card-header">
           <span>血糖报告</span>
@@ -91,7 +91,7 @@
       <BloodSugarReport :data="mockData.bs" />
     </el-card>
 
-    <el-card class="report-card" shadow="hover">
+    <el-card class="report-card" shadow="hover" v-if="mockData.ua">
       <template #header>
         <div class="card-header">
           <span>尿酸报告</span>
@@ -100,7 +100,7 @@
       <UricAcidReport :data="mockData.ua" />
     </el-card>
 
-    <el-card class="report-card" shadow="hover">
+    <el-card class="report-card" shadow="hover" v-if="mockData.cholesterol">
       <template #header>
         <div class="card-header">
           <span>胆固醇报告</span>
@@ -109,7 +109,7 @@
       <CholesterolReport :data="mockData.cholesterol" />
     </el-card>
 
-    <el-card class="report-card" shadow="hover">
+    <el-card class="report-card" shadow="hover" v-if="mockData.ecg">
       <template #header>
         <div class="card-header">
           <span>心电图报告</span>
@@ -121,7 +121,6 @@
 </template>
 
 <script setup>
-import { ref } from 'vue';
 import BloodFatReport from './components/BloodFatReport.vue';
 import BloodOxygenReport from './components/BloodOxygenReport.vue';
 import BloodPressureReport from './components/BloodPressureReport.vue';
