@@ -124,19 +124,86 @@
 import BloodFatReport from './components/BloodFatReport.vue';
 import BloodOxygenReport from './components/BloodOxygenReport.vue';
 import BloodPressureReport from './components/BloodPressureReport.vue';
+import BloodSugarReport from './components/BloodSugarReport.vue';
+import BodyCompositionReport from './components/BodyCompositionReport.vue';
+import CholesterolReport from './components/CholesterolReport.vue';
+import ECGReport from './components/ECGReport.vue';
+import HemoglobinReport from './components/HemoglobinReport.vue';
 import TemperatureReport from './components/TemperatureReport.vue';
+import UricAcidReport from './components/UricAcidReport.vue';
 import UrineReport from './components/UrineReport.vue';
 import VisionReport from './components/VisionReport.vue';
 import WaistHipRateReport from './components/WaistHipRateReport.vue';
-import BodyCompositionReport from './components/BodyCompositionReport.vue';
-import HemoglobinReport from './components/HemoglobinReport.vue';
-import BloodSugarReport from './components/BloodSugarReport.vue';
-import UricAcidReport from './components/UricAcidReport.vue';
-import CholesterolReport from './components/CholesterolReport.vue';
-import ECGReport from './components/ECGReport.vue';
 
 
+const suggestion = `
+在 Vue3 的onMounted钩子中获取route.meta失败，通常是由以下原因导致的：
+问题原因分析
+路由守卫执行时机：如果路由守卫 (如beforeEach) 中有异步操作，可能会延迟meta数据的设置。onMounted触发时，守卫可能尚未完全执行完毕。
+组件缓存：使用keep-alive缓存的组件不会重复触发onMounted，导致获取的meta可能是旧数据。
+路由懒加载：异步路由组件加载时，路由信息可能尚未完全解析。
+生命周期差异：onMounted是 DOM 挂载完成的钩子，而路由信息更新可能发生在稍后的微任务队列中。
+解决方案
+1. 使用nextTick延迟获取
+javascript
+import { onMounted, nextTick } from 'vue'
+import { useRoute } from 'vue-router'
 
+export default {
+  setup() {
+    const route = useRoute()
+    
+    onMounted(() => {
+      nextTick(() => {
+        // 在DOM更新完成的下一个tick获取meta
+        console.log(route.meta)
+      })
+    })
+  }
+}
+2. 使用watch监听路由变化
+javascript
+import { watch } from 'vue'
+import { useRoute } from 'vue-router'
+
+export default {
+  setup() {
+    const route = useRoute()
+    
+    watch(() => route.meta, (newMeta) => {
+      console.log('Route meta updated:', newMeta)
+    }, { immediate: true }) // 立即执行一次
+  }
+}
+3. 在路由守卫中确保同步设置 meta
+javascript
+// router.js
+router.beforeEach((to, from, next) => {
+  // 确保meta数据同步设置
+  to.meta.title = 'Page Title' // 避免异步操作
+  next()
+})
+4. 针对缓存组件使用onActivated
+javascript
+import { onActivated } from 'vue'
+import { useRoute } from 'vue-router'
+
+export default {
+  setup() {
+    const route = useRoute()
+    
+    onActivated(() => {
+      console.log('Current meta:', route.meta)
+    })
+  }
+}
+
+
+最佳实践建议
+避免在路由守卫中使用异步操作，确保meta数据在导航开始时就已设置完成。
+优先使用watch监听路由变化，而不是依赖生命周期钩子。
+检查路由配置，确保meta字段正确设置：
+`
 // Mock data based on SQL schema
 const mockData = {
   bf: [
@@ -144,8 +211,8 @@ const mockData = {
     { cholesterol: 5.5, hdl: 1.6, ldl: 3.2, trig: 2.0, measured_at: '2023-11-26 10:00:00', ai_suggestion: '血脂略高' },
   ],
   bo: [
-    { bloodOxygenSaturation: 98, heartRate: 75, measuredAt: '2023-10-26 10:00:00', aiSuggestion: '血氧正常' },
-    { bloodOxygenSaturation: 97, heartRate: 78, measuredAt: '2023-11-26 10:00:00', aiSuggestion: '血氧正常' },
+    { bloodOxygenSaturation: 98, heartRate: 75, measuredAt: '2023-10-26 10:00:00', aiSuggestion: suggestion },
+    { bloodOxygenSaturation: 97, heartRate: 78, measuredAt: '2023-11-26 10:00:00', aiSuggestion: suggestion },
   ],
   bp: [
     { systolic_pressure: 120, diastolic_pressure: 80, heart_rate: 70, measured_at: '2023-10-26 10:00:00', ai_suggestion: '血压正常' },
