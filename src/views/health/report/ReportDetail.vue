@@ -16,7 +16,7 @@
           <span>血氧报告</span>
         </div>
       </template>
-      <BloodOxygenReport :data="mockData.bo" />
+      <Spo2Report :data="mockData.bo" />
     </el-card>
 
     <el-card class="report-card" shadow="hover" v-if="mockData.bp">
@@ -122,7 +122,7 @@
 
 <script setup>
 import BloodFatReport from './components/BloodFatReport.vue';
-import BloodOxygenReport from './components/BloodOxygenReport.vue';
+import Spo2Report from './components/Spo2Report.vue';
 import BloodPressureReport from './components/BloodPressureReport.vue';
 import BloodSugarReport from './components/BloodSugarReport.vue';
 import BodyCompositionReport from './components/BodyCompositionReport.vue';
