@@ -144,8 +144,8 @@ const mockData = {
     { cholesterol: 5.5, hdl: 1.6, ldl: 3.2, trig: 2.0, measured_at: '2023-11-26 10:00:00', ai_suggestion: '血脂略高' },
   ],
   bo: [
-    { blood_oxygen_saturation: 98, heart_rate: 75, measured_at: '2023-10-26 10:00:00', ai_suggestion: '血氧正常' },
-    { blood_oxygen_saturation: 97, heart_rate: 78, measured_at: '2023-11-26 10:00:00', ai_suggestion: '血氧正常' },
+    { bloodOxygenSaturation: 98, heartRate: 75, measuredAt: '2023-10-26 10:00:00', aiSuggestion: '血氧正常' },
+    { bloodOxygenSaturation: 97, heartRate: 78, measuredAt: '2023-11-26 10:00:00', aiSuggestion: '血氧正常' },
   ],
   bp: [
     { systolic_pressure: 120, diastolic_pressure: 80, heart_rate: 70, measured_at: '2023-10-26 10:00:00', ai_suggestion: '血压正常' },
