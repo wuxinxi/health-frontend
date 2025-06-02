@@ -122,13 +122,13 @@
 
 <script setup>
 import BloodFatReport from './components/BloodFatReport.vue';
-import Spo2Report from './components/Spo2Report.vue';
 import BloodPressureReport from './components/BloodPressureReport.vue';
 import BloodSugarReport from './components/BloodSugarReport.vue';
 import BodyCompositionReport from './components/BodyCompositionReport.vue';
 import CholesterolReport from './components/CholesterolReport.vue';
 import ECGReport from './components/ECGReport.vue';
 import HemoglobinReport from './components/HemoglobinReport.vue';
+import Spo2Report from './components/Spo2Report.vue';
 import TemperatureReport from './components/TemperatureReport.vue';
 import UricAcidReport from './components/UricAcidReport.vue';
 import UrineReport from './components/UrineReport.vue';
@@ -208,7 +208,7 @@ export default {
 const mockData = {
   bf: [
     { cholesterol: 5.2, hdl: 1.5, ldl: 3.0, trig: 1.8, measured_at: '2023-10-26 10:00:00', ai_suggestion: '血脂正常' },
-    { cholesterol: 5.5, hdl: 1.6, ldl: 3.2, trig: 2.0, measured_at: '2023-11-26 10:00:00', ai_suggestion: '血脂略高' },
+    { cholesterol: 5.5, hdl: 1.6, ldl: 3.2, trig: 2.0, measured_at: '2023-11-26 10:00:00', ai_suggestion: suggestion },
   ],
   bo: [
     { bloodOxygenSaturation: 98, heartRate: 75, measuredAt: '2023-10-26 10:00:00', aiSuggestion: suggestion },
