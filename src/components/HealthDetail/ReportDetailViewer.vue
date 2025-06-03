@@ -54,6 +54,7 @@ const props = defineProps({
 
 <style scoped>
 .report-container {
+  padding: 20px;
   display: flex;
   gap: 20px;
 }

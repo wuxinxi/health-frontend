@@ -1,13 +1,10 @@
 <template>
-  <div class="blood-fat-report">
-    <ReportDetailViewer
-      :descriptionItems="descriptionItems"
-      :aiSuggestion="latestData.aiSuggestion"
-      aiSuggestionMaxHeight="130px"
-      :chartData="chartData"
-      chart-type="bar"
-    />
-  </div>
+  <ReportDetailViewer
+    :descriptionItems="descriptionItems"
+    :aiSuggestion="latestData.aiSuggestion"
+    aiSuggestionMaxHeight="130px"
+    :chartData="chartData"
+    chart-type="bar" />
 </template>
 
 <script setup>
@@ -27,7 +24,7 @@ const latestData = computed(() => {
 });
 
 const descriptionItems = computed(() => [
-  { label: i18n.global.t('common.checkupTime'), value: latestData.value.measured_at },
+  { label: i18n.global.t('common.checkupTime'), value: latestData.value.measuredAt },
   { label: i18n.global.t('views.bf.indicators.cholesterol'), value: `${latestData.value.cholesterol} mmol/L` },
   { label: i18n.global.t('views.bf.indicators.hdl'), value: `${latestData.value.hdl} mmol/L` },
   { label: i18n.global.t('views.bf.indicators.ldl'), value: `${latestData.value.ldl} mmol/L` },
@@ -62,18 +59,10 @@ const chartData = reactive({
 
 onMounted(() => {
   const lipidsList = props.data || [];
-  chartData.labels = lipidsList.map(item => item.measured_at);
+  chartData.labels = lipidsList.map(item => item.measuredAt);
   chartData.datasets[0].data = lipidsList.map(item => item.cholesterol);
   chartData.datasets[1].data = lipidsList.map(item => item.hdl);
   chartData.datasets[2].data = lipidsList.map(item => item.ldl);
   chartData.datasets[3].data = lipidsList.map(item => item.trig);
 });
 </script>
-
-<style scoped>
-.blood-fat-report {
-  padding: 20px;
-}
-
-
-</style>

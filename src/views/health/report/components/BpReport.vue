@@ -1,23 +1,16 @@
 <template>
-  <div class="blood-pressure-report">
-    <h3>血压报告</h3>
-    <el-table :data="data" style="width: 100%">
-      <el-table-column prop="measured_at" label="测量时间" width="180"></el-table-column>
-      <el-table-column prop="systolic_pressure" label="收缩压"></el-table-column>
-      <el-table-column prop="diastolic_pressure" label="舒张压"></el-table-column>
-      <el-table-column prop="heart_rate" label="心率"></el-table-column>
-      <el-table-column prop="ai_suggestion" label="AI建议"></el-table-column>
-    </el-table>
-    <div class="chart-container">
-      <h4>历史趋势</h4>
-      <div ref="bloodPressureChart" style="width: 100%; height: 300px;"></div>
-    </div>
-  </div>
+  <ReportDetailViewer
+    :descriptionItems="descriptionItems"
+    :aiSuggestion="latestData.aiSuggestion"
+    aiSuggestionMaxHeight="130px"
+    :chartData="chartData"
+    chart-type="bar" />
 </template>
 
 <script setup>
-import { ref, onMounted, watch } from 'vue';
-import * as echarts from 'echarts';
+import ReportDetailViewer from '@/components/HealthDetail/ReportDetailViewer.vue';
+import i18n from '@/language';
+import { computed, onMounted, reactive } from 'vue';
 
 const props = defineProps({
   data: {
@@ -26,74 +19,40 @@ const props = defineProps({
   },
 });
 
-const bloodPressureChart = ref(null);
-let chartInstance = null;
-
-const initChart = () => {
-  if (bloodPressureChart.value) {
-    chartInstance = echarts.init(bloodPressureChart.value);
-    updateChart();
-  }
-};
-
-const updateChart = () => {
-  if (!chartInstance) return;
-
-  const dates = props.data.map(item => item.measured_at.split(' ')[0]);
-  const systolicPressureData = props.data.map(item => item.systolic_pressure);
-  const diastolicPressureData = props.data.map(item => item.diastolic_pressure);
-  const heartRateData = props.data.map(item => item.heart_rate);
-
-  const option = {
-    tooltip: {
-      trigger: 'axis',
-    },
-    legend: {
-      data: ['收缩压', '舒张压', '心率'],
-    },
-    xAxis: {
-      type: 'category',
-      data: dates,
-    },
-    yAxis: {
-      type: 'value',
-    },
-    series: [
-      {
-        name: '收缩压',
-        type: 'line',
-        data: systolicPressureData,
-      },
-      {
-        name: '舒张压',
-        type: 'line',
-        data: diastolicPressureData,
-      },
-      {
-        name: '心率',
-        type: 'line',
-        data: heartRateData,
-      },
-    ],
-  };
-  chartInstance.setOption(option);
-};
-
-onMounted(() => {
-  initChart();
+const latestData = computed(() => {
+  return props.data[props.data.length - 1] || {};
 });
 
-watch(() => props.data, () => {
-  updateChart();
-}, { deep: true });
+const descriptionItems = computed(() => [
+  { label: i18n.global.t('common.checkupTime'), value: latestData.value.measuredAt },
+  { label: i18n.global.t('views.bp.indicators.systolic'), value: `${latestData.value.systolicPressure}` },
+  { label: i18n.global.t('views.bp.indicators.diastolic'), value: `${latestData.value.diastolicPressure}` },
+  { label: i18n.global.t('views.bp.indicators.heartRate'), value: `${latestData.value.heartRate}` },
+]);
+const chartData = reactive({
+  labels: [],
+  datasets: [{
+    label: i18n.global.t('views.bp.indicators.systolic'),
+    data: [],
+    borderColor: '#FF6384'
+  }, {
+    label: i18n.global.t('views.bp.indicators.diastolic'),
+    data: [],
+    borderColor: '#36A2EB'
+  }, {
+    label: i18n.global.t('views.bp.indicators.heartRate'),
+    data: [],
+    borderColor: '#4BC0C0'
+  }]
+})
+
+
+onMounted(() => {
+  const bpList = props.data || [];
+  chartData.labels = bpList.map(item => item.measuredAt)
+  chartData.datasets[0].data = bpList.map(item => item.systolicPressure)
+  chartData.datasets[1].data = bpList.map(item => item.diastolicPressure)
+  chartData.datasets[2].data = bpList.map(item => item.heartRate)
+});
 
 </script>
-
-<style scoped>
-.blood-pressure-report {
-  padding: 20px;
-}
-.chart-container {
-  margin-top: 20px;
-}
-</style>
