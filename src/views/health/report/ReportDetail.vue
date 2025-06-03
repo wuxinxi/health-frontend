@@ -207,8 +207,8 @@ export default {
 // Mock data based on SQL schema
 const mockData = {
   bf: [
-    { cholesterol: 5.2, hdl: 1.5, ldl: 3.0, trig: 1.8, measured_at: '2023-10-26 10:00:00', ai_suggestion: '血脂正常' },
-    { cholesterol: 5.5, hdl: 1.6, ldl: 3.2, trig: 2.0, measured_at: '2023-11-26 10:00:00', ai_suggestion: suggestion },
+    { cholesterol: 5.2, hdl: 1.5, ldl: 3.0, trig: 1.8, measured_at: '2023-10-26 10:00:00', aiSuggestion: '血脂正常' },
+    { cholesterol: 5.5, hdl: 1.6, ldl: 3.2, trig: 2.0, measured_at: '2023-11-26 10:00:00', aiSuggestion: suggestion },
   ],
   bo: [
     { bloodOxygenSaturation: 98, heartRate: 75, measuredAt: '2023-10-26 10:00:00', aiSuggestion: suggestion },
