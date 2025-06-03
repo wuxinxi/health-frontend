@@ -63,16 +63,16 @@
       </template>
       <WhrReport :data="mockData.waist_hip_rate" />
     </el-card>
-<!-- 
+
     <el-card class="report-card" shadow="hover" v-if="mockData.rtcf">
       <template #header>
         <div class="card-header">
           <span>人体成分报告</span>
         </div>
       </template>
-      <BodyCompositionReport :data="mockData.rtcf" />
+      <RtcfReport :data="mockData.rtcf" />
     </el-card>
-
+<!-- 
     <el-card class="report-card" shadow="hover" v-if="mockData.hemoglobin">
       <template #header>
         <div class="card-header">
@@ -124,7 +124,7 @@
 import BfReport from './components/BfReport.vue';
 import BpReport from './components/BpReport.vue';
 import BsReport from './components/BsReport.vue';
-import BodyCompositionReport from './components/BodyCompositionReport.vue';
+import RtcfReport from './components/RtcfReport.vue';
 import CholesterolReport from './components/CholesterolReport.vue';
 import ECGReport from './components/ECGReport.vue';
 import HemoglobinReport from './components/HemoglobinReport.vue';
@@ -235,8 +235,8 @@ const mockData = {
     { waistLine: '85', hipLine: '92', ratio: '0.92', measuredAt: '2023-11-26 10:00:00', aiSuggestion: suggestion },
   ],
   rtcf: [
-    { height: 170, weight: 65, bmi: 22.5, bmr: 1500, body_fat: 20, bodyfat_left_arm: 2.5, bodyfat_left_leg: 5, bodyfat_right_arm: 2.6, bodyfat_right_leg: 5.1, bodyfat_trunk: 10, bone: 3, lbm: 52, muscle: 48, muscleRate: 73.8, protein: 15, subfat: 12, visfat: 5, water: 55, sinew: 45, sinew_left_arm: 5, sinew_left_leg: 10, sinew_right_arm: 5.1, sinew_right_leg: 10.2, sinew_trunk: 15, score: 85, measuredAt: '2023-10-26', aiSuggestion: '人体成分正常' },
-    { height: 170, weight: 68, bmi: 23.5, bmr: 1550, body_fat: 22, bodyfat_left_arm: 2.7, bodyfat_left_leg: 5.2, bodyfat_right_arm: 2.8, bodyfat_right_leg: 5.3, bodyfat_trunk: 11, bone: 3.1, lbm: 53, muscle: 49, muscleRate: 72.1, protein: 16, subfat: 13, visfat: 6, water: 54, sinew: 46, sinew_left_arm: 5.2, sinew_left_leg: 10.5, sinew_right_arm: 5.3, sinew_right_leg: 10.6, sinew_trunk: 16, score: 80, measuredAt: '2023-11-26', aiSuggestion: '体脂率略高' },
+    { height: 170, weight: 65, bmi: 22.5, bmr: 1500, bodyFat: 20, bodyfat_left_arm: 2.5, bodyfat_left_leg: 5, bodyfat_right_arm: 2.6, bodyfat_right_leg: 5.1, bodyfat_trunk: 10, bone: 3, lbm: 52, muscle: 48, muscleRate: 73.8, protein: 15, subfat: 12, visfat: 5, water: 55, sinew: 45, sinew_left_arm: 5, sinew_left_leg: 10, sinew_right_arm: 5.1, sinew_right_leg: 10.2, sinew_trunk: 15, score: 85, measuredAt: '2023-10-26', aiSuggestion: '人体成分正常' },
+    { height: 170, weight: 68, bmi: 23.5, bmr: 1550, bodyFat: 22, bodyfat_left_arm: 2.7, bodyfat_left_leg: 5.2, bodyfat_right_arm: 2.8, bodyfat_right_leg: 5.3, bodyfat_trunk: 11, bone: 3.1, lbm: 53, muscle: 49, muscleRate: 72.1, protein: 16, subfat: 13, visfat: 6, water: 54, sinew: 46, sinew_left_arm: 5.2, sinew_left_leg: 10.5, sinew_right_arm: 5.3, sinew_right_leg: 10.6, sinew_trunk: 16, score: 80, measuredAt: '2023-11-26', aiSuggestion: suggestion },
   ],
   hemoglobin: [
     { hb: 140, hct: 42, measuredAt: '2023-10-26 10:00:00', aiSuggestion: '血红蛋白正常' },

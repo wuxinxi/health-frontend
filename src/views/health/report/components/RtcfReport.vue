@@ -1,0 +1,75 @@
+<template>
+  <ReportDetailViewer
+    :descriptionItems="descriptionItems"
+    :aiSuggestion="latestData.aiSuggestion"
+    aiSuggestionMaxHeight="100px"
+    :chartData="chartData"
+    chart-type="bar" />
+</template>
+
+<script setup>
+import ReportDetailViewer from '@/components/HealthDetail/ReportDetailViewer.vue';
+import i18n from '@/language';
+import { computed, onMounted, reactive } from 'vue';
+
+const props = defineProps({
+  data: {
+    type: Object,
+    default: () => ({}),
+  },
+});
+
+const latestData = computed(() => {
+  return props.data[props.data.length - 1] || {};
+});
+
+const descriptionItems = computed(() => [
+  { label: i18n.global.t('common.checkupTime'), value: latestData.value.measuredAt },
+  { label: i18n.global.t('views.rtcf.chartData.weight.label'), value: `${latestData.value.weight}` },
+  { label: i18n.global.t('views.rtcf.bodyDetail.height'), value: `${latestData.value.height}` },
+  { label: i18n.global.t('views.rtcf.bodyDetail.visceralFatLevel'), value: `${latestData.value.visfat}` },
+  { label: i18n.global.t('views.rtcf.chartData.bmi.label'), value: `${latestData.value.bmi}` },
+  { label: i18n.global.t('views.rtcf.chartData.bodyFat.label'), value: `${latestData.value.bodyFat}%` },
+  { label: i18n.global.t('views.rtcf.bodyDetail.muscleMass'), value: `${latestData.value.muscle}kg` },
+  { label: i18n.global.t('views.rtcf.bodyDetail.boneMass'), value: `${latestData.value.bone}kg` },
+  { label: i18n.global.t('views.rtcf.bodyDetail.waterContent'), value: `${latestData.value.water}%` },
+]);
+
+const chartData = reactive({
+  labels: [],
+  datasets: [
+    {
+      label: i18n.global.t('views.rtcf.chartData.weight.label'),
+      data: [],
+      borderColor: '#FF6384'
+    },
+    {
+      label: i18n.global.t('views.rtcf.chartData.bodyFat.label'),
+      data: [],
+      borderColor: '#36A2EB'
+    },
+    {
+      label: i18n.global.t('views.rtcf.chartData.muscle.label'),
+      data: [],
+      borderColor: '#4BC0C0'
+    },
+    {
+      label: i18n.global.t('views.rtcf.chartData.bmi.label'),
+      data: [],
+      borderColor: '#FF9F40'
+    }
+  ]
+})
+
+onMounted(() => {
+  const rtcfList = props.data
+  chartData.labels = rtcfList.map(item => item.measuredAt)
+  
+  // 更新图表数据，选择几个重要指标展示
+  chartData.datasets[0].data = rtcfList.map(item => item.weight)
+  chartData.datasets[1].data = rtcfList.map(item => item.bodyFat)
+  chartData.datasets[2].data = rtcfList.map(item => item.muscle)
+  chartData.datasets[3].data = rtcfList.map(item => item.bmi)
+});
+
+</script>
