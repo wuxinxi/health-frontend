@@ -1,77 +1,51 @@
 <template>
   <div class="cholesterol-report">
-    <h3>胆固醇报告</h3>
-    <el-table :data="data" style="width: 100%">
-      <el-table-column prop="measured_at" label="测量时间" width="180"></el-table-column>
-      <el-table-column prop="cholesterol" label="胆固醇"></el-table-column>
-      <el-table-column prop="ai_suggestion" label="AI建议"></el-table-column>
-    </el-table>
-    <div class="chart-container">
-      <h4>历史趋势</h4>
-      <div ref="cholesterolChart" style="width: 100%; height: 300px;"></div>
-    </div>
+    <ReportDetailViewer
+      :descriptionItems="descriptionItems"
+      :aiSuggestion="latestData.ai_suggestion"
+      aiSuggestionMaxHeight="130px"
+      :chartData="chartData"
+    />
   </div>
 </template>
 
 <script setup>
-import { ref, onMounted, watch } from 'vue';
-import * as echarts from 'echarts';
+import { computed, onMounted, reactive } from 'vue';
+import ReportDetailViewer from '@/components/HealthDetail/ReportDetailViewer.vue';
+import i18n from '@/language';
 
 const props = defineProps({
   data: {
-    type: Object,
-    default: () => ({}),
+    type: Array,
+    default: () => [],
   },
 });
 
-const cholesterolChart = ref(null);
-let chartInstance = null;
-
-const initChart = () => {
-  if (cholesterolChart.value) {
-    chartInstance = echarts.init(cholesterolChart.value);
-    updateChart();
-  }
-};
-
-const updateChart = () => {
-  if (!chartInstance) return;
-
-  const dates = props.data.map(item => item.measured_at.split(' ')[0]);
-  const cholesterolData = props.data.map(item => item.cholesterol);
-
-  const option = {
-    tooltip: {
-      trigger: 'axis',
-    },
-    legend: {
-      data: ['胆固醇'],
-    },
-    xAxis: {
-      type: 'category',
-      data: dates,
-    },
-    yAxis: {
-      type: 'value',
-    },
-    series: [
-      {
-        name: '胆固醇',
-        type: 'line',
-        data: cholesterolData,
-      },
-    ],
-  };
-  chartInstance.setOption(option);
-};
-
-onMounted(() => {
-  initChart();
+const latestData = computed(() => {
+  return props.data[props.data.length - 1] || {};
 });
 
-watch(() => props.data, () => {
-  updateChart();
-}, { deep: true });
+const descriptionItems = computed(() => [
+  { label: '测量时间', value: latestData.value.measured_at },
+  { label: '胆固醇', value: `${latestData.value.cholesterol} mmol/L` },
+]);
+
+const chartData = reactive({
+  labels: [],
+  datasets: [
+    {
+      label: i18n.global.t('views.cholesterol.indicators.cholesterol'),
+      data: [],
+      borderColor: '#FF6384'
+    }
+  ]
+});
+
+onMounted(() => {
+  const cholesterolList = props.data || [];
+  chartData.labels = cholesterolList.map(item => item.measured_at);
+  chartData.datasets[0].data = cholesterolList.map(item => item.cholesterol);
+});
 
 </script>
 
@@ -79,7 +53,5 @@ watch(() => props.data, () => {
 .cholesterol-report {
   padding: 20px;
 }
-.chart-container {
-  margin-top: 20px;
-}
+
 </style>

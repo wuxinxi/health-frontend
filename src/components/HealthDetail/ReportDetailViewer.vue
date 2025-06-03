@@ -1,0 +1,78 @@
+<template>
+  <div class="report-container">
+    <!-- 左侧：最近一次体检详情 -->
+    <div class="latest-details">
+      <h4>最近一次体检详情</h4>
+      <el-descriptions :column="1" border class="details-descriptions">
+        <el-descriptions-item
+          v-for="item in descriptionItems"
+          :key="item.label"
+          :label="item.label"
+        >
+          {{ item.value }}
+        </el-descriptions-item>
+      </el-descriptions>
+      <AiSuggestionViewer :aiSuggestion="aiSuggestion" :maxHeight="aiSuggestionMaxHeight" />
+    </div>
+
+    <!-- 右侧：历史趋势 -->
+    <div class="trend-chart">
+      <h4>历史趋势</h4>
+      <TrendCard :chart-data="chartData" :default-type="chartType"/>
+    </div>
+  </div>
+</template>
+
+<script setup>
+import { ElDescriptions, ElDescriptionsItem } from 'element-plus';
+import TrendCard from './TrendCard.vue';
+import AiSuggestionViewer from './AiSuggestionViewer.vue';
+
+const props = defineProps({
+  descriptionItems: {
+    type: Array,
+    default: () => [],
+  },
+  aiSuggestion: {
+    type: String,
+    default: '',
+  },
+  aiSuggestionMaxHeight: {
+    type: String,
+    default: '130px',
+  },
+  chartData: {
+    type: Object,
+    default: () => ({}),
+  },
+  chartType: {
+    type: String,
+    default: 'line',
+  }
+});
+</script>
+
+<style scoped>
+.report-container {
+  display: flex;
+  gap: 20px;
+}
+
+.latest-details, .trend-chart {
+  flex: 1;
+  background: #fff;
+  border-radius: 8px;
+  padding: 20px 20px 0px;
+  box-shadow: 0 2px 12px 0 rgba(0, 0, 0, 0.1);
+}
+
+h4 {
+  margin: 0 0 20px 0;
+  color: #303133;
+  font-size: 16px;
+}
+
+.details-descriptions {
+  margin-bottom: 20px;
+}
+</style>

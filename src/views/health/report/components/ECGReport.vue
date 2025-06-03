@@ -1,109 +1,83 @@
 <template>
   <div class="ecg-report">
-    <h3>心电图报告</h3>
-    <el-table :data="data" style="width: 100%">
-      <el-table-column prop="measured_at" label="测量时间" width="180"></el-table-column>
-      <el-table-column prop="HR" label="心率 (HR)"></el-table-column>
-      <el-table-column prop="PR" label="PR 间期"></el-table-column>
-      <el-table-column prop="QRS" label="QRS 间期"></el-table-column>
-      <el-table-column prop="QT" label="QT 间期"></el-table-column>
-      <el-table-column prop="QTc" label="校正后的 QT 间期"></el-table-column>
-      <el-table-column prop="Pd" label="P 波持续时间"></el-table-column>
-      <el-table-column prop="RV5" label="RV5 导联电压"></el-table-column>
-      <el-table-column prop="RV6" label="RV6 导联电压"></el-table-column>
-      <el-table-column prop="SV1" label="SV1 导联电压"></el-table-column>
-      <el-table-column prop="SV2" label="SV2 导联电压"></el-table-column>
-      <el-table-column prop="PAxis" label="P 波轴"></el-table-column>
-      <el-table-column prop="QRSAxis" label="QRS 波轴"></el-table-column>
-      <el-table-column prop="TAxis" label="T 波轴"></el-table-column>
-      <el-table-column prop="RESULT" label="心电图结果描述"></el-table-column>
-      <el-table-column prop="filePath" label="文件路径"></el-table-column>
-      <el-table-column prop="ai_suggestion" label="AI建议"></el-table-column>
-    </el-table>
-    <div class="chart-container">
-      <h4>历史趋势 (心率, PR, QRS, QT)</h4>
-      <div ref="ecgChart" style="width: 100%; height: 300px;"></div>
-    </div>
+    <ReportDetailViewer
+      :descriptionItems="descriptionItems"
+      :aiSuggestion="latestData.ai_suggestion"
+      aiSuggestionMaxHeight="130px"
+      :chartData="chartData"
+    />
   </div>
 </template>
 
 <script setup>
-import { ref, onMounted, watch } from 'vue';
-import * as echarts from 'echarts';
+import { computed, onMounted, reactive } from 'vue';
+import ReportDetailViewer from '@/components/HealthDetail/ReportDetailViewer.vue';
+import i18n from '@/language';
 
 const props = defineProps({
   data: {
-    type: Object,
-    default: () => ({}),
+    type: Array,
+    default: () => [],
   },
 });
 
-const ecgChart = ref(null);
-let chartInstance = null;
-
-const initChart = () => {
-  if (ecgChart.value) {
-    chartInstance = echarts.init(ecgChart.value);
-    updateChart();
-  }
-};
-
-const updateChart = () => {
-  if (!chartInstance) return;
-
-  const dates = props.data.map(item => item.measured_at.split(' ')[0]);
-  const hrData = props.data.map(item => item.HR);
-  const prData = props.data.map(item => item.PR);
-  const qrsData = props.data.map(item => item.QRS);
-  const qtData = props.data.map(item => item.QT);
-
-  const option = {
-    tooltip: {
-      trigger: 'axis',
-    },
-    legend: {
-      data: ['心率 (HR)', 'PR 间期', 'QRS 间期', 'QT 间期'],
-    },
-    xAxis: {
-      type: 'category',
-      data: dates,
-    },
-    yAxis: {
-      type: 'value',
-    },
-    series: [
-      {
-        name: '心率 (HR)',
-        type: 'line',
-        data: hrData,
-      },
-      {
-        name: 'PR 间期',
-        type: 'line',
-        data: prData,
-      },
-      {
-        name: 'QRS 间期',
-        type: 'line',
-        data: qrsData,
-      },
-      {
-        name: 'QT 间期',
-        type: 'line',
-        data: qtData,
-      },
-    ],
-  };
-  chartInstance.setOption(option);
-};
-
-onMounted(() => {
-  initChart();
+const latestData = computed(() => {
+  return props.data[props.data.length - 1] || {};
 });
 
-watch(() => props.data, () => {
-  updateChart();
-}, { deep: true });
+const descriptionItems = computed(() => [
+  { label: '测量时间', value: latestData.value.measured_at },
+  { label: '心率 (HR)', value: `${latestData.value.HR} bpm` },
+  { label: 'PR 间期', value: `${latestData.value.PR} ms` },
+  { label: 'QRS 间期', value: `${latestData.value.QRS} ms` },
+  { label: 'QT 间期', value: `${latestData.value.QT} ms` },
+  { label: '校正后的 QT 间期', value: `${latestData.value.QTc} ms` },
+  { label: 'P 波持续时间', value: `${latestData.value.Pd} ms` },
+  { label: 'RV5 导联电压', value: `${latestData.value.RV5} mV` },
+  { label: 'RV6 导联电压', value: `${latestData.value.RV6} mV` },
+  { label: 'SV1 导联电压', value: `${latestData.value.SV1} mV` },
+  { label: 'SV2 导联电压', value: `${latestData.value.SV2} mV` },
+  { label: 'P 波轴', value: `${latestData.value.PAxis} °` },
+  { label: 'QRS 波轴', value: `${latestData.value.QRSAxis} °` },
+  { label: 'T 波轴', value: `${latestData.value.TAxis} °` },
+  { label: '心电图结果描述', value: latestData.value.RESULT },
+  { label: '文件路径', value: latestData.value.filePath },
+]);
+
+const chartData = reactive({
+  labels: [],
+  datasets: [
+    {
+      label: i18n.global.t('views.ecg.indicators.HR'),
+      data: [],
+      borderColor: '#FF6384'
+    },
+    {
+      label: i18n.global.t('views.ecg.indicators.PR'),
+      data: [],
+      borderColor: '#4BC0C0'
+    },
+    {
+      label: i18n.global.t('views.ecg.indicators.QRS'),
+      data: [],
+      borderColor: '#FFCD56'
+    },
+    {
+      label: i18n.global.t('views.ecg.indicators.QT'),
+      data: [],
+      borderColor: '#36A2EB'
+    }
+  ]
+});
+
+onMounted(() => {
+  const ecgList = props.data || [];
+  chartData.labels = ecgList.map(item => item.measured_at);
+  chartData.datasets[0].data = ecgList.map(item => item.HR);
+  chartData.datasets[1].data = ecgList.map(item => item.PR);
+  chartData.datasets[2].data = ecgList.map(item => item.QRS);
+  chartData.datasets[3].data = ecgList.map(item => item.QT);
+});
 
 </script>
 
@@ -111,7 +85,5 @@ watch(() => props.data, () => {
 .ecg-report {
   padding: 20px;
 }
-.chart-container {
-  margin-top: 20px;
-}
+
 </style>
