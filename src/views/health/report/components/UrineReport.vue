@@ -1,37 +1,59 @@
 <template>
-  <div class="urine-report">
-    <h3>尿常规报告</h3>
-    <el-table :data="data" style="width: 100%">
-      <el-table-column prop="measured_at" label="测量时间" width="180"></el-table-column>
-      <el-table-column prop="bil" label="胆红素"></el-table-column>
-      <el-table-column prop="bld" label="尿潜血"></el-table-column>
-      <el-table-column prop="glu" label="葡萄糖"></el-table-column>
-      <el-table-column prop="ket" label="尿酮体"></el-table-column>
-      <el-table-column prop="leu" label="白细胞"></el-table-column>
-      <el-table-column prop="nit" label="亚硝酸盐"></el-table-column>
-      <el-table-column prop="ph" label="PH"></el-table-column>
-      <el-table-column prop="pro" label="尿蛋白"></el-table-column>
-      <el-table-column prop="sg" label="比重"></el-table-column>
-      <el-table-column prop="uro" label="尿胆原"></el-table-column>
-      <el-table-column prop="vc" label="维生素 C"></el-table-column>
-      <el-table-column prop="ai_suggestion" label="AI建议"></el-table-column>
-    </el-table>
-    <div class="chart-container">
-      <h4>历史趋势 (部分指标)</h4>
-      <div ref="urineChart" style="width: 100%; height: 300px;"></div>
-    </div>
-  </div>
+  <ReportDetailViewer
+    :descriptionItems="descriptionItems"
+    :aiSuggestion="latestData.aiSuggestion"
+    aiSuggestionMaxHeight="100px"
+    :chartData="chartData"
+    chart-type="bar" />
 </template>
 
 <script setup>
-import { ref, onMounted, watch } from 'vue';
-import * as echarts from 'echarts';
+import ReportDetailViewer from '@/components/HealthDetail/ReportDetailViewer.vue';
+import i18n from '@/language';
+import { computed, onMounted, reactive } from 'vue';
 
 const props = defineProps({
   data: {
     type: Object,
     default: () => ({}),
   },
+});
+
+const latestData = computed(() => {
+  return props.data[props.data.length - 1] || {};
+});
+
+const descriptionItems = computed(() => [
+  { label: i18n.global.t('common.checkupTime'), value: latestData.value.measuredAt },
+  { label: i18n.global.t('views.urine.occultBlood'), value: `${latestData.value.glu}` },
+  { label: i18n.global.t('views.urine.glucose'), value: `${latestData.value.ket}` },
+  { label: i18n.global.t('views.urine.leukocytes'), value: `${latestData.value.leu}` },
+  { label: i18n.global.t('views.urine.nitrite'), value: `${latestData.value.nit}` },
+  { label: i18n.global.t('views.urine.ph'), value: `${latestData.value.ph}` },
+  { label: i18n.global.t('views.urine.protein'), value: `${latestData.value.pro}` },
+  { label: i18n.global.t('views.urine.specificGravity'), value: `${latestData.value.sg}` },
+  { label: i18n.global.t('views.urine.urobilinogen'), value: `${latestData.value.uro}` },
+  { label: i18n.global.t('views.urine.vitaminC'), value: `${latestData.value.vc}` },
+]);
+
+const chartData = reactive({
+  labels: [],
+  datasets: [{
+    label: i18n.global.t('views.urine.ph'),
+    data: [],
+    borderColor: '#FF6384'
+  }, {
+    label: i18n.global.t('views.urine.specificGravity'),
+    data: [],
+    borderColor: '#36A2EB'
+  }]
+})
+
+onMounted(() => {
+  const urineList = props.data || [];
+  chartData.labels = urineList.map(item => item.measuredAt)
+  chartData.datasets[0].data = urineList.map(item => item.ph)
+  chartData.datasets[1].data = urineList.map(item => item.sg)
 });
 
 const urineChart = ref(null);

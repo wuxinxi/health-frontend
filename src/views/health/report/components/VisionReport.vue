@@ -1,28 +1,44 @@
 <template>
-  <div class="vision-report">
-    <h3>视力报告</h3>
-    <el-table :data="data" style="width: 100%">
-      <el-table-column prop="measured_at" label="测量时间" width="180"></el-table-column>
-      <el-table-column prop="eleft" label="左眼视力"></el-table-column>
-      <el-table-column prop="eright" label="右眼视力"></el-table-column>
-      <el-table-column prop="qjs_left" label="左眼球镜 S"></el-table-column>
-      <el-table-column prop="qjs_right" label="右眼球镜 S"></el-table-column>
-      <el-table-column prop="zda_left" label="左眼轴度 A"></el-table-column>
-      <el-table-column prop="zda_right" label="右眼轴度 A"></el-table-column>
-      <el-table-column prop="zjc_left" label="左眼柱镜 C"></el-table-column>
-      <el-table-column prop="zjc_right" label="右眼柱镜 C"></el-table-column>
-      <el-table-column prop="ai_suggestion" label="AI建议"></el-table-column>
-    </el-table>
-    <div class="chart-container">
-      <h4>历史趋势 (视力)</h4>
-      <div ref="visionChart" style="width: 100%; height: 300px;"></div>
+  <div class="report-container">
+    <!-- 左侧：最近一次体检详情 -->
+    <div class="latest-details">
+      <h4>最近一次体检详情</h4>
+      <h5>{{ $t('views.vision.leftEye.title') }}</h5>
+      <el-descriptions :column="1" border class="details-descriptions">
+        <el-descriptions-item
+          v-for="item in leftItems"
+          :key="item.label"
+          :label="item.label"
+        >
+          {{ item.value }}
+        </el-descriptions-item>
+      </el-descriptions>
+      <h5>{{ $t('views.vision.rightEye.title') }}</h5>
+      <el-descriptions :column="1" border class="details-descriptions">
+        <el-descriptions-item
+          v-for="item in rightItems"
+          :key="item.label"
+          :label="item.label"
+        >
+          {{ item.value }}
+        </el-descriptions-item>
+      </el-descriptions>
+      <AiSuggestionViewer :aiSuggestion="latestData.aiSuggestion" maxHeight="100px" />
+    </div>
+
+    <!-- 右侧：历史趋势 -->
+    <div class="trend-chart">
+      <h4>历史趋势</h4>
+      <TrendCard :chart-data="chartData" default-type="bar"/>
     </div>
   </div>
 </template>
 
 <script setup>
-import { ref, onMounted, watch } from 'vue';
-import * as echarts from 'echarts';
+import { ElDescriptions, ElDescriptionsItem } from 'element-plus'
+import TrendCard from '@/components/HealthDetail/TrendCard.vue'
+import AiSuggestionViewer from '@/components/HealthDetail/AiSuggestionViewer.vue'
+import i18n from '@/language'
 
 const props = defineProps({
   data: {
@@ -31,70 +47,70 @@ const props = defineProps({
   },
 });
 
-const visionChart = ref(null);
-let chartInstance = null;
-
-const initChart = () => {
-  if (visionChart.value) {
-    chartInstance = echarts.init(visionChart.value);
-    updateChart();
-  }
-};
-
-const updateChart = () => {
-  if (!chartInstance) return;
-
-  const dates = props.data.map(item => item.measured_at.split(' ')[0]);
-  const eleftData = props.data.map(item => parseFloat(item.eleft));
-  const erightData = props.data.map(item => parseFloat(item.eright));
-
-  const option = {
-    tooltip: {
-      trigger: 'axis',
-    },
-    legend: {
-      data: ['左眼视力', '右眼视力'],
-    },
-    xAxis: {
-      type: 'category',
-      data: dates,
-    },
-    yAxis: {
-      type: 'value',
-      min: 0,
-      max: 5.5,
-    },
-    series: [
-      {
-        name: '左眼视力',
-        type: 'line',
-        data: eleftData,
-      },
-      {
-        name: '右眼视力',
-        type: 'line',
-        data: erightData,
-      },
-    ],
-  };
-  chartInstance.setOption(option);
-};
-
-onMounted(() => {
-  initChart();
+const latestData = computed(() => {
+  return props.data[props.data.length - 1] || {};
 });
 
-watch(() => props.data, () => {
-  updateChart();
-}, { deep: true });
+const leftItems = computed(() => [
+  { label: i18n.global.t('common.checkupTime'), value: latestData.value.measuredAt },
+  { label: i18n.global.t('views.vision.indicators.vision'), value: `${latestData.value.eleft}` },
+  { label: i18n.global.t('views.vision.indicators.sphere'), value: `${latestData.value.qjsLeft}` },
+  { label: i18n.global.t('views.vision.indicators.cylinder'), value: `${latestData.value.zdaLeft}` },
+  { label: i18n.global.t('views.vision.indicators.axis'), value: `${latestData.value.zjcLeft}` },
+]);
+
+const rightItems = computed(() => [
+  { label: i18n.global.t('common.checkupTime'), value: latestData.value.measuredAt },
+  { label: i18n.global.t('views.vision.indicators.vision'), value: `${latestData.value.eright}` },
+  { label: i18n.global.t('views.vision.indicators.sphere'), value: `${latestData.value.qjsRight}` },
+  { label: i18n.global.t('views.vision.indicators.cylinder'), value: `${latestData.value.zdaRight}` },
+  { label: i18n.global.t('views.vision.indicators.axis'), value: `${latestData.value.zjcRight}` },
+]);
+
+const chartData = reactive({
+  labels: [],
+  datasets: [{
+    label: i18n.global.t('views.vision.chart.leftEye'),
+    data: [],
+    borderColor: '#FF6384'
+  }, {
+    label: i18n.global.t('views.vision.chart.rightEye'),
+    data: [],
+    borderColor: '#36A2EB'
+  }]
+})
+
+onMounted(() => {
+  const visionList = props.data || [];
+  chartData.labels = visionList.map(item => item.measuredAt)
+  chartData.datasets[0].data = visionList.map(item => item.eleft)
+  chartData.datasets[1].data = visionList.map(item => item.eright)
+});
 
 </script>
 
 <style scoped>
-.vision-report {
+.report-container {
   padding: 20px;
+  display: flex;
+  gap: 20px;
 }
-.chart-container {
-  margin-top: 20px;
+
+.latest-details, .trend-chart {
+  flex: 1;
+  background: #fff;
+  border-radius: 8px;
+  padding: 20px 20px 0px;
+  box-shadow: 0 2px 12px 0 rgba(0, 0, 0, 0.1);
+}
+
+h4 {
+  margin: 0 0 20px 0;
+  color: #303133;
+  font-size: 16px;
+}
+
+.details-descriptions {
+  margin-bottom: 20px;
 }
 </style>

@@ -2,7 +2,7 @@
   <div class="ai-suggestion-block">
     <span class="label">AI建议：</span>
     <div class="value scrollable">
-      <el-icon class="expand-icon" @click="showAiSuggestionDialog = true"><ZoomIn /></el-icon>
+      <el-icon class="expand-icon" @click="showAiSuggestionDialog = true" v-if="expand"><ZoomIn /></el-icon>
       <MarkdownViewer :content="aiSuggestion" />
     </div>
   </div>
@@ -18,7 +18,7 @@
 </template>
 
 <script setup>
-import { ref } from 'vue';
+import { onMounted, ref } from 'vue';
 import { ElDialog, ElIcon } from 'element-plus';
 import { ZoomIn } from '@element-plus/icons-vue';
 import MarkdownViewer from '@/components/MarkdownViewer/index.vue';
@@ -35,6 +35,14 @@ const props = defineProps({
 });
 
 const showAiSuggestionDialog = ref(false);
+const expand = ref(true);
+
+onMounted(() => {
+  if(props.aiSuggestion.length < 100){
+    expand.value = false;
+  }
+})
+
 </script>
 
 <style scoped>

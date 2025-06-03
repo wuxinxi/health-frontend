@@ -36,7 +36,7 @@
       </template>
       <TemperatureReport :data="mockData.temperature" />
     </el-card>
-<!-- 
+
     <el-card class="report-card" shadow="hover" v-if="mockData.ue">
       <template #header>
         <div class="card-header">
@@ -54,7 +54,7 @@
       </template>
       <VisionReport :data="mockData.vision" />
     </el-card>
-
+<!-- 
     <el-card class="report-card" shadow="hover" v-if="mockData.waist_hip_rate">
       <template #header>
         <div class="card-header">
@@ -224,15 +224,15 @@ const mockData = {
   ],
   ue: [
     { bil: '-', bld: '-', glu: '-', ket: '-', leu: '-', nit: '-', ph: '7.0', pro: '-', sg: '1.020', uro: '-', vc: '-', measuredAt: '2023-10-26 10:00:00', aiSuggestion: '尿常规正常' },
-    { bil: '-', bld: '-', glu: '-', ket: '+', leu: '-', nit: '-', ph: '6.5', pro: '-', sg: '1.025', uro: '-', vc: '-', measuredAt: '2023-11-26 10:00:00', aiSuggestion: '尿酮体阳性' },
+    { bil: '-', bld: '-', glu: '-', ket: '+', leu: '-', nit: '-', ph: '6.5', pro: '-', sg: '1.025', uro: '-', vc: '', measuredAt: '2023-11-26 10:00:00', aiSuggestion: "suggestion"  },
   ],
   vision: [
-    { eleft: '5.0', eright: '5.0', qjs_left: '0', qjs_right: '0', zda_left: '0', zda_right: '0', zjc_left: '0', zjc_right: '0', measuredAt: '2023-10-26 10:00:00', aiSuggestion: '视力正常' },
-    { eleft: '4.9', eright: '4.8', qjs_left: '-0.5', qjs_right: '-0.75', zda_left: '180', zda_right: '10', zjc_left: '-0.25', zjc_right: '-0.5', measuredAt: '2023-11-26 10:00:00', aiSuggestion: '近视' },
+    { eleft: '5.0', eright: '5.0', qjsLeft: '0', qjsRight: '0', zdaLeft: '0', zdaRight: '0', zjcLeft: '0', zjcRight: '0', measuredAt: '2023-10-26 10:00:00', aiSuggestion: '视力正常' },
+    { eleft: '4.9', eright: '4.8', qjsLeft: '-0.5', qjsRight: '-0.75', zdaLeft: '180', zdaRight: '10', zjcLeft: '-0.25', zjcRight: '-0.5', measuredAt: '2023-11-26 10:00:00', aiSuggestion: suggestion },
   ],
   waist_hip_rate: [
-    { waist_line: '80', hip_line: '90', ratio: '0.89', measuredAt: '2023-10-26 10:00:00', aiSuggestion: '腰臀比正常' },
-    { waist_line: '85', hip_line: '92', ratio: '0.92', measuredAt: '2023-11-26 10:00:00', aiSuggestion: '腰臀比偏高' },
+    { waistLine: '80', hipLine: '90', ratio: '0.89', measuredAt: '2023-10-26 10:00:00', aiSuggestion: '腰臀比正常' },
+    { waistLine: '85', hipLine: '92', ratio: '0.92', measuredAt: '2023-11-26 10:00:00', aiSuggestion: '腰臀比偏高' },
   ],
   rtcf: [
     { height: 170, weight: 65, bmi: 22.5, bmr: 1500, body_fat: 20, bodyfat_left_arm: 2.5, bodyfat_left_leg: 5, bodyfat_right_arm: 2.6, bodyfat_right_leg: 5.1, bodyfat_trunk: 10, bone: 3, lbm: 52, muscle: 48, muscleRate: 73.8, protein: 15, subfat: 12, visfat: 5, water: 55, sinew: 45, sinew_left_arm: 5, sinew_left_leg: 10, sinew_right_arm: 5.1, sinew_right_leg: 10.2, sinew_trunk: 15, score: 85, measuredAt: '2023-10-26', aiSuggestion: '人体成分正常' },
