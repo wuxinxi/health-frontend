@@ -46,7 +46,7 @@ const chartData = reactive({
 })
 
 onMounted(() => {
-  const hemoglobinList = props.data
+  const hemoglobinList = props.data || [];
   chartData.labels = hemoglobinList.map(item => item.measuredAt)
   chartData.datasets[0].data = hemoglobinList.map(item => item.hb)
   chartData.datasets[1].data = hemoglobinList.map(item => item.hct)

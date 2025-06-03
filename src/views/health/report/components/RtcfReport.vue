@@ -62,7 +62,7 @@ const chartData = reactive({
 })
 
 onMounted(() => {
-  const rtcfList = props.data
+  const rtcfList = props.data || [];
   chartData.labels = rtcfList.map(item => item.measuredAt)
   
   // 更新图表数据，选择几个重要指标展示

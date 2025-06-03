@@ -81,7 +81,7 @@
       </template>
       <HemoglobinReport :data="mockData.hemoglobin" />
     </el-card>
-<!-- 
+
     <el-card class="report-card" shadow="hover" v-if="mockData.bs">
       <template #header>
         <div class="card-header">
@@ -90,7 +90,7 @@
       </template>
       <BsReport :data="mockData.bs" />
     </el-card>
-
+<!-- 
     <el-card class="report-card" shadow="hover" v-if="mockData.ua">
       <template #header>
         <div class="card-header">
@@ -244,7 +244,7 @@ const mockData = {
   ],
   bs: [
     { bs: 5.0, measuredAt: '2023-10-26 10:00:00', aiSuggestion: '血糖正常' },
-    { bs: 5.5, measuredAt: '2023-11-26 10:00:00', aiSuggestion: '血糖正常' },
+    { bs: 5.5, measuredAt: '2023-11-26 10:00:00', aiSuggestion: suggestion },
   ],
   ua: [
     { ua: 300, measuredAt: '2023-10-26 10:00:00', aiSuggestion: '尿酸正常' },
