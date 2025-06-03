@@ -54,16 +54,16 @@
       </template>
       <VisionReport :data="mockData.vision" />
     </el-card>
-<!-- 
+
     <el-card class="report-card" shadow="hover" v-if="mockData.waist_hip_rate">
       <template #header>
         <div class="card-header">
           <span>腰臀比报告</span>
         </div>
       </template>
-      <WaistHipRateReport :data="mockData.waist_hip_rate" />
+      <WhrReport :data="mockData.waist_hip_rate" />
     </el-card>
-
+<!-- 
     <el-card class="report-card" shadow="hover" v-if="mockData.rtcf">
       <template #header>
         <div class="card-header">
@@ -133,7 +133,7 @@ import TemperatureReport from './components/TemperatureReport.vue';
 import UricAcidReport from './components/UricAcidReport.vue';
 import UrineReport from './components/UrineReport.vue';
 import VisionReport from './components/VisionReport.vue';
-import WaistHipRateReport from './components/WaistHipRateReport.vue';
+import WhrReport from './components/WhrReport.vue';
 
 
 const suggestion = `
@@ -232,7 +232,7 @@ const mockData = {
   ],
   waist_hip_rate: [
     { waistLine: '80', hipLine: '90', ratio: '0.89', measuredAt: '2023-10-26 10:00:00', aiSuggestion: '腰臀比正常' },
-    { waistLine: '85', hipLine: '92', ratio: '0.92', measuredAt: '2023-11-26 10:00:00', aiSuggestion: '腰臀比偏高' },
+    { waistLine: '85', hipLine: '92', ratio: '0.92', measuredAt: '2023-11-26 10:00:00', aiSuggestion: suggestion },
   ],
   rtcf: [
     { height: 170, weight: 65, bmi: 22.5, bmr: 1500, body_fat: 20, bodyfat_left_arm: 2.5, bodyfat_left_leg: 5, bodyfat_right_arm: 2.6, bodyfat_right_leg: 5.1, bodyfat_trunk: 10, bone: 3, lbm: 52, muscle: 48, muscleRate: 73.8, protein: 15, subfat: 12, visfat: 5, water: 55, sinew: 45, sinew_left_arm: 5, sinew_left_leg: 10, sinew_right_arm: 5.1, sinew_right_leg: 10.2, sinew_trunk: 15, score: 85, measuredAt: '2023-10-26', aiSuggestion: '人体成分正常' },
