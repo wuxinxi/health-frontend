@@ -27,7 +27,7 @@
       </template>
       <BpReport :data="mockData.bp" />
     </el-card>
-<!-- 
+
     <el-card class="report-card" shadow="hover" v-if="mockData.temperature">
       <template #header>
         <div class="card-header">
@@ -36,7 +36,7 @@
       </template>
       <TemperatureReport :data="mockData.temperature" />
     </el-card>
-
+<!-- 
     <el-card class="report-card" shadow="hover" v-if="mockData.ue">
       <template #header>
         <div class="card-header">
@@ -216,11 +216,11 @@ const mockData = {
   ],
   bp: [
     { systolicPressure: 120, diastolicPressure: 80, heartRate: 70, measuredAt: '2023-10-26 10:00:00', aiSuggestion: '血压正常' },
-    { systolicPressure: 125, diastolicPressure: 82, heartRate: 72, measuredAt: '2023-11-26 10:00:00', aiSuggestion: '血压略高' },
+    { systolicPressure: 125, diastolicPressure: 82, heartRate: 72, measuredAt: '2023-11-26 10:00:00', aiSuggestion: suggestion },
   ],
   temperature: [
     { temperature: 36.5, measuredAt: '2023-10-26 10:00:00', aiSuggestion: '体温正常' },
-    { temperature: 36.8, measuredAt: '2023-11-26 10:00:00', aiSuggestion: '体温正常' },
+    { temperature: 36.8, measuredAt: '2023-11-26 10:00:00', aiSuggestion: suggestion },
   ],
   ue: [
     { bil: '-', bld: '-', glu: '-', ket: '-', leu: '-', nit: '-', ph: '7.0', pro: '-', sg: '1.020', uro: '-', vc: '-', measuredAt: '2023-10-26 10:00:00', aiSuggestion: '尿常规正常' },

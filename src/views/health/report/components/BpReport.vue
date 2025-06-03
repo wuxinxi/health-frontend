@@ -2,7 +2,7 @@
   <ReportDetailViewer
     :descriptionItems="descriptionItems"
     :aiSuggestion="latestData.aiSuggestion"
-    aiSuggestionMaxHeight="130px"
+    aiSuggestionMaxHeight="180px"
     :chartData="chartData"
     chart-type="bar" />
 </template>
@@ -29,6 +29,7 @@ const descriptionItems = computed(() => [
   { label: i18n.global.t('views.bp.indicators.diastolic'), value: `${latestData.value.diastolicPressure}` },
   { label: i18n.global.t('views.bp.indicators.heartRate'), value: `${latestData.value.heartRate}` },
 ]);
+
 const chartData = reactive({
   labels: [],
   datasets: [{

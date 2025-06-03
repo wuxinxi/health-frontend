@@ -1,21 +1,16 @@
 <template>
-  <div class="temperature-report">
-    <h3>体温报告</h3>
-    <el-table :data="data" style="width: 100%">
-      <el-table-column prop="measured_at" label="测量时间" width="180"></el-table-column>
-      <el-table-column prop="temperature" label="体温"></el-table-column>
-      <el-table-column prop="ai_suggestion" label="AI建议"></el-table-column>
-    </el-table>
-    <div class="chart-container">
-      <h4>历史趋势</h4>
-      <div ref="temperatureChart" style="width: 100%; height: 300px;"></div>
-    </div>
-  </div>
+  <ReportDetailViewer
+    :descriptionItems="descriptionItems"
+    :aiSuggestion="latestData.aiSuggestion"
+    aiSuggestionMaxHeight="260px"
+    :chartData="chartData"
+    chart-type="line" />
 </template>
 
 <script setup>
-import { ref, onMounted, watch } from 'vue';
-import * as echarts from 'echarts';
+import ReportDetailViewer from '@/components/HealthDetail/ReportDetailViewer.vue';
+import i18n from '@/language';
+import { computed, onMounted, reactive } from 'vue';
 
 const props = defineProps({
   data: {
@@ -24,62 +19,28 @@ const props = defineProps({
   },
 });
 
-const temperatureChart = ref(null);
-let chartInstance = null;
-
-const initChart = () => {
-  if (temperatureChart.value) {
-    chartInstance = echarts.init(temperatureChart.value);
-    updateChart();
-  }
-};
-
-const updateChart = () => {
-  if (!chartInstance) return;
-
-  const dates = props.data.map(item => item.measured_at.split(' ')[0]);
-  const temperatureData = props.data.map(item => item.temperature);
-
-  const option = {
-    tooltip: {
-      trigger: 'axis',
-    },
-    legend: {
-      data: ['体温'],
-    },
-    xAxis: {
-      type: 'category',
-      data: dates,
-    },
-    yAxis: {
-      type: 'value',
-    },
-    series: [
-      {
-        name: '体温',
-        type: 'line',
-        data: temperatureData,
-      },
-    ],
-  };
-  chartInstance.setOption(option);
-};
-
-onMounted(() => {
-  initChart();
+const latestData = computed(() => {
+  return props.data[props.data.length - 1] || {};
 });
 
-watch(() => props.data, () => {
-  updateChart();
-}, { deep: true });
+const descriptionItems = computed(() => [
+  { label: i18n.global.t('common.checkupTime'), value: latestData.value.measuredAt },
+  { label: i18n.global.t('views.temperature.indicators.temperature'), value: `${latestData.value.temperature}` },
+]);
+
+const chartData = reactive({
+  labels: [],
+  datasets: [{
+    label: i18n.global.t('views.temperature.chartData.label'),
+    data: [],
+    borderColor: '#FF6384'
+  }]
+});
+
+onMounted(() => {
+  const tempList = props.data || [];
+  chartData.labels = tempList.map(item => item.measuredAt)
+  chartData.datasets[0].data = tempList.map(item => item.temperature)
+});
 
 </script>
-
-<style scoped>
-.temperature-report {
-  padding: 20px;
-}
-.chart-container {
-  margin-top: 20px;
-}
-</style>
