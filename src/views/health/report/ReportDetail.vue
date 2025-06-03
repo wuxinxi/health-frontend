@@ -90,14 +90,14 @@
       </template>
       <BsReport :data="mockData.bs" />
     </el-card>
-<!-- 
+
     <el-card class="report-card" shadow="hover" v-if="mockData.ua">
       <template #header>
         <div class="card-header">
           <span>尿酸报告</span>
         </div>
       </template>
-      <UricAcidReport :data="mockData.ua" />
+      <UaReport :data="mockData.ua" />
     </el-card>
 
     <el-card class="report-card" shadow="hover" v-if="mockData.cholesterol">
@@ -106,9 +106,9 @@
           <span>胆固醇报告</span>
         </div>
       </template>
-      <CholesterolReport :data="mockData.cholesterol" />
+      <ChoReport :data="mockData.cholesterol" />
     </el-card>
-
+<!-- 
     <el-card class="report-card" shadow="hover" v-if="mockData.ecg">
       <template #header>
         <div class="card-header">
@@ -125,12 +125,12 @@ import BfReport from './components/BfReport.vue';
 import BpReport from './components/BpReport.vue';
 import BsReport from './components/BsReport.vue';
 import RtcfReport from './components/RtcfReport.vue';
-import CholesterolReport from './components/CholesterolReport.vue';
+import ChoReport from './components/ChoReport.vue';
 import ECGReport from './components/ECGReport.vue';
 import HemoglobinReport from './components/HemoglobinReport.vue';
 import Spo2Report from './components/Spo2Report.vue';
 import TemperatureReport from './components/TemperatureReport.vue';
-import UricAcidReport from './components/UricAcidReport.vue';
+import UaReport from './components/UaReport.vue';
 import UrineReport from './components/UrineReport.vue';
 import VisionReport from './components/VisionReport.vue';
 import WhrReport from './components/WhrReport.vue';
@@ -248,7 +248,7 @@ const mockData = {
   ],
   ua: [
     { ua: 300, measuredAt: '2023-10-26 10:00:00', aiSuggestion: '尿酸正常' },
-    { ua: 350, measuredAt: '2023-11-26 10:00:00', aiSuggestion: '尿酸正常' },
+    { ua: 350, measuredAt: '2023-11-26 10:00:00', aiSuggestion: suggestion },
   ],
   cholesterol: [
     { cholesterol: 5.2, measuredAt: '2023-10-26 10:00:00', aiSuggestion: '胆固醇正常' },

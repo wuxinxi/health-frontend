@@ -1,0 +1,46 @@
+<template>
+  <ReportDetailViewer
+    :descriptionItems="descriptionItems"
+    :aiSuggestion="latestData.aiSuggestion"
+    aiSuggestionMaxHeight="260px"
+    :chartData="chartData"
+    chart-type="line" />
+</template>
+
+<script setup>
+import ReportDetailViewer from '@/components/HealthDetail/ReportDetailViewer.vue';
+import i18n from '@/language';
+import { computed, onMounted, reactive } from 'vue';
+
+const props = defineProps({
+  data: {
+    type: Object,
+    default: () => ({}),
+  },
+});
+
+const latestData = computed(() => {
+  return props.data[props.data.length - 1] || {};
+});
+
+const descriptionItems = computed(() => [
+  { label: i18n.global.t('common.checkupTime'), value: latestData.value.measuredAt },
+  { label: i18n.global.t('views.ua.indicators.ua'), value: `${latestData.value.ua}` },
+]);
+
+const chartData = reactive({
+  labels: [],
+  datasets: [{
+    label: i18n.global.t('views.ua.indicators.ua'),
+    data: [],
+    borderColor: '#FF6384'
+  }]
+});
+
+onMounted(() => {
+  const uaList = props.data || [];
+  chartData.labels = uaList.map(item => item.measuredAt)
+  chartData.datasets[0].data = uaList.map(item => item.ua)
+});
+
+</script>
