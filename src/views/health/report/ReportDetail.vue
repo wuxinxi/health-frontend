@@ -7,7 +7,7 @@
           <span>血脂报告</span>
         </div>
       </template>
-      <BloodFatReport :data="mockData.bf" />
+      <BfReport :data="mockData.bf" />
     </el-card>
 
     <el-card class="report-card" shadow="hover" v-if="mockData.bo">
@@ -25,7 +25,7 @@
           <span>血压报告</span>
         </div>
       </template>
-      <BloodPressureReport :data="mockData.bp" />
+      <BpReport :data="mockData.bp" />
     </el-card>
 
     <el-card class="report-card" shadow="hover" v-if="mockData.temperature">
@@ -88,7 +88,7 @@
           <span>血糖报告</span>
         </div>
       </template>
-      <BloodSugarReport :data="mockData.bs" />
+      <BsReport :data="mockData.bs" />
     </el-card>
 
     <el-card class="report-card" shadow="hover" v-if="mockData.ua">
@@ -121,9 +121,9 @@
 </template>
 
 <script setup>
-import BloodFatReport from './components/BloodFatReport.vue';
-import BloodPressureReport from './components/BloodPressureReport.vue';
-import BloodSugarReport from './components/BloodSugarReport.vue';
+import BfReport from './components/BfReport.vue';
+import BpReport from './components/BpReport.vue';
+import BsReport from './components/BsReport.vue';
 import BodyCompositionReport from './components/BodyCompositionReport.vue';
 import CholesterolReport from './components/CholesterolReport.vue';
 import ECGReport from './components/ECGReport.vue';
