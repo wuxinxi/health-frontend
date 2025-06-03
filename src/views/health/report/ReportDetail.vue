@@ -72,7 +72,7 @@
       </template>
       <RtcfReport :data="mockData.rtcf" />
     </el-card>
-<!-- 
+
     <el-card class="report-card" shadow="hover" v-if="mockData.hemoglobin">
       <template #header>
         <div class="card-header">
@@ -81,7 +81,7 @@
       </template>
       <HemoglobinReport :data="mockData.hemoglobin" />
     </el-card>
-
+<!-- 
     <el-card class="report-card" shadow="hover" v-if="mockData.bs">
       <template #header>
         <div class="card-header">
@@ -240,7 +240,7 @@ const mockData = {
   ],
   hemoglobin: [
     { hb: 140, hct: 42, measuredAt: '2023-10-26 10:00:00', aiSuggestion: '血红蛋白正常' },
-    { hb: 135, hct: 40, measuredAt: '2023-11-26 10:00:00', aiSuggestion: '血红蛋白正常' },
+    { hb: 135, hct: 40, measuredAt: '2023-11-26 10:00:00', aiSuggestion: suggestion },
   ],
   bs: [
     { bs: 5.0, measuredAt: '2023-10-26 10:00:00', aiSuggestion: '血糖正常' },

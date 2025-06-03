@@ -1,22 +1,16 @@
 <template>
-  <div class="hemoglobin-report">
-    <h3>血红蛋白报告</h3>
-    <el-table :data="data" style="width: 100%">
-      <el-table-column prop="measured_at" label="测量时间" width="180"></el-table-column>
-      <el-table-column prop="hb" label="血红蛋白 (Hb)"></el-table-column>
-      <el-table-column prop="hct" label="红细胞比容 (Hct)"></el-table-column>
-      <el-table-column prop="ai_suggestion" label="AI建议"></el-table-column>
-    </el-table>
-    <div class="chart-container">
-      <h4>历史趋势</h4>
-      <div ref="hemoglobinChart" style="width: 100%; height: 300px;"></div>
-    </div>
-  </div>
+  <ReportDetailViewer
+    :descriptionItems="descriptionItems"
+    :aiSuggestion="latestData.aiSuggestion"
+    aiSuggestionMaxHeight="210px"
+    :chartData="chartData"
+    chart-type="bar" />
 </template>
 
 <script setup>
-import { ref, onMounted, watch } from 'vue';
-import * as echarts from 'echarts';
+import ReportDetailViewer from '@/components/HealthDetail/ReportDetailViewer.vue';
+import i18n from '@/language';
+import { computed, onMounted, reactive } from 'vue';
 
 const props = defineProps({
   data: {
@@ -25,68 +19,37 @@ const props = defineProps({
   },
 });
 
-const hemoglobinChart = ref(null);
-let chartInstance = null;
-
-const initChart = () => {
-  if (hemoglobinChart.value) {
-    chartInstance = echarts.init(hemoglobinChart.value);
-    updateChart();
-  }
-};
-
-const updateChart = () => {
-  if (!chartInstance) return;
-
-  const dates = props.data.map(item => item.measured_at.split(' ')[0]);
-  const hbData = props.data.map(item => item.hb);
-  const hctData = props.data.map(item => item.hct);
-
-  const option = {
-    tooltip: {
-      trigger: 'axis',
-    },
-    legend: {
-      data: ['血红蛋白 (Hb)', '红细胞比容 (Hct)'],
-    },
-    xAxis: {
-      type: 'category',
-      data: dates,
-    },
-    yAxis: {
-      type: 'value',
-    },
-    series: [
-      {
-        name: '血红蛋白 (Hb)',
-        type: 'line',
-        data: hbData,
-      },
-      {
-        name: '红细胞比容 (Hct)',
-        type: 'line',
-        data: hctData,
-      },
-    ],
-  };
-  chartInstance.setOption(option);
-};
-
-onMounted(() => {
-  initChart();
+const latestData = computed(() => {
+  return props.data[props.data.length - 1] || {};
 });
 
-watch(() => props.data, () => {
-  updateChart();
-}, { deep: true });
+const descriptionItems = computed(() => [
+  { label: i18n.global.t('common.checkupTime'), value: latestData.value.measuredAt },
+  { label: i18n.global.t('views.hemoglobin.indicators.hb'), value: `${latestData.value.systolicPressure}g/L` },
+  { label: i18n.global.t('views.hemoglobin.indicators.hct'), value: `${latestData.value.systolicPressure}%` },
+]);
+
+const chartData = reactive({
+  labels: [],
+  datasets: [
+    {
+      label: i18n.global.t('views.hemoglobin.chartData.hb.label'),
+      data: [],
+      borderColor: '#FF6384'
+    },
+    {
+      label: i18n.global.t('views.hemoglobin.chartData.hct.label'),
+      data: [],
+      borderColor: '#36A2EB'
+    }
+  ]
+})
+
+onMounted(() => {
+  const hemoglobinList = props.data
+  chartData.labels = hemoglobinList.map(item => item.measuredAt)
+  chartData.datasets[0].data = hemoglobinList.map(item => item.hb)
+  chartData.datasets[1].data = hemoglobinList.map(item => item.hct)
+})
 
 </script>
-
-<style scoped>
-.hemoglobin-report {
-  padding: 20px;
-}
-.chart-container {
-  margin-top: 20px;
-}
-</style>
