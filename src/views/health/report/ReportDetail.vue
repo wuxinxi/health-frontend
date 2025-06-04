@@ -108,7 +108,7 @@
       </template>
       <ChoReport :data="mockData.cholesterol" />
     </el-card>
-<!-- 
+
     <el-card class="report-card" shadow="hover" v-if="mockData.ecg">
       <template #header>
         <div class="card-header">
@@ -116,7 +116,7 @@
         </div>
       </template>
       <ECGReport :data="mockData.ecg" />
-    </el-card> -->
+    </el-card>
   </div>
 </template>
 
@@ -255,8 +255,8 @@ const mockData = {
     { cholesterol: 5.5, measuredAt: '2023-11-26 10:00:00', aiSuggestion: '胆固醇略高' },
   ],
   ecg: [
-    { HR: 70, PR: 160, QRS: 80, QT: 380, QTc: 420, Pd: 100, RV5: 15, RV6: 18, SV1: 5, SV2: 8, PAxis: 60, QRSAxis: 90, TAxis: 45, RESULT: '正常心电图', filePath: '', measuredAt: '2023-10-26 10:00:00', aiSuggestion: '心电图正常' },
-    { HR: 75, PR: 170, QRS: 85, QT: 390, QTc: 430, Pd: 110, RV5: 16, RV6: 19, SV1: 6, SV2: 9, PAxis: 65, QRSAxis: 95, TAxis: 50, RESULT: '正常心电图', filePath: '', measuredAt: '2023-11-26 10:00:00', aiSuggestion: '心电图正常' },
+    { hr: 70, PR: 160, QRS: 80, QT: 380, QTc: 420, Pd: 100, RV5: 15, RV6: 18, SV1: 5, SV2: 8, PAxis: 60, QRSAxis: 90, TAxis: 45, RESULT: '正常心电图', filePath: '', measuredAt: '2023-10-26 10:00:00', aiSuggestion: '心电图正常' },
+    { hr: 75, PR: 170, QRS: 85, QT: 390, QTc: 430, Pd: 110, RV5: 16, RV6: 19, SV1: 6, SV2: 9, PAxis: 65, QRSAxis: 95, TAxis: 50, RESULT: '正常心电图', filePath: '', measuredAt: '2023-11-26 10:00:00', aiSuggestion: '心电图正常' },
   ],
 };
 
