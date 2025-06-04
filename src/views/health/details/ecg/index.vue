@@ -114,9 +114,9 @@ function getEcgListByLatest(query) {
     // 定义需要显示的指标及其对应的数据键名
     const indicators = [
       { index: 0, key: 'hr', label: i18n.global.t('views.ecg.indicators.hr') },
-      { index: 1, key: 'pr', label: i18n.global.t('views.ecg.indicators.pr') },
-      { index: 2, key: 'qrs', label: i18n.global.t('views.ecg.indicators.qrs') },
-      { index: 3, key: 'qtc', label: i18n.global.t('views.ecg.indicators.qtc') }
+      // { index: 1, key: 'pr', label: i18n.global.t('views.ecg.indicators.pr') },
+      // { index: 2, key: 'qrs', label: i18n.global.t('views.ecg.indicators.qrs') },
+      // { index: 3, key: 'qtc', label: i18n.global.t('views.ecg.indicators.qtc') }
     ]
     
     // 更新主要指标的历史数据，过滤掉空值
@@ -198,22 +198,23 @@ const chartData = reactive({
       label: i18n.global.t('views.ecg.indicators.hr'),
       data: [],
       borderColor: '#FF6384'
-    },
-    {
-      label: i18n.global.t('views.ecg.indicators.pr'),
-      data: [],
-      borderColor: '#36A2EB'
-    },
-    {
-      label: i18n.global.t('views.ecg.indicators.qrs'),
-      data: [],
-      borderColor: '#4BC0C0'
-    },
-    {
-      label: i18n.global.t('views.ecg.indicators.qtc'),
-      data: [],
-      borderColor: '#FF9F40'
     }
+    // ,
+    // {
+    //   label: i18n.global.t('views.ecg.indicators.pr'),
+    //   data: [],
+    //   borderColor: '#36A2EB'
+    // },
+    // {
+    //   label: i18n.global.t('views.ecg.indicators.qrs'),
+    //   data: [],
+    //   borderColor: '#4BC0C0'
+    // },
+    // {
+    //   label: i18n.global.t('views.ecg.indicators.qtc'),
+    //   data: [],
+    //   borderColor: '#FF9F40'
+    // }
   ]
 })
 
