@@ -141,10 +141,10 @@ import { getHistoryReport } from '@/api/health/history';
 
 const data = ref({
   bfCheckupList: [
-    { cholesterol: 0, hdl: 0, ldl: 0, trig: 0, measuredAt: '2023-10-26 10:00:00', aiSuggestion: '' },
+    
   ],
   bpCheckupList: [
-    { systolicPressure: 0, diastolicPressure: 0, heartRate: 0, measuredAt: '2023-10-26 10:00:00', aiSuggestion: '' },
+    
   ],
 
 })
