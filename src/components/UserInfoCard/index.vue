@@ -2,7 +2,9 @@
   <el-card>
     <el-row :gutter="20" align="middle">
       <el-col :span="2">
-        <el-avatar :size="64" :src="userInfo.avatar" />
+        <el-avatar :size="64" :src="userInfo.avatar">
+          <span v-if="!userInfo.avatar">{{ userInitials }}</span>
+        </el-avatar>
       </el-col>
       <el-col :span="22">
         <el-descriptions :column="3" border size="large">
@@ -23,13 +25,14 @@
 const { proxy } = getCurrentInstance();
 const { sys_user_sex } = proxy.useDict('sys_user_sex');
 import { calculateAge, desensitizePhoneNumber } from '@/utils'
+import { computed } from 'vue';
 
 const props = defineProps({
   userInfo: {
     type: Object,
     required: true,
     default: () => ({
-      avatar: 'https://placeholder.co/100',
+      avatar: '',
       name: '',
       gender: 0,
       birthday: '',
@@ -38,6 +41,13 @@ const props = defineProps({
     })
   }
 })
+
+const userInitials = computed(() => {
+  if (props.userInfo.name) {
+    return props.userInfo.name.charAt(0).toUpperCase();
+  }
+  return '';
+});
 
 const getGender = (value) => {
   return sys_user_sex.value.find(item => item.value === value+"")?.label || '';
