@@ -10,7 +10,7 @@
       <BfReport :data="data.bfCheckupList" />
     </el-card>
 
-    <el-card class="report-card" shadow="hover" v-if="data.boCheckupList && data.boCheckupList.length > 0"">
+    <el-card class="report-card" shadow="hover" v-if="data.boCheckupList && data.boCheckupList.length > 0">
       <template #header>
         <div class="card-header">
           <span>血氧报告</span>
