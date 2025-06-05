@@ -258,7 +258,10 @@ function scrollToReport(reportId) {
   activeReport.value = reportId;
   const element = document.getElementById(reportId);
   if (element) {
-    element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    const headerOffset = 90; // 可根据实际 header 高度调整
+    const elementPosition = element.getBoundingClientRect().top + window.pageYOffset;
+    const offsetPosition = elementPosition - headerOffset;
+    window.scrollTo({ top: offsetPosition, behavior: 'smooth' });
   }
 }
 
