@@ -7,3 +7,11 @@ export function getHistoryList(query) {
     params: query
   })
 }
+
+export function getHistoryReport(query) {
+  return request({
+    url: '/health/manager/history/report',
+    method: 'get',
+    params: query
+  })
+}

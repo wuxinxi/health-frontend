@@ -57,7 +57,7 @@ const initChart = () => {
       itemStyle: {
         color: dataset.borderColor
       },
-      barWidth: '20px',
+      barWidth: '15px',
       emphasis: {
         focus: 'series'
       }

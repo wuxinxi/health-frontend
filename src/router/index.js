@@ -124,7 +124,7 @@ export const constantRoutes = [
     redirect: 'noredirect',
     children: [
       {
-        path: 'checkups',
+        path: 'checkups/:id(\\d+)/:userId(\\d+)',
         component: () => import('@/views/health/report/index'),
         name: 'HealthReport',
         meta: { title: getString('route.report'), icon: 'user' }
