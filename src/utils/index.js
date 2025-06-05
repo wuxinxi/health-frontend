@@ -391,6 +391,9 @@ export function isNumberStr(str) {
  
 // 计算年龄
 export function calculateAge(birthDate) {
+  if (!birthDate) {
+    return 0;
+  }
   const today = new Date();
   const birth = new Date(birthDate);
   let age = today.getFullYear() - birth.getFullYear();

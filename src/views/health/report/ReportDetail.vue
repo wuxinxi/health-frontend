@@ -1,6 +1,7 @@
 <template>
   <div class="report-detail-container" v-loading="loading">
     <h2>体检报告详情</h2>
+    <UserInfoCard :user-info="userInfo" style="margin-bottom: 20px;" />
     <el-card class="report-card" shadow="hover" v-if="data.bfCheckupList && data.bfCheckupList.length > 0">
       <template #header>
         <div class="card-header">
@@ -121,6 +122,7 @@
 </template>
 
 <script setup>
+import UserInfoCard from '@/components/UserInfoCard'
 import BfReport from './components/BfReport.vue';
 import BpReport from './components/BpReport.vue';
 import BsReport from './components/BsReport.vue';
@@ -136,17 +138,28 @@ import VisionReport from './components/VisionReport.vue';
 import WhrReport from './components/WhrReport.vue';
 import { useRoute } from 'vue-router'
 const route = useRoute()
-
+import { getArchiveById } from "@/api/health/archive";
 import { getHistoryReport } from '@/api/health/history';
 
 const data = ref({})
 const loading = ref(true);
+
+const userInfo = ref({
+  avatar: 'https://placeholder.co/100',
+  name: '',
+  gender: -1,
+  birthday: null,
+  selfPhone: '',
+  address: ''
+})
 
 onMounted(() => {
   const archiveId = route.params.id
   const query = {
     archiveId: archiveId
   }
+  getArchiveInfo(archiveId)
+
   getHistoryReport(query).then((response) => {
     data.value = response.data;
     loading.value = false;
@@ -156,6 +169,11 @@ onMounted(() => {
 })
 
 
+function getArchiveInfo(archieId) {
+  getArchiveById(archieId).then((response) => {
+    userInfo.value = response.data
+  })
+}
 </script>
 
 <style scoped>
