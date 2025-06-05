@@ -1,6 +1,7 @@
 <template>
   <ReportDetailViewer
     :descriptionItems="descriptionItems"
+    :latestData="latestData"
     :aiSuggestion="latestData.aiSuggestion"
     aiSuggestionMaxHeight="130px"
     :chartData="chartData"

@@ -2,7 +2,10 @@
   <div class="report-container">
     <!-- 左侧：最近一次体检详情 -->
     <div class="latest-details">
-      <h4>最近一次体检详情</h4>
+      <div class="latest-details-header">
+        <h4>最近一次体检详情</h4>
+        <el-button type="primary" size="small" @click="handleDetail">查看详情</el-button>
+      </div>
       <h5>{{ $t('views.vision.leftEye.title') }}</h5>
       <el-descriptions :column="1" border class="details-descriptions">
         <el-descriptions-item
@@ -39,6 +42,8 @@ import { ElDescriptions, ElDescriptionsItem } from 'element-plus'
 import TrendCard from '@/components/HealthDetail/TrendCard.vue'
 import AiSuggestionViewer from '@/components/HealthDetail/AiSuggestionViewer.vue'
 import i18n from '@/language'
+import { getCheckupDetailPath } from '@/config/checkupRoutes'
+const { proxy } = getCurrentInstance();
 
 const props = defineProps({
   data: {
@@ -87,6 +92,25 @@ onMounted(() => {
   chartData.datasets[1].data = visionList.map(item => item.eright)
 });
 
+function handleDetail() {
+  const item = latestData.value
+  const id = item.checkupId
+  const archiveId = btoa(item.archiveId)
+  const userId = btoa(item.userId)
+  const checkType = item.checkType
+
+  const routePath = getCheckupDetailPath(checkType, id)
+  if (!routePath) {
+    proxy.$modal.msgError(i18n.global.t('checkups.unknownCheckupType'))
+    return
+  }
+  
+  proxy.$router.push({
+    path: routePath, 
+    query: { USER: userId, ARCHIVE: archiveId }
+  })
+}
+
 </script>
 
 <style scoped>
@@ -112,5 +136,11 @@ h4 {
 
 .details-descriptions {
   margin-bottom: 20px;
+}
+
+.latest-details-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
 }
 </style>

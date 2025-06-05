@@ -2,7 +2,11 @@
   <div class="report-container">
     <!-- 左侧：最近一次体检详情 -->
     <div class="latest-details">
-      <h4>最近一次体检详情</h4>
+      <div class="latest-details-header">
+        <h4>最近一次体检详情</h4>
+        <el-button type="primary" size="small" @click="handleDetail">查看详情</el-button>
+      </div>
+    
       <el-descriptions :column="1" border class="details-descriptions">
         <el-descriptions-item
           v-for="item in descriptionItems"
@@ -27,11 +31,17 @@
 import { ElDescriptions, ElDescriptionsItem } from 'element-plus';
 import TrendCard from './TrendCard.vue';
 import AiSuggestionViewer from './AiSuggestionViewer.vue';
+import { getCheckupDetailPath } from '@/config/checkupRoutes'
+const { proxy } = getCurrentInstance();
 
 const props = defineProps({
   descriptionItems: {
     type: Array,
     default: () => [],
+  },
+  latestData: {
+    type: Object,
+    default: () => ({}),
   },
   aiSuggestion: {
     type: String,
@@ -50,6 +60,25 @@ const props = defineProps({
     default: 'line',
   }
 });
+
+function handleDetail() {
+  const item = props.latestData
+  const id = item.checkupId
+  const archiveId = btoa(item.archiveId)
+  const userId = btoa(item.userId)
+  const checkType = item.checkType
+
+  const routePath = getCheckupDetailPath(checkType, id)
+  if (!routePath) {
+    proxy.$modal.msgError(i18n.global.t('checkups.unknownCheckupType'))
+    return
+  }
+  
+  proxy.$router.push({
+    path: routePath, 
+    query: { USER: userId, ARCHIVE: archiveId }
+  })
+}
 </script>
 
 <style scoped>
@@ -75,5 +104,10 @@ h4 {
 
 .details-descriptions {
   margin-bottom: 20px;
+}
+
+.latest-details-header {
+  display: flex;
+  justify-content: space-between;
 }
 </style>
