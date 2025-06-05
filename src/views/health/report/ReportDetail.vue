@@ -1,8 +1,24 @@
 <template>
   <div class="report-detail-container" v-loading="loading">
+    <!-- 报告指示器 -->
+    <div class="report-indicator" v-if="hasReports">
+      <div class="indicator-title">快速导航：</div>
+      <div class="indicator-items">
+        <div 
+          v-for="(item, index) in reportIndicators" 
+          :key="index" 
+          class="indicator-item" 
+          :class="{ active: activeReport === item.id }"
+          @click="scrollToReport(item.id)"
+        >
+          {{ item.name }}
+        </div>
+      </div>
+    </div>
+    
     <h2>体检报告详情</h2>
-    <UserInfoCard :user-info="userInfo" style="margin-bottom: 20px;" />
-    <el-card class="report-card" shadow="hover" v-if="data.bfCheckupList && data.bfCheckupList.length > 0">
+    <UserInfoCard :user-info="userInfo" style="margin-bottom: 20px;" />  
+    <el-card id="bf-report" class="report-card" shadow="hover" v-if="data.bfCheckupList && data.bfCheckupList.length > 0">
       <template #header>
         <div class="card-header">
           <span>血脂报告</span>
@@ -11,7 +27,7 @@
       <BfReport :data="data.bfCheckupList" />
     </el-card>
 
-    <el-card class="report-card" shadow="hover" v-if="data.boCheckupList && data.boCheckupList.length > 0">
+    <el-card id="bo-report" class="report-card" shadow="hover" v-if="data.boCheckupList && data.boCheckupList.length > 0">
       <template #header>
         <div class="card-header">
           <span>血氧报告</span>
@@ -20,7 +36,7 @@
       <Spo2Report :data="data.boCheckupList" />
     </el-card>
 
-    <el-card class="report-card" shadow="hover" v-if="data.bpCheckupList && data.bpCheckupList.length > 0">
+    <el-card id="bp-report" class="report-card" shadow="hover" v-if="data.bpCheckupList && data.bpCheckupList.length > 0">
       <template #header>
         <div class="card-header">
           <span>血压报告</span>
@@ -29,7 +45,7 @@
       <BpReport :data="data.bpCheckupList" />
     </el-card>
 
-    <el-card class="report-card" shadow="hover" v-if="data.temperatureList && data.temperatureList.length > 0">
+    <el-card id="temperature-report" class="report-card" shadow="hover" v-if="data.temperatureList && data.temperatureList.length > 0">
       <template #header>
         <div class="card-header">
           <span>体温报告</span>
@@ -38,7 +54,7 @@
       <TemperatureReport :data="data.temperatureList" />
     </el-card>
 
-    <el-card class="report-card" shadow="hover" v-if="data.urineList && data.urineList.length > 0">
+    <el-card id="urine-report" class="report-card" shadow="hover" v-if="data.urineList && data.urineList.length > 0">
       <template #header>
         <div class="card-header">
           <span>尿常规报告</span>
@@ -47,7 +63,7 @@
       <UrineReport :data="data.urineList" />
     </el-card>
 
-    <el-card class="report-card" shadow="hover" v-if="data.visionList && data.visionList.length > 0">
+    <el-card id="vision-report" class="report-card" shadow="hover" v-if="data.visionList && data.visionList.length > 0">
       <template #header>
         <div class="card-header">
           <span>视力报告</span>
@@ -56,7 +72,7 @@
       <VisionReport :data="data.visionList" />
     </el-card>
 
-    <el-card class="report-card" shadow="hover" v-if="data.waistHipRateList && data.waistHipRateList.length > 0">
+    <el-card id="whr-report" class="report-card" shadow="hover" v-if="data.waistHipRateList && data.waistHipRateList.length > 0">
       <template #header>
         <div class="card-header">
           <span>腰臀比报告</span>
@@ -65,7 +81,7 @@
       <WhrReport :data="data.waistHipRateList" />
     </el-card>
 
-    <el-card class="report-card" shadow="hover" v-if="data.rtcfCheckupList && data.rtcfCheckupList.length > 0">
+    <el-card id="rtcf-report" class="report-card" shadow="hover" v-if="data.rtcfCheckupList && data.rtcfCheckupList.length > 0">
       <template #header>
         <div class="card-header">
           <span>人体成分报告</span>
@@ -74,7 +90,7 @@
       <RtcfReport :data="data.rtcfCheckupList" />
     </el-card>
 
-    <el-card class="report-card" shadow="hover" v-if="data.hemoglobinCheckupList && data.hemoglobinCheckupList.length > 0">
+    <el-card id="hemoglobin-report" class="report-card" shadow="hover" v-if="data.hemoglobinCheckupList && data.hemoglobinCheckupList.length > 0">
       <template #header>
         <div class="card-header">
           <span>血红蛋白报告</span>
@@ -83,7 +99,7 @@
       <HemoglobinReport :data="data.hemoglobinCheckupList" />
     </el-card>
 
-    <el-card class="report-card" shadow="hover" v-if="data.bsCheckupList && data.bsCheckupList.length > 0">
+    <el-card id="bs-report" class="report-card" shadow="hover" v-if="data.bsCheckupList && data.bsCheckupList.length > 0">
       <template #header>
         <div class="card-header">
           <span>血糖报告</span>
@@ -92,7 +108,7 @@
       <BsReport :data="data.bsCheckupList" />
     </el-card>
 
-    <el-card class="report-card" shadow="hover" v-if="data.uaCheckupList && data.uaCheckupList.length > 0">
+    <el-card id="ua-report" class="report-card" shadow="hover" v-if="data.uaCheckupList && data.uaCheckupList.length > 0">
       <template #header>
         <div class="card-header">
           <span>尿酸报告</span>
@@ -101,7 +117,7 @@
       <UaReport :data="data.uaCheckupList" />
     </el-card>
 
-    <el-card class="report-card" shadow="hover" v-if="data.cholesterolCheckupList && data.cholesterolCheckupList.length > 0">
+    <el-card id="cho-report" class="report-card" shadow="hover" v-if="data.cholesterolCheckupList && data.cholesterolCheckupList.length > 0">
       <template #header>
         <div class="card-header">
           <span>胆固醇报告</span>
@@ -110,7 +126,7 @@
       <ChoReport :data="data.cholesterolCheckupList" />
     </el-card>
 
-    <el-card class="report-card" shadow="hover" v-if="data.ecgCheckupList && data.ecgCheckupList.length > 0">
+    <el-card id="ecg-report" class="report-card" shadow="hover" v-if="data.ecgCheckupList && data.ecgCheckupList.length > 0">
       <template #header>
         <div class="card-header">
           <span>心电图报告</span>
@@ -143,6 +159,9 @@ import { getHistoryReport } from '@/api/health/history';
 
 const data = ref({})
 const loading = ref(true);
+const activeReport = ref('');
+const reportIndicators = ref([]);
+const hasReports = ref(false);
 
 const userInfo = ref({
   avatar: 'https://placeholder.co/100',
@@ -163,10 +182,85 @@ onMounted(() => {
   getHistoryReport(query).then((response) => {
     data.value = response.data;
     loading.value = false;
+    generateReportIndicators();
   }).catch(() => {
     loading.value = false;
   })
 })
+
+// 生成报告指示器数据
+function generateReportIndicators() {
+  const indicators = [];
+  
+  if (data.value.bfCheckupList && data.value.bfCheckupList.length > 0) {
+    indicators.push({ id: 'bf-report', name: '血脂报告' });
+  }
+  
+  if (data.value.boCheckupList && data.value.boCheckupList.length > 0) {
+    indicators.push({ id: 'bo-report', name: '血氧报告' });
+  }
+  
+  if (data.value.bpCheckupList && data.value.bpCheckupList.length > 0) {
+    indicators.push({ id: 'bp-report', name: '血压报告' });
+  }
+  
+  if (data.value.temperatureList && data.value.temperatureList.length > 0) {
+    indicators.push({ id: 'temperature-report', name: '体温报告' });
+  }
+  
+  if (data.value.urineList && data.value.urineList.length > 0) {
+    indicators.push({ id: 'urine-report', name: '尿常规报告' });
+  }
+  
+  if (data.value.visionList && data.value.visionList.length > 0) {
+    indicators.push({ id: 'vision-report', name: '视力报告' });
+  }
+  
+  if (data.value.waistHipRateList && data.value.waistHipRateList.length > 0) {
+    indicators.push({ id: 'whr-report', name: '腰臀比报告' });
+  }
+  
+  if (data.value.rtcfCheckupList && data.value.rtcfCheckupList.length > 0) {
+    indicators.push({ id: 'rtcf-report', name: '人体成分报告' });
+  }
+  
+  if (data.value.hemoglobinCheckupList && data.value.hemoglobinCheckupList.length > 0) {
+    indicators.push({ id: 'hemoglobin-report', name: '血红蛋白报告' });
+  }
+  
+  if (data.value.bsCheckupList && data.value.bsCheckupList.length > 0) {
+    indicators.push({ id: 'bs-report', name: '血糖报告' });
+  }
+  
+  if (data.value.uaCheckupList && data.value.uaCheckupList.length > 0) {
+    indicators.push({ id: 'ua-report', name: '尿酸报告' });
+  }
+  
+  if (data.value.cholesterolCheckupList && data.value.cholesterolCheckupList.length > 0) {
+    indicators.push({ id: 'cho-report', name: '胆固醇报告' });
+  }
+  
+  if (data.value.ecgCheckupList && data.value.ecgCheckupList.length > 0) {
+    indicators.push({ id: 'ecg-report', name: '心电图报告' });
+  }
+  
+  reportIndicators.value = indicators;
+  hasReports.value = indicators.length > 0;
+  
+  // 如果有报告，默认激活第一个
+  if (indicators.length > 0) {
+    activeReport.value = indicators[0].id;
+  }
+}
+
+// 滚动到指定报告
+function scrollToReport(reportId) {
+  activeReport.value = reportId;
+  const element = document.getElementById(reportId);
+  if (element) {
+    element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+}
 
 
 function getArchiveInfo(archieId) {
@@ -192,5 +286,51 @@ function getArchiveInfo(archieId) {
   align-items: center;
   font-weight: bold;
   font-size: 1.1em;
+}
+
+/* 报告指示器样式 */
+.report-indicator {
+  display: flex;
+  align-items: center;
+  background-color: #f5f7fa;
+  padding: 10px 15px;
+  border-radius: 4px;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  flex-wrap: wrap;
+}
+
+.indicator-title {
+  font-weight: bold;
+  margin-right: 10px;
+  white-space: nowrap;
+}
+
+.indicator-items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.indicator-item {
+  padding: 6px 12px;
+  background-color: #ecf5ff;
+  color: #409eff;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.3s;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.indicator-item:hover {
+  background-color: #409eff;
+  color: white;
+}
+
+.indicator-item.active {
+  background-color: #409eff;
+  color: white;
+  font-weight: bold;
 }
 </style>
