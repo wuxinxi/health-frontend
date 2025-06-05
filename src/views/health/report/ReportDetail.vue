@@ -139,15 +139,7 @@ const route = useRoute()
 
 import { getHistoryReport } from '@/api/health/history';
 
-const data = ref({
-  bfCheckupList: [
-    
-  ],
-  bpCheckupList: [
-    
-  ],
-
-})
+const data = ref({})
 const loading = ref(true);
 
 onMounted(() => {
@@ -169,6 +161,7 @@ onMounted(() => {
 <style scoped>
 .report-detail-container {
   padding: 0px 20px 20px 20px;
+  min-height: 100vh; 
 }
 
 .report-card {
