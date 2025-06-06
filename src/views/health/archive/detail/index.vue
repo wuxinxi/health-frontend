@@ -5,7 +5,7 @@
       <el-col :span="6">
         <el-card class="box-card">
           <div class="user-info text-center">
-            <UserAvatar :src="userInfo.avatar" />
+            <UserAvatar :src="userInfo.avatar" :name='userInfo.name'/>
             <div class="mt-2">
               <div class="text-xl">{{ userInfo.name }}</div>
               <div class="text-gray-500">{{ userInfo.age }}岁 {{ userInfo.gender }}</div>

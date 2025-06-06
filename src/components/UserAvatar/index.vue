@@ -41,7 +41,7 @@ const isBase64Image = (str) => {
 }
 
 const avatarUrl = computed(() => {
-  if (!props.src) return null
+  if (!props.src || props.src === undefined || props.src === '') return null
   if (isBase64Image(props.src)) {
     try {
       const byteString = atob(props.src.split(',')[1])
