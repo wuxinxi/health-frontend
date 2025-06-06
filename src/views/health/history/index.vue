@@ -174,6 +174,8 @@ const loading = ref(true);
 const activeHistory = ref('');
 const historyIndicators = ref([]);
 const hasHistorys = ref(false);
+// 添加标志，用于区分滚动来源
+const isScrollingFromClick = ref(false);
 
 const userInfo = ref({
   avatar: '',
@@ -209,6 +211,11 @@ onUnmounted(() => {
 
 // 处理滚动事件
 function handleScroll() {
+  // 如果是点击导航触发的滚动，不处理
+  if (isScrollingFromClick.value) {
+    return;
+  }
+
   // 获取所有报告卡片
   const historyCards = historyIndicators.value.map(item => ({
     id: item.id,
@@ -289,12 +296,22 @@ function generateHistoryIndicators() {
 
 // 滚动到指定报告
 function scrollToHistory(historyId) {
-  activeHistory.value = historyId;
   const element = document.getElementById(historyId);
   if (element) {
     const elementPosition = element.getBoundingClientRect().top + window.pageYOffset;
     const offsetPosition = elementPosition - headerOffset;
+    
+    // 设置标志和激活状态
+    isScrollingFromClick.value = true;
+    activeHistory.value = historyId;
+    
     window.scrollTo({ top: offsetPosition, behavior: 'smooth' });
+    
+    // 滚动结束后重置标志
+    // 设置一个延时，确保滚动完成
+    setTimeout(() => {
+      isScrollingFromClick.value = false;
+    }, 1000);
   }
 }
 
