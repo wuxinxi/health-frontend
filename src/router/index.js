@@ -101,6 +101,12 @@ export const constantRoutes = [
         component: () => import('@/views/health/archive/detail/index'),
         name: 'Detail',
         meta: { title: getString('route.archive'), icon: 'user' }
+      },
+      {
+        path: 'info',
+        component: () => import('@/views/health/archive/info/index'),
+        name: 'Info',
+        meta: { title: getString('route.archive'), icon: 'user' }
       }
     ]
   },
