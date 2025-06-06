@@ -98,7 +98,8 @@
     "hemoglobin": "Hemoglobin",
     "scl90": "Scl90",
     "zytzbs": "Traditional Chinese Medicine",
-    "report": "Health report"
+    "report": "Health report",
+    "history": "History trends"
   },
   "common": {
     "refreshPage": "refresh page",
@@ -135,6 +136,7 @@
     "barChart": "Bar Chart",
     "lineChart": "Line Chart",
     "viewDetail":"View details",
+    "lastDetail":"Last Detail",
     "result": "Result"
   },
   "user": {

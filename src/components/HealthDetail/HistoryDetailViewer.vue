@@ -3,8 +3,8 @@
     <!-- 左侧：最近一次体检详情 -->
     <div class="latest-details">
       <div class="latest-details-header">
-        <h4>最近一次体检详情</h4>
-        <el-button type="primary" size="small" @click="handleDetail">查看详情</el-button>
+        <h4>{{ $t('common.lastDetail') }}</h4>
+        <el-button type="primary" size="small" @click="handleDetail">{{ $t('common.viewDetail') }}</el-button>
       </div>
     
       <el-descriptions :column="1" border class="details-descriptions">
@@ -21,7 +21,7 @@
 
     <!-- 右侧：历史趋势 -->
     <div class="trend-chart">
-      <h4>历史趋势</h4>
+      <h4>{{ $t('route.history') }}</h4>
       <TrendCard :chart-data="chartData" :default-type="chartType"/>
     </div>
   </div>

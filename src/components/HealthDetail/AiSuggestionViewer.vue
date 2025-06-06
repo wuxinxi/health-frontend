@@ -1,6 +1,6 @@
 <template>
   <div class="ai-suggestion-block">
-    <span class="label">AI建议：</span>
+    <span class="label">{{ $t('common.aiSuggestion') }}：</span>
     <div class="value scrollable">
       <el-icon class="expand-icon" @click="showAiSuggestionDialog = true" v-if="expand"><ZoomIn /></el-icon>
       <MarkdownViewer :content="aiSuggestion" />
@@ -9,7 +9,7 @@
 
   <el-dialog
     v-model="showAiSuggestionDialog"
-    title="AI建议详情"
+    :title="$t('common.aiSuggestion')"
     width="60%"
     destroy-on-close
   >

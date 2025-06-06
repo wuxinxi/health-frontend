@@ -12,15 +12,16 @@
     </div>
 
     <!-- 添加一个占位div，防止内容被固定导航遮挡 -->
-    <div v-if="hasHistorys" style="height: 30px;"></div>
+    <div v-if="hasHistorys" style="height: 50px;"></div>
 
-    <h2 style="display: flex; justify-content: center;">体检报告详情</h2>
+    <!-- <h2 style="display: flex; justify-content: center;">体检历史趋势</h2> -->
+     <p></p>
     <UserInfoCard :user-info="userInfo" style="margin-bottom: 20px;" />
     <el-card id="bf-history" class="history-card" shadow="hover"
       v-if="data.bfCheckupList && data.bfCheckupList.length > 0">
       <template #header>
         <div class="card-header">
-          <span>血脂报告</span>
+          <span>{{ $t('route.bf') }}</span>
         </div>
       </template>
       <BfHistory :data="data.bfCheckupList" />
@@ -30,7 +31,7 @@
       v-if="data.boCheckupList && data.boCheckupList.length > 0">
       <template #header>
         <div class="card-header">
-          <span>血氧报告</span>
+          <span>{{ $t('route.spo') }}</span>
         </div>
       </template>
       <Spo2History :data="data.boCheckupList" />
@@ -40,7 +41,7 @@
       v-if="data.bpCheckupList && data.bpCheckupList.length > 0">
       <template #header>
         <div class="card-header">
-          <span>血压报告</span>
+          <span>{{ $t('route.bp') }}</span>
         </div>
       </template>
       <BpHistory :data="data.bpCheckupList" />
@@ -50,7 +51,7 @@
       v-if="data.temperatureList && data.temperatureList.length > 0">
       <template #header>
         <div class="card-header">
-          <span>体温报告</span>
+          <span>{{ $t('route.temperature') }}</span>
         </div>
       </template>
       <TemperatureHistory :data="data.temperatureList" />
@@ -59,7 +60,7 @@
     <el-card id="urine-history" class="history-card" shadow="hover" v-if="data.urineList && data.urineList.length > 0">
       <template #header>
         <div class="card-header">
-          <span>尿常规报告</span>
+          <span>{{ $t('route.urine') }}</span>
         </div>
       </template>
       <UrineHistory :data="data.urineList" />
@@ -68,7 +69,7 @@
     <el-card id="vision-history" class="history-card" shadow="hover" v-if="data.visionList && data.visionList.length > 0">
       <template #header>
         <div class="card-header">
-          <span>视力报告</span>
+          <span>{{ $t('route.vision') }}</span>
         </div>
       </template>
       <VisionHistory :data="data.visionList" />
@@ -78,7 +79,7 @@
       v-if="data.waistHipRateList && data.waistHipRateList.length > 0">
       <template #header>
         <div class="card-header">
-          <span>腰臀比报告</span>
+          <span>{{ $t('route.whr') }}</span>
         </div>
       </template>
       <WhrHistory :data="data.waistHipRateList" />
@@ -88,7 +89,7 @@
       v-if="data.rtcfCheckupList && data.rtcfCheckupList.length > 0">
       <template #header>
         <div class="card-header">
-          <span>人体成分报告</span>
+          <span>{{ $t('route.rtcf') }}</span>
         </div>
       </template>
       <RtcfHistory :data="data.rtcfCheckupList" />
@@ -98,7 +99,7 @@
       v-if="data.hemoglobinCheckupList && data.hemoglobinCheckupList.length > 0">
       <template #header>
         <div class="card-header">
-          <span>血红蛋白报告</span>
+          <span>{{ $t('route.hemoglobin') }}</span>
         </div>
       </template>
       <HemoglobinHistory :data="data.hemoglobinCheckupList" />
@@ -108,7 +109,7 @@
       v-if="data.bsCheckupList && data.bsCheckupList.length > 0">
       <template #header>
         <div class="card-header">
-          <span>血糖报告</span>
+          <span>{{ $t('route.bs') }}</span>
         </div>
       </template>
       <BsHistory :data="data.bsCheckupList" />
@@ -118,7 +119,7 @@
       v-if="data.uaCheckupList && data.uaCheckupList.length > 0">
       <template #header>
         <div class="card-header">
-          <span>尿酸报告</span>
+          <span>{{ $t('route.ua') }}</span>
         </div>
       </template>
       <UaHistory :data="data.uaCheckupList" />
@@ -128,7 +129,7 @@
       v-if="data.cholesterolCheckupList && data.cholesterolCheckupList.length > 0">
       <template #header>
         <div class="card-header">
-          <span>胆固醇报告</span>
+          <span>{{ $t('route.cho') }}</span>
         </div>
       </template>
       <ChoHistory :data="data.cholesterolCheckupList" />
@@ -138,7 +139,7 @@
       v-if="data.ecgCheckupList && data.ecgCheckupList.length > 0">
       <template #header>
         <div class="card-header">
-          <span>心电图报告</span>
+          <span>{{ $t('route.ecg') }}</span>
         </div>
       </template>
       <ECGHistory :data="data.ecgCheckupList" />
