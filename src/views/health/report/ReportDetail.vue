@@ -14,7 +14,7 @@
     <!-- 添加一个占位div，防止内容被固定导航遮挡 -->
     <div v-if="hasReports" style="height: 30px;"></div>
 
-    <h2>体检报告详情</h2>
+    <h2 style="display: flex; justify-content: center;">体检报告详情</h2>
     <UserInfoCard :user-info="userInfo" style="margin-bottom: 20px;" />
     <el-card id="bf-report" class="report-card" shadow="hover"
       v-if="data.bfCheckupList && data.bfCheckupList.length > 0">
@@ -192,65 +192,94 @@ onMounted(() => {
     data.value = response.data;
     loading.value = false;
     generateReportIndicators();
+    // 添加滚动监听
+    window.addEventListener('scroll', handleScroll);
   }).catch(() => {
     loading.value = false;
   })
 })
+
+onUnmounted(() => {
+  // 移除滚动监听
+  window.removeEventListener('scroll', handleScroll);
+})
+
+// 处理滚动事件
+function handleScroll() {
+  const scrollPosition = window.scrollY;
+  const headerOffset = 140; // 与 scrollToReport 中的偏移量保持一致
+  
+  // 获取所有报告卡片
+  const reportCards = reportIndicators.value.map(item => ({
+    id: item.id,
+    element: document.getElementById(item.id)
+  })).filter(item => item.element);
+  
+  // 找到当前在视口中的报告
+  const currentReport = reportCards.find(item => {
+    const rect = item.element.getBoundingClientRect();
+    return rect.top <= headerOffset && rect.bottom >= headerOffset;
+  });
+  
+  if (currentReport) {
+    activeReport.value = currentReport.id;
+  }
+}
 
 // 生成报告指示器数据
 function generateReportIndicators() {
   const indicators = [];
 
   if (data.value.bfCheckupList && data.value.bfCheckupList.length > 0) {
-    indicators.push({ id: 'bf-report', name: '血脂报告' });
+    indicators.push({ id: 'bf-report', name: '血脂' });
   }
 
   if (data.value.boCheckupList && data.value.boCheckupList.length > 0) {
-    indicators.push({ id: 'bo-report', name: '血氧报告' });
+    indicators.push({ id: 'bo-report', name: '血氧' });
   }
 
   if (data.value.bpCheckupList && data.value.bpCheckupList.length > 0) {
-    indicators.push({ id: 'bp-report', name: '血压报告' });
+    indicators.push({ id: 'bp-report', name: '血压' });
   }
 
   if (data.value.temperatureList && data.value.temperatureList.length > 0) {
-    indicators.push({ id: 'temperature-report', name: '体温报告' });
+    indicators.push({ id: 'temperature-report', name: '体温' });
   }
 
   if (data.value.urineList && data.value.urineList.length > 0) {
-    indicators.push({ id: 'urine-report', name: '尿常规报告' });
+    indicators.push({ id: 'urine-report', name: '尿常规' });
   }
 
   if (data.value.visionList && data.value.visionList.length > 0) {
-    indicators.push({ id: 'vision-report', name: '视力报告' });
+    indicators.push({ id: 'vision-report', name: '视力' });
   }
 
   if (data.value.waistHipRateList && data.value.waistHipRateList.length > 0) {
-    indicators.push({ id: 'whr-report', name: '腰臀比报告' });
+    indicators.push({ id: 'whr-report', name: '腰臀比' });
   }
 
   if (data.value.rtcfCheckupList && data.value.rtcfCheckupList.length > 0) {
-    indicators.push({ id: 'rtcf-report', name: '人体成分报告' });
+    indicators.push({ id: 'rtcf-report', name: '人体成分' });
   }
 
   if (data.value.hemoglobinCheckupList && data.value.hemoglobinCheckupList.length > 0) {
-    indicators.push({ id: 'hemoglobin-report', name: '血红蛋白报告' });
+    indicators.push({ id: 'hemoglobin-report', name: '血红蛋白' });
   }
 
   if (data.value.bsCheckupList && data.value.bsCheckupList.length > 0) {
-    indicators.push({ id: 'bs-report', name: '血糖报告' });
+    indicators.push({ id: 'bs-report', name: '血糖' });
   }
 
   if (data.value.uaCheckupList && data.value.uaCheckupList.length > 0) {
-    indicators.push({ id: 'ua-report', name: '尿酸报告' });
+    indicators.push({ id: 'ua-report', name: '尿酸' });
   }
 
   if (data.value.cholesterolCheckupList && data.value.cholesterolCheckupList.length > 0) {
-    indicators.push({ id: 'cho-report', name: '胆固醇报告' });
+    indicators.push({ id: 'cho-report', name: '胆固醇' });
   }
 
   if (data.value.ecgCheckupList && data.value.ecgCheckupList.length > 0) {
-    indicators.push({ id: 'ecg-report', name: '心电图报告' });
+    indicators.push({ id: 'ecg-report', name: '心电图' });
   }
 
   reportIndicators.value = indicators;
