@@ -166,6 +166,9 @@ import VisionReport from './components/VisionReport.vue';
 import WhrReport from './components/WhrReport.vue';
 const route = useRoute()
 
+// 头部偏移量
+const headerOffset = 140;
+
 const data = ref({})
 const loading = ref(true);
 const activeReport = ref('');
@@ -206,9 +209,6 @@ onUnmounted(() => {
 
 // 处理滚动事件
 function handleScroll() {
-  const scrollPosition = window.scrollY;
-  const headerOffset = 140; // 与 scrollToReport 中的偏移量保持一致
-  
   // 获取所有报告卡片
   const reportCards = reportIndicators.value.map(item => ({
     id: item.id,
@@ -292,7 +292,6 @@ function scrollToReport(reportId) {
   activeReport.value = reportId;
   const element = document.getElementById(reportId);
   if (element) {
-    const headerOffset = 140; // 可根据实际 header 高度调整
     const elementPosition = element.getBoundingClientRect().top + window.pageYOffset;
     const offsetPosition = elementPosition - headerOffset;
     window.scrollTo({ top: offsetPosition, behavior: 'smooth' });
