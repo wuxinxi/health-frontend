@@ -145,7 +145,76 @@
     "age": "Age",
     "ageSuffix": "years old",
     "phone": "Phone",
-    "address": "Address"
+    "address": "Address",
+    "jobs": {
+        "job": "Occupation",
+        "government": "Government agencies",
+        "stateEnterprise": "State - owned enterprises and institutions",
+        "privateEnterprise": "Private enterprises",
+        "military": "Military personnel",
+        "medical": "Medical workers",
+        "freelancer": "Freelancers"
+    },
+    "edu": {
+        "edu": "Education level",
+        "postgraduate": "Postgraduate",
+        "bachelor": "University undergraduate",
+        "college": "Junior college",
+        "vocational": "Secondary vocational colleges",
+        "highSchool": "Senior high school"
+    },
+    "diseaseType": {
+        "diseaseType": "Disease type",
+        "hypertension": "Hypertension",
+        "hyperglycemia": "Hyperglycemia",
+        "hyperlipidemia": "Hyperlipidemia",
+        "stroke": "Stroke",
+        "coronaryHeartDisease": "Coronary heart disease",
+        "obesity": "Obesity",
+        "constipationDiarrhea": "Constipation / Loose stools",
+        "nodulesCysts": "With nodules and cysts",
+        "coronaryIntervention": "Coronary intervention",
+        "coronaryArteryBypass": "Coronary artery bypass graft",
+        "tumor": "Tumor"
+    },
+    "livingHabits": {
+        "livingHabits": "Living habits",
+        "coffee": "Coffee consumption",
+        "smoking": "Smoking",
+        "alcohol": "Alcohol consumption",
+        "stayingUp": "Staying up late",
+        "deskBound": "Prolonged desk work",
+        "phoneAddict": "Phone addiction",
+        "computerAddict": "Computer addiction"
+    },
+    "healthNeeds": {
+        "healthNeeds": "Health needs",
+        "exerciseGuidance": "Exercise guidance",
+        "subhealthRegulation": "Sub - health regulation",
+        "chronicDiseaseRegulation": "Chronic disease regulation",
+        "rehabilitation": "Rehabilitation",
+        "dietNutritionGuidance": "Dietary nutrition guidance",
+        "culturalActivities": "Cultural activities",
+        "healthGuidance": "Health guidance"
+    },
+    "diseaseNeeds": {
+        "diseaseNeeds": "Disease - related needs",
+        "homeIntravenousInfusion": "Home intravenous infusion",
+        "homeFirstAid": "Home first aid",
+        "medicationGuidance": "Medication guidance",
+        "healthIndicatorMonitoring": "Health indicator monitoring",
+        "acupunctureMassage": "Acupuncture and massage",
+        "chineseMedicineUsage": "Chinese medicine usage",
+        "ethnicMedicine": "Ethnic medicine",
+        "medicalAccompaniment": "Medical accompaniment"
+    },
+    "populationClassification": {
+        "populationClassification": "Population classification",
+        "generalPopulation": "General population",
+        "subHealthyPopulation": "Sub - healthy population",
+        "patientPopulation": "Patient population",
+        "chronicPatientGroup": "Chronic patient group"
+    }
   },
   "views": {
     "urine": {

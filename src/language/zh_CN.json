@@ -138,14 +138,86 @@
         "viewDetail":"查看详情",
         "lastDetail":"最近一次体检详情",
         "result": "结论",
-        "navigation":"快速导航"
+        "navigation":"快速导航",
+        "other": "其他",
+        "notQuiteClear":  "不详"
     },
     "user": {
         "name": "姓名",
         "age": "年龄",
         "ageSuffix": "岁",
         "phone": "手机号码",
-        "address": "家庭住址"
+        "address": "家庭住址",
+        "jobs": {
+            "job": "职业",
+            "government": "国家机关单位",
+            "stateEnterprise": "国有企事业单位",
+            "privateEnterprise": "民营企业",
+            "military": "军人",
+            "medical": "医护工作者",
+            "freelancer": "自由职业者"
+        },
+        "edu": {
+            "edu": "教育程度",
+            "postgraduate": "研究生",
+            "bachelor": "大学本科",
+            "college": "大学专科",
+            "vocational": "中等职业院校",
+            "highSchool": "高中"
+        },
+        "diseaseType": {
+            "diseaseType":  "疾病类型",
+            "hypertension": "高血压",
+            "hyperglycemia": "高血糖",
+            "hyperlipidemia": "高血脂",
+            "stroke": "脑卒中",
+            "coronaryHeartDisease": "冠心病",
+            "obesity": "肥胖症",
+            "constipationDiarrhea": "便秘/便溏",
+            "nodulesCysts": "伴结节囊肿",
+            "coronaryIntervention": "冠状动脉介入",
+            "coronaryArteryBypass": "冠状动脉搭桥",
+            "tumor": "肿瘤"
+        },
+        "livingHabits": {
+            "livingHabits": "生活习惯",
+            "coffee": "咖啡",
+            "smoking": "吸烟",
+            "alcohol": "饮酒",
+            "stayingUp": "熬夜",
+            "deskBound": "伏案",
+            "phoneAddict": "手机控",
+            "computerAddict": "电脑控"
+          },
+          "healthNeeds": {
+            "healthNeeds": "健康需求",
+            "exerciseGuidance": "运动指导",
+            "subhealthRegulation": "亚健康调理",
+            "chronicDiseaseRegulation": "慢性病调理",
+            "rehabilitation": "康复",
+            "dietNutritionGuidance": "膳食营养指导",
+            "culturalActivities": "文化活动",
+            "healthGuidance": "健康指导"
+          },
+          "diseaseNeeds": {
+            "diseaseNeeds": "疾病需求",
+            "homeIntravenousInfusion": "上门静点",
+            "homeFirstAid": "家庭急救",
+            "medicationGuidance": "用药指导",
+            "healthIndicatorMonitoring": "健康指标监测",
+            "acupunctureMassage": "针灸推拿",
+            "chineseMedicineUsage": "中药用药",
+            "ethnicMedicine": "民族医药",
+            "medicalAccompaniment": "就医陪同"
+          },
+          "populationClassification": {
+            "populationClassification": "人群分类",
+            "generalPopulation": "一般人群",
+            "subHealthyPopulation": "亚健康人群",
+            "patientPopulation": "患病人群",
+            "chronicPatientGroup": "慢性病人群"
+          }
+
     },
     "views": {
         "urine": {

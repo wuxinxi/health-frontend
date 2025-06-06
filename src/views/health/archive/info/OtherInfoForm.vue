@@ -3,7 +3,7 @@
     <el-row :gutter="20">
       <el-col :span="24">
         <el-form-item label="生活习惯">
-          <el-checkbox-group v-model="form.habits">
+          <el-checkbox-group v-model="form.habits" :disabled="!editable">
             <el-checkbox label="咖啡" />
             <el-checkbox label="吸烟" />
             <el-checkbox label="饮酒" />
@@ -18,7 +18,7 @@
     <el-row :gutter="20">
       <el-col :span="24">
         <el-form-item label="健康需求">
-          <el-checkbox-group v-model="form.healthNeeds">
+          <el-checkbox-group v-model="form.healthNeeds" :disabled="!editable">
             <el-checkbox label="运动指导" />
             <el-checkbox label="亚健康调理" />
             <el-checkbox label="慢性病调理" />
@@ -33,7 +33,7 @@
     <el-row :gutter="20">
       <el-col :span="24">
         <el-form-item label="疾病需求">
-          <el-checkbox-group v-model="form.diseaseNeeds">
+          <el-checkbox-group v-model="form.diseaseNeeds" :disabled="!editable">
             <el-checkbox label="上门静点" />
             <el-checkbox label="家庭急救" />
             <el-checkbox label="用药指导" />
@@ -50,13 +50,13 @@
     <el-row :gutter="20">
       <el-col :span="24">
         <el-form-item label="地址">
-          <el-select v-model="form.province" placeholder="省份" style="width: 120px;">
+          <el-select v-model="form.province" placeholder="省份" style="width: 120px;" :disabled="!editable">
             <el-option label="北京市" value="北京市" />
           </el-select>
-          <el-select v-model="form.city" placeholder="城市" style="width: 120px; margin-left: 8px;">
+          <el-select v-model="form.city" placeholder="城市" style="width: 120px; margin-left: 8px;" :disabled="!editable">
             <el-option label="市辖区" value="市辖区" />
           </el-select>
-          <el-select v-model="form.district" placeholder="区县" style="width: 120px; margin-left: 8px;">
+          <el-select v-model="form.district" placeholder="区县" style="width: 120px; margin-left: 8px;" :disabled="!editable">
             <el-option label="市辖区" value="市辖区" />
           </el-select>
         </el-form-item>
@@ -65,21 +65,21 @@
     <el-row :gutter="20">
       <el-col :span="24">
         <el-form-item label="个人标签">
-          <el-input v-model="form.tags" placeholder="输入标签" style="width: 300px;" />
+          <el-input v-model="form.tags" placeholder="输入标签" style="width: 300px;" :disabled="!editable" />
         </el-form-item>
       </el-col>
     </el-row>
     <el-row :gutter="20">
       <el-col :span="24">
         <el-form-item label="详细地址">
-          <el-input v-model="form.detailAddress" />
+          <el-input v-model="form.detailAddress" :disabled="!editable" />
         </el-form-item>
       </el-col>
     </el-row>
     <el-row :gutter="20">
       <el-col :span="24">
         <el-form-item label="健康症状">
-          <el-checkbox-group v-model="form.symptoms">
+          <el-checkbox-group v-model="form.symptoms" :disabled="!editable">
             <el-checkbox label="失眠" />
             <el-checkbox label="乏力" />
             <el-checkbox label="多尿" />
@@ -107,7 +107,7 @@
     <el-row :gutter="20">
       <el-col :span="24">
         <el-form-item label="用药史">
-          <el-checkbox-group v-model="form.medicationHistory">
+          <el-checkbox-group v-model="form.medicationHistory" :disabled="!editable">
             <el-checkbox label="无" />
             <el-checkbox label="降压药" />
             <el-checkbox label="降糖药" />
@@ -124,7 +124,7 @@
     <el-row :gutter="20">
       <el-col :span="24">
         <el-form-item label="药物过敏史">
-          <el-checkbox-group v-model="form.drugAllergy">
+          <el-checkbox-group v-model="form.drugAllergy" :disabled="!editable">
             <el-checkbox label="无" />
             <el-checkbox label="青霉素" />
             <el-checkbox label="磺胺" />
@@ -138,7 +138,7 @@
     <el-row :gutter="20">
       <el-col :span="24">
         <el-form-item label="物品过敏史">
-          <el-checkbox-group v-model="form.itemAllergy">
+          <el-checkbox-group v-model="form.itemAllergy" :disabled="!editable">
             <el-checkbox label="无" />
             <el-checkbox label="鸡蛋" />
             <el-checkbox label="牛奶" />
@@ -153,7 +153,7 @@
     <el-row :gutter="20">
       <el-col :span="24">
         <el-form-item label="暴露史">
-          <el-checkbox-group v-model="form.exposure">
+          <el-checkbox-group v-model="form.exposure" :disabled="!editable">
             <el-checkbox label="无" />
             <el-checkbox label="化学品" />
             <el-checkbox label="毒物" />
@@ -165,7 +165,7 @@
     <el-row :gutter="20">
       <el-col :span="24">
         <el-form-item label="遗传病史">
-          <el-checkbox-group v-model="form.geneticHistory">
+          <el-checkbox-group v-model="form.geneticHistory" :disabled="!editable">
             <el-checkbox label="无" />
             <el-checkbox label="高血压" />
             <el-checkbox label="糖尿病" />
@@ -182,7 +182,10 @@
 </template>
 
 <script setup>
-import { reactive } from 'vue';
+import { defineProps, reactive } from 'vue';
+const props = defineProps({
+  editable: Boolean
+})
 const form = reactive({
   habits: [],
   healthNeeds: [],
