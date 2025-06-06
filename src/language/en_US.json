@@ -137,7 +137,8 @@
     "lineChart": "Line Chart",
     "viewDetail":"View details",
     "lastDetail":"Last Detail",
-    "result": "Result"
+    "result": "Result",
+    "navigation":"Navigation"
   },
   "user": {
     "name": "Name",

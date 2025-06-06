@@ -2,7 +2,7 @@
   <div class="history-detail-container" v-loading="loading">
     <!-- 报告指示器 -->
     <div class="history-indicator" v-if="hasHistorys">
-      <div class="indicator-title">快速导航：</div>
+      <div class="indicator-title">{{ $t('common.navigation') }}：</div>
       <div class="indicator-items">
         <div v-for="(item, index) in historyIndicators" :key="index" class="indicator-item"
           :class="{ active: activeHistory === item.id }" @click="scrollToHistory(item.id)">
@@ -166,6 +166,7 @@ import UrineHistory from './components/UrineHistory.vue';
 import VisionHistory from './components/VisionHistory.vue';
 import WhrHistory from './components/WhrHistory.vue';
 const route = useRoute()
+import i18n from '@/language'
 
 // 头部偏移量
 const headerOffset = 140;
@@ -239,55 +240,55 @@ function generateHistoryIndicators() {
   const indicators = [];
 
   if (data.value.bfCheckupList && data.value.bfCheckupList.length > 0) {
-    indicators.push({ id: 'bf-history', name: '血脂' });
+    indicators.push({ id: 'bf-history', name: i18n.global.t('route.bf') });
   }
 
   if (data.value.boCheckupList && data.value.boCheckupList.length > 0) {
-    indicators.push({ id: 'bo-history', name: '血氧' });
+    indicators.push({ id: 'bo-history', name: i18n.global.t('route.spo') });
   }
 
   if (data.value.bpCheckupList && data.value.bpCheckupList.length > 0) {
-    indicators.push({ id: 'bp-history', name: '血压' });
+    indicators.push({ id: 'bp-history', name: i18n.global.t('route.bp') });
   }
 
   if (data.value.temperatureList && data.value.temperatureList.length > 0) {
-    indicators.push({ id: 'temperature-history', name: '体温' });
+    indicators.push({ id: 'temperature-history', name: i18n.global.t('route.temperature') });
   }
 
   if (data.value.urineList && data.value.urineList.length > 0) {
-    indicators.push({ id: 'urine-history', name: '尿常规' });
+    indicators.push({ id: 'urine-history', name: i18n.global.t('route.urine') });
   }
 
   if (data.value.visionList && data.value.visionList.length > 0) {
-    indicators.push({ id: 'vision-history', name: '视力' });
+    indicators.push({ id: 'vision-history', name: i18n.global.t('route.vision') });
   }
 
   if (data.value.waistHipRateList && data.value.waistHipRateList.length > 0) {
-    indicators.push({ id: 'whr-history', name: '腰臀比' });
+    indicators.push({ id: 'whr-history', name: i18n.global.t('route.whr') });
   }
 
   if (data.value.rtcfCheckupList && data.value.rtcfCheckupList.length > 0) {
-    indicators.push({ id: 'rtcf-history', name: '人体成分' });
+    indicators.push({ id: 'rtcf-history', name: i18n.global.t('route.rtcf') });
   }
 
   if (data.value.hemoglobinCheckupList && data.value.hemoglobinCheckupList.length > 0) {
-    indicators.push({ id: 'hemoglobin-history', name: '血红蛋白' });
+    indicators.push({ id: 'hemoglobin-history', name: i18n.global.t('route.hemoglobin') });
   }
 
   if (data.value.bsCheckupList && data.value.bsCheckupList.length > 0) {
-    indicators.push({ id: 'bs-history', name: '血糖' });
+    indicators.push({ id: 'bs-history', name: i18n.global.t('route.bs') });
   }
 
   if (data.value.uaCheckupList && data.value.uaCheckupList.length > 0) {
-    indicators.push({ id: 'ua-history', name: '尿酸' });
+    indicators.push({ id: 'ua-history', name: i18n.global.t('route.ua') });
   }
 
   if (data.value.cholesterolCheckupList && data.value.cholesterolCheckupList.length > 0) {
-    indicators.push({ id: 'cho-history', name: '胆固醇' });
+    indicators.push({ id: 'cho-history', name: i18n.global.t('route.cho') });
   }
 
   if (data.value.ecgCheckupList && data.value.ecgCheckupList.length > 0) {
-    indicators.push({ id: 'ecg-history', name: '心电图' });
+    indicators.push({ id: 'ecg-history', name: i18n.global.t('route.ecg') });
   }
 
   historyIndicators.value = indicators;
