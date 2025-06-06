@@ -3,15 +3,22 @@
     :size="size"
     :src="avatarUrl"
     :class="className"
-  />
+  >
+    <span v-if="!avatarUrl && name">{{ userInitials }}</span>
+    <el-icon v-else-if="!avatarUrl"><UserFilled /></el-icon>
+  </el-avatar>
 </template>
 
 <script setup>
 import { computed, onBeforeUnmount } from 'vue'
-import defaultAvatar from '@/assets/images/icon_avatar.png'
+import { UserFilled } from '@element-plus/icons-vue'
 
 const props = defineProps({
   src: {
+    type: String,
+    default: ''
+  },
+  name: {
     type: String,
     default: ''
   },
@@ -34,7 +41,7 @@ const isBase64Image = (str) => {
 }
 
 const avatarUrl = computed(() => {
-  if (!props.src) return defaultAvatar
+  if (!props.src) return null
   if (isBase64Image(props.src)) {
     try {
       const byteString = atob(props.src.split(',')[1])
@@ -48,12 +55,19 @@ const avatarUrl = computed(() => {
       return URL.createObjectURL(blob)
     } catch (e) {
       console.error('Base64 解码失败:', e)
-      return defaultAvatar
+      return null
     }
   }
   if (props.src.startsWith('http://') || props.src.startsWith('https://')) return props.src
-  return defaultAvatar
+  return null
 })
+
+const userInitials = computed(() => {
+  if (props.name) {
+    return props.name.charAt(0).toUpperCase();
+  }
+  return '';
+});
 
 onBeforeUnmount(() => {
   if (avatarUrl.value && avatarUrl.value.startsWith('blob:')) {

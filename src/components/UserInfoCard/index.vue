@@ -2,9 +2,7 @@
   <el-card>
     <el-row :gutter="20" align="middle">
       <el-col :span="2">
-        <el-avatar :size="64" :src="userInfo.avatar">
-          <span v-if="!userInfo.avatar">{{ userInitials }}</span>
-        </el-avatar>
+        <UserAvatar :src="userInfo.avatar" class="avatar" :name="userInfo.name" />
       </el-col>
       <el-col :span="22">
         <el-descriptions :column="3" border size="large">
@@ -22,6 +20,7 @@
 </template>
 
 <script setup>
+import UserAvatar from '@/components/UserAvatar'
 const { proxy } = getCurrentInstance();
 const { sys_user_sex } = proxy.useDict('sys_user_sex');
 import { calculateAge, desensitizePhoneNumber } from '@/utils'
@@ -53,3 +52,13 @@ const getGender = (value) => {
   return sys_user_sex.value.find(item => item.value === value+"")?.label || '';
 }
 </script>
+
+<style scoped>
+.avatar {
+  margin-left: 20px;
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  border: 2px solid white;
+}
+</style>

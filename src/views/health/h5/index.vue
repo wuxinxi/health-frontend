@@ -8,7 +8,7 @@
         </button>
       </div>
       <div class="user-info">
-        <UserAvatar :src="userInfo.avatar" class="avatar" />
+        <UserAvatar :src="userInfo.avatar" class="avatar" :name="userInfo.name" />
         <div class="info-details">
           <div class="user-name">{{ userInfo.name }}</div>
           <div class="user-details">{{ getGenderLabel(userInfo.gender) }} | {{ userInfo.age }} {{ $t('user.ageSuffix') }} | {{ userInfo.idCard }}</div>
@@ -89,7 +89,7 @@ const userInfo = ref({
   gender: '',
   age: 0,
   idCard: '',
-  avatar: 'https://xxstudy.cn/images/avatar_15.png'
+  avatar: ''
 });
 
 function handleSetLanguage(lang) {
