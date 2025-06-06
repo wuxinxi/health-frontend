@@ -1,85 +1,381 @@
 <template>
-    <div class="app-container">
-      <el-card v-loading="loading">
-        <template #header>
-          <div class="card-header">
-            <span>健康档案历史记录</span>
-          </div>
-        </template>
-        <el-timeline v-if="historyList.length > 0">
-          <el-timeline-item
-            v-for="(item, index) in historyList"
-            :key="index"
-            :timestamp="item.checkupDate"
-            placement="top"
-          >
-            <el-card>
-              <h4>{{ checkTypeLabel(item.checkType) }}</h4>
-              <p>{{ getContentSummary(item.content) }}</p>
-              <el-button type="primary" size="small" @click="naviagateToDetail(item)">{{ $t('common.viewDetail') }}</el-button>
-            </el-card>
-          </el-timeline-item>
-        </el-timeline>
-        <el-empty v-else-if="!loading" :description="$t('index.noData')" :image-size="200"></el-empty>
-      </el-card>
+  <div class="history-detail-container" v-loading="loading">
+    <!-- 报告指示器 -->
+    <div class="history-indicator" v-if="hasHistorys">
+      <div class="indicator-title">快速导航：</div>
+      <div class="indicator-items">
+        <div v-for="(item, index) in historyIndicators" :key="index" class="indicator-item"
+          :class="{ active: activeHistory === item.id }" @click="scrollToHistory(item.id)">
+          {{ item.name }}
+        </div>
+      </div>
     </div>
-  </template>
-  
-  <script setup name="HealthHistory">
-  import { ref, onMounted } from 'vue';
-  import { getHistoryList } from '@/api/health/history';
-  import { getCheckupDetailPath } from '@/config/checkupRoutes'
-  import { checkTypeLabel } from '@/language';
-  import { getContentSummary } from '@/utils/checkups'
-  const { proxy } = getCurrentInstance();
-  import { useRoute } from 'vue-router'
-  const route = useRoute()
 
-  const loading = ref(true);
-  const historyList = ref([]);
+    <!-- 添加一个占位div，防止内容被固定导航遮挡 -->
+    <div v-if="hasHistorys" style="height: 30px;"></div>
 
-  onMounted(() => {
-    fetchHistoryData();
+    <h2 style="display: flex; justify-content: center;">体检报告详情</h2>
+    <UserInfoCard :user-info="userInfo" style="margin-bottom: 20px;" />
+    <el-card id="bf-history" class="history-card" shadow="hover"
+      v-if="data.bfCheckupList && data.bfCheckupList.length > 0">
+      <template #header>
+        <div class="card-header">
+          <span>血脂报告</span>
+        </div>
+      </template>
+      <BfHistory :data="data.bfCheckupList" />
+    </el-card>
+
+    <el-card id="bo-history" class="history-card" shadow="hover"
+      v-if="data.boCheckupList && data.boCheckupList.length > 0">
+      <template #header>
+        <div class="card-header">
+          <span>血氧报告</span>
+        </div>
+      </template>
+      <Spo2History :data="data.boCheckupList" />
+    </el-card>
+
+    <el-card id="bp-history" class="history-card" shadow="hover"
+      v-if="data.bpCheckupList && data.bpCheckupList.length > 0">
+      <template #header>
+        <div class="card-header">
+          <span>血压报告</span>
+        </div>
+      </template>
+      <BpHistory :data="data.bpCheckupList" />
+    </el-card>
+
+    <el-card id="temperature-history" class="history-card" shadow="hover"
+      v-if="data.temperatureList && data.temperatureList.length > 0">
+      <template #header>
+        <div class="card-header">
+          <span>体温报告</span>
+        </div>
+      </template>
+      <TemperatureHistory :data="data.temperatureList" />
+    </el-card>
+
+    <el-card id="urine-history" class="history-card" shadow="hover" v-if="data.urineList && data.urineList.length > 0">
+      <template #header>
+        <div class="card-header">
+          <span>尿常规报告</span>
+        </div>
+      </template>
+      <UrineHistory :data="data.urineList" />
+    </el-card>
+
+    <el-card id="vision-history" class="history-card" shadow="hover" v-if="data.visionList && data.visionList.length > 0">
+      <template #header>
+        <div class="card-header">
+          <span>视力报告</span>
+        </div>
+      </template>
+      <VisionHistory :data="data.visionList" />
+    </el-card>
+
+    <el-card id="whr-history" class="history-card" shadow="hover"
+      v-if="data.waistHipRateList && data.waistHipRateList.length > 0">
+      <template #header>
+        <div class="card-header">
+          <span>腰臀比报告</span>
+        </div>
+      </template>
+      <WhrHistory :data="data.waistHipRateList" />
+    </el-card>
+
+    <el-card id="rtcf-history" class="history-card" shadow="hover"
+      v-if="data.rtcfCheckupList && data.rtcfCheckupList.length > 0">
+      <template #header>
+        <div class="card-header">
+          <span>人体成分报告</span>
+        </div>
+      </template>
+      <RtcfHistory :data="data.rtcfCheckupList" />
+    </el-card>
+
+    <el-card id="hemoglobin-history" class="history-card" shadow="hover"
+      v-if="data.hemoglobinCheckupList && data.hemoglobinCheckupList.length > 0">
+      <template #header>
+        <div class="card-header">
+          <span>血红蛋白报告</span>
+        </div>
+      </template>
+      <HemoglobinHistory :data="data.hemoglobinCheckupList" />
+    </el-card>
+
+    <el-card id="bs-history" class="history-card" shadow="hover"
+      v-if="data.bsCheckupList && data.bsCheckupList.length > 0">
+      <template #header>
+        <div class="card-header">
+          <span>血糖报告</span>
+        </div>
+      </template>
+      <BsHistory :data="data.bsCheckupList" />
+    </el-card>
+
+    <el-card id="ua-history" class="history-card" shadow="hover"
+      v-if="data.uaCheckupList && data.uaCheckupList.length > 0">
+      <template #header>
+        <div class="card-header">
+          <span>尿酸报告</span>
+        </div>
+      </template>
+      <UaHistory :data="data.uaCheckupList" />
+    </el-card>
+
+    <el-card id="cho-history" class="history-card" shadow="hover"
+      v-if="data.cholesterolCheckupList && data.cholesterolCheckupList.length > 0">
+      <template #header>
+        <div class="card-header">
+          <span>胆固醇报告</span>
+        </div>
+      </template>
+      <ChoHistory :data="data.cholesterolCheckupList" />
+    </el-card>
+
+    <el-card id="ecg-history" class="history-card" shadow="hover"
+      v-if="data.ecgCheckupList && data.ecgCheckupList.length > 0">
+      <template #header>
+        <div class="card-header">
+          <span>心电图报告</span>
+        </div>
+      </template>
+      <ECGHistory :data="data.ecgCheckupList" />
+    </el-card>
+  </div>
+</template>
+
+<script setup name="HealthHistory">
+import { getArchiveById } from "@/api/health/archive";
+import { getHistoryInfo } from '@/api/health/history';
+import UserInfoCard from '@/components/UserInfoCard';
+import { useRoute } from 'vue-router';
+import BfHistory from './components/BfHistory.vue';
+import BpHistory from './components/BpHistory.vue';
+import BsHistory from './components/BsHistory.vue';
+import ChoHistory from './components/ChoHistory.vue';
+import ECGHistory from './components/ECGHistory.vue';
+import HemoglobinHistory from './components/HemoglobinHistory.vue';
+import RtcfHistory from './components/RtcfHistory.vue';
+import Spo2History from './components/Spo2History.vue';
+import TemperatureHistory from './components/TemperatureHistory.vue';
+import UaHistory from './components/UaHistory.vue';
+import UrineHistory from './components/UrineHistory.vue';
+import VisionHistory from './components/VisionHistory.vue';
+import WhrHistory from './components/WhrHistory.vue';
+const route = useRoute()
+
+// 头部偏移量
+const headerOffset = 140;
+
+const data = ref({})
+const loading = ref(true);
+const activeHistory = ref('');
+const historyIndicators = ref([]);
+const hasHistorys = ref(false);
+
+const userInfo = ref({
+  avatar: '',
+  name: '',
+  gender: -1,
+  birthday: null,
+  selfPhone: '',
+  address: ''
+})
+
+onMounted(() => {
+  const archiveId = route.params.id
+  const query = {
+    archiveId: archiveId
+  }
+  getArchiveInfo(archiveId)
+
+  getHistoryInfo(query).then((response) => {
+    data.value = response.data;
+    loading.value = false;
+    generateHistoryIndicators();
+    // 添加滚动监听
+    window.addEventListener('scroll', handleScroll);
+  }).catch(() => {
+    loading.value = false;
   })
+})
+
+onUnmounted(() => {
+  // 移除滚动监听
+  window.removeEventListener('scroll', handleScroll);
+})
+
+// 处理滚动事件
+function handleScroll() {
+  // 获取所有报告卡片
+  const historyCards = historyIndicators.value.map(item => ({
+    id: item.id,
+    element: document.getElementById(item.id)
+  })).filter(item => item.element);
   
-  function fetchHistoryData() {
-    loading.value = true;
-    // 获取路由path 参数
-    const archiveId = route.params.id
-    const query = {
-      archiveId: archiveId
-    };
-    getHistoryList(query).then((response) => {
-      historyList.value = response.rows || [];
-      loading.value = false;
-    }).catch(() => {
-      loading.value = false;
-    });
+  // 找到当前在视口中的报告
+  const currentHistory = historyCards.find(item => {
+    const rect = item.element.getBoundingClientRect();
+    return rect.top <= headerOffset && rect.bottom >= headerOffset;
+  });
+  
+  if (currentHistory) {
+    activeHistory.value = currentHistory.id;
+  }
+}
+
+// 生成报告指示器数据
+function generateHistoryIndicators() {
+  const indicators = [];
+
+  if (data.value.bfCheckupList && data.value.bfCheckupList.length > 0) {
+    indicators.push({ id: 'bf-history', name: '血脂' });
   }
 
-  function naviagateToDetail(item) {
-  const id = item.checkupId
-  const archiveId = btoa(route.params.id)
-  const userId = btoa(route.params.userId)
-  const checkType = item.checkType
-
-  const routePath = getCheckupDetailPath(checkType, id)
-  if (!routePath) {
-    proxy.$modal.msgError(i18n.global.t('checkups.unknownCheckupType'))
-    return
+  if (data.value.boCheckupList && data.value.boCheckupList.length > 0) {
+    indicators.push({ id: 'bo-history', name: '血氧' });
   }
-  
-  proxy.$router.push({
-    path: routePath, 
-    query: { USER: userId, ARCHIVE: archiveId }
+
+  if (data.value.bpCheckupList && data.value.bpCheckupList.length > 0) {
+    indicators.push({ id: 'bp-history', name: '血压' });
+  }
+
+  if (data.value.temperatureList && data.value.temperatureList.length > 0) {
+    indicators.push({ id: 'temperature-history', name: '体温' });
+  }
+
+  if (data.value.urineList && data.value.urineList.length > 0) {
+    indicators.push({ id: 'urine-history', name: '尿常规' });
+  }
+
+  if (data.value.visionList && data.value.visionList.length > 0) {
+    indicators.push({ id: 'vision-history', name: '视力' });
+  }
+
+  if (data.value.waistHipRateList && data.value.waistHipRateList.length > 0) {
+    indicators.push({ id: 'whr-history', name: '腰臀比' });
+  }
+
+  if (data.value.rtcfCheckupList && data.value.rtcfCheckupList.length > 0) {
+    indicators.push({ id: 'rtcf-history', name: '人体成分' });
+  }
+
+  if (data.value.hemoglobinCheckupList && data.value.hemoglobinCheckupList.length > 0) {
+    indicators.push({ id: 'hemoglobin-history', name: '血红蛋白' });
+  }
+
+  if (data.value.bsCheckupList && data.value.bsCheckupList.length > 0) {
+    indicators.push({ id: 'bs-history', name: '血糖' });
+  }
+
+  if (data.value.uaCheckupList && data.value.uaCheckupList.length > 0) {
+    indicators.push({ id: 'ua-history', name: '尿酸' });
+  }
+
+  if (data.value.cholesterolCheckupList && data.value.cholesterolCheckupList.length > 0) {
+    indicators.push({ id: 'cho-history', name: '胆固醇' });
+  }
+
+  if (data.value.ecgCheckupList && data.value.ecgCheckupList.length > 0) {
+    indicators.push({ id: 'ecg-history', name: '心电图' });
+  }
+
+  historyIndicators.value = indicators;
+  hasHistorys.value = indicators.length > 0;
+
+}
+
+// 滚动到指定报告
+function scrollToHistory(historyId) {
+  activeHistory.value = historyId;
+  const element = document.getElementById(historyId);
+  if (element) {
+    const elementPosition = element.getBoundingClientRect().top + window.pageYOffset;
+    const offsetPosition = elementPosition - headerOffset;
+    window.scrollTo({ top: offsetPosition, behavior: 'smooth' });
+  }
+}
+
+
+function getArchiveInfo(archieId) {
+  getArchiveById(archieId).then((response) => {
+    userInfo.value = response.data
   })
 }
-  </script>
-  
-  <style scoped>
-  .card-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-  }
-  </style>
+</script>
+
+<style scoped>
+.history-detail-container {
+  padding: 0px 20px 20px 20px;
+  min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+}
+
+.history-card {
+  margin-bottom: 20px;
+}
+
+.card-header {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-weight: bold;
+  font-size: 1.1em;
+}
+
+/* 报告指示器样式 */
+.history-indicator {
+  display: flex;
+  justify-content: center;
+  background-color: #f5f7fa;
+  padding: 10px 15px;
+  border-radius: 4px;
+  margin-bottom: 0px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  flex-wrap: wrap;
+  position: fixed;
+  top: 84px;
+  left: 0px;
+  right: 0px;
+  z-index: 100;
+  transition: all 0.3s ease;
+}
+
+.indicator-title {
+  font-weight: bold;
+  margin-right: 10px;
+  white-space: nowrap;
+  line-height: 34px;
+}
+
+.indicator-items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.indicator-item {
+  padding: 6px 12px;
+  background-color: #ecf5ff;
+  color: #409eff;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.3s;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.indicator-item:hover {
+  background-color: #409eff;
+  color: white;
+}
+
+.indicator-item.active {
+  background-color: #409eff;
+  color: white;
+  font-weight: bold;
+}
+</style>

@@ -91,7 +91,7 @@
       <el-table-column :label="$t('checkups.table.serialNumber')" align="center" type="index" width="60"/>
       <el-table-column :label="$t('views.name')" align="center" prop="archiveName" width="100">
         <template #default="scope">
-          <span class="name-link" @click.stop="navigateToReport(scope.row)">
+          <span class="name-link" @click.stop="navigateToHistory(scope.row)">
             {{ scope.row.archiveName }}
           </span>
         </template>
@@ -299,14 +299,6 @@ function navigateToHistory(row) {
   const userId = row.userId
   proxy.$router.push({
     path: `/history/checkups/${id}/${userId}`,
-  })
-}
-
-function navigateToReport(row) {
-  const id = row.archiveId
-  const userId = row.userId
-  proxy.$router.push({
-    path: `/report/checkups/${id}/${userId}`,
   })
 }
 

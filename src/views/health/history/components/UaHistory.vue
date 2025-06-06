@@ -1,5 +1,5 @@
 <template>
-  <ReportDetailViewer
+  <HistoryDetailViewer
     :descriptionItems="descriptionItems" 
     :latestData="latestData"
     :aiSuggestion="latestData.aiSuggestion"
@@ -9,7 +9,7 @@
 </template>
 
 <script setup>
-import ReportDetailViewer from '@/components/HealthDetail/ReportDetailViewer.vue';
+import HistoryDetailViewer from '@/components/HealthDetail/HistoryDetailViewer.vue';
 import i18n from '@/language';
 import { computed, onMounted, reactive } from 'vue';
 
@@ -26,22 +26,22 @@ const latestData = computed(() => {
 
 const descriptionItems = computed(() => [
   { label: i18n.global.t('common.checkupTime'), value: latestData.value.measuredAt },
-  { label: i18n.global.t('views.ua.indicators.ua'), value: `${latestData.value.cholesterol}` },
+  { label: i18n.global.t('views.ua.indicators.ua'), value: `${latestData.value.ua}` },
 ]);
 
 const chartData = reactive({
   labels: [],
   datasets: [{
-    label: i18n.global.t('views.cho.indicators.cholesterol'),
+    label: i18n.global.t('views.ua.indicators.ua'),
     data: [],
     borderColor: '#FF6384'
   }]
 });
 
 onMounted(() => {
-  const cholesterolList = props.data || [];
-  chartData.labels = cholesterolList.map(item => item.measuredAt)
-  chartData.datasets[0].data = cholesterolList.map(item => item.cholesterol)
+  const uaList = props.data || [];
+  chartData.labels = uaList.map(item => item.measuredAt)
+  chartData.datasets[0].data = uaList.map(item => item.ua)
 });
 
 </script>

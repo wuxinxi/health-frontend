@@ -1,5 +1,5 @@
 <template>
-  <ReportDetailViewer
+  <HistoryDetailViewer
     :descriptionItems="descriptionItems"
     :latestData="latestData"
     :aiSuggestion="latestData.aiSuggestion"
@@ -9,7 +9,7 @@
 </template>
 
 <script setup>
-import ReportDetailViewer from '@/components/HealthDetail/ReportDetailViewer.vue';
+import HistoryDetailViewer from '@/components/HealthDetail/HistoryDetailViewer.vue';
 import i18n from '@/language';
 import { computed, onMounted, reactive } from 'vue';
 

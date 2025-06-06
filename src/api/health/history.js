@@ -8,9 +8,9 @@ export function getHistoryList(query) {
   })
 }
 
-export function getHistoryReport(query) {
+export function getHistoryInfo(query) {
   return request({
-    url: '/health/manager/history/report',
+    url: '/health/manager/history/info',
     method: 'get',
     params: query
   })

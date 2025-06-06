@@ -103,7 +103,8 @@ export const constantRoutes = [
         meta: { title: getString('route.archive'), icon: 'user' }
       }
     ]
-  },{
+  },
+  {
     path:'/history',
     component: Layout,
     hidden: true,
@@ -113,21 +114,7 @@ export const constantRoutes = [
         path: 'checkups/:id(\\d+)/:userId(\\d+)',
         component: () => import('@/views/health/history/index'),
         name: 'HealthHistory',
-        meta: { title: getString('route.archive'), icon: 'user' }
-      }
-    ]
-  },
-  {
-    path:'/report',
-    component: Layout,
-    hidden: true,
-    redirect: 'noredirect',
-    children: [
-      {
-        path: 'checkups/:id(\\d+)/:userId(\\d+)',
-        component: () => import('@/views/health/report/index'),
-        name: 'HealthReport',
-        meta: { title: getString('route.report'), icon: 'user' }
+        meta: { title: getString('route.history'), icon: 'user' }
       }
     ]
   },
