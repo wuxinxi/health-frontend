@@ -2,16 +2,16 @@
   <el-form :model="form" label-width="100px">
     <el-row :gutter="20">
       <el-col :span="8">
-        <el-form-item label="姓名">
+        <el-form-item :label="$t('user.name')">
           <el-input v-model="form.name" :disabled="true" />
         </el-form-item>
       </el-col>
       <el-col :span="8">
-        <el-form-item label="性别">
+        <el-form-item :label="$t('views.gender')">
           <el-radio-group v-model="form.gender" :disabled="true">
-            <el-radio label="男" />
-            <el-radio label="女" />
-            <el-radio label="未知" />
+            <el-radio :label="$t('common.male')" />
+            <el-radio :label="$t('common.female')" />
+            <el-radio :label="$t('common.unknown')" />
           </el-radio-group>
         </el-form-item>
       </el-col>
@@ -19,25 +19,25 @@
     </el-row>
     <el-row :gutter="20">
       <el-col :span="8">
-        <el-form-item label="出生日期">
+        <el-form-item :label="$t('views.birthday')">
           <el-date-picker v-model="form.birth" type="date" placeholder="选择日期" style="width: 100%" :disabled="true" />
         </el-form-item>
       </el-col>
       <el-col :span="8">
-        <el-form-item label="本人电话">
+        <el-form-item :label="$t('views.phone')">
           <el-input v-model="form.phone" :disabled="!editable" />
         </el-form-item>
       </el-col>
       <el-col :span="8">
-        <el-form-item label="身份证号">
+        <el-form-item :label="$t('views.idCard')">
           <el-input v-model="form.idCard" :disabled="true" />
         </el-form-item>
       </el-col>
     </el-row>
     <el-row :gutter="20">
       <el-col :span="8">
-        <el-form-item label="人群分类">
-          <el-select v-model="form.group" placeholder="请选择" :disabled="!editable">
+        <el-form-item :label="$t('user.populationClassification.populationClassification')">
+          <el-select v-model="form.group" :placeholder="$t('views.pleaseSelect')" :disabled="!editable">
             <el-option v-for="populationClassification in populationClassificationList()" 
               :key="populationClassification.value" 
               :label="populationClassification.label"
@@ -48,7 +48,7 @@
       </el-col>
       <el-col :span="8">
         <el-form-item label="血型">
-          <el-select v-model="form.bloodType" placeholder="请选择" :disabled="!editable">
+          <el-select v-model="form.bloodType" :placeholder="$t('views.pleaseSelect')" :disabled="!editable">
             <el-option label="A" value="A" />
             <el-option label="B" value="B" />
             <el-option label="AB" value="AB" />
@@ -58,7 +58,7 @@
       </el-col>
       <el-col :span="8">
         <el-form-item label="RH血型">
-          <el-select v-model="form.rhType" placeholder="请选择" :disabled="!editable">
+          <el-select v-model="form.rhType" :placeholder="$t('views.pleaseSelect')" :disabled="!editable">
             <el-option label="阳性" value="0" />
             <el-option label="阴性" value="1" />
             <el-option label="未知" value="-1" />
@@ -68,32 +68,32 @@
     </el-row>
     <el-row :gutter="20">
       <el-col :span="8">
-        <el-form-item label="身高">
+        <el-form-item :label="$t('views.rtcf.bodyDetail.height')">
           <el-input v-model="form.height" suffix="cm" :disabled="!editable" />
         </el-form-item>
       </el-col>
       <el-col :span="8">
-        <el-form-item label="体重">
+        <el-form-item :label="$t('views.rtcf.bodyDetail.weight')">
           <el-input v-model="form.weight" suffix="kg" :disabled="!editable" />
         </el-form-item>
       </el-col>
       <el-col :span="8">
-        <el-form-item label="腰围">
+        <el-form-item :label="$t('views.whr.indicators.waistLine')">
           <el-input v-model="form.waist" suffix="cm" :disabled="!editable" />
         </el-form-item>
       </el-col>
     </el-row>
     <el-row :gutter="20">
       <el-col :span="8">
-        <el-form-item label="职业">
-          <el-select v-model="form.job" placeholder="请选择" :disabled="!editable">
+        <el-form-item :label="$t('user.jobs.job')">
+          <el-select v-model="form.job" :placeholder="$t('views.pleaseSelect')" :disabled="!editable">
             <el-option v-for="job in jobList()" :key="job.value" :value="job.value" :label="job.label"/>
           </el-select>
         </el-form-item>
       </el-col>
       <el-col :span="8">
-        <el-form-item label="教育程度">
-          <el-select v-model="form.education" placeholder="请选择" :disabled="!editable">
+        <el-form-item :label="$t('user.edu.edu')">
+          <el-select v-model="form.education" :placeholder="$t('views.pleaseSelect')" :disabled="!editable">
             <el-option v-for="edu in eduList()" :key="edu.value" :value="edu.value" :label="edu.label"/>
           </el-select>
         </el-form-item>
@@ -101,7 +101,7 @@
     </el-row>
     <el-row :gutter="20">
       <el-col :span="24">
-        <el-form-item label="疾病类型">
+        <el-form-item :label="$t('user.diseaseType.diseaseType')">
           <el-checkbox-group v-model="form.diseaseTypes" :disabled="!editable">
             <el-checkbox v-for="diseaseType in diseaseTypeList()" :key="diseaseType.value" :label="diseaseType.label" :value="diseaseType.value"/>
           </el-checkbox-group>
@@ -110,7 +110,7 @@
     </el-row>
     <el-row :gutter="20">
       <el-col :span="24">
-        <el-form-item label="生活习惯">
+        <el-form-item :label="$t('user.livingHabits.livingHabits')">
           <el-checkbox-group v-model="form.habits" :disabled="!editable">
             <el-checkbox v-for="living in livingHabitList()" :key="living.value" :label="living.label" :value="living.value"/>
           </el-checkbox-group>
@@ -119,7 +119,7 @@
     </el-row>
     <el-row :gutter="20">
       <el-col :span="24">
-        <el-form-item label="健康需求">
+        <el-form-item :label="$t('user.healthNeeds.healthNeeds')">
           <el-checkbox-group v-model="form.healthNeeds" :disabled="!editable">
             <el-checkbox v-for="healthNeed in healthNeedList()" :key="healthNeed.value" :label="healthNeed.label" :value="healthNeed.value"/>
           </el-checkbox-group>
@@ -135,7 +135,7 @@
     </el-row>
     <el-row :gutter="20">
       <el-col :span="24">
-        <el-form-item label="详细地址">
+        <el-form-item :label="$t('views.address')">
           <el-input v-model="form.detailAddress" :disabled="!editable" />
         </el-form-item>
       </el-col>
