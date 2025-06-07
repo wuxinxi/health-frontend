@@ -260,3 +260,88 @@ export function populationClassificationList() {
     },
   ]
 }
+
+export function symptomsList() {
+  return [
+    { value: '1', label: i18n.global.t('user.symptoms.insomnia') },
+    { value: '2', label: i18n.global.t('user.symptoms.fatigue') },
+    { value: '3', label: i18n.global.t('user.symptoms.polyuria') },
+    { value: '4', label: i18n.global.t('user.symptoms.weightLoss') },
+    { value: '5', label: i18n.global.t('user.symptoms.coldLimbs') },
+    { value: '6', label: i18n.global.t('user.symptoms.numbLimbs') },
+    { value: '7', label: i18n.global.t('user.symptoms.skinItching') },
+    { value: '8', label: i18n.global.t('user.symptoms.snoring') },
+    { value: '9', label: i18n.global.t('user.symptoms.constipation') },
+    { value: '10', label: i18n.global.t('user.symptoms.looseStool') },
+    { value: '11', label: i18n.global.t('user.symptoms.palpitation') },
+    { value: '12', label: i18n.global.t('user.symptoms.headacheDizziness') },
+    { value: '13', label: i18n.global.t('user.symptoms.periarthritis') },
+    { value: '14', label: i18n.global.t('user.symptoms.cervicalSpondylosis') },
+    { value: '15', label: i18n.global.t('user.symptoms.jointSnap') },
+    { value: '16', label: i18n.global.t('user.symptoms.osteogenesis') },
+    { value: '17', label: i18n.global.t('user.symptoms.memoryDecline') },
+    { value: '18', label: i18n.global.t('user.symptoms.blurredVision') },
+    { value: '19', label: i18n.global.t('user.symptoms.pharyngitis') },
+    { value: '20', label: i18n.global.t('user.symptoms.gynecologicalInflammation') }
+  ]
+}
+
+export function medicationHistoryList() {
+  return [
+    { value: '1', label: i18n.global.t('user.medicationHistory.none') },
+    { value: '2', label: i18n.global.t('user.medicationHistory.antihypertensive') },
+    { value: '3', label: i18n.global.t('user.medicationHistory.hypoglycemic') },
+    { value: '4', label: i18n.global.t('user.medicationHistory.lipidLowering') },
+    { value: '5', label: i18n.global.t('user.medicationHistory.antiarrhythmic') },
+    { value: '6', label: i18n.global.t('user.medicationHistory.antidepressant') },
+    { value: '7', label: i18n.global.t('user.medicationHistory.contraceptive') },
+    { value: '8', label: i18n.global.t('user.medicationHistory.sedative') },
+    { value: '9', label: i18n.global.t('user.medicationHistory.laxative') }
+  ]
+}
+
+export function drugAllergyList() {
+  return [
+    { value: '1', label: i18n.global.t('user.drugAllergy.none') },
+    { value: '2', label: i18n.global.t('user.drugAllergy.penicillin') },
+    { value: '3', label: i18n.global.t('user.drugAllergy.sulfonamide') },
+    { value: '4', label: i18n.global.t('user.drugAllergy.streptomycin') },
+    { value: '5', label: i18n.global.t('user.drugAllergy.cephalosporin') },
+    { value: '6', label: i18n.global.t('user.drugAllergy.other') }
+  ]
+}
+
+export function itemAllergyList() {
+  return [
+    { value: '1', label: i18n.global.t('user.itemAllergy.none') },
+    { value: '2', label: i18n.global.t('user.itemAllergy.egg') },
+    { value: '3', label: i18n.global.t('user.itemAllergy.milk') },
+    { value: '4', label: i18n.global.t('user.itemAllergy.seafood') },
+    { value: '5', label: i18n.global.t('user.itemAllergy.pollen') },
+    { value: '6', label: i18n.global.t('user.itemAllergy.dust') },
+    { value: '7', label: i18n.global.t('user.itemAllergy.other') }
+  ]
+}
+
+export function exposureList() {
+  return [
+    { value: '1', label: i18n.global.t('user.exposure.none') },
+    { value: '2', label: i18n.global.t('user.exposure.chemical') },
+    { value: '3', label: i18n.global.t('user.exposure.poison') },
+    { value: '4', label: i18n.global.t('user.exposure.radiation') }
+  ]
+}
+
+export function geneticHistoryList() {
+  return [
+    { value: '1', label: i18n.global.t('user.geneticHistory.none') },
+    { value: '2', label: i18n.global.t('user.geneticHistory.hypertension') },
+    { value: '3', label: i18n.global.t('user.geneticHistory.diabetes') },
+    { value: '4', label: i18n.global.t('user.geneticHistory.cardioCerebrovascular') },
+    { value: '5', label: i18n.global.t('user.geneticHistory.osteoporosis') },
+    { value: '6', label: i18n.global.t('user.geneticHistory.malignantTumor') },
+    { value: '7', label: i18n.global.t('user.geneticHistory.mentalIllness') },
+    { value: '8', label: i18n.global.t('user.geneticHistory.other') }
+  ]
+}
+

@@ -135,12 +135,12 @@
         "historyTrends": "历史趋势（近10次）",
         "barChart": "柱状图",
         "lineChart": "折线图",
-        "viewDetail":"查看详情",
-        "lastDetail":"最近一次体检详情",
+        "viewDetail": "查看详情",
+        "lastDetail": "最近一次体检详情",
         "result": "结论",
-        "navigation":"快速导航",
+        "navigation": "快速导航",
         "other": "其他",
-        "notQuiteClear":  "不详"
+        "notQuiteClear": "不详"
     },
     "user": {
         "name": "姓名",
@@ -166,7 +166,7 @@
             "highSchool": "高中"
         },
         "diseaseType": {
-            "diseaseType":  "疾病类型",
+            "diseaseType": "疾病类型",
             "hypertension": "高血压",
             "hyperglycemia": "高血糖",
             "hyperlipidemia": "高血脂",
@@ -188,8 +188,8 @@
             "deskBound": "伏案",
             "phoneAddict": "手机控",
             "computerAddict": "电脑控"
-          },
-          "healthNeeds": {
+        },
+        "healthNeeds": {
             "healthNeeds": "健康需求",
             "exerciseGuidance": "运动指导",
             "subhealthRegulation": "亚健康调理",
@@ -198,8 +198,8 @@
             "dietNutritionGuidance": "膳食营养指导",
             "culturalActivities": "文化活动",
             "healthGuidance": "健康指导"
-          },
-          "diseaseNeeds": {
+        },
+        "diseaseNeeds": {
             "diseaseNeeds": "疾病需求",
             "homeIntravenousInfusion": "上门静点",
             "homeFirstAid": "家庭急救",
@@ -209,15 +209,86 @@
             "chineseMedicineUsage": "中药用药",
             "ethnicMedicine": "民族医药",
             "medicalAccompaniment": "就医陪同"
-          },
-          "populationClassification": {
+        },
+        "populationClassification": {
             "populationClassification": "人群分类",
             "generalPopulation": "一般人群",
             "subHealthyPopulation": "亚健康人群",
             "patientPopulation": "患病人群",
             "chronicPatientGroup": "慢性病人群"
-          }
-
+        },
+        "symptoms": {
+            "symptoms": "健康症状",
+            "insomnia": "失眠",
+            "fatigue": "乏力",
+            "polyuria": "多尿",
+            "weightLoss": "体重下降",
+            "coldLimbs": "手脚发凉",
+            "numbLimbs": "手足发麻",
+            "skinItching": "皮肤瘙痒",
+            "snoring": "打鼾",
+            "constipation": "便秘",
+            "looseStool": "大便不成形",
+            "palpitation": "心慌心跳",
+            "headacheDizziness": "头痛头晕",
+            "periarthritis": "肩周炎",
+            "cervicalSpondylosis": "颈椎病",
+            "jointSnap": "关节弹响",
+            "osteogenesis": "骨质增生",
+            "memoryDecline": "记忆力下降",
+            "blurredVision": "视力模糊",
+            "pharyngitis": "咽炎",
+            "gynecologicalInflammation": "妇科炎症"
+        },
+        "medicationHistory": {
+            "medicationHistory": "用药史",
+            "none": "无",
+            "antihypertensive": "降压药",
+            "hypoglycemic": "降糖药",
+            "lipidLowering": "降脂药",
+            "antiarrhythmic": "抗心律失常药",
+            "antidepressant": "抗抑郁药",
+            "contraceptive": "避孕药",
+            "sedative": "镇静药或安眠药",
+            "laxative": "通便药"
+        },
+        "drugAllergy": {
+            "drugAllergy": "药物过敏史",
+            "none": "无",
+            "penicillin": "青霉素",
+            "sulfonamide": "磺胺",
+            "streptomycin": "链霉素",
+            "cephalosporin": "头孢类",
+            "other": "其他"
+        },
+        "itemAllergy": {
+            "itemAllergy": "物品过敏史",
+            "none": "无",
+            "egg": "鸡蛋",
+            "milk": "牛奶",
+            "seafood": "海鲜",
+            "pollen": "花粉",
+            "dust": "粉尘",
+            "other": "其他"
+        },
+        "exposure": {
+            "exposure": "暴露史",
+            "none": "无",
+            "chemical": "化学品",
+            "poison": "毒物",
+            "radiation": "射线"
+        },
+        "geneticHistory": {
+            "geneticHistory": "遗传病史",
+            "none": "无",
+            "hypertension": "高血压",
+            "diabetes": "糖尿病",
+            "cardioCerebrovascular": "心脑血管病",
+            "osteoporosis": "骨质疏松",
+            "malignantTumor": "恶性肿瘤",
+            "mentalIllness": "精神疾病",
+            "other": "其他"
+        }
     },
     "views": {
         "urine": {
