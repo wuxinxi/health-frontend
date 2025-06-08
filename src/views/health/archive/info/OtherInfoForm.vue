@@ -14,7 +14,12 @@
       <el-col :span="24">
         <el-form-item :label="$t('user.medicationHistory.medicationHistory')">
           <el-checkbox-group v-model="form.medicationHistory">
-            <el-checkbox v-for="item in medicationHistoryList()" :key="item.value" :label="item.label"  :value="item.value"/>
+            <el-checkbox 
+              v-for="item in medicationHistoryList()" 
+              :key="item.value" 
+              :label="item.label"  
+              :value="item.value"
+              :disabled="isMutuallyExclusiveDisabled(form.medicationHistory, item.value, '1')" />
           </el-checkbox-group>
         </el-form-item>
       </el-col>
@@ -23,7 +28,11 @@
       <el-col :span="24">
         <el-form-item :label="$t('user.drugAllergy.drugAllergy')">
           <el-checkbox-group v-model="form.drugAllergy">
-            <el-checkbox v-for="item in drugAllergyList()" :key="item.value" :label="item.value">{{ item.label }}</el-checkbox>
+            <el-checkbox 
+              v-for="item in drugAllergyList()" 
+              :key="item.value" 
+              :label="item.value"
+              :disabled="isMutuallyExclusiveDisabled(form.drugAllergy, item.value, '1')" >{{ item.label }}</el-checkbox>
           </el-checkbox-group>
         </el-form-item>
       </el-col>
@@ -32,7 +41,11 @@
       <el-col :span="24">
         <el-form-item :label="$t('user.itemAllergy.itemAllergy')">
           <el-checkbox-group v-model="form.itemAllergy">
-            <el-checkbox v-for="item in itemAllergyList()" :key="item.value" :label="item.value">{{ item.label }}</el-checkbox>
+            <el-checkbox 
+              v-for="item in itemAllergyList()" 
+              :key="item.value" 
+              :label="item.value"
+              :disabled="isMutuallyExclusiveDisabled(form.itemAllergy, item.value, '1')">{{ item.label }}</el-checkbox>
           </el-checkbox-group>
         </el-form-item>
       </el-col>
@@ -41,7 +54,11 @@
       <el-col :span="24">
         <el-form-item :label="$t('user.exposure.exposure')">
           <el-checkbox-group v-model="form.exposure">
-            <el-checkbox v-for="item in exposureList()" :key="item.value" :label="item.value">{{ item.label }}</el-checkbox>
+            <el-checkbox 
+              v-for="item in exposureList()" 
+              :key="item.value" 
+              :label="item.value"
+              :disabled="isMutuallyExclusiveDisabled(form.exposure, item.value, '1')">{{ item.label }}</el-checkbox>
           </el-checkbox-group>
         </el-form-item>
       </el-col>
@@ -50,7 +67,11 @@
       <el-col :span="24">
         <el-form-item :label="$t('user.geneticHistory.geneticHistory')">
           <el-checkbox-group v-model="form.geneticHistory">
-            <el-checkbox v-for="item in geneticHistoryList()" :key="item.value" :label="item.value">{{ item.label }}</el-checkbox>
+            <el-checkbox 
+              v-for="item in geneticHistoryList()" 
+              :key="item.value" 
+              :label="item.value"
+              :disabled="isMutuallyExclusiveDisabled(form.geneticHistory, item.value, '1')">{{ item.label }}</el-checkbox>
           </el-checkbox-group>
         </el-form-item>
       </el-col>
@@ -61,7 +82,12 @@
       <el-col :span="24">
         <el-form-item :label="$t('user.diseases.diseases')">
           <el-checkbox-group v-model="form.diseasesList">
-            <el-checkbox v-for="item in diseasesList()" :key="item.value" :label="item.label" :value="item.value"/>
+            <el-checkbox 
+              v-for="item in diseasesList()" 
+              :key="item.value" 
+              :label="item.label" 
+              :value="item.value"
+              :disabled="isMutuallyExclusiveDisabled(form.diseasesList, item.value, '1')"/>
           </el-checkbox-group>
         </el-form-item>
       </el-col>
@@ -70,7 +96,12 @@
       <el-col :span="24">
         <el-form-item :label="$t('user.surgeries.surgeries')">
           <el-checkbox-group v-model="form.surgeriesList">
-            <el-checkbox v-for="item in surgeriesList()" :key="item.value" :label="item.label" :value="item.value"/>
+            <el-checkbox 
+              v-for="item in surgeriesList()" 
+              :key="item.value" 
+              :label="item.label" 
+              :value="item.value"
+              :disabled="isMutuallyExclusiveDisabled(form.surgeriesList, item.value, '1')"/>
           </el-checkbox-group>
         </el-form-item>
       </el-col>
@@ -81,7 +112,12 @@
       <el-col :span="24">
         <el-form-item :label="$t('user.diseases.father')">
           <el-checkbox-group v-model="form.fatherDiseasesList">
-            <el-checkbox v-for="item in diseasesList()" :key="item.value" :label="item.label" :value="item.value"/>
+            <el-checkbox
+               v-for="item in diseasesList()" 
+               :key="item.value" 
+               :label="item.label" 
+               :value="item.value"
+               :disabled="isMutuallyExclusiveDisabled(form.fatherDiseasesList, item.value, '1')"/>
           </el-checkbox-group>
         </el-form-item>
       </el-col>
@@ -90,7 +126,12 @@
       <el-col :span="24">
         <el-form-item :label="$t('user.diseases.mather')">
           <el-checkbox-group v-model="form.matherDiseasesList">
-            <el-checkbox v-for="item in diseasesList()" :key="item.value" :label="item.label" :value="item.value"/>
+            <el-checkbox 
+              v-for="item in diseasesList()" 
+              :key="item.value" 
+              :label="item.label" 
+              :value="item.value"
+              :disabled="isMutuallyExclusiveDisabled(form.matherDiseasesList, item.value, '1')"/>
           </el-checkbox-group>
         </el-form-item>
       </el-col>
@@ -99,7 +140,12 @@
       <el-col :span="20">
         <el-form-item :label="$t('user.diseases.brothersAndSisters')">
           <el-checkbox-group v-model="form.brothersAndSistersList">
-            <el-checkbox v-for="item in diseasesList()" :key="item.value" :label="item.label" :value="item.value"/>
+            <el-checkbox 
+              v-for="item in diseasesList()" 
+              :key="item.value" 
+              :label="item.label" 
+              :value="item.value"
+              :disabled="isMutuallyExclusiveDisabled(form.brothersAndSistersList, item.value, '1')"/>
           </el-checkbox-group>
         </el-form-item>
       </el-col>
@@ -108,7 +154,12 @@
       <el-col :span="24">
         <el-form-item :label="$t('user.diseases.children')">
           <el-checkbox-group v-model="form.childrenList">
-            <el-checkbox v-for="item in diseasesList()" :key="item.value" :label="item.label" :value="item.value"/>
+            <el-checkbox 
+              v-for="item in diseasesList()" 
+              :key="item.value" 
+              :label="item.label" 
+              :value="item.value"
+              :disabled="isMutuallyExclusiveDisabled(form.childrenList, item.value, '1')"/>
           </el-checkbox-group>
         </el-form-item>
       </el-col>
@@ -226,4 +277,23 @@ const form = reactive({
   eatingHabit: "",
 
 })
+
+/**
+ * 通用互斥禁用判断
+ * @param {Array} checkedList 当前checkbox group的v-model数组
+ * @param {String} value 当前checkbox的value
+ * @param {String} noneValue “无”选项的value（如'1'）
+ * @returns {Boolean} 是否禁用
+ */
+ function isMutuallyExclusiveDisabled(checkedList, value, noneValue = '1') {
+  if (checkedList.includes(noneValue)) {
+    // 选了“无”，其他都禁用
+    return value !== noneValue;
+  } else if (checkedList.length > 0) {
+    // 选了其他，“无”禁用
+    return value === noneValue;
+  }
+  // 默认都可选
+  return false;
+}
 </script> 
