@@ -288,7 +288,98 @@
             "malignantTumor": "恶性肿瘤",
             "mentalIllness": "精神疾病",
             "other": "其他"
+        },
+        "diseases": {
+            "pastmMedicalHistory": "既往史",
+            "familyMedicalHistory": "家族史",
+            "diseases": "疾病",
+            "father": "父亲",
+            "mather": "母亲",
+            "brothersAndSisters": "兄弟姐妹",
+            "children": "子女",
+            "none": "无",
+            "hypertension": "高血压",
+            "diabetes": "糖尿病",
+            "coronaryHeartDisease": "冠心病",
+            "chronicObstructivePulmonaryDisease": "慢性阻塞性肺疾病",
+            "malignantTumor": "恶性肿瘤",
+            "stroke": "脑卒中",
+            "severeMentalIllness": "重性精神疾病",
+            "tuberculosis": "结核病",
+            "fattyLiver": "脂肪肝",
+            "congenitalDeformity": "先天畸形",
+            "osteoporosis": "骨质疏松",
+            "hyperuricemia": "高尿酸症",
+            "hyperlipidemia": "高脂血症",
+            "other": "其他"
+        },
+        "surgeries": {
+            "surgeries": "手术",
+            "none": "无",
+            "heart": "心脏",
+            "brain": "脑部",
+            "hepatobiliary": "肝胆",
+            "kidney": "肾脏",
+            "gastrointestinal": "肠胃",
+            "spine": "脊柱",
+            "eye": "眼",
+            "mouth": "口",
+            "earNoseThroat": "耳鼻咽喉",
+            "other": "其他"
+        },
+        "pse": {
+            "pse": "体力与运动情况",
+            "sportFrequency": {
+                "sportFrequency": "锻炼频率",
+                "frequency1": ">5 次/周",
+                "frequency2": "3-4 次/周",
+                "frequency3": "<=2 次/周"
+            },
+            "sportTimePerSession": {
+                "sportTimePerSession": "每次锻炼时间",
+                "time1": "<=20 分钟",
+                "time2": "21-40 分钟",
+                "time3": "41-60 分钟",
+                "time4": ">60 分钟"
+            },
+            "sportType": {
+                "sportType": "锻炼方式",
+                "type1": "散步",
+                "type2": "跑步",
+                "type3": " 自行车",
+                "type4": "舞蹈或太极拳",
+                "type5": "上下楼梯",
+                "type6": "球类",
+                "type7": "游泳",
+                "type8": "其他"
+            },
+            "times": {
+                "nerver":  "从不",
+                "sometimes": "偶尔",
+                "often": "经常",
+                "always": "每天"
+            }
+        },
+        "drinkingSituation": {
+            "drinkingSituation": "饮酒情况",
+            "drinkingFrequency": "饮酒频率",
+            "drinkingAge": "酒龄"
+        },
+        "smokingSituation": {
+            "smokingSituation": "吸烟情况",
+            "smokingFrequency": "吸烟频率",
+            "smokingAge": "烟龄",
+            "passive": "被动吸烟"
+        },
+        "eatingHabit": {
+            "eatingHabit": "饮食习惯",
+            "habit1": "常清淡",
+            "habit2": "常素食",
+            "habit3": "常盐重",
+            "habit4": "常喜甜",
+            "habit5": "常油炸"
         }
+
     },
     "views": {
         "urine": {

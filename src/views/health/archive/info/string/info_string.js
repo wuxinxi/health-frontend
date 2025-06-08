@@ -196,7 +196,7 @@ export function healthNeedList() {
 }
 
 /**
- * 
+ *
  * @returns 疾病需求列表
  */
 export function diseaseNeedsList() {
@@ -237,7 +237,7 @@ export function diseaseNeedsList() {
 }
 
 /**
- * 
+ *
  * @returns 人群分类列表
  */
 export function populationClassificationList() {
@@ -248,7 +248,9 @@ export function populationClassificationList() {
     },
     {
       value: '2',
-      label: i18n.global.t( 'user.populationClassification.subHealthyPopulation'),
+      label: i18n.global.t(
+        'user.populationClassification.subHealthyPopulation'
+      ),
     },
     {
       value: '3',
@@ -261,6 +263,10 @@ export function populationClassificationList() {
   ]
 }
 
+/**
+ *
+ * @returns 症状列表
+ */
 export function symptomsList() {
   return [
     { value: '1', label: i18n.global.t('user.symptoms.insomnia') },
@@ -282,24 +288,50 @@ export function symptomsList() {
     { value: '17', label: i18n.global.t('user.symptoms.memoryDecline') },
     { value: '18', label: i18n.global.t('user.symptoms.blurredVision') },
     { value: '19', label: i18n.global.t('user.symptoms.pharyngitis') },
-    { value: '20', label: i18n.global.t('user.symptoms.gynecologicalInflammation') }
+    {
+      value: '20',
+      label: i18n.global.t('user.symptoms.gynecologicalInflammation'),
+    },
   ]
 }
+/**
+ *
+ * @returns 用药历史列表
+ */
 
 export function medicationHistoryList() {
   return [
     { value: '1', label: i18n.global.t('user.medicationHistory.none') },
-    { value: '2', label: i18n.global.t('user.medicationHistory.antihypertensive') },
+    {
+      value: '2',
+      label: i18n.global.t('user.medicationHistory.antihypertensive'),
+    },
     { value: '3', label: i18n.global.t('user.medicationHistory.hypoglycemic') },
-    { value: '4', label: i18n.global.t('user.medicationHistory.lipidLowering') },
-    { value: '5', label: i18n.global.t('user.medicationHistory.antiarrhythmic') },
-    { value: '6', label: i18n.global.t('user.medicationHistory.antidepressant') },
-    { value: '7', label: i18n.global.t('user.medicationHistory.contraceptive') },
+    {
+      value: '4',
+      label: i18n.global.t('user.medicationHistory.lipidLowering'),
+    },
+    {
+      value: '5',
+      label: i18n.global.t('user.medicationHistory.antiarrhythmic'),
+    },
+    {
+      value: '6',
+      label: i18n.global.t('user.medicationHistory.antidepressant'),
+    },
+    {
+      value: '7',
+      label: i18n.global.t('user.medicationHistory.contraceptive'),
+    },
     { value: '8', label: i18n.global.t('user.medicationHistory.sedative') },
-    { value: '9', label: i18n.global.t('user.medicationHistory.laxative') }
+    { value: '9', label: i18n.global.t('user.medicationHistory.laxative') },
   ]
 }
 
+/**
+ *
+ * @returns 药物过敏列表
+ */
 export function drugAllergyList() {
   return [
     { value: '1', label: i18n.global.t('user.drugAllergy.none') },
@@ -307,10 +339,14 @@ export function drugAllergyList() {
     { value: '3', label: i18n.global.t('user.drugAllergy.sulfonamide') },
     { value: '4', label: i18n.global.t('user.drugAllergy.streptomycin') },
     { value: '5', label: i18n.global.t('user.drugAllergy.cephalosporin') },
-    { value: '6', label: i18n.global.t('user.drugAllergy.other') }
+    { value: '6', label: i18n.global.t('user.drugAllergy.other') },
   ]
 }
 
+/**
+ *
+ * @returns 物品过敏列表
+ */
 export function itemAllergyList() {
   return [
     { value: '1', label: i18n.global.t('user.itemAllergy.none') },
@@ -319,29 +355,148 @@ export function itemAllergyList() {
     { value: '4', label: i18n.global.t('user.itemAllergy.seafood') },
     { value: '5', label: i18n.global.t('user.itemAllergy.pollen') },
     { value: '6', label: i18n.global.t('user.itemAllergy.dust') },
-    { value: '7', label: i18n.global.t('user.itemAllergy.other') }
+    { value: '7', label: i18n.global.t('user.itemAllergy.other') },
   ]
 }
 
+/**
+ *
+ * @returns 暴露史列表
+ */
 export function exposureList() {
   return [
     { value: '1', label: i18n.global.t('user.exposure.none') },
     { value: '2', label: i18n.global.t('user.exposure.chemical') },
     { value: '3', label: i18n.global.t('user.exposure.poison') },
-    { value: '4', label: i18n.global.t('user.exposure.radiation') }
+    { value: '4', label: i18n.global.t('user.exposure.radiation') },
   ]
 }
 
+/**
+ *
+ * @returns 遗传史列表
+ */
 export function geneticHistoryList() {
   return [
     { value: '1', label: i18n.global.t('user.geneticHistory.none') },
     { value: '2', label: i18n.global.t('user.geneticHistory.hypertension') },
     { value: '3', label: i18n.global.t('user.geneticHistory.diabetes') },
-    { value: '4', label: i18n.global.t('user.geneticHistory.cardioCerebrovascular') },
+    {
+      value: '4',
+      label: i18n.global.t('user.geneticHistory.cardioCerebrovascular'),
+    },
     { value: '5', label: i18n.global.t('user.geneticHistory.osteoporosis') },
     { value: '6', label: i18n.global.t('user.geneticHistory.malignantTumor') },
     { value: '7', label: i18n.global.t('user.geneticHistory.mentalIllness') },
-    { value: '8', label: i18n.global.t('user.geneticHistory.other') }
+    { value: '8', label: i18n.global.t('user.geneticHistory.other') },
   ]
 }
 
+/**
+ *
+ * @returns 疾病历史列表
+ */
+export function diseasesList() {
+  return [
+    { value: '1', label: i18n.global.t('user.diseases.none') },
+    { value: '2', label: i18n.global.t('user.diseases.hypertension') },
+    { value: '3', label: i18n.global.t('user.diseases.diabetes') },
+    { value: '4', label: i18n.global.t('user.diseases.coronaryHeartDisease') },
+    {
+      value: '5',
+      label: i18n.global.t('user.diseases.chronicObstructivePulmonaryDisease'),
+    },
+    { value: '6', label: i18n.global.t('user.diseases.malignantTumor') },
+    { value: '7', label: i18n.global.t('user.diseases.stroke') },
+    { value: '8', label: i18n.global.t('user.diseases.severeMentalIllness') },
+    { value: '9', label: i18n.global.t('user.diseases.tuberculosis') },
+    { value: '10', label: i18n.global.t('user.diseases.fattyLiver') },
+    { value: '11', label: i18n.global.t('user.diseases.congenitalDeformity') },
+    { value: '12', label: i18n.global.t('user.diseases.osteoporosis') },
+    { value: '13', label: i18n.global.t('user.diseases.hyperuricemia') },
+    { value: '14', label: i18n.global.t('user.diseases.hyperlipidemia') },
+    { value: '15', label: i18n.global.t('user.diseases.other') },
+  ]
+}
+
+/**
+ *
+ * @returns 手术列表
+ */
+export function surgeriesList() {
+  return [
+    { value: '1', label: i18n.global.t('user.surgeries.none') },
+    { value: '2', label: i18n.global.t('user.surgeries.heart') },
+    { value: '3', label: i18n.global.t('user.surgeries.brain') },
+    { value: '4', label: i18n.global.t('user.surgeries.hepatobiliary') },
+    { value: '5', label: i18n.global.t('user.surgeries.kidney') },
+    { value: '6', label: i18n.global.t('user.surgeries.gastrointestinal') },
+    { value: '7', label: i18n.global.t('user.surgeries.spine') },
+    { value: '8', label: i18n.global.t('user.surgeries.eye') },
+    { value: '9', label: i18n.global.t('user.surgeries.mouth') },
+    { value: '10', label: i18n.global.t('user.surgeries.earNoseThroat') },
+    { value: '11', label: i18n.global.t('user.surgeries.other') },
+  ]
+}
+
+/**
+ *
+ * @returns 运动频率
+ */
+export function sportFrequencyList() {
+  return [
+    { value: '1', label: i18n.global.t('user.pse.sportFrequency.frequency1') },
+    { value: '2', label: i18n.global.t('user.pse.sportFrequency.frequency2') },
+    { value: '3', label: i18n.global.t('user.pse.sportFrequency.frequency3') },
+  ]
+}
+/**
+ *
+ * @returns 运动时间
+ */
+export function sportTimePerSessionList() {
+  return [
+    { value: '1', label: i18n.global.t('user.pse.sportTimePerSession.time1') },
+    { value: '2', label: i18n.global.t('user.pse.sportTimePerSession.time2') },
+    { value: '3', label: i18n.global.t('user.pse.sportTimePerSession.time3') },
+  ]
+}
+
+/**
+ *
+ * @returns 锻炼方式
+ */
+export function sportTypeList() {
+  return [
+    { value: '1', label: i18n.global.t('user.pse.sportType.type1') },
+    { value: '2', label: i18n.global.t('user.pse.sportType.type2') },
+    { value: '3', label: i18n.global.t('user.pse.sportType.type3') },
+    { value: '4', label: i18n.global.t('user.pse.sportType.type4') },
+    { value: '5', label: i18n.global.t('user.pse.sportType.type5') },
+    { value: '6', label: i18n.global.t('user.pse.sportType.type6') },
+    { value: '7', label: i18n.global.t('user.pse.sportType.type7') },
+    { value: '8', label: i18n.global.t('user.pse.sportType.type8') },
+  ]
+}
+
+/**
+ * 频次列表
+ */
+export function timesList() {
+  return [
+    { value: '1', label: i18n.global.t('user.pse.times.nerver') },
+    { value: '2', label: i18n.global.t('user.pse.times.sometimes') },
+    { value: '3', label: i18n.global.t('user.pse.times.often') },
+    { value: '4', label: i18n.global.t('user.pse.times.always') },
+  ]
+}
+
+export function eatingHabitList() {
+  return [
+    { value: '1', label: i18n.global.t('user.eatingHabit.habit1') },
+    { value: '2', label: i18n.global.t('user.eatingHabit.habit2') },
+    { value: '3', label: i18n.global.t('user.eatingHabit.habit3') },
+    { value: '4', label: i18n.global.t('user.eatingHabit.habit4') },
+    { value: '5', label: i18n.global.t('user.eatingHabit.habit5') },
+  ]
+}
