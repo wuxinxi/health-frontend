@@ -233,9 +233,13 @@
     <el-row :gutter="20">
       <el-col :span="8">
         <el-form-item :label="$t('user.eatingHabit.eatingHabit')">
-          <el-select v-model="form.eatingHabit" :placeholder="$t('views.pleaseSelect')">
-          <el-option v-for="item in eatingHabitList()" :key="item.value" :label="item.label" :value="item.value"/>
-        </el-select>
+          <el-checkbox-group v-model="form.eatingHabit">
+            <el-checkbox 
+              v-for="item in eatingHabitList()" 
+              :key="item.value" 
+              :label="item.label" 
+              :value="item.value"/>
+          </el-checkbox-group>
         </el-form-item>
       </el-col>
     </el-row>
@@ -249,11 +253,6 @@ const props = defineProps({
   editable: Boolean
 })
 const form = reactive({
-  habits: [],
-  healthNeeds: [],
-  diseaseNeeds: [],
-  tags: '',
-  detailAddress: '',
   symptoms: [],
   medicationHistory: [],
   drugAllergy: [],
@@ -274,7 +273,7 @@ const form = reactive({
   smokingFrequency: "",
   smokingAge: "",
   smokingPassive: "",
-  eatingHabit: "",
+  eatingHabit: [],
 
 })
 
