@@ -14,11 +14,10 @@ export function saveOrUpdateArchiveBasic(data) {
     })
 }
 
-export function getArchiveBasicDetailByArchiveId(query) {
+export function getArchiveBasicDetailByArchiveId(archiveId) {
     return request({
-        url: '/health/basic_detail',
+        url: `/health/basic_detail/${archiveId}`,
         method: 'get',
-        params: query
     })
 }
 

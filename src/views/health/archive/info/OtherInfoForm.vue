@@ -1,5 +1,8 @@
 <template>
   <el-form :model="form" label-width="100px">
+    <el-button type="text" class="edit-btn" @click="saveClick">
+        {{ '保存' }}
+      </el-button>
     <h4>健康状况</h4>
     <el-row :gutter="20">
       <el-col :span="24">
@@ -247,11 +250,12 @@
 </template>
 
 <script setup>
-import { defineProps, reactive } from 'vue';
+import { getArchiveBasicDetailByArchiveId, saveOrUpdateArchiveBasicDetail } from '@/api/health/archive_info';
+import { reactive } from 'vue';
 import { diseasesList, drugAllergyList, eatingHabitList, exposureList, geneticHistoryList, itemAllergyList, medicationHistoryList, sportFrequencyList, sportTimePerSessionList, sportTypeList, surgeriesList, symptomsList, timesList } from './string/info_string';
-const props = defineProps({
-  editable: Boolean
-})
+const { proxy } = getCurrentInstance()
+
+
 const form = reactive({
   symptoms: [],
   medicationHistory: [],
@@ -262,10 +266,10 @@ const form = reactive({
   diseasesList:[],
   surgeriesList:[],
   fatherDiseasesList:[],
-  matherDiseasesList:['4','5'],
-  brothersAndSistersList:['2','3'],
-  childrenList:['1','3'],
-  sportFrequency:'3',
+  matherDiseasesList:[],
+  brothersAndSistersList:[],
+  childrenList:[],
+  sportFrequency:'',
   sportTimePerSession: "",
   sportType: "",
   drinkingFrequency: "",
@@ -295,4 +299,22 @@ const form = reactive({
   // 默认都可选
   return false;
 }
+
+
+onMounted(() => {
+  const archiveId = proxy.$route.params.id
+  form.archiveId = archiveId
+  getArchiveBasicDetailByArchiveId(archiveId).then((res) => {
+    if(res.data) {
+      Object.assign(form, res.data)
+    }
+  })
+})
+
+function saveClick(){
+  saveOrUpdateArchiveBasicDetail(form).then(() => {
+    proxy.$message.success("OK")
+  })
+}
+
 </script> 

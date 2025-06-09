@@ -1,5 +1,8 @@
 <template>
   <el-form :model="form" label-width="100px">
+    <el-button type="text" class="edit-btn" @click="saveClick">
+        {{ '保存' }}
+      </el-button>
     <el-row :gutter="20">
       <el-col :span="8">
         <el-form-item :label="$t('user.name')">
@@ -20,7 +23,7 @@
     <el-row :gutter="20">
       <el-col :span="8">
         <el-form-item :label="$t('views.birthday')">
-          <el-date-picker v-model="form.birth" type="date" placeholder="选择日期" style="width: 100%" :disabled="true" />
+          <el-date-picker v-model="form.birthday" type="date" placeholder="选择日期" style="width: 100%" :disabled="true" />
         </el-form-item>
       </el-col>
       <el-col :span="8">
@@ -136,7 +139,7 @@
     <el-row :gutter="20">
       <el-col :span="24">
         <el-form-item :label="$t('views.address')">
-          <el-input v-model="form.detailAddress" />
+          <el-input v-model="form.address" />
         </el-form-item>
       </el-col>
     </el-row>
@@ -144,7 +147,7 @@
 </template>
 
 <script setup>
-import { getArchiveBasicByArchiveId } from '@/api/health/archive_info';
+import { getArchiveBasicByArchiveId, saveOrUpdateArchiveBasic } from '@/api/health/archive_info';
 import { onMounted, reactive } from 'vue';
 import { diseaseTypeList, eduList, healthNeedList, jobList, livingHabitList, populationClassificationList } from './string/info_string';
 const { proxy } = getCurrentInstance()
@@ -156,7 +159,7 @@ const form = reactive({
   name: '',
   gender: '',
   idCard: '',
-  birth: '',
+  birthday: '',
   phone: '',
   groupName: '',
   bloodType: '',
@@ -169,17 +172,23 @@ const form = reactive({
   diseaseTypes: [],
   habits: [],
   healthNeeds: [],
-  detailAddress: '',
+  address: '',
 })
 
 onMounted(() => {
   const archiveId = proxy.$route.params.id
   form.archiveId = archiveId
   getArchiveBasicByArchiveId(archiveId).then((res) => {
-    if(res.data){
-      form.id = res.data
+    if(res.data) {
+      Object.assign(form, res.data)
     }
   })
 })
+
+function saveClick(){
+  saveOrUpdateArchiveBasic(form).then(() => {
+    proxy.$message.success("OK")
+  })
+}
 
 </script> 

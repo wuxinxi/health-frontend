@@ -9,7 +9,7 @@
           <OtherInfoForm :editable="editable" />
         </el-tab-pane>
       </el-tabs>
-      <el-button type="text" class="edit-btn" @click="toggleEdit">
+      <el-button type="text" class="edit-btn" @click="saveClick">
         {{ '保存' }}
       </el-button>
     </div>
@@ -24,7 +24,7 @@ import OtherInfoForm from './OtherInfoForm.vue'
 const activeTab = ref('base')
 const editable = ref(false)
 
-function toggleEdit() {
+function saveClick() {
   
 }
 </script>
