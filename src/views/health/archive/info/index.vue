@@ -10,7 +10,7 @@
         </el-tab-pane>
       </el-tabs>
       <el-button type="text" class="edit-btn" @click="toggleEdit">
-        {{ editable ? '保存' : '编辑' }}
+        {{ '保存' }}
       </el-button>
     </div>
   </el-card>
@@ -25,8 +25,7 @@ const activeTab = ref('base')
 const editable = ref(false)
 
 function toggleEdit() {
-  // 这里可以加保存逻辑
-  editable.value = !editable.value
+  
 }
 </script>
 

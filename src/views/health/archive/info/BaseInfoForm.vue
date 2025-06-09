@@ -37,7 +37,7 @@
     <el-row :gutter="20">
       <el-col :span="8">
         <el-form-item :label="$t('user.populationClassification.populationClassification')">
-          <el-select v-model="form.group" :placeholder="$t('views.pleaseSelect')">
+          <el-select v-model="form.groupName" :placeholder="$t('views.pleaseSelect')">
             <el-option v-for="populationClassification in populationClassificationList()" 
               :key="populationClassification.value" 
               :label="populationClassification.label"
@@ -126,13 +126,13 @@
         </el-form-item>
       </el-col>
     </el-row>
-    <el-row :gutter="20">
+    <!-- <el-row :gutter="20">
       <el-col :span="24">
         <el-form-item label="个人标签">
           <el-input v-model="form.tags" placeholder="输入标签" style="width: 300px;" />
         </el-form-item>
       </el-col>
-    </el-row>
+    </el-row> -->
     <el-row :gutter="20">
       <el-col :span="24">
         <el-form-item :label="$t('views.address')">
@@ -144,21 +144,21 @@
 </template>
 
 <script setup>
-import { defineProps, reactive } from 'vue';
-import { diseaseTypeList, eduList, healthNeedList, jobList, livingHabitList, populationClassificationList } from './string/info_string.js';
+import { getArchiveBasicByArchiveId } from '@/api/health/archive_info';
+import { onMounted, reactive } from 'vue';
+import { diseaseTypeList, eduList, healthNeedList, jobList, livingHabitList, populationClassificationList } from './string/info_string';
+const { proxy } = getCurrentInstance()
 
 
-const props = defineProps({
-  editable: Boolean
-})
 const form = reactive({
-  name: '李雪',
-  gender: '男',
-  idCard: '341282199612251282',
-  birth: '2025-04-03',
-  phone: '18325858588',
-  cardNo: '',
-  group: '一般人群',
+  id: '',
+  archiveId: '',
+  name: '',
+  gender: '',
+  idCard: '',
+  birth: '',
+  phone: '',
+  groupName: '',
   bloodType: '',
   rhType: '',
   height: '',
@@ -169,10 +169,17 @@ const form = reactive({
   diseaseTypes: [],
   habits: [],
   healthNeeds: [],
-  province: '北京市',
-  city: '市辖区',
-  district: '市辖区',
-  tags: '',
-  detailAddress: '原来如此厚颜无耻',
+  detailAddress: '',
 })
+
+onMounted(() => {
+  const archiveId = proxy.$route.params.id
+  form.archiveId = archiveId
+  getArchiveBasicByArchiveId(archiveId).then((res) => {
+    if(res.data){
+      form.id = res.data
+    }
+  })
+})
+
 </script> 

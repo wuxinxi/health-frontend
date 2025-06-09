@@ -151,7 +151,7 @@
 <script setup name="Archive">
 import { addArchive, delArchive, getArchive, listArchive, updateArchive } from "@/api/health/archive";
 
-import i18n from '@/language'
+import i18n from '@/language';
 
 const { proxy } = getCurrentInstance();
 const { sys_user_sex } = proxy.useDict('sys_user_sex');
@@ -205,8 +205,8 @@ const { queryParams, form, rules } = toRefs(data);
 
 // 跳转到档案详情页面
 function navigateToProfile(row) {
-  const id = row.id || ids.value;
-  proxy.$router.push({ path: `/archive/detail/${id}`, state: row });
+  const id = row.id;
+  proxy.$router.push({ path: `/archive/info/${id}`});
 }
 
 /** 查询用户档案列表 */
