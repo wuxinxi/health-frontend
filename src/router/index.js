@@ -218,6 +218,7 @@ export const constantRoutes = [
   {
     path: "/dashboard",
     component: () => import('@/views/health/dashboard/index'),
+    meta: { showAIFloatingWindow: false },
     hidden: true
   },
 ]
