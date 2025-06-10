@@ -1,8 +1,5 @@
 <template>
   <el-form :model="form" label-width="100px">
-    <el-button type="text" class="edit-btn" @click="saveClick">
-        {{ '保存' }}
-      </el-button>
     <el-row :gutter="20">
       <el-col :span="8">
         <el-form-item :label="$t('user.name')">
@@ -28,7 +25,7 @@
       </el-col>
       <el-col :span="8">
         <el-form-item :label="$t('views.phone')">
-          <el-input v-model="form.phone" />
+          <el-input v-model="form.phone" :disabled="true"/>
         </el-form-item>
       </el-col>
       <el-col :span="8">
@@ -185,10 +182,15 @@ onMounted(() => {
   })
 })
 
-function saveClick(){
-  saveOrUpdateArchiveBasic(form).then(() => {
-    proxy.$message.success("OK")
+function handleSaveClick() {
+  console.log(form)
+  saveOrUpdateArchiveBasic(form).then((res) => {
+    proxy.$message.success(res.msg)
   })
 }
+
+defineExpose({
+  handleSaveClick,
+})
 
 </script> 

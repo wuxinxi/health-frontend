@@ -1,8 +1,5 @@
 <template>
   <el-form :model="form" label-width="100px">
-    <el-button type="text" class="edit-btn" @click="saveClick">
-        {{ '保存' }}
-      </el-button>
     <h4>健康状况</h4>
     <el-row :gutter="20">
       <el-col :span="24">
@@ -233,8 +230,8 @@
     </el-row>
 
     <h4>{{ $t('user.eatingHabit.eatingHabit') }}</h4>
-    <el-row :gutter="20">
-      <el-col :span="8">
+    <el-row :gutter="0">
+      <el-col :span="24">
         <el-form-item :label="$t('user.eatingHabit.eatingHabit')">
           <el-checkbox-group v-model="form.eatingHabit">
             <el-checkbox 
@@ -311,10 +308,14 @@ onMounted(() => {
   })
 })
 
-function saveClick(){
-  saveOrUpdateArchiveBasicDetail(form).then(() => {
-    proxy.$message.success("OK")
+function handleSaveClick() {
+  saveOrUpdateArchiveBasicDetail(form).then((res) => {
+    proxy.$message.success(res.msg)
   })
 }
+
+defineExpose({
+  handleSaveClick,
+})
 
 </script> 

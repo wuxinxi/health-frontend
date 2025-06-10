@@ -3,13 +3,13 @@
     <div class="header-bar">
       <el-tabs v-model="activeTab" class="archive-tabs">
         <el-tab-pane label="基本信息" name="base">
-          <BaseInfoForm :editable="editable" />
+          <BaseInfoForm ref="baseFormRef" />
         </el-tab-pane>
         <el-tab-pane label="其他信息" name="other">
-          <OtherInfoForm :editable="editable" />
+          <OtherInfoForm ref="otherFormRef" />
         </el-tab-pane>
       </el-tabs>
-      <el-button type="text" class="edit-btn" @click="saveClick">
+      <el-button type="text" class="edit-btn" @click="handleSaveClick">
         {{ '保存' }}
       </el-button>
     </div>
@@ -21,12 +21,20 @@ import { ref } from 'vue'
 import BaseInfoForm from './BaseInfoForm.vue'
 import OtherInfoForm from './OtherInfoForm.vue'
 
-const activeTab = ref('base')
-const editable = ref(false)
+// 通过 ref 调用子保存组件事件
+const baseFormRef = ref()
+const otherFormRef = ref()
 
-function saveClick() {
-  
+const activeTab = ref('base')
+
+function handleSaveClick() {
+  if(activeTab.value === 'base') {
+    baseFormRef.value.handleSaveClick()
+  } else {
+    otherFormRef.value.handleSaveClick()
+  }
 }
+
 </script>
 
 <style scoped>
