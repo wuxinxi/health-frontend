@@ -112,7 +112,7 @@
       <el-col :span="24">
         <el-form-item :label="$t('user.livingHabits.livingHabits')">
           <el-checkbox-group v-model="form.habits">
-            <el-checkbox v-for="living in livingHabitList()" :key="living.value" :label="living.label" :value="living.value"/>
+            <el-checkbox v-for="item in livingHabitList()" :key="item.value" :label="item.label" :value="item.value"/>
           </el-checkbox-group>
         </el-form-item>
       </el-col>
@@ -121,18 +121,20 @@
       <el-col :span="24">
         <el-form-item :label="$t('user.healthNeeds.healthNeeds')">
           <el-checkbox-group v-model="form.healthNeeds">
-            <el-checkbox v-for="healthNeed in healthNeedList()" :key="healthNeed.value" :label="healthNeed.label" :value="healthNeed.value"/>
+            <el-checkbox v-for="item in healthNeedList()" :key="item.value" :label="item.label" :value="item.value"/>
           </el-checkbox-group>
         </el-form-item>
       </el-col>
     </el-row>
-    <!-- <el-row :gutter="20">
+    <el-row :gutter="20">
       <el-col :span="24">
-        <el-form-item label="个人标签">
-          <el-input v-model="form.tags" placeholder="输入标签" style="width: 300px;" />
+        <el-form-item :label="$t('user.tags.tag')">
+          <el-checkbox-group v-model="form.tags">
+            <el-checkbox v-for="item in tagList()" :key="item.value" :label="item.label" :value="item.value"/>
+          </el-checkbox-group>
         </el-form-item>
       </el-col>
-    </el-row> -->
+    </el-row>
     <el-row :gutter="20">
       <el-col :span="24">
         <el-form-item :label="$t('views.address')">
@@ -146,7 +148,7 @@
 <script setup>
 import { getArchiveBasicByArchiveId, saveOrUpdateArchiveBasic } from '@/api/health/archive_info';
 import { onMounted, reactive } from 'vue';
-import { diseaseTypeList, eduList, healthNeedList, jobList, livingHabitList, populationClassificationList } from './string/info_string';
+import { diseaseTypeList, eduList, healthNeedList, jobList, livingHabitList, populationClassificationList, tagList } from './string/info_string';
 const { proxy } = getCurrentInstance()
 
 
@@ -167,6 +169,7 @@ const form = reactive({
   job: '',
   education: '',
   diseaseTypes: [],
+  tags: [],
   habits: [],
   healthNeeds: [],
   address: '',

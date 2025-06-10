@@ -378,6 +378,14 @@
             "habit3": "常盐重",
             "habit4": "常喜甜",
             "habit5": "常油炸"
+        },
+        "tags": {
+            "tag": "标签",
+            "difficultyInSpeech": "言语不畅",
+            "lieInBed": "卧床",
+            "hemiplegia": "半身不遂",
+            "haveDifficultyGettingAbout": "行动不便",
+            "highUricAcid": "高尿酸"
         }
 
     },

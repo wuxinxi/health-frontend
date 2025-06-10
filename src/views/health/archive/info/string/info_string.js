@@ -64,6 +64,48 @@ export function eduList() {
   ]
 }
 
+export function tagList() {
+  return [
+    {
+      value: '1',
+      label: i18n.global.t('health.hypertension'),
+    },
+    {
+      value: '2',
+      label: i18n.global.t('health.hyperlipidemia'),
+    },
+    {
+      value: '3',
+      label: i18n.global.t('health.hyperglycemia'),
+    },
+    {
+      value: '4',
+      label: i18n.global.t('user.tags.difficultyInSpeech'),
+    },
+    {
+      value: '5',
+      label: i18n.global.t('user.tags.lieInBed'),
+    },
+    {
+      value: '6',
+      label: i18n.global.t('user.tags.hemiplegia'),
+    },
+    {
+      value: '7',
+      label: i18n.global.t('user.geneticHistory.mentalIllness'),
+    },
+    {
+      value: '8',
+      label: i18n.global.t('user.tags.haveDifficultyGettingAbout'),
+    },
+    {
+      value: '9',
+      label: i18n.global.t('user.tags.highUricAcid'),
+    }
+  ]
+
+}
+
 /**
  *
  * @returns 疾病类型类别

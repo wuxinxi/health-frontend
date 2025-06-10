@@ -324,6 +324,66 @@
       "mouth": "Mouth",
       "earNoseThroat": "Ear, Nose and Throat",
       "other": "Other"
+    },
+    "pse": {
+      "pse": "Physical Strength and Exercise Status",
+      "sportFrequency": {
+        "sportFrequency": "Exercise Frequency",
+        "frequency1": ">5 times/week",
+        "frequency2": "3-4 times/week",
+        "frequency3": "≤2 times/week"
+      },
+      "sportTimePerSession": {
+        "sportTimePerSession": "Duration per Exercise Session",
+        "time1": "≤20 minutes",
+        "time2": "21-40 minutes",
+        "time3": "41-60 minutes",
+        "time4": ">60 minutes"
+      },
+      "sportType": {
+        "sportType": "Exercise Modality",
+        "type1": "Walking",
+        "type2": "Jogging/Running",
+        "type3": "Cycling",
+        "type4": "Dance or Tai Chi",
+        "type5": "Stair Climbing",
+        "type6": "Ball Games",
+        "type7": "Swimming",
+        "type8": "Others"
+      },
+      "times": {
+        "nerver": "Never",
+        "sometimes": "Occasionally",
+        "often": "Frequently",
+        "always": "Daily"
+      }
+    },
+    "drinkingSituation": {
+      "drinkingSituation": "Alcohol Consumption Status",
+      "drinkingFrequency": "Alcohol Intake Frequency",
+      "drinkingAge": "Duration of Alcohol Use (Years)"
+    },
+    "smokingSituation": {
+      "smokingSituation": "Smoking Status",
+      "smokingFrequency": "Cigarette Smoking Frequency",
+      "smokingAge": "Smoking Duration (Years)",
+      "passive": "Passive Smoking"
+    },
+    "eatingHabit": {
+      "eatingHabit": "Dietary Habits",
+      "habit1": "Regular Light Diet",
+      "habit2": "Regular Vegetarian Diet",
+      "habit3": "High-Salt Diet",
+      "habit4": "High-Sugar Diet",
+      "habit5": "Fried Food Consumption"
+    },
+    "tags": {
+      "tag": "Tags",
+      "difficultyInSpeech": "Dysarthria",
+      "lieInBed": "Bedridden Status",
+      "hemiplegia": "Hemiplegia",
+      "haveDifficultyGettingAbout": "Mobility Impairment",
+      "highUricAcid": "Hyperuricemia"
     }
   },
   "views": {
