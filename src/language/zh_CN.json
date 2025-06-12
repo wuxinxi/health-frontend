@@ -791,6 +791,14 @@
                 }
             }
         },
+        "scl90": {
+            "title": "SCL90指标",
+            "totalScore": "总分",
+            "positiveScore": "阳性分数",
+            "positiveCount": "阳性项数",
+            "negativeCount": "阴性项数",
+            "result": "结果"
+        },
         "idCard": "身份证",
         "name": "姓名",
         "phone": "手机号",

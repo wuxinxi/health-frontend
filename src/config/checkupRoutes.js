@@ -12,6 +12,7 @@ export const checkupTypeRoutes = {
   'ECG': '/medical/ecg',  //心电图
   'CHO': '/medical/cho',  //胆固醇
   'XHDB': '/medical/hemoglobin',  //血红蛋白
+  "SCL90": "/medical/scl90",  //SCL90
   // 后续可以继续添加其他设备类型的路由
 }
 
