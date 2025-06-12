@@ -177,7 +177,14 @@ export const constantRoutes = [
         component: () => import('@/views/health/details/scal90/index'),
         name: 'MedicalScal90Detail',
         meta: { title: getString('route.spo'), icon: 'user' }
-      },{
+      },
+      {
+        path: 'scl90',
+        component: () => import('@/views/health/details/scl90/index'),
+        name: 'MedicalScal90Detail',
+        meta: { title: getString('route.scl90'), icon: 'user' }
+      },
+      {
         path: 'bs/:id(\\d+)', // 血糖
         component: () => import('@/views/health/details/bs/index'),
         name: 'MedicalBsDetail',

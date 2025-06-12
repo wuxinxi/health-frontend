@@ -797,7 +797,16 @@
             "positiveScore": "阳性分数",
             "positiveCount": "阳性项数",
             "negativeCount": "阴性项数",
-            "result": "结果"
+            "result": "结果",
+            "somatization": "躯体化",
+            "obsessiveCompulsive": "强迫症状",
+            "interpersonalSensitivity": "人际关系敏感",
+            "depression": "抑郁",
+            "anxiety": "焦虑",
+            "hostility": "敌对",
+            "phobicAnxiety": "恐怖",
+            "paranoidIdeation": "偏执",
+            "psychoticism": "精神病性"
         },
         "idCard": "身份证",
         "name": "姓名",
