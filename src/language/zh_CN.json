@@ -818,6 +818,11 @@
             "factorScore3": "因子分",
             "resultAnalysisDiagram": "结果剖析图"
         },
+        "tcmCi": {
+            "title": "中医体质辨识",
+            "score": "体质得分",
+            "type": "体质类型"
+        },
         "idCard": "身份证",
         "name": "姓名",
         "phone": "手机号",

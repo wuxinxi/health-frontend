@@ -214,6 +214,12 @@ export const constantRoutes = [
         name: 'MedicalChoDetail',
         meta: { title: getString('route.cho'), icon: 'user' }
       },
+      {
+        path: 'tcm/:id(\\d+)', // 中医体质辨识
+        component: () => import('@/views/health/details/tcm/index'),
+        name: 'MedicalTcmDetail',
+        meta: { title: getString('route.zytzbs'), icon: 'user' }
+      },
     ]
   },
   {

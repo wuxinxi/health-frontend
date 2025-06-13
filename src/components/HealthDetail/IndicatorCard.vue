@@ -19,6 +19,7 @@
           <StatusTag 
             :value="item.value"
             :ranges="ranges[item.name]"
+            :labels="labels"
             style="margin-left: 10px"/>
         </div>
       </el-card>
@@ -46,6 +47,9 @@ defineProps({
   colSpan: {
     type: Number,
     default: 6
+  },
+  labels: {
+    type: Object,
   }
 })
 </script>
