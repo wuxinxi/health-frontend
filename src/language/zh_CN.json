@@ -806,7 +806,17 @@
             "hostility": "敌对",
             "phobicAnxiety": "恐怖",
             "paranoidIdeation": "偏执",
-            "psychoticism": "精神病性"
+            "psychoticism": "精神病性",
+            "referenceValue": "参考值",
+            "yourScore": "您的分数",
+            "totalAvg": "总均分",
+            "positiveAvg": "阳性项目均分",
+            "factorScore": "因子得分",
+            "number": "编号",
+            "factor": "因子",
+            "originalScore": "原始分",
+            "factorScore3": "因子分",
+            "resultAnalysisDiagram": "结果剖析图"
         },
         "idCard": "身份证",
         "name": "姓名",
