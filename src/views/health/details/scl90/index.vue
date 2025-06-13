@@ -42,6 +42,7 @@ import { useRoute } from 'vue-router'
 const route = useRoute()
 
 import * as echarts from 'echarts'
+let chartInstance = null
 
 const userInfo = ref({
   avatar: null,
@@ -58,22 +59,18 @@ const factorTable = ref([])
 const data = ref({})
 const userData = ref([])
 
-const suggestions = ref([
-  i18n.global.t('views.cho.suggestions.diet'),
-  i18n.global.t('views.cho.suggestions.exercise'),
-  i18n.global.t('views.cho.suggestions.lifestyle'),
-  i18n.global.t('views.cho.suggestions.checkup')
-])
+const suggestions = ref([])
 
 onMounted(() => {
+  initChart()
+  window.addEventListener('resize', handleResize)
   const stateMeta = route.query
   const checkupId = route.params.id
   const archiveId = atob(stateMeta.ARCHIVE)
   getArchiveInfo(archiveId)
   getScl90Info(checkupId)
-  const query = {archiveId: archiveId}
-  getScl90ListByLatest(query)
-  renderChart()
+//   const query = {archiveId: archiveId}
+//   getScl90ListByLatest(query)
 })
 
 function getArchiveInfo(archiveId) {
@@ -100,7 +97,6 @@ function getScl90Info(checkupId) {
         { index: 9, factor: '精神病性', originalScore: scl90Info.psychoticismOriginalScore, referenceValue: 1.71, factorScore: scl90Info.psychoticismFactorScore },
         { index: 10, factor: '其他', originalScore: scl90Info.otherOriginalScore, referenceValue: 2.27, factorScore: scl90Info.otherFactorScore },
       ]
-
       userData.value = factorTable.value.map(item => item.factorScore)
   })
 }
@@ -113,13 +109,10 @@ function getScl90ListByLatest(query) {
 }
 
 const chartRef = ref(null)
-// const userData = factorTable.value.map(item => item.factorScore)
 const referenceData = [1.85, 2.2, 2.16, 2.09, 1.82, 2.04, 1.64, 2, 1.71, 2.27]
 const chartLabels = ['躯体化', '强迫症状', '人际关系敏感', '抑郁', '焦虑', '敌对', '恐怖', '偏执', '精神病性', '其他']
 
-function renderChart() {
-    if (!chartRef.value) return
-    const chart = echarts.init(chartRef.value)
+function initChart() {
     const option = {
         tooltip: { trigger: 'axis' },
         legend: {
@@ -169,14 +162,27 @@ function renderChart() {
             }
         ]
     }
-    chart.setOption(option)
+    if (chartInstance) {
+      chartInstance.dispose()
+    }
+    chartInstance = echarts.init(chartRef.value)
+    chartInstance.setOption(option)
 }
 
-// onMounted(() => {
-//     nextTick(() => {
-//         renderChart()
-//     })
-// })
+onUnmounted(() => {
+  if (chartInstance) {
+    chartInstance.dispose()
+  }
+  window.removeEventListener('resize', handleResize)
+})
+
+const handleResize = () => {
+  chartInstance && chartInstance.resize()
+}
+
+watch(() => userData.value, () => {
+  initChart()
+}, { deep: true })
 </script>
 
 <style scoped>
