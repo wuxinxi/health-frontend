@@ -154,6 +154,16 @@
       </template>
       <Scl90History :data="data.scl90CheckupList" />
     </el-card>
+
+    <el-card id="tcm-history" class="history-card" shadow="hover"
+      v-if="data.tcmCiCheckupList && data.tcmCiCheckupList.length > 0">
+      <template #header>
+        <div class="card-header">
+          <span>{{ $t('route.zytzbs') }}</span>
+        </div>
+      </template>
+      <TcmHistory :data="data.tcmCiCheckupList" />
+    </el-card>
   </div>
 </template>
 
@@ -176,6 +186,7 @@ import UrineHistory from './components/UrineHistory.vue';
 import VisionHistory from './components/VisionHistory.vue';
 import WhrHistory from './components/WhrHistory.vue';
 import Scl90History from './components/Scl90History.vue';
+import TcmHistory from './components/TcmHistory.vue';
 const route = useRoute()
 import i18n from '@/language'
 
@@ -238,7 +249,7 @@ function handleScroll() {
   // 找到当前在视口中的报告
   const currentHistory = historyCards.find(item => {
     const rect = item.element.getBoundingClientRect();
-    return rect.top <= headerOffset && rect.bottom >= headerOffset;
+    return rect.top <= headerOffset+200 && rect.bottom >= headerOffset+200;
   });
   
   if (currentHistory) {
@@ -304,6 +315,10 @@ function generateHistoryIndicators() {
 
   if (data.value.scl90CheckupList && data.value.scl90CheckupList.length > 0) {
     indicators.push({ id: 'scl90-history', name: i18n.global.t('route.scl90') });
+  }
+
+  if (data.value.tcmCiCheckupList && data.value.tcmCiCheckupList.length > 0) {
+    indicators.push({ id: 'tcm-history', name: i18n.global.t('route.zytzbs') });
   }
 
   historyIndicators.value = indicators;
