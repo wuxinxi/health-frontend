@@ -144,6 +144,16 @@
       </template>
       <ECGHistory :data="data.ecgCheckupList" />
     </el-card>
+
+    <el-card id="scl90-history" class="history-card" shadow="hover"
+      v-if="data.scl90CheckupList && data.scl90CheckupList.length > 0">
+      <template #header>
+        <div class="card-header">
+          <span>{{ $t('route.scl90') }}</span>
+        </div>
+      </template>
+      <Scl90History :data="data.scl90CheckupList" />
+    </el-card>
   </div>
 </template>
 
@@ -165,6 +175,7 @@ import UaHistory from './components/UaHistory.vue';
 import UrineHistory from './components/UrineHistory.vue';
 import VisionHistory from './components/VisionHistory.vue';
 import WhrHistory from './components/WhrHistory.vue';
+import Scl90History from './components/Scl90History.vue';
 const route = useRoute()
 import i18n from '@/language'
 
@@ -289,6 +300,10 @@ function generateHistoryIndicators() {
 
   if (data.value.ecgCheckupList && data.value.ecgCheckupList.length > 0) {
     indicators.push({ id: 'ecg-history', name: i18n.global.t('route.ecg') });
+  }
+
+  if (data.value.scl90CheckupList && data.value.scl90CheckupList.length > 0) {
+    indicators.push({ id: 'scl90-history', name: i18n.global.t('route.scl90') });
   }
 
   historyIndicators.value = indicators;

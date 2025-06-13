@@ -794,7 +794,6 @@
         "scl90": {
             "title": "SCL90指标",
             "totalScore": "总分",
-            "positiveScore": "阳性分数",
             "positiveCount": "阳性项数",
             "negativeCount": "阴性项数",
             "result": "结果",

@@ -21,9 +21,7 @@
             </el-table>
         </el-card>
 
-        <el-card class="scl90-chart" :header="$t('views.scl90.resultAnalysisDiagram')">
-            <div ref="chartRef" style="width: 100%; height: 350px;"></div>
-        </el-card>
+        <Scl90Chart :data="data" />
 
         <AiSuggestionCard
           :evaluation="aiEvaluation"
@@ -34,6 +32,7 @@
 <script setup name="MedicalScal90Detail">
 import BaseLayout from '@/components/HealthDetail/BaseLayout.vue'
 import AiSuggestionCard from '@/components/HealthDetail/AiSuggestionCard.vue'
+import Scl90Chart from '@/components/HealthDetail/Scl90Chart.vue'
 import { getArchiveById } from "@/api/health/archive";
 import { getInfoByCheckupId, getListByLatest } from "@/api/health/scl90";
 import i18n from '@/language';
@@ -41,8 +40,8 @@ import i18n from '@/language';
 import { useRoute } from 'vue-router'
 const route = useRoute()
 
-import * as echarts from 'echarts'
-let chartInstance = null
+const referenceData = [1.85, 2.2, 2.16, 2.09, 1.82, 2.04, 1.64, 2, 1.71, 2.27]
+const chartLabels = [i18n.global.t('views.scl90.somatization'), i18n.global.t('views.scl90.obsessiveCompulsive'), i18n.global.t('views.scl90.interpersonalSensitivity'), i18n.global.t('views.scl90.depression'), i18n.global.t('views.scl90.anxiety'), i18n.global.t('views.scl90.hostility'), i18n.global.t('views.scl90.phobicAnxiety'), i18n.global.t('views.scl90.paranoidIdeation'), i18n.global.t('views.scl90.psychoticism'), i18n.global.t('common.other'),]
 
 const userInfo = ref({
   avatar: null,
@@ -62,8 +61,6 @@ const userData = ref([])
 const suggestions = ref([])
 
 onMounted(() => {
-  initChart()
-  window.addEventListener('resize', handleResize)
   const stateMeta = route.query
   const checkupId = route.params.id
   const archiveId = atob(stateMeta.ARCHIVE)
@@ -82,7 +79,7 @@ function getArchiveInfo(archiveId) {
 function getScl90Info(checkupId) {
     getInfoByCheckupId(checkupId).then((response) => {
       const scl90Info = response.data
-      data.value = scl90Info
+     
       checkTime.value = scl90Info.measuredAt
       aiEvaluation.value = scl90Info.aiSuggestion
       factorTable.value = [
@@ -97,6 +94,8 @@ function getScl90Info(checkupId) {
         { index: 9, factor: chartLabels[8], originalScore: scl90Info.psychoticismOriginalScore, referenceValue: referenceData[8], factorScore: scl90Info.psychoticismFactorScore },
         { index: 10, factor:chartLabels[9], originalScore: scl90Info.otherOriginalScore, referenceValue: referenceData[9], factorScore: scl90Info.otherFactorScore },
       ]
+      scl90Info.factorScores = factorTable.value.map(item => item.factorScore)
+      data.value = scl90Info
       userData.value = factorTable.value.map(item => item.factorScore)
   })
 }
@@ -107,82 +106,6 @@ function getScl90ListByLatest(query) {
     
   })
 }
-
-const chartRef = ref(null)
-const referenceData = [1.85, 2.2, 2.16, 2.09, 1.82, 2.04, 1.64, 2, 1.71, 2.27]
-const chartLabels = [i18n.global.t('views.scl90.somatization'), i18n.global.t('views.scl90.obsessiveCompulsive'), i18n.global.t('views.scl90.interpersonalSensitivity'), i18n.global.t('views.scl90.depression'), i18n.global.t('views.scl90.anxiety'), i18n.global.t('views.scl90.hostility'), i18n.global.t('views.scl90.phobicAnxiety'), i18n.global.t('views.scl90.paranoidIdeation'), i18n.global.t('views.scl90.psychoticism'), i18n.global.t('common.other'),]
-
-function initChart() {
-    const option = {
-        tooltip: { trigger: 'axis' },
-        legend: {
-            data: [i18n.global.t('views.scl90.referenceValue'), i18n.global.t('views.scl90.yourScore')],
-            top: 10
-        },
-        grid: { left: 40, right: 20, bottom: 40, top: 50 },
-        xAxis: {
-            type: 'category',
-            data: chartLabels,
-            axisLabel: { interval: 0 }
-        },
-        yAxis: {
-            type: 'value',
-            min: 0,
-            max: 2.5,
-            splitLine: { lineStyle: { type: 'dashed' } }
-        },
-        series: [
-            {
-                name: i18n.global.t('views.scl90.referenceValue'),
-                type: 'line',
-                data: referenceData,
-                color: '#e74c3c',
-                label: {
-                    show: true,
-                    position: 'top',
-                    formatter: v => v.value
-                },
-                lineStyle: { width: 2 },
-                symbol: 'circle',
-                symbolSize: 8
-            },
-            {
-                name: i18n.global.t('views.scl90.yourScore'),
-                type: 'line',
-                data: userData.value,
-                color: '#3498db',
-                label: {
-                    show: true,
-                    position: 'bottom',
-                    formatter: v => v.value
-                },
-                lineStyle: { width: 2 },
-                symbol: 'diamond',
-                symbolSize: 8
-            }
-        ]
-    }
-    if (chartInstance) {
-      chartInstance.dispose()
-    }
-    chartInstance = echarts.init(chartRef.value)
-    chartInstance.setOption(option)
-}
-
-onUnmounted(() => {
-  if (chartInstance) {
-    chartInstance.dispose()
-  }
-  window.removeEventListener('resize', handleResize)
-})
-
-const handleResize = () => {
-  chartInstance && chartInstance.resize()
-}
-
-watch(() => userData.value, () => {
-  initChart()
-}, { deep: true })
 </script>
 
 <style scoped>

@@ -20,9 +20,12 @@
     </div>
 
     <!-- 右侧：历史趋势 -->
-    <div class="trend-chart">
+    <div class="trend-chart" v-if="showChart">
       <h4>{{ $t('route.history') }}</h4>
       <TrendCard :chart-data="chartData" :default-type="chartType"/>
+    </div>
+    <div class="trend-chart" v-else v-if="showCustomSlot">
+      <slot></slot>
     </div>
   </div>
 </template>
@@ -33,6 +36,7 @@ import TrendCard from './TrendCard.vue';
 import AiSuggestionViewer from './AiSuggestionViewer.vue';
 import { getCheckupDetailPath } from '@/config/checkupRoutes'
 const { proxy } = getCurrentInstance();
+import i18n from '@/language';
 
 const props = defineProps({
   descriptionItems: {
@@ -58,7 +62,17 @@ const props = defineProps({
   chartType: {
     type: String,
     default: 'line',
-  }
+  },
+  // 控制是否显示图表
+  showChart: {
+    type: Boolean,
+    default: true,
+  },
+  // 是否显示自定义插槽
+  showCustomSlot: {
+    type: Boolean,
+    default: false,
+  },
 });
 
 function handleDetail() {
