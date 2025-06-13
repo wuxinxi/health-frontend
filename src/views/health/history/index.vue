@@ -359,7 +359,7 @@ function getArchiveInfo(archieId) {
   top: 84px;
   left: 0px;
   right: 0px;
-  z-index: 100;
+  z-index: 1;
   transition: all 0.3s ease;
 }
 
