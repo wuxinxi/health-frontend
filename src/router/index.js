@@ -306,6 +306,11 @@ const h5Routes = [
         path:'me/vision',
         component: () => import('@/views/health/h5/detail/vision_detail'),
         hidden: true,
+      },
+      {
+        path:'me/scl90',
+        component: () => import('@/views/health/h5/detail/scl90_detail'),
+        hidden: true,
       }
     ]
   }

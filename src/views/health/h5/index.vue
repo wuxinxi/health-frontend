@@ -63,6 +63,9 @@ import hemoglobin_icon from '@/assets/h5/hemoglobin_icon.png';
 import whr_icon from '@/assets/h5/whr_icon.png';
 import urine_icon from '@/assets/h5/urine_icon.png';
 import vision_icon from '@/assets/h5/vision_icon.png';
+import scl90_icon from '@/assets/h5/scl90_icon.png';
+import tcm_icon from '@/assets/h5/tcm_icon.png';
+import ai_report_icon from '@/assets/h5/ai_report_icon.png';
 
 const currentLang = ref(getCurrentLang())
 const h5Store = useH5Store()
@@ -80,6 +83,9 @@ const healthItems = ref([
   { name: i18n.global.t('route.urine'), icon: urine_icon, routePath: '/h5/me/urine' },
   { name: i18n.global.t('route.whr'), icon: whr_icon, routePath: '/h5/me/whr' },
   { name: i18n.global.t('route.vision'), icon: vision_icon, routePath: '/h5/me/vision' },
+  { name: i18n.global.t('route.scl90'), icon: scl90_icon, routePath: '/h5/me/scl90' },
+  { name: i18n.global.t('route.zytzbs'), icon: tcm_icon, routePath: '/h5/me/vision' },
+  { name: 'AI 报告', icon: ai_report_icon, routePath: '/h5/me/vision' },
 ]);
 
 const recentRecords = ref([]);

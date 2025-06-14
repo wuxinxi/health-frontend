@@ -21,7 +21,7 @@
             </el-table>
         </el-card>
 
-        <Scl90Chart :data="data" />
+        <Scl90Chart :data="chartData" />
 
         <AiSuggestionCard
           :evaluation="aiEvaluation"
@@ -30,14 +30,14 @@
 </template>
 
 <script setup name="MedicalScal90Detail">
-import BaseLayout from '@/components/HealthDetail/BaseLayout.vue'
-import AiSuggestionCard from '@/components/HealthDetail/AiSuggestionCard.vue'
-import Scl90Chart from '@/components/HealthDetail/Scl90Chart.vue'
 import { getArchiveById } from "@/api/health/archive";
 import { getInfoByCheckupId, getListByLatest } from "@/api/health/scl90";
+import AiSuggestionCard from '@/components/HealthDetail/AiSuggestionCard.vue';
+import BaseLayout from '@/components/HealthDetail/BaseLayout.vue';
+import Scl90Chart from '@/components/HealthDetail/Scl90Chart.vue';
 import i18n from '@/language';
 
-import { useRoute } from 'vue-router'
+import { useRoute } from 'vue-router';
 const route = useRoute()
 
 const referenceData = [1.85, 2.2, 2.16, 2.09, 1.82, 2.04, 1.64, 2, 1.71, 2.27]
@@ -55,8 +55,9 @@ const userInfo = ref({
 const checkTime = ref('')
 const aiEvaluation = ref('')
 const factorTable = ref([])
-const data = ref({})
+const chartData = ref([])
 const userData = ref([])
+const data = ref({})
 
 const suggestions = ref([])
 
@@ -79,7 +80,7 @@ function getArchiveInfo(archiveId) {
 function getScl90Info(checkupId) {
     getInfoByCheckupId(checkupId).then((response) => {
       const scl90Info = response.data
-     
+      data.value = scl90Info
       checkTime.value = scl90Info.measuredAt
       aiEvaluation.value = scl90Info.aiSuggestion
       factorTable.value = [
@@ -94,8 +95,17 @@ function getScl90Info(checkupId) {
         { index: 9, factor: chartLabels[8], originalScore: scl90Info.psychoticismOriginalScore, referenceValue: referenceData[8], factorScore: scl90Info.psychoticismFactorScore },
         { index: 10, factor:chartLabels[9], originalScore: scl90Info.otherOriginalScore, referenceValue: referenceData[9], factorScore: scl90Info.otherFactorScore },
       ]
-      scl90Info.factorScores = factorTable.value.map(item => item.factorScore)
-      data.value = scl90Info
+      chartData.value = [
+         scl90Info.somatizationFactorScore,
+         scl90Info.obsessiveCompulsiveFactorScore,
+         scl90Info.interpersonalSensitivityFactorScore,
+         scl90Info.depressionFactorScore,
+         scl90Info.anxietyFactorScore,
+         scl90Info.hostilityFactorScore,
+         scl90Info.phobicAnxietyFactorScore,
+         scl90Info.paranoidIdeationFactorScore,
+         scl90Info.psychoticismFactorScore,
+         scl90Info.otherFactorScore]
       userData.value = factorTable.value.map(item => item.factorScore)
   })
 }
