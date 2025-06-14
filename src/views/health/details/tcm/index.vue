@@ -13,7 +13,13 @@
         <el-table-column prop="description" label="体质描述"></el-table-column>
       </el-table>
     </el-card>
-    <TrendCard :chart-data="chartData" />
+    <el-card class="card-box" :header="$t('common.historyTrends')">
+      <el-table :data="tcmList" style="width: 100%">
+        <el-table-column prop="result" label="体质类型"></el-table-column>
+        <el-table-column prop="score" label="体质得分"></el-table-column>
+        <el-table-column prop="measuredAt" label="测量时间" width="180"></el-table-column>
+      </el-table>
+    </el-card>
     <AiSuggestionCard :evaluation="aiEvaluation" :suggestions="suggestions" />
   </BaseLayout>
 </template>
@@ -22,8 +28,6 @@
 import AiSuggestionCard from '@/components/HealthDetail/AiSuggestionCard.vue'
 import BaseLayout from '@/components/HealthDetail/BaseLayout.vue'
 import IndicatorCard from '@/components/HealthDetail/IndicatorCard.vue'
-import TrendCard from '@/components/HealthDetail/TrendCard.vue'
-import { onMounted, reactive, ref } from 'vue'
 
 import { getArchiveById } from "@/api/health/archive"
 import { getInfoByCheckupId, getListByLatest } from "@/api/health/tcm_ci"
@@ -43,6 +47,7 @@ const userInfo = ref({
 })
 
 const checkTime = ref('')
+const tcmList = ref([])
 
 // 主要指标数据
 const indicators = ref([
@@ -95,9 +100,7 @@ function getTcmInfo(checkupId) {
 
 function getTcmListByLatest(query) {
   getListByLatest(query).then((response) => {
-    const tcmList = response.rows
-    chartData.labels = tcmList.map(item => item.measuredAt)
-    chartData.datasets[0].data = tcmList.map(item => item.score)
+     tcmList.value = response.rows
   })
 }
 
@@ -117,16 +120,6 @@ const tcmDescriptions = ref([
   { type: '气郁质', description: '通常气机郁滞，以忧虑脆弱、神情抑郁等气郁表现为主要特征的体质状态。' },
   { type: '特禀质', description: '通常先天失常，以过敏反应、生理缺陷等为主要特征的体质状态。' }
 ])
-
-// 趋势图数据
-const chartData = reactive({
-  labels: [],
-  datasets: [{
-    label: i18n.global.t('views.tcmCi.score'),
-    data: [],
-    borderColor: '#FF6384'
-  }]
-})
 
 </script>
 
