@@ -4,8 +4,18 @@
     :latestData="latestData"
     :aiSuggestion="latestData.aiSuggestion"
     aiSuggestionMaxHeight="220px"
-    :chartData="chartData"
-    chart-type="line" />
+    :chartData="nonChartData"
+    :showChart="false"
+    :showCustomSlot="true"
+    chart-type="line" >
+    <el-card class="card-box" :header="$t('common.historyTrends')">
+      <el-table :data="tcmList" style="width: 100%">
+        <el-table-column prop="result" :label="$t('views.tcmCi.type')"></el-table-column>
+        <el-table-column prop="score" :label="$t('views.tcmCi.score')"></el-table-column>
+        <el-table-column prop="measuredAt" :label="$t('common.checkupTime')" width="180"></el-table-column>
+      </el-table>
+    </el-card>
+    </HistoryDetailViewer>
 </template>
 
 <script setup>
@@ -24,13 +34,15 @@ const latestData = computed(() => {
   return props.data[props.data.length - 1] || {};
 });
 
+const tcmList = ref([])
+
 const descriptionItems = computed(() => [
   { label: i18n.global.t('common.checkupTime'), value: latestData.value.measuredAt },
   { label: i18n.global.t('views.tcmCi.type'), value: `${latestData.value.result}` },
   { label: i18n.global.t('views.tcmCi.score'), value: `${latestData.value.score}` },
 ]);
 
-const chartData = reactive({
+const nonChartData = reactive({
   labels: [],
   datasets: [{
     label: i18n.global.t('views.tcmCi.score'),
@@ -40,9 +52,7 @@ const chartData = reactive({
 });
 
 onMounted(() => {
-  const tcmList = props.data || [];
-  chartData.labels = tcmList.map(item => item.measuredAt)
-  chartData.datasets[0].data = tcmList.map(item => item.score)
+   tcmList.value = props.data || [];
 });
 
 </script>

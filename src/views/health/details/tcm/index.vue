@@ -15,9 +15,9 @@
     </el-card>
     <el-card class="card-box" :header="$t('common.historyTrends')">
       <el-table :data="tcmList" style="width: 100%">
-        <el-table-column prop="result" label="体质类型"></el-table-column>
-        <el-table-column prop="score" label="体质得分"></el-table-column>
-        <el-table-column prop="measuredAt" label="测量时间" width="180"></el-table-column>
+        <el-table-column prop="result" :label="$t('views.tcmCi.type')"></el-table-column>
+        <el-table-column prop="score" :label="$t('views.tcmCi.score')"></el-table-column>
+        <el-table-column prop="measuredAt" :label="$t('common.checkupTime')" width="180"></el-table-column>
       </el-table>
     </el-card>
     <AiSuggestionCard :evaluation="aiEvaluation" :suggestions="suggestions" />
