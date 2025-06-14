@@ -311,6 +311,11 @@ const h5Routes = [
         path:'me/scl90',
         component: () => import('@/views/health/h5/detail/scl90_detail'),
         hidden: true,
+      },
+      {
+        path:'me/tcm',
+        component: () => import('@/views/health/h5/detail/tcm_detail'),
+        hidden: true,
       }
     ]
   }
