@@ -316,7 +316,12 @@ const h5Routes = [
         path:'me/tcm',
         component: () => import('@/views/health/h5/detail/tcm_detail'),
         hidden: true,
-      }
+      },
+      {
+        path:'me/media',
+        component: () => import('@/views/health/h5/detail/media_diagnosis_detail'),
+        hidden: true,
+      },
     ]
   }
 ]

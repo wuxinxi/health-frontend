@@ -85,6 +85,7 @@ const healthItems = ref([
   { name: i18n.global.t('route.vision'), icon: vision_icon, routePath: '/h5/me/vision' },
   { name: i18n.global.t('route.scl90'), icon: scl90_icon, routePath: '/h5/me/scl90' },
   { name: i18n.global.t('route.zytzbs'), icon: tcm_icon, routePath: '/h5/me/tcm' },
+  { name: 'AI 望颜观舌', icon: tcm_icon, routePath: '/h5/me/media' },
   { name: 'AI 报告', icon: ai_report_icon, routePath: '/h5/me/vision' },
 ]);
 
