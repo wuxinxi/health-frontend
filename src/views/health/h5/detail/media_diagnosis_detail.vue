@@ -11,6 +11,17 @@
           <div class="img-label">{{ idx === 0 ? '舌诊' : '面诊' }}</div>
         </div>
       </div>
+      <div class="user-symptoms-card">
+        <div class="user-symptoms-title">
+          <i class="el-icon-edit"></i>
+          用户症状
+        </div>
+        <ul class="user-symptoms-list">
+          <li v-for="(symptom, idx) in item.userSymptoms" :key="idx">
+            <i class="el-icon-circle-check"></i> {{ symptom }}
+          </li>
+        </ul>
+      </div>
       <div class="ai-report-card">
         <div class="ai-report-header" @click="toggleReport(item.id)">
           <i class="el-icon-document"></i>
@@ -43,6 +54,7 @@ const records = ref([
     time: '2024-06-01 09:30',
     tongueImg: 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=face&w=320&q=80', // mock 舌头图片
     faceImg: 'https://images.pexels.com/photos/415829/pexels-photo-415829.jpeg?auto=compress&w=320&h=320&fit=facearea', // mock 面部图片
+    userSymptoms: ['口干', '乏力', '睡眠质量差'],
     aiReport: '综合舌诊与面诊图片，AI分析结果：舌体偏胖，舌苔薄白，面色偏黄，眼睑轻度浮肿，提示脾虚湿重、气虚血瘀，建议调理脾胃，加强锻炼，保持良好作息，注意饮食清淡。'
   },
   {
@@ -50,6 +62,7 @@ const records = ref([
     time: '2024-05-20 15:10',
     tongueImg: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=face&w=320&q=80',
     faceImg: 'https://images.pexels.com/photos/614810/pexels-photo-614810.jpeg?auto=compress&w=320&h=320&fit=facearea',
+    userSymptoms: ['无明显不适'],
     aiReport: 'AI分析：舌体正常，面色红润，整体健康状况良好，建议保持健康生活方式。'
   },
   {
@@ -57,6 +70,7 @@ const records = ref([
     time: '2024-05-01 08:45',
     tongueImg: 'https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?auto=format&fit=face&w=320&q=80',
     faceImg: 'https://images.pexels.com/photos/1130626/pexels-photo-1130626.jpeg?auto=compress&w=320&h=320&fit=facearea',
+    userSymptoms: ['胃口差', '易疲劳', '偶有头晕'],
     aiReport: 'AI分析：舌苔厚腻，面部有轻度色素沉着，建议注意饮食，适当运动，保持心情愉快。'
   }
 ])
@@ -152,6 +166,40 @@ function switchImg(dir) {
   padding: 2px 10px;
   margin-bottom: 2px;
 }
+.user-symptoms-card {
+  margin: 0 16px 10px 16px;
+  border-radius: 12px;
+  background: #fafdff;
+  box-shadow: 0 1px 6px rgba(64, 158, 255, 0.08);
+  padding: 10px 12px 8px 12px;
+}
+.user-symptoms-title {
+  font-size: 15px;
+  font-weight: bold;
+  color: #2b7bff;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+.user-symptoms-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+}
+.user-symptoms-list li {
+  font-size: 14px;
+  color: #409eff;
+  background: #e6f7ff;
+  border-radius: 8px;
+  padding: 4px 12px 4px 8px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
 .ai-report-card {
   margin: 0 16px;
   border-radius: 12px;
@@ -244,6 +292,10 @@ function switchImg(dir) {
   .img-label {
     font-size: 12px;
     padding: 2px 8px;
+  }
+  .user-symptoms-card {
+    margin: 0 2px 10px 2px;
+    padding: 8px 6px 6px 6px;
   }
   .ai-report-card {
     margin: 0 2px;
