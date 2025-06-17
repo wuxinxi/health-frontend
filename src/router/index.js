@@ -220,6 +220,12 @@ export const constantRoutes = [
         name: 'MedicalTcmDetail',
         meta: { title: getString('route.zytzbs'), icon: 'user' }
       },
+      {
+        path: 'diagnosis/:id(\\d+)', // AI望颜观舌
+        component: () => import('@/views/health/details/diagnosis/index'),
+        name: 'MediaDiagnosisDetail',
+        meta: { title: getString('route.diagnosis'), icon: 'user' }
+      },
     ]
   },
   {
@@ -318,7 +324,7 @@ const h5Routes = [
         hidden: true,
       },
       {
-        path:'me/media',
+        path:'me/diagnosis',
         component: () => import('@/views/health/h5/detail/media_diagnosis_detail'),
         hidden: true,
       },

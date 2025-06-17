@@ -1,9 +1,9 @@
-import { createI18n } from 'vue-i18n'
-import zh_CN from './zh_CN.json'
-import en_US from './en_US.json'
-import cn from 'element-plus/es/locale/lang/zh-cn'
-import en from 'element-plus/es/locale/lang/en'
 import { CHECK_TYPE } from '@/constants/check_type_constants'
+import en from 'element-plus/es/locale/lang/en'
+import cn from 'element-plus/es/locale/lang/zh-cn'
+import { createI18n } from 'vue-i18n'
+import en_US from './en_US.json'
+import zh_CN from './zh_CN.json'
 
 // 语言选项配置
 export const languageOptions = [
@@ -130,6 +130,8 @@ export function checkTypeLabel(item) {
       return i18n.global.t('route.ecg')
     case CHECK_TYPE.ZYTZBS:
       return i18n.global.t('route.zytzbs')
+    case CHECK_TYPE.DIAGNOSIS:
+      return i18n.global.t('route.diagnosis')
   }
   return item;
 }

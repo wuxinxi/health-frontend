@@ -14,6 +14,7 @@ export const checkupTypeRoutes = {
   'XHDB': '/medical/hemoglobin',  //血红蛋白
   "SCL90": "/medical/scl90",  //SCL90
   "ZYTZBS": "/medical/tcm",  //中医体质辨识
+  "DIAGNOSIS": "/medical/diagnosis",  //AI 望颜观舌
   // 后续可以继续添加其他设备类型的路由
 }
 

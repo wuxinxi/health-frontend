@@ -98,6 +98,7 @@
         "hemoglobin": "血红蛋白",
         "scl90": "Scl90",
         "zytzbs": "中医体质辨识",
+        "diagnosis": "望颜观舌",
         "report": "健康报告",
         "history": "历史趋势"
     },
@@ -824,7 +825,9 @@
         },
         "mediaDiagnosis": {
             "title": "AI 望颜观舌",
-            "userSymptoms":  "用户症状"
+            "userSymptoms":  "用户症状",
+            "symptoms":  "症状",
+            "aiAnalysis":  "AI 分析"
         },
         "idCard": "身份证",
         "name": "姓名",

@@ -43,29 +43,29 @@
 </template>
 
 <script setup>
-import { ref, onMounted } from 'vue';
-import UserAvatar from '@/components/UserAvatar'
-import i18n, { getCurrentLang, languageOptions, checkTypeLabel } from '@/language'
-import useH5Store from '@/store/modules/h5'
-import { calculateAge, getGenderLabel } from '@/utils'
-import { getRecentCheckupList } from '@/api/health/h5'
+import { getRecentCheckupList } from '@/api/health/h5';
+import UserAvatar from '@/components/UserAvatar';
+import i18n, { checkTypeLabel, getCurrentLang, languageOptions } from '@/language';
+import useH5Store from '@/store/modules/h5';
+import { calculateAge, getGenderLabel } from '@/utils';
+import { onMounted, ref } from 'vue';
 const { proxy } = getCurrentInstance();
 
+import ai_report_icon from '@/assets/h5/ai_report_icon.png';
+import bf_icon from '@/assets/h5/bf_icon.png';
+import spo2_icon from '@/assets/h5/bo_icon.png';
 import bp_icon from '@/assets/h5/bp_icon.png';
 import bs_icon from '@/assets/h5/bs_icon.png';
-import spo2_icon from '@/assets/h5/bo_icon.png';
-import temperature_icon from '@/assets/h5/temperature_icon.png';
-import bf_icon from '@/assets/h5/bf_icon.png';
-import ua_icon from '@/assets/h5/ua_icon.png';
-import rtcf_icon from '@/assets/h5/rtcf_icon.png';
 import ecg_icon from '@/assets/h5/ecg_icon.png';
 import hemoglobin_icon from '@/assets/h5/hemoglobin_icon.png';
-import whr_icon from '@/assets/h5/whr_icon.png';
-import urine_icon from '@/assets/h5/urine_icon.png';
-import vision_icon from '@/assets/h5/vision_icon.png';
+import rtcf_icon from '@/assets/h5/rtcf_icon.png';
 import scl90_icon from '@/assets/h5/scl90_icon.png';
 import tcm_icon from '@/assets/h5/tcm_icon.png';
-import ai_report_icon from '@/assets/h5/ai_report_icon.png';
+import temperature_icon from '@/assets/h5/temperature_icon.png';
+import ua_icon from '@/assets/h5/ua_icon.png';
+import urine_icon from '@/assets/h5/urine_icon.png';
+import vision_icon from '@/assets/h5/vision_icon.png';
+import whr_icon from '@/assets/h5/whr_icon.png';
 
 const currentLang = ref(getCurrentLang())
 const h5Store = useH5Store()
@@ -85,7 +85,7 @@ const healthItems = ref([
   { name: i18n.global.t('route.vision'), icon: vision_icon, routePath: '/h5/me/vision' },
   { name: i18n.global.t('route.scl90'), icon: scl90_icon, routePath: '/h5/me/scl90' },
   { name: i18n.global.t('route.zytzbs'), icon: tcm_icon, routePath: '/h5/me/tcm' },
-  { name: 'AI 望颜观舌', icon: tcm_icon, routePath: '/h5/me/media' },
+  { name: i18n.global.t('route.diagnosis'), icon: tcm_icon, routePath: '/h5/me/diagnosis' },
   { name: 'AI 报告', icon: ai_report_icon, routePath: '/h5/me/vision' },
 ]);
 
