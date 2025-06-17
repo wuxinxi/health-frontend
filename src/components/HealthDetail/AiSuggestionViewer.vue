@@ -1,6 +1,6 @@
 <template>
   <div class="ai-suggestion-block">
-    <span class="label">{{ $t('common.aiSuggestion') }}：</span>
+    <span class="label" v-if="showTitle">{{ $t('common.aiSuggestion') }}：</span>
     <div class="value scrollable">
       <el-icon class="expand-icon" @click="showAiSuggestionDialog = true" v-if="expand"><ZoomIn /></el-icon>
       <MarkdownViewer :content="aiSuggestion" />
@@ -9,7 +9,7 @@
 
   <el-dialog
     v-model="showAiSuggestionDialog"
-    :title="$t('common.aiSuggestion')"
+    :title= "dialogTitle"
     width="60%"
     destroy-on-close
   >
@@ -22,6 +22,7 @@ import { onMounted, ref } from 'vue';
 import { ElDialog, ElIcon } from 'element-plus';
 import { ZoomIn } from '@element-plus/icons-vue';
 import MarkdownViewer from '@/components/MarkdownViewer/index.vue';
+import i18n from '@/language';
 
 const props = defineProps({
   aiSuggestion: {
@@ -31,6 +32,14 @@ const props = defineProps({
   maxHeight: {
     type: String,
     default: '200px', // 默认值
+  },
+  showTitle: {
+    type: Boolean,
+    default: true,
+  },
+  dialogTitle: {
+    type: String,
+    default: i18n.global.t('common.aiSuggestion'),
   },
 });
 
@@ -47,7 +56,7 @@ onMounted(() => {
 
 <style scoped>
 .ai-suggestion-block {
-  margin-top: 20px;
+  /* margin-top: 20px; */
   margin-bottom: 20px;
 }
 

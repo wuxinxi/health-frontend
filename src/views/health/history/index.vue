@@ -164,6 +164,16 @@
       </template>
       <TcmHistory :data="data.tcmCiCheckupList" />
     </el-card>
+
+    <el-card id="diagnosis-history" class="history-card" shadow="hover"
+      v-if="data.mediaDiagnosisCheckupList && data.mediaDiagnosisCheckupList.length > 0">
+      <template #header>
+        <div class="card-header">
+          <span>{{ $t('route.diagnosis') }}</span>
+        </div>
+      </template>
+      <MediaDiagnosisHistory :data="data.mediaDiagnosisCheckupList" />
+    </el-card>
   </div>
 </template>
 
@@ -187,6 +197,7 @@ import VisionHistory from './components/VisionHistory.vue';
 import WhrHistory from './components/WhrHistory.vue';
 import Scl90History from './components/Scl90History.vue';
 import TcmHistory from './components/TcmHistory.vue';
+import MediaDiagnosisHistory from './components/MediaDiagnosisHistory.vue';
 const route = useRoute()
 import i18n from '@/language'
 
@@ -321,6 +332,10 @@ function generateHistoryIndicators() {
     indicators.push({ id: 'tcm-history', name: i18n.global.t('route.zytzbs') });
   }
 
+  if (data.value.mediaDiagnosisCheckupList && data.value.mediaDiagnosisCheckupList.length > 0) {
+    indicators.push({ id: 'diagnosis-history', name: i18n.global.t('route.diagnosis') });
+  }
+
   historyIndicators.value = indicators;
   hasHistorys.value = indicators.length > 0;
 
@@ -389,7 +404,7 @@ function getArchiveInfo(archieId) {
   top: 84px;
   left: 0px;
   right: 0px;
-  z-index: 1;
+  z-index: 5;
   transition: all 0.3s ease;
 }
 
