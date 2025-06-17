@@ -827,7 +827,19 @@
             "title": "AI 望颜观舌",
             "userSymptoms":  "用户症状",
             "symptoms":  "症状",
-            "aiAnalysis":  "AI 分析"
+            "aiAnalysis":  "AI 分析",
+            "symptom": {
+                "symptom_fatigue": "容易疲乏，稍动即累",
+                "symptom_heat_sensitive": "怕热,常觉燥热/手心脚心发热",
+                "symptom_cold_sensitive": "怕冷，穿衣总比别人多",
+                "symptom_bitter_tongue": "口苦/异味明显，尤其晨起时",
+                "symptom_dry_mouth": "口干舌燥，喜冷饮但不解渴",
+                "symptom_dark_lips": "口唇色暗/皮肤易现青紫瘀斑",
+                "symptom_night_sweating": "夜间盗汗，醒后汗止",
+                "symptom_sticky_stool": "大便粘马桶/身体困重如裹",
+                "symptom_throat_irritation": "咽喉异物感/常感情绪压抑",
+                "symptom_allergy": "反复过敏/起疹"
+            }
         },
         "idCard": "身份证",
         "name": "姓名",

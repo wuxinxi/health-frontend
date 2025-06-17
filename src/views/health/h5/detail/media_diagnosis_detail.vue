@@ -18,7 +18,7 @@
         </div>
         <ul class="user-symptoms-list">
           <li v-for="(symptom, idx) in item.symptomSurvey" :key="idx">
-            <i class="el-icon-circle-check"></i> {{ symptom }}
+            <i class="el-icon-circle-check"></i> {{ symptomLabel(symptom) }}
           </li>
         </ul>
       </div>
@@ -53,6 +53,7 @@ import { getRecentCheckupListByCheckType } from '@/api/health/h5';
 import useH5Store from '@/store/modules/h5'
 import MarkdownViewer from '@/components/MarkdownViewer'
 import { DArrowLeft, DArrowRight } from '@element-plus/icons-vue'
+import { symptomLabel } from '@/language'
 
 const h5Store = useH5Store()
 const records = ref([]);

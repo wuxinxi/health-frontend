@@ -10,7 +10,7 @@
     <el-card class="box-card" :header="$t('views.mediaDiagnosis.userSymptoms')">
       <ul class="user-symptoms-list">
         <li v-for="(symptom, idx) in data.symptomSurvey" :key="idx">
-          <i class="el-icon-circle-check"></i> {{ symptom }}
+          <i class="el-icon-circle-check"></i> {{ symptomLabel(symptom) }}
         </li>
       </ul>
     </el-card>
@@ -25,10 +25,11 @@
 
 <script setup name="MedicalScal90Detail">
 import { getArchiveById } from "@/api/health/archive";
-import { getInfoByCheckupId, getListByLatest } from "@/api/health/diagnosis";
+import { getInfoByCheckupId } from "@/api/health/diagnosis";
 import AiSuggestionCard from '@/components/HealthDetail/AiSuggestionCard.vue';
 import BaseLayout from '@/components/HealthDetail/BaseLayout.vue';
 import MarkdownViewer from '@/components/MarkdownViewer'
+import { symptomLabel } from '@/language'
 
 import { useRoute } from 'vue-router';
 const route = useRoute()
@@ -57,10 +58,11 @@ function getArchiveInfo(archiveId) {
 function getDiagnosisInfo(checkupId) {
   getInfoByCheckupId(checkupId).then((response) => {
     checkTime.value = response.data.measuredAt
-    const imgUrlPrefix = import.meta.env.VITE_APP_BASE_API
-    response.data.faceImgUrl = imgUrlPrefix + response.data.faceImgUrl
-    response.data.tongueImgUrl = imgUrlPrefix + response.data.tongueImgUrl
-    data.value = response.data
+    const prefix = import.meta.env.VITE_APP_BASE_API
+    const info = response.data
+    info.faceImgUrl = prefix + info.faceImgUrl
+    info.tongueImgUrl = prefix + info.tongueImgUrl
+    data.value = info
   })
 }
 

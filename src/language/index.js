@@ -98,6 +98,11 @@ export function joinStrings(...names) {
   }).join('');
 }
 
+export function symptomLabel(item) {
+  const key = 'views.mediaDiagnosis.symptom.' + item;
+  return i18n.global.t(key)
+}
+
 export function checkTypeLabel(item) {
   switch (item) {
     case CHECK_TYPE.BF:
