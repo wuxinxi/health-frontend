@@ -3,12 +3,12 @@
     <div v-for="item in records" :key="item.id" class="history-item">
       <div class="history-time-bar">
         <i class="el-icon-time"></i>
-        <span>{{ item.time }}</span>
+        <span>{{ item.measuredAt }}</span>
       </div>
       <div class="media-imgs-row">
-        <div class="media-img-card" v-for="(img, idx) in [item.tongueImg, item.faceImg]" :key="idx" @click="openPreview(item, idx)">
-          <img :src="img" :alt="idx === 0 ? '舌诊图片' : '面诊图片'" />
-          <div class="img-label">{{ idx === 0 ? '舌诊' : '面诊' }}</div>
+        <div class="media-img-card" v-for="(img, idx) in [item.faceImgUrl, item.tongueImgUrl]" :key="idx" @click="openPreview(item, idx)">
+          <img :src="img" :alt="idx === 0 ? '面诊图片' : '舌诊图片'" />
+          <div class="img-label">{{ idx === 0 ? '面诊' : '舌诊' }}</div>
         </div>
       </div>
       <div class="user-symptoms-card">
@@ -17,7 +17,7 @@
           用户症状
         </div>
         <ul class="user-symptoms-list">
-          <li v-for="(symptom, idx) in item.userSymptoms" :key="idx">
+          <li v-for="(symptom, idx) in item.symptomSurvey" :key="idx">
             <i class="el-icon-circle-check"></i> {{ symptom }}
           </li>
         </ul>
@@ -29,16 +29,18 @@
           <i :class="['el-icon-arrow-down', { rotated: expandedReportId === item.id }]" />
         </div>
         <el-collapse-transition>
-          <div v-show="expandedReportId === item.id" class="ai-report-content">{{ item.aiReport }}</div>
+          <div v-show="expandedReportId === item.id" class="ai-report-content">
+            <MarkdownViewer :content="item.aiAnalysis" />
+          </div>
         </el-collapse-transition>
       </div>
     </div>
     <el-dialog v-model="previewVisible" width="90vw" top="5vh" :show-close="true" class="img-preview-dialog" :close-on-click-modal="true">
-      <div class="preview-img-wrap">
+      <div>
         <img :src="previewImg" class="preview-img" />
         <div class="preview-switch">
-          <el-button v-if="previewImgs.length > 1" @click="switchImg(-1)" circle size="small" :disabled="previewIdx === 0"><i class="el-icon-arrow-left" /></el-button>
-          <el-button v-if="previewImgs.length > 1" @click="switchImg(1)" circle size="small" :disabled="previewIdx === previewImgs.length-1"><i class="el-icon-arrow-right" /></el-button>
+          <el-button @click="switchImg(-1)"  :icon="DArrowLeft" :style="{ visibility: previewImgs.length <= 1 || previewIdx === 0 ? 'hidden' : 'visible' }"></el-button>
+          <el-button @click="switchImg(1)"   :icon="DArrowRight"  :style="{ visibility: previewImgs.length <= 1 || previewIdx === previewImgs.length - 1 ? 'hidden' : 'visible' }"></el-button>
         </div>
       </div>
     </el-dialog>
@@ -46,34 +48,26 @@
 </template>
 
 <script setup>
-import { ref } from 'vue';
-// mock 多条历史记录，图片用真实可见的图片
-const records = ref([
-  {
-    id: 1,
-    time: '2024-06-01 09:30',
-    tongueImg: 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=face&w=320&q=80', // mock 舌头图片
-    faceImg: 'https://images.pexels.com/photos/415829/pexels-photo-415829.jpeg?auto=compress&w=320&h=320&fit=facearea', // mock 面部图片
-    userSymptoms: ['口干', '乏力', '睡眠质量差'],
-    aiReport: '综合舌诊与面诊图片，AI分析结果：舌体偏胖，舌苔薄白，面色偏黄，眼睑轻度浮肿，提示脾虚湿重、气虚血瘀，建议调理脾胃，加强锻炼，保持良好作息，注意饮食清淡。'
-  },
-  {
-    id: 2,
-    time: '2024-05-20 15:10',
-    tongueImg: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=face&w=320&q=80',
-    faceImg: 'https://images.pexels.com/photos/614810/pexels-photo-614810.jpeg?auto=compress&w=320&h=320&fit=facearea',
-    userSymptoms: ['无明显不适'],
-    aiReport: 'AI分析：舌体正常，面色红润，整体健康状况良好，建议保持健康生活方式。'
-  },
-  {
-    id: 3,
-    time: '2024-05-01 08:45',
-    tongueImg: 'https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?auto=format&fit=face&w=320&q=80',
-    faceImg: 'https://images.pexels.com/photos/1130626/pexels-photo-1130626.jpeg?auto=compress&w=320&h=320&fit=facearea',
-    userSymptoms: ['胃口差', '易疲劳', '偶有头晕'],
-    aiReport: 'AI分析：舌苔厚腻，面部有轻度色素沉着，建议注意饮食，适当运动，保持心情愉快。'
-  }
-])
+import { CHECK_TYPE } from '@/constants/check_type_constants';
+import { getRecentCheckupListByCheckType } from '@/api/health/h5';
+import useH5Store from '@/store/modules/h5'
+import MarkdownViewer from '@/components/MarkdownViewer'
+import { DArrowLeft, DArrowRight } from '@element-plus/icons-vue'
+
+const h5Store = useH5Store()
+const records = ref([]);
+
+onMounted(() => {
+  getRecentCheckupListByCheckType(h5Store.archiveId, CHECK_TYPE.DIAGNOSIS).then(res => {
+    const imgUrlPrefix = import.meta.env.VITE_APP_BASE_API
+    const data = res.data
+    data.forEach(item => {
+      item.faceImgUrl = imgUrlPrefix + item.faceImgUrl
+      item.tongueImgUrl = imgUrlPrefix + item.tongueImgUrl
+    })
+    records.value = res.data;
+  });
+});
 
 const expandedReportId = ref(null)
 function toggleReport(id) {
@@ -85,7 +79,7 @@ const previewImgs = ref([])
 const previewIdx = ref(0)
 const previewImg = ref('')
 function openPreview(item, idx) {
-  previewImgs.value = [item.tongueImg, item.faceImg]
+  previewImgs.value = [item.faceImgUrl, item.tongueImgUrl]
   previewIdx.value = idx
   previewImg.value = previewImgs.value[previewIdx.value]
   previewVisible.value = true
@@ -241,17 +235,7 @@ function switchImg(dir) {
   justify-content: center;
   align-items: center;
 }
-.preview-img-wrap {
-  width: 100vw;
-  height: 60vw;
-  max-width: 90vw;
-  max-height: 60vw;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  position: relative;
-}
+
 .preview-img {
   max-width: 90vw;
   max-height: 60vw;

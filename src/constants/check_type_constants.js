@@ -14,5 +14,6 @@ export const CHECK_TYPE = {
   CHO: 'CHO',         // 胆固醇
   SCL90: 'SCL90',     // 心理测评
   ECG: 'ECG',         // 心电图
-  ZYTZBS: 'ZYTZBS'    // 中医体质辨识
+  ZYTZBS: 'ZYTZBS',    // 中医体质辨识
+  DIAGNOSIS: 'DIAGNOSIS',   // 望颜观舌
 }
