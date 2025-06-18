@@ -10,9 +10,19 @@
         <!-- 比重（sg）进度条展示 -->
         <div class="category-section">
           <div class="category-title">{{ $t('views.urine.specificGravity') }}（sg）</div>
-          <el-progress :percentage="getSgPercent(sgValue)" :format="() => sgValue" status="success"
+          <el-progress :percentage="getSgPercent(sgValue)" :format="() => sgValue" :status="getSgStatus(sgValue)"
             style="width: 300px;" />
+          <span>{{ sgValue }}</span>
+          <i :class="getSgIcon(sgValue)"></i>
           <div style="margin-top: 8px; color: #909399;">{{ $t('common.referenceRange') }}：1.003-1.030</div>
+        </div>
+        <div class="category-section">
+          <div class="category-title">pH</div>
+          <el-progress :percentage="getPhPercent(phValue)" :format="() => phValue" :status="getPhStatus(phValue)"
+            style="width: 300px;" />
+          <span>{{ phValue }}</span>
+          <i :class="getPhIcon(phValue)"></i>
+          <div style="margin-top: 8px; color: #909399;">{{ $t('common.referenceRange') }}：4.6-8.0</div>
         </div>
         <!-- 尿胆原（uro）特殊展示 -->
         <div class="category-section">
@@ -233,6 +243,42 @@ function getUrineListByLatest(query) {
     chartData.datasets[1].data = urineList.map(item => item.ph)
   })
 }
+
+const getSgStatus = (sgValue) => {
+  if (sgValue >= 1.003 && sgValue <= 1.030) {
+    return 'success';
+  } else {
+    return 'exception';
+  }
+};
+
+const getSgIcon = (sgValue) => {
+  if (sgValue >= 1.003 && sgValue <= 1.030) {
+    return 'el-icon-success';
+  } else {
+    return 'el-icon-warning';
+  }
+};
+
+const getPhPercent = (phValue) => {
+  return ((phValue - 4.6) / (8.0 - 4.6)) * 100;
+};
+
+const getPhStatus = (phValue) => {
+  if (phValue >= 4.6 && phValue <= 8.0) {
+    return 'success';
+  } else {
+    return 'exception';
+  }
+};
+
+const getPhIcon = (phValue) => {
+  if (phValue >= 4.6 && phValue <= 8.0) {
+    return 'el-icon-success';
+  } else {
+    return 'el-icon-warning';
+  }
+};
 </script>
 
 <style scoped>
