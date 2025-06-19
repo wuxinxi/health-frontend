@@ -7,8 +7,8 @@
         </div>
       </template>
       <div class="category-container">
-        <!-- 比重（sg）进度条展示 -->
         <div class="category-section">
+          <div >
           <div class="category-title">{{ $t('views.urine.specificGravity') }}（sg）</div>
           <el-progress :percentage="getSgPercent(sgValue)" :format="() => sgValue" :status="getSgStatus(sgValue)"
             style="width: 300px;" />
@@ -16,13 +16,14 @@
           <i :class="getSgIcon(sgValue)"></i>
           <div style="margin-top: 8px; color: #909399;">{{ $t('common.referenceRange') }}：1.003-1.030</div>
         </div>
-        <div class="category-section">
+        <div >
           <div class="category-title">pH</div>
           <el-progress :percentage="getPhPercent(phValue)" :format="() => phValue" :status="getPhStatus(phValue)"
             style="width: 300px;" />
           <span>{{ phValue }}</span>
           <i :class="getPhIcon(phValue)"></i>
           <div style="margin-top: 8px; color: #909399;">{{ $t('common.referenceRange') }}：4.6-8.0</div>
+        </div>
         </div>
         <!-- 尿胆原（uro）特殊展示 -->
         <div class="category-section">
@@ -181,6 +182,7 @@ const referenceData = ref([
 ])
 
 const sgValue = ref(0)
+const phValue = ref(0)
 const uroValue = ref('')
 
 function getSgPercent(sg) {
@@ -221,6 +223,7 @@ function getUrineInfo(checkupId) {
     aiEvaluation.value = urineInfo.aiSuggestion
 
     sgValue.value = urineInfo.sg
+    phValue.value = urineInfo.ph
     uroValue.value = urineInfo.uro
     // 更新尿常规指标，过滤掉空值
     urineIndicators.value = urineIndicators.value.filter(indicator => {
@@ -315,6 +318,12 @@ const getPhIcon = (phValue) => {
 
 .category-section:last-child {
   border-bottom: none;
+}
+
+.category-section:first-child {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px
 }
 
 .category-title {
