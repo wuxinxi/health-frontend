@@ -43,6 +43,7 @@ const userInfo = ref({
 })
 
 const checkTime = ref('')
+const aiEvaluation = ref('')
 
 const indicators = ref([
   { name: i18n.global.t('views.temperature.indicators.temperature'), value: 0, unit: '°C' }
