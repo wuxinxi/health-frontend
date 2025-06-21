@@ -120,7 +120,7 @@
       </el-table-column>
       <el-table-column :label="$t('checkups.table.checkupDate')" align="center" prop="checkupDate" width="180">
         <template #default="scope">
-          <span>{{ parseTime(scope.row.checkupDate, '{y}-{m}-{d} {h}:{m}:{s}') }}</span>
+          <span>{{ parseTime(scope.row.checkupDate, '{y}-{m}-{d} {h}:{i}:{s}') }}</span>
         </template>
       </el-table-column>
       <el-table-column :label="$t('views.operation')" align="center" class-name="small-padding fixed-width">
