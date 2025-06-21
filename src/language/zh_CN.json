@@ -78,7 +78,14 @@
         "心电图": "心电图",
         "Scl90": "Scl90",
         "中医体质辨识": "中医体质辨识",
-        "AI望颜观舌": "AI望颜观舌"
+        "AI望颜观舌": "AI望颜观舌",
+        "便携式健康一体机": "便携式健康一体机",
+        "分体式健康一体机": "分体式健康一体机",
+        "健康小站": "健康小站",
+        "健康小屋": "健康小屋",
+        "血压计": "血压计",
+        "血糖仪": "血糖仪",
+        "云手表": "云手表"
     },
     "route": {
         "home": "首页",
@@ -142,7 +149,9 @@
         "result": "结论",
         "navigation": "快速导航",
         "other": "其他",
-        "notQuiteClear": "不详"
+        "notQuiteClear": "不详",
+        "yes": "是",
+        "no": "否"
     },
     "user": {
         "name": "姓名",
@@ -986,6 +995,10 @@
         "editSuccess": "编辑成功",
         "addSuccess": "新增成功",
         "deleteConfirm": "确定要删除设备{id}吗？",
-        "deleteSuccess": "删除成功"
+        "deleteSuccess": "删除成功",
+        "wearableFlag": "可穿戴",
+        "deviceFactoryName": "厂家",
+        "deviceModelName": "型号",
+        "inputDept": "入库机构"
     }
 }
