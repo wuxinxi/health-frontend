@@ -77,7 +77,8 @@
     "胆固醇": "Cholesterol",
     "心电图": "ECG",
     "Scl90": "SCL-90",
-    "中医体质辨识": "TCM Constitution Identification"
+    "中医体质辨识": "TCM Constitution Identification",
+    "AI望颜观舌": "AI-assisted Facial and Tongue Diagnosis"
   },
   "route": {
     "home": "Home",

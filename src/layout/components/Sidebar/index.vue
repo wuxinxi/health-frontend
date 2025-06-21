@@ -31,13 +31,25 @@ import variables from '@/assets/styles/variables.module.scss'
 import useAppStore from '@/store/modules/app'
 import useSettingsStore from '@/store/modules/settings'
 import usePermissionStore from '@/store/modules/permission'
+import { useModeStore } from '@/store/modules/mode'
+
+const modeStore = useModeStore()
 
 const route = useRoute();
 const appStore = useAppStore()
 const settingsStore = useSettingsStore()
 const permissionStore = usePermissionStore()
 
-const sidebarRouters = computed(() => permissionStore.sidebarRouters);
+const sidebarRouters = computed(() =>{
+  if (modeStore.healthMode) {
+    // 慢病管理：过滤掉 System
+    return permissionStore.sidebarRouters.filter(item => item.name !== 'System')
+  } else {
+    // 系统管理：只显示 System
+    return permissionStore.sidebarRouters.filter(item => item.name === 'System')
+  }
+});
+
 const showLogo = computed(() => settingsStore.sidebarLogo);
 const sideTheme = computed(() => settingsStore.sideTheme);
 const theme = computed(() => settingsStore.theme);
