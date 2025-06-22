@@ -113,63 +113,119 @@
     </el-row>
 
     <!-- 添加或修改设备管理对话框 -->
-    <el-dialog :title="title" v-model="open" width="500px" append-to-body>
-      <el-form ref="deviceRef" :model="form" :rules="rules" min-width="80px">
+    <el-dialog 
+      :title="title" 
+      v-model="open" 
+      width="700px" 
+      append-to-body
+      :close-on-click-modal="false"
+      class="device-dialog"
+    >
+      <el-form ref="deviceRef" :model="form" :rules="rules" label-width="120px" class="device-form">
+        <el-row :gutter="20">
+          <!-- 左侧表单 -->
+          <el-col :span="12">
+            <el-form-item :label="$t('device.inputDept')" prop="deptId" class="form-item">
+              <el-input 
+                v-model="selectedDeptName" 
+                :placeholder="$t('device.selectInputDept')" 
+                readonly 
+                @click="showDeptDialog = true"
+                class="dept-input"
+              >
+                <template #append>
+                  <el-button @click="showDeptDialog = true" icon="Search" type="primary" />
+                </template>
+              </el-input>
+            </el-form-item>
+            
+            <el-form-item :label="$t('checkups.deviceTypeLabel')" prop="deviceType" class="form-item">
+              <el-select v-model="form.deviceType" :placeholder="$t('views.pleaseSelect')" class="full-width">
+                <el-option v-for="item in sys_device_type" :key="item.value" :label="item.label"
+                  :value="parseInt(item.value)"></el-option>
+              </el-select>
+            </el-form-item>
+            
+            <el-form-item :label="$t('device.deviceId')" prop="deviceId" class="form-item">
+              <el-input 
+                v-model="form.deviceId" 
+                :placeholder="$t('device.enterDeviceId')" 
+                :disabled="form.id != null"
+                class="full-width"
+              />
+            </el-form-item>
+            
+            <el-form-item :label="$t('device.deviceFactoryName')" prop="deviceFactoryName" class="form-item">
+              <el-input 
+                v-model="form.deviceFactoryName" 
+                :placeholder="$t('device.deviceFactoryName')"
+                class="full-width"
+              />
+            </el-form-item>
+          </el-col>
+          
+          <!-- 右侧表单 -->
+          <el-col :span="12">
+            <el-form-item :label="$t('device.deviceModelName')" prop="deviceModelName" class="form-item">
+              <el-input 
+                v-model="form.deviceModelName" 
+                :placeholder="$t('device.deviceModelName')"
+                class="full-width"
+              />
+            </el-form-item>
+            
+            <el-form-item :label="$t('device.productionTime')" prop="productionTime" class="form-item">
+              <el-date-picker 
+                v-model="form.productionTime" 
+                type="date"  
+                format="YYYY-MM-DD" 
+                value-format="YYYY-MM-DD"
+                :placeholder="$t('device.productionTime')"
+                class="full-width"
+              />
+            </el-form-item>
+            
+            <el-form-item :label="$t('device.forwardFlag')" prop="forwardFlag" class="form-item">
+              <el-select v-model="form.forwardFlag" :placeholder="$t('device.forwardFlag')" class="full-width">
+                <el-option v-for="item in booleanDicts()" :key="item.value" :label="item.label"
+                  :value="parseInt(item.value)"></el-option>
+              </el-select>
+            </el-form-item>
+            
+            <el-form-item :label="$t('common.status')" prop="status" class="form-item">
+              <el-select v-model="form.status" :placeholder="$t('device.selectStatus')" class="full-width">
+                <el-option v-for="dict in sys_normal_disable" :key="dict.value" :label="dict.label"
+                  :value="parseInt(dict.value)"></el-option>
+              </el-select>
+            </el-form-item>
+          </el-col>
+        </el-row>
         
-        <el-form-item :label="$t('device.inputDept')" prop="deptId">
+        <!-- 转发URL（跨列显示） -->
+        <el-form-item :label="$t('device.forwardUrl')" prop="forwardUrl" class="form-item full-width">
           <el-input 
-            v-model="selectedDeptName" 
-            :placeholder="$t('device.selectInputDept')" 
-            readonly 
-            @click="showDeptDialog = true"
-            style="cursor: pointer;"
-          >
-            <template #append>
-              <el-button @click="showDeptDialog = true" icon="Search" />
-            </template>
-          </el-input>
+            v-model="form.forwardUrl" 
+            :placeholder="$t('device.forwardUrl')"
+            class="full-width"
+          />
         </el-form-item>
-        <el-form-item :label="$t('checkups.deviceTypeLabel')" prop="status">
-          <el-select v-model="form.deviceType" :placeholder="$t('views.pleaseSelect')" >
-            <el-option v-for="item in sys_device_type" :key="item.value" :label="item.label"
-              :value="parseInt(item.value)"></el-option>
-          </el-select>
-        </el-form-item>
-        <el-form-item :label="$t('device.deviceId')" prop="deviceId">
-          <el-input v-model="form.deviceId" :placeholder="$t('device.enterDeviceId')" :disabled="form.id != null" />
-        </el-form-item>
-        <el-form-item :label="$t('device.deviceFactoryName')" prop="deviceFactoryName">
-          <el-input v-model="form.deviceFactoryName" :placeholder="$t('device.deviceFactoryName')" />
-        </el-form-item>
-        <el-form-item :label="$t('device.deviceModelName')" prop="deviceFactoryName">
-          <el-input v-model="form.deviceModelName" :placeholder="$t('device.deviceModelName')" />
-        </el-form-item>
-        <el-form-item :label="$t('device.productionTime')" prop="productionTime">
-          <el-date-picker v-model="form.productionTime" type="datetime"  format="YYYY-MM-DD" :placeholder="$t('device.productionTime')" />
-        </el-form-item>
-        <el-form-item :label="$t('device.forwardFlag')" prop="status">
-          <el-select v-model="form.forwardFlag" :placeholder="$t('device.forwardFlag')">
-            <el-option v-for="item in booleanDicts()" :key="item.value" :label="item.label"
-              :value="parseInt(item.value)"></el-option>
-          </el-select>
-        </el-form-item>
-        <el-form-item :label="$t('device.forwardUrl')" prop="forwardUrl">
-          <el-input v-model="form.forwardUrl" :placeholder="$t('device.forwardUrl')" />
-        </el-form-item>
-        <el-form-item :label="$t('common.status')" prop="status">
-          <el-select v-model="form.status" :placeholder="$t('device.selectStatus')">
-            <el-option v-for="dict in sys_normal_disable" :key="dict.value" :label="dict.label"
-              :value="parseInt(dict.value)"></el-option>
-          </el-select>
-        </el-form-item>
-        <el-form-item :label="$t('device.remark')" prop="remark">
-          <el-input v-model="form.remark" type="textarea" :placeholder="$t('checkups.form.contentPlaceholder')" />
+        
+        <!-- 备注（跨列显示） -->
+        <el-form-item :label="$t('device.remark')" prop="remark" class="form-item full-width">
+          <el-input 
+            v-model="form.remark" 
+            type="textarea" 
+            :rows="3"
+            :placeholder="$t('checkups.form.contentPlaceholder')"
+            class="full-width"
+          />
         </el-form-item>
       </el-form>
+      
       <template #footer>
         <div class="dialog-footer">
+          <el-button @click="cancel" class="cancel-btn">{{ $t('common.cancel') }}</el-button>
           <el-button type="primary" @click="submitForm">{{ $t('views.confirm') }}</el-button>
-          <el-button @click="cancel">{{ $t('common.cancel') }}</el-button>
         </div>
       </template>
     </el-dialog>
@@ -212,9 +268,9 @@ import { addDevice, delDevice, getDevice, listDevice, updateDevice } from "@/api
 import { deptTreeSelect } from "@/api/system/user";
 import i18n from "@/language";
 import useAppStore from '@/store/modules/app';
+import { booleanDicts } from "@/utils/dict";
 import { Pane, Splitpanes } from "splitpanes";
 import "splitpanes/dist/splitpanes.css";
-import { booleanDicts } from "@/utils/dict";
 
 const appStore = useAppStore()
 const deptName = ref("");
@@ -502,6 +558,158 @@ getList();
       border: 1px solid #dcdfe6;
       border-radius: 4px;
       padding: 10px;
+    }
+  }
+}
+
+// 设备对话框样式
+:deep(.device-dialog) {
+  .el-dialog__header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border-radius: 8px 8px 0 0;
+    padding: 20px 24px;
+    
+    .el-dialog__title {
+      color: white;
+      font-weight: 600;
+      font-size: 18px;
+    }
+    
+    .el-dialog__headerbtn {
+      .el-dialog__close {
+        color: white;
+        font-size: 18px;
+        
+        &:hover {
+          color: #f0f0f0;
+        }
+      }
+    }
+  }
+  
+  .el-dialog__body {
+    padding: 24px;
+    background: #fafbfc;
+  }
+  
+  .el-dialog__footer {
+    background: #f8f9fa;
+    border-top: 1px solid #e9ecef;
+    padding: 16px 24px;
+    border-radius: 0 0 8px 8px;
+  }
+}
+
+.device-form {
+  .form-item {
+    margin-bottom: 20px;
+    
+    .el-form-item__label {
+      font-weight: 500;
+      color: #2c3e50;
+      font-size: 14px;
+    }
+    
+    .el-form-item__content {
+      .full-width {
+        width: 100%;
+      }
+      
+      .dept-input {
+        .el-input__wrapper {
+          cursor: pointer;
+          transition: all 0.3s ease;
+          
+          &:hover {
+            box-shadow: 0 0 0 1px #409eff;
+          }
+        }
+      }
+      
+      .el-input__wrapper,
+      .el-select .el-input__wrapper {
+        border-radius: 6px;
+        border: 1px solid #dcdfe6;
+        transition: all 0.3s ease;
+        
+        &:hover {
+          border-color: #c0c4cc;
+        }
+        
+        &.is-focus {
+          border-color: #409eff;
+          box-shadow: 0 0 0 2px rgba(64, 158, 255, 0.2);
+        }
+      }
+      
+      .el-textarea__inner {
+        border-radius: 6px;
+        border: 1px solid #dcdfe6;
+        transition: all 0.3s ease;
+        
+        &:hover {
+          border-color: #c0c4cc;
+        }
+        
+        &:focus {
+          border-color: #409eff;
+          box-shadow: 0 0 0 2px rgba(64, 158, 255, 0.2);
+        }
+      }
+      
+      .el-date-editor {
+        width: 100%;
+        
+        .el-input__wrapper {
+          border-radius: 6px;
+        }
+      }
+    }
+  }
+  
+  .full-width {
+    .el-form-item__content {
+      width: 100%;
+    }
+  }
+}
+
+.dialog-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  
+  .cancel-btn {
+    padding: 10px 20px;
+    border-radius: 6px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    
+    &:hover {
+      background-color: #f5f7fa;
+      border-color: #c0c4cc;
+    }
+  }
+  
+}
+
+// 响应式设计
+@media (max-width: 768px) {
+  :deep(.device-dialog) {
+    width: 95% !important;
+    margin: 20px auto;
+    
+    .el-dialog__body {
+      padding: 16px;
+    }
+  }
+  
+  .device-form {
+    .el-row {
+      .el-col {
+        width: 100% !important;
+      }
     }
   }
 }
