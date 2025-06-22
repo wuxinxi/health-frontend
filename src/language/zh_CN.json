@@ -1005,6 +1005,6 @@
         "forwardFlag": "是否转发",
         "forwardUrl": "转发地址",
         "selectInputDept": "请选择入库机构",
-        "dept": "机构"
+        "dept": "所属机构"
     }
 }

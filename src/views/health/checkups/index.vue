@@ -1,182 +1,144 @@
 <template>
   <div class="app-container">
-    <el-form :model="queryParams" ref="queryRef" :inline="true" v-show="showSearch" min-width="68px">
-      <el-form-item :label="$t('checkups.checkTypeLabel')" prop="checkType">
-        <el-select v-model="queryParams.checkType" :placeholder="$t('checkups.checkTypePlaceholder')" style="width: 120px"  clearable >
-          <el-option 
-            v-for="dict in sys_health_check_type"
-            :key="dict.value"
-            :label="dict.label"
-            :value="dict.value"
-          />
-        </el-select>
-      </el-form-item>
-      <el-form-item :label="$t('user.name')" prop="archiveName">
-        <el-input
-          v-model="queryParams.archiveName"
-          :placeholder="$t('views.pleaseEnterName')"
-          clearable
-          @keyup.enter="handleQuery"
-        />
-      </el-form-item>
-      <el-form-item :label="$t('checkups.deviceIdLabel')" prop="deviceId">
-        <el-input
-          v-model="queryParams.deviceId"
-          :placeholder="$t('checkups.deviceIdPlaceholder')"
-          clearable
-          @keyup.enter="handleQuery"
-        />
-      </el-form-item>
-      <el-form-item :label="$t('checkups.isValidLabel')" prop="isValid">
-        <el-select v-model="queryParams.isValid" :placeholder="$t('checkups.isValidPlaceholder')" style="width: 100px;" clearable>
-          <el-option
-            v-for="dict in sys_data_status"
-            :key="dict.value"
-            :label="dict.label"
-            :value="dict.value"
-          />
-        </el-select>
-      </el-form-item>
-      <el-form-item>
-        <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.search') }}</el-button>
-        <el-button icon="Refresh" @click="resetQuery">{{ $t('common.reset') }}</el-button>
-      </el-form-item>
-    </el-form>
+    <split-pane-layout @dept-change="handleDeptChange" ref="splitPaneRef">
+      <template #right="{ selectedDept }">
+        <el-col>
+          <el-form :model="queryParams" ref="queryRef" :inline="true" v-show="showSearch" min-width="68px">
+            <el-form-item :label="$t('checkups.checkTypeLabel')" prop="checkType">
+              <el-select v-model="queryParams.checkType" :placeholder="$t('checkups.checkTypePlaceholder')"
+                style="width: 120px" clearable>
+                <el-option v-for="dict in sys_health_check_type" :key="dict.value" :label="dict.label"
+                  :value="dict.value" />
+              </el-select>
+            </el-form-item>
+            <el-form-item :label="$t('user.name')" prop="archiveName">
+              <el-input v-model="queryParams.archiveName" :placeholder="$t('views.pleaseEnterName')" clearable
+                @keyup.enter="handleQuery" />
+            </el-form-item>
+            <el-form-item :label="$t('checkups.deviceIdLabel')" prop="deviceId">
+              <el-input v-model="queryParams.deviceId" :placeholder="$t('checkups.deviceIdPlaceholder')" clearable
+                @keyup.enter="handleQuery" />
+            </el-form-item>
+            <el-form-item :label="$t('checkups.isValidLabel')" prop="isValid">
+              <el-select v-model="queryParams.isValid" :placeholder="$t('checkups.isValidPlaceholder')"
+                style="width: 100px;" clearable>
+                <el-option v-for="dict in sys_data_status" :key="dict.value" :label="dict.label" :value="dict.value" />
+              </el-select>
+            </el-form-item>
+            <el-form-item>
+              <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.search') }}</el-button>
+              <el-button icon="Refresh" @click="resetQuery">{{ $t('common.reset') }}</el-button>
+            </el-form-item>
+          </el-form>
 
-    <el-row :gutter="10" class="mb8">
-      <el-col :span="1.5">
-        <el-button
-          v-if="false"
-          type="primary"
-          plain
-          icon="Plus"
-          @click="handleAdd"
-          v-hasPermi="['health:checkups:add']"
-        >{{ $t('common.add') }}</el-button>
-      </el-col>
-      <el-col :span="1.5">
-        <el-button
-          type="success"
-          plain
-          icon="Edit"
-          :disabled="single"
-          @click="handleUpdate"
-          v-hasPermi="['health:checkups:edit']"
-        >{{ $t('common.edit') }}</el-button>
-      </el-col>
-      <el-col :span="1.5">
-        <el-button
-          type="danger"
-          plain
-          icon="Delete"
-          :disabled="multiple"
-          @click="handleDelete"
-          v-hasPermi="['health:checkups:remove']"
-        >{{ $t('common.delete') }}</el-button>
-      </el-col>
-      <el-col :span="1.5">
-        <el-button
-          type="warning"
-          plain
-          icon="Download"
-          @click="handleExport"
-          v-hasPermi="['health:checkups:export']"
-        >{{ $t('common.export') }}</el-button>
-      </el-col>
-      <right-toolbar v-model:showSearch="showSearch" @queryTable="getList"></right-toolbar>
-    </el-row>
+          <el-row :gutter="10" class="mb8">
+            <el-col :span="1.5">
+              <el-button v-if="false" type="primary" plain icon="Plus" @click="handleAdd"
+                v-hasPermi="['health:checkups:add']">{{ $t('common.add') }}</el-button>
+            </el-col>
+            <el-col :span="1.5">
+              <el-button type="success" plain icon="Edit" :disabled="single" @click="handleUpdate"
+                v-hasPermi="['health:checkups:edit']">{{ $t('common.edit') }}</el-button>
+            </el-col>
+            <el-col :span="1.5">
+              <el-button type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete"
+                v-hasPermi="['health:checkups:remove']">{{ $t('common.delete') }}</el-button>
+            </el-col>
+            <el-col :span="1.5">
+              <el-button type="warning" plain icon="Download" @click="handleExport"
+                v-hasPermi="['health:checkups:export']">{{ $t('common.export') }}</el-button>
+            </el-col>
+            <right-toolbar v-model:showSearch="showSearch" @queryTable="getList"></right-toolbar>
+          </el-row>
 
-    <el-table v-loading="loading" :data="checkupsList" @selection-change="handleSelectionChange" @row-click="naviagateToDetail">
-      <el-table-column type="selection" width="55" align="center" />
-      <el-table-column :label="$t('checkups.table.serialNumber')" align="center" type="index" width="60"/>
-      <el-table-column :label="$t('views.name')" align="center" prop="archiveName" width="100">
-        <template #default="scope">
-          <span class="name-link" @click.stop="navigateToHistory(scope.row)">
-            {{ scope.row.archiveName }}
-          </span>
-        </template>
-      </el-table-column>
-      <el-table-column :label="$t('checkups.table.content')" align="center" >
-          <template #default="scope">
-            <div v-if="scope.row.content" class="content-container" @mouseenter="startMarquee(scope.$index, scope.row.content)" @mouseleave="stopMarquee(scope.$index)">
-              <div class="marquee-text" :ref="el => { if (el) marqueeRefs[scope.$index] = el }">
-                {{ getContentSummary(scope.row.content) }}
-              </div>
-            </div>
-            <div v-else>{{ scope.row.content }}</div>
-          </template>
-        </el-table-column>
-      <el-table-column :label="$t('checkups.checkTypeLabel')" align="center" prop="checkType">
-        <template #default="scope">
-          <dict-tag :options="sys_health_check_type" :value="scope.row.checkType"/>
-        </template>
-      </el-table-column>
-      <el-table-column :label="$t('checkups.deviceTypeLabel')" align="center" prop="deviceType" v-if="false"/>
-      <el-table-column :label="$t('checkups.deviceIdLabel')" align="center" prop="deviceId" />
-      <el-table-column :label="$t('checkups.isValidLabel')" align="center" prop="isValid">
-        <template #default="scope">
-          <dict-tag :options="sys_data_status" :value="scope.row.isValid"/>
-        </template>
-      </el-table-column>
-      <el-table-column :label="$t('checkups.table.checkupDate')" align="center" prop="checkupDate" width="180">
-        <template #default="scope">
-          <span>{{ parseTime(scope.row.checkupDate, '{y}-{m}-{d} {h}:{i}:{s}') }}</span>
-        </template>
-      </el-table-column>
-      <el-table-column :label="$t('views.operation')" align="center" class-name="small-padding fixed-width">
-        <template #default="scope">
-          <el-button link type="primary" icon="Edit" @click.native.stop="handleUpdate(scope.row)" v-hasPermi="['health:checkups:edit']">{{ $t('common.edit') }}</el-button>
-          <el-button link type="primary" icon="Delete" @click.native.stop="handleDelete(scope.row)" v-hasPermi="['health:checkups:remove']">{{ $t('common.delete') }}</el-button>
-        </template>
-      </el-table-column>
-    </el-table>
-    
-    <pagination
-      v-show="total>0"
-      :total="total"
-      v-model:page="queryParams.pageNum"
-      v-model:limit="queryParams.pageSize"
-      @pagination="getList"
-    />
+          <el-table v-loading="loading" :data="checkupsList" border @selection-change="handleSelectionChange"
+            @row-click="naviagateToDetail">
+            <el-table-column type="selection" width="55" align="center" />
+            <el-table-column :label="$t('checkups.table.serialNumber')" align="center" type="index" width="60" v-if="false"/>
+            <el-table-column :label="$t('views.name')" align="center" prop="archiveName" width="100">
+              <template #default="scope">
+                <span class="name-link" @click.stop="navigateToHistory(scope.row)">
+                  {{ scope.row.archiveName }}
+                </span>
+              </template>
+            </el-table-column>
+            <el-table-column :label="$t('checkups.table.content')" align="center">
+              <template #default="scope">
+                <div v-if="scope.row.content" class="content-container"
+                  @mouseenter="startMarquee(scope.$index, scope.row.content)" @mouseleave="stopMarquee(scope.$index)">
+                  <div class="marquee-text" :ref="el => { if (el) marqueeRefs[scope.$index] = el }">
+                    {{ getContentSummary(scope.row.content) }}
+                  </div>
+                </div>
+                <div v-else>{{ scope.row.content }}</div>
+              </template>
+            </el-table-column>
+            <el-table-column :label="$t('checkups.checkTypeLabel')" align="center" prop="checkType">
+              <template #default="scope">
+                <dict-tag :options="sys_health_check_type" :value="scope.row.checkType" />
+              </template>
+            </el-table-column>
+            <el-table-column :label="$t('checkups.deviceTypeLabel')" align="center" prop="deviceType" v-if="false" />
+            <el-table-column :label="$t('checkups.deviceIdLabel')" align="center" prop="deviceId" />
+            <el-table-column :label="$t('checkups.isValidLabel')" align="center" prop="isValid" width="80">
+              <template #default="scope">
+                <dict-tag :options="sys_data_status" :value="scope.row.isValid" />
+              </template>
+            </el-table-column>
+            <el-table-column :label="$t('checkups.table.checkupDate')" align="center" prop="checkupDate" width="180">
+              <template #default="scope">
+                <span>{{ parseTime(scope.row.checkupDate, '{y}-{m}-{d} {h}:{i}:{s}') }}</span>
+              </template>
+            </el-table-column>
+            <el-table-column :label="$t('device.dept')" align="center" prop="deptId" >
+              <template #default="scope">
+                <span>{{ getDeptNameById(scope.row.deptId) }}</span>
+              </template>
+            </el-table-column>
+            <el-table-column :label="$t('views.operation')" align="center" class-name="small-padding fixed-width">
+              <template #default="scope">
+                <el-button link type="primary" icon="Edit" @click.native.stop="handleUpdate(scope.row)"
+                  v-hasPermi="['health:checkups:edit']">{{ $t('common.edit') }}</el-button>
+                <el-button link type="primary" icon="Delete" @click.native.stop="handleDelete(scope.row)"
+                  v-hasPermi="['health:checkups:remove']">{{ $t('common.delete') }}</el-button>
+              </template>
+            </el-table-column>
+          </el-table>
+
+          <pagination v-show="total > 0" :total="total" v-model:page="queryParams.pageNum"
+            v-model:limit="queryParams.pageSize" @pagination="getList" />
+
+        </el-col>
+      </template>
+    </split-pane-layout>
 
     <!-- 添加或修改体检记录主表对话框 -->
     <el-dialog :title="title" v-model="open" width="500px" append-to-body>
       <el-form ref="checkupsRef" :model="form" :rules="rules" min-width="80px">
         <el-form-item :label="$t('checkups.form.contentLabel')" prop="content">
-          <el-input v-model="form.content" type="text" :placeholder="$t('checkups.form.contentPlaceholder')" disabled/>
+          <el-input v-model="form.content" type="text" :placeholder="$t('checkups.form.contentPlaceholder')" disabled />
         </el-form-item>
         <el-form-item :label="$t('checkups.checkTypeLabel')" prop="checkType">
           <el-select v-model="form.checkType" :placeholder="$t('checkups.checkTypePlaceholder')" disabled>
-            <el-option
-              v-for="dict in sys_health_check_type"
-              :key="dict.value"
-              :label="dict.label"
-              :value="dict.value"
-            ></el-option>
+            <el-option v-for="dict in sys_health_check_type" :key="dict.value" :label="dict.label"
+              :value="dict.value"></el-option>
           </el-select>
         </el-form-item>
         <el-form-item :label="$t('checkups.deviceTypeLabel')" prop="deviceType">
-          <el-input v-model="form.deviceType" :placeholder="$t('checkups.deviceTypePlaceholder')"  disabled/>
+          <el-input v-model="form.deviceType" :placeholder="$t('checkups.deviceTypePlaceholder')" disabled />
         </el-form-item>
         <el-form-item :label="$t('checkups.deviceIdLabel')" prop="deviceId">
-          <el-input v-model="form.deviceId" :placeholder="$t('checkups.deviceIdPlaceholder')"  disabled/>
+          <el-input v-model="form.deviceId" :placeholder="$t('checkups.deviceIdPlaceholder')" disabled />
         </el-form-item>
         <el-form-item :label="$t('checkups.isValidLabel')" prop="isValid">
           <el-select v-model="form.isValid" :placeholder="$t('checkups.form.isValidPlaceholder')">
-            <el-option
-              v-for="dict in sys_data_status"
-              :key="dict.value"
-              :label="dict.label"
-              :value="parseInt(dict.value)"
-            ></el-option>
+            <el-option v-for="dict in sys_data_status" :key="dict.value" :label="dict.label"
+              :value="parseInt(dict.value)"></el-option>
           </el-select>
         </el-form-item>
         <el-form-item :label="$t('checkups.form.checkupDateLabel')" prop="checkupDate">
-          <el-date-picker clearable disabled
-            v-model="form.checkupDate"
-            type="datetime"
-            value-format="YYYY-MM-DD HH:mm:ss"
-            :placeholder="$t('checkups.form.checkupDatePlaceholder')">
+          <el-date-picker clearable disabled v-model="form.checkupDate" type="datetime"
+            value-format="YYYY-MM-DD HH:mm:ss" :placeholder="$t('checkups.form.checkupDatePlaceholder')">
           </el-date-picker>
         </el-form-item>
       </el-form>
@@ -191,11 +153,11 @@
 </template>
 
 <script setup name="Checkups">
-import i18n from '@/language';
 import { addCheckups, delCheckups, getCheckups, listCheckups, updateCheckups } from "@/api/health/checkups";
-import { getCheckupDetailPath } from '@/config/checkupRoutes'
-
-import { getContentSummary } from '@/utils/checkups'
+import SplitPaneLayout from "@/components/SplitPaneLayout";
+import { getCheckupDetailPath } from '@/config/checkupRoutes';
+import i18n from '@/language';
+import { getContentSummary } from '@/utils/checkups';
 
 const { proxy } = getCurrentInstance();
 const { sys_health_check_type, sys_data_status } = proxy.useDict('sys_health_check_type', 'sys_data_status');
@@ -209,6 +171,8 @@ const single = ref(true);
 const multiple = ref(true);
 const total = ref(0);
 const title = ref("");
+
+const splitPaneRef = ref(null)
 
 const data = reactive({
   form: {},
@@ -287,9 +251,9 @@ function naviagateToDetail(row) {
     proxy.$modal.msgError(i18n.global.t('checkups.unknownCheckupType'))
     return
   }
-  
+
   proxy.$router.push({
-    path: routePath, 
+    path: routePath,
     query: { USER: userId, ARCHIVE: archiveId }
   })
 }
@@ -397,12 +361,12 @@ function submitForm() {
 /** 删除按钮操作 */
 function handleDelete(row) {
   const _checkupIds = row.checkupId || ids.value;
-  proxy.$modal.confirm(i18n.global.t('checkups.deleteConfirm', { id: _checkupIds })).then(function() {
+  proxy.$modal.confirm(i18n.global.t('checkups.deleteConfirm', { id: _checkupIds })).then(function () {
     return delCheckups(_checkupIds);
   }).then(() => {
     getList();
     proxy.$modal.msgSuccess(i18n.global.t('views.deleteSuccess'));
-  }).catch(() => {});
+  }).catch(() => { });
 }
 
 /** 导出按钮操作 */
@@ -410,6 +374,19 @@ function handleExport() {
   proxy.download('health/checkups/export', {
     ...queryParams.value
   }, `checkups_${new Date().getTime()}.xlsx`)
+}
+
+/** 部门变更处理 */
+function handleDeptChange(dept) {
+  queryParams.value.deptId = dept.id;
+  handleQuery();
+}
+
+function getDeptNameById(deptId) {
+  if (deptId == null) {
+    return '0';
+  }
+  return splitPaneRef.value?.getDeptNameById(deptId) || deptId;
 }
 
 getList();
@@ -429,9 +406,11 @@ getList();
 
 .content-container {
   position: relative;
-  width: 100%; /* Or a fixed width if needed */
+  width: 100%;
+  /* Or a fixed width if needed */
   overflow: hidden;
-  white-space: nowrap; /* Ensure text stays in one line */
+  white-space: nowrap;
+  /* Ensure text stays in one line */
 }
 
 .marquee-text {
@@ -446,6 +425,7 @@ getList();
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  width: 100%; /* or a specific max-width if needed */
+  width: 100%;
+  /* or a specific max-width if needed */
 }
 </style>

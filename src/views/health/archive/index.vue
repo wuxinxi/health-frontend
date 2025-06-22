@@ -2,7 +2,6 @@
   <div class="app-container">
     <split-pane-layout @dept-change="handleDeptChange" ref="splitPaneRef">
       <template #right="{ selectedDept }">
-
         <el-col>
           <el-form :model="queryParams" ref="queryRef" :inline="true" v-show="showSearch" label-width="68px">
             <el-form-item :label="$t('views.idCard')" prop="idCard">
