@@ -1,15 +1,10 @@
 <template>
   <div class="app-container">
     <SplitPaneLayout 
-     
       @dept-change="handleDeptChange"
       ref="splitPaneRef"
     >
-      <!-- 左侧部门面板 -->
-      <template #left>
-        <!-- 部门面板内容已由SplitPaneLayout组件处理 -->
-      </template>
-      
+    
       <!-- 右侧设备管理面板 -->
        <!-- selectedDept 由子子组件传入过来的选中的内容 { "id": 103, "label": "大兴疗养院", "disabled": false }-->
       <template #right="{ selectedDept }">
@@ -85,7 +80,7 @@
                 <span>{{ parseTime(scope.row.createTime, '{y}-{m}-{d}') }}</span>
               </template>
             </el-table-column>
-            <el-table-column :label="$t('device.updateTime')" align="center" prop="updateTime" width="180">
+            <el-table-column :label="$t('device.updateTime')" align="center" prop="updateTime" width="160">
               <template #default="scope">
                 <span>{{ parseTime(scope.row.updateTime, '{y}-{m}-{d} {h}:{m}:{s}') }}</span>
               </template>

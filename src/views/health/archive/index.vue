@@ -1,138 +1,109 @@
 <template>
   <div class="app-container">
-    <el-form :model="queryParams" ref="queryRef" :inline="true" v-show="showSearch" label-width="68px">
-      <el-form-item :label="$t('views.idCard')" prop="idCard">
-        <el-input
-          v-model="queryParams.idCard"
-          :placeholder="$t('views.pleaseEnter') + $t('views.idCard')"
-          clearable
-          @keyup.enter="handleQuery"
-        />
-      </el-form-item>
-      <el-form-item :label="$t('views.name')" prop="name">
-        <el-input
-          v-model="queryParams.name"
-          :placeholder="$t('views.pleaseEnter') + $t('views.name')"
-          clearable
-          @keyup.enter="handleQuery"
-        />
-      </el-form-item>
-      <el-form-item :label="$t('views.phone')" prop="selfPhone">
-        <el-input
-          v-model="queryParams.selfPhone"
-          :placeholder="$t('views.pleaseEnterPhone')"
-          clearable
-          @keyup.enter="handleQuery"
-        />
-      </el-form-item>
-      <el-form-item>
-        <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('views.search') }}</el-button>
-        <el-button icon="Refresh" @click="resetQuery">{{ $t('views.reset') }}</el-button>
-      </el-form-item>
-    </el-form>
+    <split-pane-layout @dept-change="handleDeptChange" ref="splitPaneRef">
+      <template #right="{ selectedDept }">
 
-    <el-row :gutter="10" class="mb8">
-      <el-col :span="1.5">
-        <el-button
-          type="primary"
-          plain
-          icon="Plus"
-          @click="handleAdd"
-          v-hasPermi="['health:archive:add']"
-        >{{ $t('views.add') }}</el-button>
-      </el-col>
-      <el-col :span="1.5">
-        <el-button
-          type="success"
-          plain
-          icon="Edit"
-          :disabled="single"
-          @click="handleUpdate"
-          v-hasPermi="['health:archive:edit']"
-        >{{ $t('views.edit') }}</el-button>
-      </el-col>
-      <el-col :span="1.5">
-        <el-button
-          type="danger"
-          plain
-          icon="Delete"
-          :disabled="multiple"
-          @click="handleDelete"
-          v-hasPermi="['health:archive:remove']"
-        >{{ $t('views.delete') }}</el-button>
-      </el-col>
-      <el-col :span="1.5">
-        <el-button
-          type="warning"
-          plain
-          icon="Download"
-          @click="handleExport"
-          v-hasPermi="['health:archive:export']"
-        >{{ $t('views.export') }}</el-button>
-      </el-col>
-      <right-toolbar v-model:showSearch="showSearch" @queryTable="getList"></right-toolbar>
-    </el-row>
+        <el-col>
+          <el-form :model="queryParams" ref="queryRef" :inline="true" v-show="showSearch" label-width="68px">
+            <el-form-item :label="$t('views.idCard')" prop="idCard">
+              <el-input v-model="queryParams.idCard" :placeholder="$t('views.pleaseEnter') + $t('views.idCard')"
+                clearable @keyup.enter="handleQuery" />
+            </el-form-item>
+            <el-form-item :label="$t('views.name')" prop="name">
+              <el-input v-model="queryParams.name" :placeholder="$t('views.pleaseEnter') + $t('views.name')" clearable
+                @keyup.enter="handleQuery" />
+            </el-form-item>
+            <el-form-item :label="$t('views.phone')" prop="selfPhone">
+              <el-input v-model="queryParams.selfPhone" :placeholder="$t('views.pleaseEnterPhone')" clearable
+                @keyup.enter="handleQuery" />
+            </el-form-item>
+            <el-form-item>
+              <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('views.search') }}</el-button>
+              <el-button icon="Refresh" @click="resetQuery">{{ $t('views.reset') }}</el-button>
+            </el-form-item>
+          </el-form>
 
-    <el-table v-loading="loading" :data="archiveList" @selection-change="handleSelectionChange" @row-click="navigateToProfile">
-      <el-table-column type="selection" width="55" align="center" />
-      <el-table-column :label="$t('views.serialNumber')" align="center" type="index" width="60"/>
-      <el-table-column label="ID" align="center" prop="id" v-if="false"/>
-      <el-table-column :label="$t('views.name')" align="center" prop="name" />
-      <el-table-column :label="$t('views.gender')" align="center" prop="gender">
-        <template #default="scope">
-          <dict-tag :options="sys_user_sex" :value="scope.row.gender"/>
-        </template>
-      </el-table-column>
-      <el-table-column :label="$t('views.idCard')" align="center" prop="idCard" />
-      <el-table-column :label="$t('views.phone')" align="center" prop="selfPhone" />
-      <el-table-column :label="$t('views.operation')" align="center" class-name="small-padding fixed-width">
-        <template #default="scope">
-          <el-button link type="primary" icon="Edit" @click.native.stop="handleUpdate(scope.row)" v-hasPermi="['health:archive:edit']">{{ $t('views.edit') }}</el-button>
-          <el-button link type="primary" icon="Delete" @click.native.stop="handleDelete(scope.row)" v-hasPermi="['health:archive:remove']">{{ $t('views.delete') }}</el-button>
-        </template>
-      </el-table-column>
-    </el-table>
-    
-    <pagination
-      v-show="total>0"
-      :total="total"
-      v-model:page="queryParams.pageNum"
-      v-model:limit="queryParams.pageSize"
-      @pagination="getList"
-    />
+          <el-row :gutter="10" class="mb8">
+            <el-col :span="1.5">
+              <el-button type="primary" plain icon="Plus" @click="handleAdd" v-hasPermi="['health:archive:add']">{{
+                $t('views.add') }}</el-button>
+            </el-col>
+            <el-col :span="1.5">
+              <el-button type="success" plain icon="Edit" :disabled="single" @click="handleUpdate"
+                v-hasPermi="['health:archive:edit']">{{ $t('views.edit') }}</el-button>
+            </el-col>
+            <el-col :span="1.5">
+              <el-button type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete"
+                v-hasPermi="['health:archive:remove']">{{ $t('views.delete') }}</el-button>
+            </el-col>
+            <el-col :span="1.5">
+              <el-button type="warning" plain icon="Download" @click="handleExport"
+                v-hasPermi="['health:archive:export']">{{ $t('views.export') }}</el-button>
+            </el-col>
+            <right-toolbar v-model:showSearch="showSearch" @queryTable="getList"></right-toolbar>
+          </el-row>
+
+          <el-table v-loading="loading" :data="archiveList" border @selection-change="handleSelectionChange"
+            @row-click="navigateToProfile">
+            <el-table-column type="selection" width="55" align="center" />
+            <el-table-column :label="$t('views.serialNumber')" align="center" type="index" width="60" v-if="false" />
+            <el-table-column label="ID" align="center" prop="id" v-if="false" />
+            <el-table-column :label="$t('views.name')" align="center" prop="name" width="110"/>
+            <el-table-column :label="$t('views.gender')" align="center" prop="gender" width="80">
+              <template #default="scope">
+                <dict-tag :options="sys_user_sex" :value="scope.row.gender" />
+              </template>
+            </el-table-column>
+            <el-table-column :label="$t('views.birthday')" align="center" prop="birthday" width="110"/>
+            <el-table-column :label="$t('views.idCard')" align="center" prop="idCard" width="200" />
+            <el-table-column :label="$t('views.phone')" align="center" prop="selfPhone" width="140"/>
+            <el-table-column :label="$t('views.address')" align="center" prop="address" />
+            <el-table-column :label="$t('device.dept')" align="center" prop="deptId" >
+              <template #default="scope">
+                <span>{{ getDeptNameById(scope.row.deptId) }}</span>
+              </template>
+            </el-table-column>
+            <el-table-column :label="$t('device.createTime')" align="center" prop="createTime" width="160"/>
+            <el-table-column :label="$t('views.operation')" align="center" class-name="small-padding fixed-width">
+              <template #default="scope">
+                <el-button link type="primary" icon="Edit" @click.native.stop="handleUpdate(scope.row)"
+                  v-hasPermi="['health:archive:edit']">{{ $t('views.edit') }}</el-button>
+                <el-button link type="primary" icon="Delete" @click.native.stop="handleDelete(scope.row)"
+                  v-hasPermi="['health:archive:remove']">{{ $t('views.delete') }}</el-button>
+              </template>
+            </el-table-column>
+          </el-table>
+
+          <pagination v-show="total > 0" :total="total" v-model:page="queryParams.pageNum"
+            v-model:limit="queryParams.pageSize" @pagination="getList" />
+
+        </el-col>
+      </template>
+    </split-pane-layout>
 
     <!-- 添加或修改用户档案对话框 -->
     <el-dialog :title="title" v-model="open" width="500px" append-to-body>
       <el-form ref="archiveRef" :model="form" :rules="rules" label-width="80px">
         <el-form-item :label="$t('views.address')" prop="address">
-          <el-input 
-            v-model="form.address" 
-            :placeholder="$t('views.pleaseEnter') + $t('views.address')" 
-            :disabled="isUpdate"
-          />
+          <el-input v-model="form.address" :placeholder="$t('views.pleaseEnter') + $t('views.address')"
+            :disabled="isUpdate" />
         </el-form-item>
         <el-form-item :label="$t('views.birthday')" prop="birthday">
-          <el-date-picker clearable
-            v-model="form.birthday"
-            type="date"
-            value-format="YYYY-MM-DD"
+          <el-date-picker clearable v-model="form.birthday" type="date" value-format="YYYY-MM-DD"
             :placeholder="$t('views.pleaseSelect')" :disabled="isUpdate">
           </el-date-picker>
         </el-form-item>
         <el-form-item :label="$t('views.gender')" prop="gender">
           <el-radio-group v-model="form.gender" :disabled="isUpdate">
-            <el-radio
-              v-for="dict in sys_user_sex"
-              :key="dict.value"
-              :label="parseInt(dict.value)"
-            >{{dict.label}}</el-radio>
+            <el-radio v-for="dict in sys_user_sex" :key="dict.value" :label="parseInt(dict.value)">{{ dict.label
+              }}</el-radio>
           </el-radio-group>
         </el-form-item>
         <el-form-item :label="$t('views.idCard')" prop="idCard">
-          <el-input v-model="form.idCard" :placeholder="$t('views.pleaseEnterIdCard')" :disabled="isUpdate"/>
+          <el-input v-model="form.idCard" :placeholder="$t('views.pleaseEnterIdCard')" :disabled="isUpdate" />
         </el-form-item>
         <el-form-item :label="$t('views.name')" prop="name">
-          <el-input v-model="form.name" :placeholder="$t('views.pleaseEnterName')" :disabled="isUpdate"/>
+          <el-input v-model="form.name" :placeholder="$t('views.pleaseEnterName')" :disabled="isUpdate" />
         </el-form-item>
         <el-form-item :label="$t('views.phone')" prop="selfPhone">
           <el-input v-model="form.selfPhone" :placeholder="$t('views.pleaseEnterPhone')" />
@@ -150,7 +121,7 @@
 
 <script setup name="Archive">
 import { addArchive, delArchive, getArchive, listArchive, updateArchive } from "@/api/health/archive";
-
+import SplitPaneLayout from "@/components/SplitPaneLayout";
 import i18n from '@/language';
 
 const { proxy } = getCurrentInstance();
@@ -168,6 +139,8 @@ const title = ref("");
 
 //是否是创建
 const isUpdate = ref(true);
+
+const splitPaneRef = ref(null)
 
 // 修改表单验证规则中的提示信息
 const data = reactive({
@@ -206,7 +179,7 @@ const { queryParams, form, rules } = toRefs(data);
 // 跳转到档案详情页面
 function navigateToProfile(row) {
   const id = row.id;
-  proxy.$router.push({ path: `/archive/info/${id}`});
+  proxy.$router.push({ path: `/archive/info/${id}` });
 }
 
 /** 查询用户档案列表 */
@@ -308,12 +281,12 @@ function submitForm() {
 function handleDelete(row) {
   const _ids = row.id || ids.value;
 
-  proxy.$modal.confirm(i18n.global.t('views.deleteConfirm', { id: _ids})).then(function() {
+  proxy.$modal.confirm(i18n.global.t('views.deleteConfirm', { id: _ids })).then(function () {
     return delArchive(_ids);
   }).then(() => {
     getList();
     proxy.$modal.msgSuccess(i18n.global.t('views.deleteSuccess'));
-  }).catch(() => {});
+  }).catch(() => { });
 }
 
 /** 导出按钮操作 */
@@ -321,6 +294,19 @@ function handleExport() {
   proxy.download('health/archive/export', {
     ...queryParams.value
   }, `archive_${new Date().getTime()}.xlsx`)
+}
+
+/** 部门变更处理 */
+function handleDeptChange(dept) {
+  queryParams.value.deptId = dept.id;
+  handleQuery();
+}
+
+function getDeptNameById(deptId) {
+  if (deptId == null) {
+    return '0';
+  }
+  return splitPaneRef.value?.getDeptNameById(deptId) || deptId;
 }
 
 getList();

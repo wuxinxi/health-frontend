@@ -240,7 +240,7 @@ getDeptTree()
       flex-direction: column;
       
       .dept-search {
-        padding: 16px;
+        padding: 0px 16px 16px;
         border-bottom: 1px solid #f0f0f0;
         
         .search-input {
