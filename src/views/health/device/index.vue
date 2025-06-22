@@ -115,8 +115,46 @@
     <!-- 添加或修改设备管理对话框 -->
     <el-dialog :title="title" v-model="open" width="500px" append-to-body>
       <el-form ref="deviceRef" :model="form" :rules="rules" min-width="80px">
+        
+        <el-form-item :label="$t('device.inputDept')" prop="deptId">
+          <el-input 
+            v-model="selectedDeptName" 
+            :placeholder="$t('device.selectInputDept')" 
+            readonly 
+            @click="showDeptDialog = true"
+            style="cursor: pointer;"
+          >
+            <template #append>
+              <el-button @click="showDeptDialog = true" icon="Search" />
+            </template>
+          </el-input>
+        </el-form-item>
+        <el-form-item :label="$t('checkups.deviceTypeLabel')" prop="status">
+          <el-select v-model="form.deviceType" :placeholder="$t('views.pleaseSelect')" >
+            <el-option v-for="item in sys_device_type" :key="item.value" :label="item.label"
+              :value="parseInt(item.value)"></el-option>
+          </el-select>
+        </el-form-item>
         <el-form-item :label="$t('device.deviceId')" prop="deviceId">
           <el-input v-model="form.deviceId" :placeholder="$t('device.enterDeviceId')" :disabled="form.id != null" />
+        </el-form-item>
+        <el-form-item :label="$t('device.deviceFactoryName')" prop="deviceFactoryName">
+          <el-input v-model="form.deviceFactoryName" :placeholder="$t('device.deviceFactoryName')" />
+        </el-form-item>
+        <el-form-item :label="$t('device.deviceModelName')" prop="deviceFactoryName">
+          <el-input v-model="form.deviceModelName" :placeholder="$t('device.deviceModelName')" />
+        </el-form-item>
+        <el-form-item :label="$t('device.productionTime')" prop="productionTime">
+          <el-date-picker v-model="form.productionTime" type="datetime"  format="YYYY-MM-DD" :placeholder="$t('device.productionTime')" />
+        </el-form-item>
+        <el-form-item :label="$t('device.forwardFlag')" prop="status">
+          <el-select v-model="form.forwardFlag" :placeholder="$t('device.forwardFlag')">
+            <el-option v-for="item in booleanDicts()" :key="item.value" :label="item.label"
+              :value="parseInt(item.value)"></el-option>
+          </el-select>
+        </el-form-item>
+        <el-form-item :label="$t('device.forwardUrl')" prop="forwardUrl">
+          <el-input v-model="form.forwardUrl" :placeholder="$t('device.forwardUrl')" />
         </el-form-item>
         <el-form-item :label="$t('common.status')" prop="status">
           <el-select v-model="form.status" :placeholder="$t('device.selectStatus')">
@@ -135,6 +173,37 @@
         </div>
       </template>
     </el-dialog>
+
+    <!-- 入库机构选择对话框 -->
+    <el-dialog :title="$t('device.selectInputDept')" v-model="showDeptDialog" width="400px" append-to-body>
+      <div class="dept-select-container">
+        <el-input 
+          v-model="deptSearchName" 
+          :placeholder="$t('device.selectInputDept')" 
+          clearable 
+          prefix-icon="Search"
+          style="margin-bottom: 15px"
+        />
+        <el-tree 
+          :data="deptOptions" 
+          :props="{ label: 'label', children: 'children' }"
+          :expand-on-click-node="false" 
+          :filter-node-method="filterNode" 
+          ref="deptSelectTreeRef" 
+          node-key="id"
+          highlight-current 
+          default-expand-all 
+          @node-click="handleDeptSelect"
+          style="max-height: 300px; overflow-y: auto;"
+        />
+      </div>
+      <template #footer>
+        <div class="dialog-footer">
+          <el-button type="primary" @click="confirmDeptSelect">{{ $t('views.confirm') }}</el-button>
+          <el-button @click="showDeptDialog = false">{{ $t('common.cancel') }}</el-button>
+        </div>
+      </template>
+    </el-dialog>
   </div>
 </template>
 
@@ -145,6 +214,7 @@ import i18n from "@/language";
 import useAppStore from '@/store/modules/app';
 import { Pane, Splitpanes } from "splitpanes";
 import "splitpanes/dist/splitpanes.css";
+import { booleanDicts } from "@/utils/dict";
 
 const appStore = useAppStore()
 const deptName = ref("");
@@ -165,6 +235,12 @@ const multiple = ref(true);
 const total = ref(0);
 const title = ref("");
 
+// 入库机构选择相关
+const showDeptDialog = ref(false);
+const selectedDeptName = ref("");
+const selectedDeptId = ref(null);
+const deptSearchName = ref("");
+
 const data = reactive({
   form: {},
   queryParams: {
@@ -174,6 +250,9 @@ const data = reactive({
     status: null,
   },
   rules: {
+    deptId: [
+      { required: true, message: i18n.global.t('device.deptIdRequired'), trigger: "change" }
+    ],
     deviceId: [
       { required: true, message: i18n.global.t('device.deviceIdRequired'), trigger: "blur" },
       { min: 8, message: i18n.global.t('device.deviceIdMinLength') },
@@ -242,10 +321,31 @@ watch(deptName, val => {
   proxy.$refs["deptTreeRef"].filter(val);
 });
 
+/** 根据名称筛选部门选择树 */
+watch(deptSearchName, val => {
+  proxy.$refs["deptSelectTreeRef"].filter(val);
+});
+
 /** 节点单击事件 */
 function handleNodeClick(data) {
   queryParams.value.deptId = data.id;
   handleQuery();
+};
+
+/** 部门选择节点单击事件 */
+function handleDeptSelect(data) {
+  selectedDeptId.value = data.id;
+  selectedDeptName.value = data.label;
+};
+
+/** 确认部门选择 */
+function confirmDeptSelect() {
+  if (selectedDeptId.value) {
+    form.value.deptId = selectedDeptId.value;
+    showDeptDialog.value = false;
+  } else {
+    proxy.$modal.msgError(i18n.global.t('device.pleaseSelectDept'));
+  }
 };
 
 /** 查询部门下拉树结构 */
@@ -290,13 +390,20 @@ function reset() {
   form.value = {
     id: null,
     deviceId: null,
-    status: null,
+    status: 0,
     remark: null,
     deptId: null,
     userId: null,
+    deviceType: 0,
+    deviceFactoryName: null,
+    deviceModelName: null,
+    forwardFlag: 0,
+    forwardUrl: null,
     createTime: null,
     updateTime: null
   };
+  selectedDeptName.value = "";
+  selectedDeptId.value = null;
   proxy.resetForm("deviceRef");
 }
 
@@ -332,6 +439,14 @@ function handleUpdate(row) {
   const _id = row.id || ids.value
   getDevice(_id).then(response => {
     form.value = response.data;
+    // 设置选中的部门名称
+    if (form.value.deptId) {
+      const deptNode = findNodeById(deptOptions.value, form.value.deptId);
+      if (deptNode) {
+        selectedDeptName.value = deptNode.label;
+        selectedDeptId.value = deptNode.id;
+      }
+    }
     open.value = true;
     title.value = i18n.global.t('device.editDevice');
   });
@@ -379,3 +494,15 @@ function handleExport() {
 getDeptTree();
 getList();
 </script>
+
+<style lang="scss" scoped>
+.app-container {
+  .dept-select-container {
+    .el-tree {
+      border: 1px solid #dcdfe6;
+      border-radius: 4px;
+      padding: 10px;
+    }
+  }
+}
+</style>

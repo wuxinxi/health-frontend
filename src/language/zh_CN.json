@@ -990,6 +990,7 @@
         "deviceIdMinLength": "设备编号至少为8个字符",
         "deviceIdMaxLength": "设备编号最多为20个字符",
         "statusRequired": "状态为必填项",
+        "deptIdRequired": "入库机构为必填项",
         "addDevice": "新增设备",
         "editDevice": "编辑设备",
         "editSuccess": "编辑成功",
@@ -999,6 +1000,10 @@
         "wearableFlag": "可穿戴",
         "deviceFactoryName": "厂家",
         "deviceModelName": "型号",
-        "inputDept": "入库机构"
+        "inputDept": "入库机构",
+        "productionTime": "出厂日期",
+        "forwardFlag": "是否转发",
+        "forwardUrl": "转发地址",
+        "selectInputDept": "请选择入库机构"
     }
 }

@@ -1,6 +1,6 @@
 import useDictStore from '@/store/modules/dict'
 import { getDicts } from '@/api/system/dict/data'
-import { getDictTranslation } from '@/language'
+import i18n, { getDictTranslation } from '@/language'
 
 /**
  * 获取字典数据
@@ -22,4 +22,11 @@ export function useDict(...args) {
     })
     return toRefs(res.value);
   })()
+}
+
+export function booleanDicts() {
+  return [
+    { label: i18n.global.t('common.no'), value: 0 },
+    { label: i18n.global.t('common.yes'), value: 1 }
+  ]
 }
