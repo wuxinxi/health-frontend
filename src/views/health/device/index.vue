@@ -73,21 +73,21 @@
                 </template>
               </el-table-column>
               <el-table-column :label="$t('device.deviceFactoryName')" align="center" prop="deviceFactoryName" width="200" />
-              <el-table-column :label="$t('device.deviceModelName')" align="center" prop="deviceModelName" />
+              <el-table-column :label="$t('device.deviceModelName')" align="center" prop="deviceModelName" width="100" />
               <el-table-column :label="$t('device.inputDept')" align="center" prop="deptId" >
                 <template #default="scope">
                   <span>{{ getDeptNameById(scope.row.deptId) }}</span>
                 </template>
               </el-table-column>
               <el-table-column :label="$t('device.remark')" align="center" prop="remark" show-overflow-tooltip v-if="false" />
-              <el-table-column :label="$t('common.status')" align="center" prop="status">
+              <el-table-column :label="$t('common.status')" align="center" prop="status" width="80">
                 <template #default="scope">
                   <dict-tag :options="sys_normal_disable" :value="scope.row.status" />
                 </template>
               </el-table-column>
-              <el-table-column :label="$t('device.createTime')" align="center" prop="createTime" width="180">
+              <el-table-column :label="$t('device.productionTime')" align="center" prop="productionTime" width="110">
                 <template #default="scope">
-                  <span>{{ parseTime(scope.row.createTime, '{y}-{m}-{d} {h}:{m}:{s}') }}</span>
+                  <span>{{ parseTime(scope.row.createTime, '{y}-{m}-{d}') }}</span>
                 </template>
               </el-table-column>
               <el-table-column :label="$t('device.updateTime')" align="center" prop="updateTime" width="180">
@@ -407,7 +407,17 @@ const data = reactive({
   },
   rules: {
     deptId: [
-      { required: true, message: i18n.global.t('device.deptIdRequired'), trigger: "change" }
+      { 
+        required: true, 
+        validator: (rule, value, callback) => {
+          if (!selectedDeptId.value) {
+            callback(new Error(i18n.global.t('device.deptIdRequired')));
+          } else {
+            callback();
+          }
+        }, 
+        trigger: "change" 
+      }
     ],
     deviceId: [
       { required: true, message: i18n.global.t('device.deviceIdRequired'), trigger: "blur" },
@@ -482,6 +492,15 @@ watch(deptSearchName, val => {
   proxy.$refs["deptSelectTreeRef"].filter(val);
 });
 
+// 监听部门选择变化，自动触发表单验证
+watch(selectedDeptId, (newVal) => {
+  if (open.value && proxy.$refs["deviceRef"]) {
+    nextTick(() => {
+      proxy.$refs["deviceRef"].validateField('deptId');
+    });
+  }
+});
+
 /** 节点单击事件 */
 function handleNodeClick(data) {
   queryParams.value.deptId = data.id;
@@ -492,6 +511,10 @@ function handleNodeClick(data) {
 function handleDeptSelect(data) {
   selectedDeptId.value = data.id;
   selectedDeptName.value = data.label;
+  // 手动触发表单验证，清除错误提示
+  nextTick(() => {
+    proxy.$refs["deviceRef"].validateField('deptId');
+  });
 };
 
 /** 确认部门选择 */
@@ -499,6 +522,10 @@ function confirmDeptSelect() {
   if (selectedDeptId.value) {
     form.value.deptId = selectedDeptId.value;
     showDeptDialog.value = false;
+    // 手动触发表单验证，清除错误提示
+    nextTick(() => {
+      proxy.$refs["deviceRef"].validateField('deptId');
+    });
   } else {
     proxy.$modal.msgError(i18n.global.t('device.pleaseSelectDept'));
   }
@@ -561,6 +588,10 @@ function reset() {
   selectedDeptName.value = "";
   selectedDeptId.value = null;
   proxy.resetForm("deviceRef");
+  // 手动触发表单验证，确保清除所有错误提示
+  nextTick(() => {
+    proxy.$refs["deviceRef"].clearValidate();
+  });
 }
 
 /** 搜索按钮操作 */
@@ -605,6 +636,10 @@ function handleUpdate(row) {
     }
     open.value = true;
     title.value = i18n.global.t('device.editDevice');
+    // 手动触发表单验证，确保验证状态正确
+    nextTick(() => {
+      proxy.$refs["deviceRef"].validateField('deptId');
+    });
   });
 }
 
