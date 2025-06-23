@@ -272,11 +272,75 @@ const initCharts = () => {
     series: [{
       data: ageChartData.value,
       type: 'bar',
+      barWidth: '40%', // 调整柱子宽度
+      itemStyle: {
+        borderRadius: [5, 5, 0, 0], // 柱子顶部圆角
+        color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [{
+          offset: 0,
+          color: '#83bff6' // 渐变色起始
+        }, {
+          offset: 0.5,
+          color: '#188df0' // 渐变色中间
+        }, {
+          offset: 1,
+          color: '#188df0' // 渐变色结束
+        }]),
+        borderColor: '#188df0',
+        borderWidth: 1
+      },
+      emphasis: {
+        itemStyle: {
+          color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [{
+            offset: 0,
+            color: '#2378f7'
+          }, {
+            offset: 0.7,
+            color: '#2378f7'
+          }, {
+            offset: 1,
+            color: '#83bff6'
+          }])
+        }
+      },
       showBackground: true,
       backgroundStyle: {
-        color: 'rgba(180, 180, 180, 0.2)'
+        color: 'rgba(180, 180, 180, 0.1)' // 更柔和的背景色
       }
-    }]
+    }],
+    xAxis: {
+      type: 'category',
+      data: ['0-18', '19-30', '31-45', '46-60', '61-75', '75+'],
+      axisLabel: {
+        color: '#606266' // X轴标签颜色
+      },
+      axisLine: {
+        lineStyle: {
+          color: '#DCDFE6' // X轴线颜色
+        }
+      },
+      splitLine: {
+        show: false // 隐藏X轴网格线
+      }
+    },
+    yAxis: {
+      type: 'value',
+      axisLabel: {
+        formatter: '{value}',
+        margin: 16,
+        color: '#606266' // Y轴标签颜色
+      },
+      axisLine: {
+        lineStyle: {
+          color: '#DCDFE6' // Y轴线颜色
+        }
+      },
+      splitLine: {
+        lineStyle: {
+          type: 'dashed', // Y轴网格线虚线
+          color: '#EBEEF5' // Y轴网格线颜色
+        }
+      }
+    }
   })
 
   // 热门体检项目图
