@@ -114,10 +114,25 @@
             </span>
           </div>
         </template>
-        <el-table :data="highRiskStats" style="width: 100%">
-          <el-table-column prop="name" :label="$t('index.indicator')"></el-table-column>
-          <el-table-column prop="count" :label="$t('index.count')"></el-table-column>
-          <el-table-column prop="percentage" :label="$t('index.proportionPercentage')"></el-table-column>
+        <el-table :data="highRiskStats" class="high-risk-table" style="width: 100%">
+          <el-table-column prop="name" :label="$t('index.indicator')">
+            <template #default="scope">
+              <div class="indicator-cell">
+                <img :src="getHighRiskIcon(scope.row.name)" class="indicator-icon" />
+                <span class="indicator-name">{{ scope.row.name }}</span>
+              </div>
+            </template>
+          </el-table-column>
+          <el-table-column prop="count" :label="$t('index.count')">
+            <template #default="scope">
+              <span class="count-value">{{ scope.row.count }}</span>
+            </template>
+          </el-table-column>
+          <el-table-column prop="percentage" :label="$t('index.proportionPercentage')">
+            <template #default="scope">
+              <span class="percentage-value">{{ scope.row.percentage }}%</span>
+            </template>
+          </el-table-column>
         </el-table>
       </el-card>
 
@@ -198,6 +213,18 @@ const checkupPercentageDefaultData = [
   { value: 0, name: i18n.global.t('index.scl90Label') + '0%' },
   { value: 0, name: i18n.global.t('index.tcmConstitutionLabel') + '0%' },
 ];
+
+const getHighRiskIcon = (name) => {
+  // 根据名称返回对应的图标路径
+  if (name === i18n.global.t('health.hypertension')) {
+    return '/src/assets/images/hypertension_icon.svg';
+  } else if (name === i18n.global.t('health.hyperlipidemia')) {
+    return '/src/assets/images/hyperlipidemia_icon.svg';
+  } else if (name === i18n.global.t('health.hyperglycemia')) {
+    return '/src/assets/images/hyperglycemia_icon.svg';
+  }
+  return '';
+};
 
 const initCharts = () => {
   // 性别分布图
@@ -764,4 +791,63 @@ onUnmounted(() => {
   padding: 0 20px;
   /* 与卡片内容对齐 */
 }
+.high-risk-table {
+  border: 1px solid #ebeef5;
+  border-radius: 8px;
+  overflow: hidden; /* Ensures border-radius applies to children */
+}
+
+.high-risk-table .el-table__header-wrapper th {
+  background-color: #f5f7fa;
+  color: #606266;
+  font-weight: bold;
+}
+
+.high-risk-table .el-table__row {
+  transition: background-color 0.25s ease;
+}
+
+.high-risk-table .el-table__row:hover {
+  background-color: #f9f9f9;
+}
+
+.indicator-cell {
+  display: flex;
+  align-items: center;
+}
+
+.indicator-icon {
+  width: 20px;
+  height: 20px;
+  margin-right: 8px;
+  /* 可以根据实际图标颜色调整滤镜，使其与主题色协调 */
+  /* filter: invert(40%) sepia(80%) saturate(1500%) hue-rotate(180deg) brightness(90%) contrast(90%); */
+}
+
+.indicator-name {
+  font-weight: bold;
+  color: #303133; /* 深色文字，突出显示 */
+}
+
+.count-value {
+  font-weight: bold;
+  color: #409eff; /* Element Plus 主题蓝 */
+}
+
+.percentage-value {
+  font-weight: bold;
+  color: #67c23a; /* Element Plus 成功绿 */
+}
+
+/* 调整卡片内边距，使表格与卡片边缘有适当距离 */
+.el-card__body {
+  padding: 20px;
+}
+
+.high-risk-note-inline {
+  margin-left: 10px;
+  font-size: 13px;
+  color: #909399; /* 柔和的灰色系文本 */
+}
+
 </style>
