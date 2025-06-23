@@ -207,20 +207,39 @@ const initCharts = () => {
       trigger: 'item'
     },
     legend: {
-      orient: 'vertical',
-      left: 'left'
+      orient: 'horizontal',
+      bottom: 'bottom',
+      textStyle: {
+        color: '#333'
+      }
     },
     series: [{
       type: 'pie',
-      radius: '50%',
-      data: genderChartData.value,
+      radius: ['40%', '70%'], // 调整内外半径，形成环形图
+      avoidLabelOverlap: false,
+      itemStyle: {
+        borderRadius: 10,
+        borderColor: '#fff',
+        borderWidth: 2
+      },
+      label: {
+        show: true,
+        position: 'outside', // 在环形图外部显示标签
+        formatter: '{b}: {d}%' // 显示名称和百分比
+      },
       emphasis: {
-        itemStyle: {
-          shadowBlur: 10,
-          shadowOffsetX: 0,
-          shadowColor: 'rgba(0, 0, 0, 0.5)'
+        label: {
+          show: true,
+          fontSize: 20,
+          fontWeight: 'bold'
         }
-      }
+      },
+      labelLine: {
+        show: false
+      },
+      data: genderChartData.value,
+      // 自定义颜色，更符合医疗风格
+      color: ['#409EFF', '#67C23A', '#909399'] // 蓝色、绿色、灰色
     }]
   })
 
