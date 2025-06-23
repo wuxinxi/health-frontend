@@ -1,104 +1,130 @@
 <template>
   <el-container class="app-container home">
-      <el-main>
-          <!-- 关键指标 -->
-          <el-row :gutter="20" class="metric-row">
-              <el-col :xs="24" :sm="12" :md="6">
-                  <el-card class="metric-card">
-                      <el-icon class="metric-icon"><User /></el-icon>
-                      <div class="metric-value">
-                          <count-up :end-val="metrics.totalUsers" :duration="2.5" :decimals="0" />
-                      </div>
-                      <div class="metric-label">{{ $t('index.totalUsers') }}</div>
-                  </el-card>
-              </el-col>
-              <el-col :xs="24" :sm="12" :md="6">
-                  <el-card class="metric-card">
-                      <el-icon class="metric-icon"><UserFilled /></el-icon>
-                      <div class="metric-value">
-                          <count-up :end-val="metrics.newUsersToday" :duration="2.5" :decimals="0" />
-                      </div>
-                      <div class="metric-label">{{ $t('index.newUsersToday') }}</div>
-                      <div class="metric-change" :class="metrics.newUserChange >= 0 ? 'positive' : 'negative'">
-                          {{ $t('index.comparedToYesterday') }} {{ metrics.newUserChange >= 0 ? '+' : '' }}<count-up :end-val="parseFloat(metrics.newUserChange)" :duration="2.5" :decimals="2" />%
-                      </div>
-                  </el-card>
-              </el-col>
-              <el-col :xs="24" :sm="12" :md="6">
-                  <el-card class="metric-card">
-                      <el-icon class="metric-icon"><Files /></el-icon>
-                      <div class="metric-value">
-                          <count-up :end-val="metrics.totalCheckups" :duration="2.5" :decimals="0" />
-                      </div>
-                      <div class="metric-label">{{ $t('index.totalCheckups') }}</div>
-                  </el-card>
-              </el-col>
-              <el-col :xs="24" :sm="12" :md="6">
-                  <el-card class="metric-card">
-                      <el-icon class="metric-icon"><Calendar /></el-icon>
-                      <div class="metric-value">
-                          <count-up :end-val="metrics.todayCheckups" :duration="2.5" :decimals="0" />
-                      </div>
-                      <div class="metric-label">{{ $t('index.todayCheckups') }}</div>
-                      <div class="metric-change" :class="metrics.newCheckupsChange >= 0 ? 'positive' : 'negative'">
-                          {{ $t('index.comparedToYesterday') }} {{ metrics.newCheckupsChange >= 0 ? '+' : '' }}<count-up :end-val="parseFloat(metrics.newCheckupsChange)" :duration="2.5" :decimals="2" />%
-                      </div>
-                  </el-card>
-              </el-col>
-          </el-row>
-
-          <!-- 图表展示 -->
-          <el-row :gutter="20">
-              <el-col :xs="24" :sm="24" :md="8">
-                  <el-card>
-                      <template #header>{{ $t('index.genderDistribution') }}</template>
-                      <div ref="genderChartRef" class="chart-container"></div>
-                  </el-card>
-              </el-col>
-              <el-col :xs="24" :sm="24" :md="8">
-                  <el-card>
-                      <template #header>{{ $t('index.ageDistribution') }}</template>
-                      <div ref="ageChartRef" class="chart-container"></div>
-                  </el-card>
-              </el-col>
-              <el-col :xs="24" :sm="24" :md="8">
-                  <el-card>
-                      <template #header>
-                          <div class="card-header-with-filter">
-                              <span>{{ $t('index.checkupItemProportion') }}</span>
-                              <el-radio-group v-model="itemChartDateRange" size="small" @change="handleItemChartDateChange">
-                                  <el-radio-button label="1">{{ $t('index.oneMonth') }}</el-radio-button>
-                                  <el-radio-button label="3">{{ $t('index.threeMonths') }}</el-radio-button>
-                                  <el-radio-button label="6">{{ $t('index.halfYear') }}</el-radio-button>
-                              </el-radio-group>
-                          </div>
-                      </template>
-                      <div ref="itemChartRef" class="chart-container"></div>
-                  </el-card>
-              </el-col>
-          </el-row>
-
-          <!-- 三高统计 -->
-          <el-card>
-              <template #header>
-                  <div class="card-header-with-note">
-                      <span>{{ $t('index.highRiskCrowdStats') }}</span>
-                      <span class="high-risk-note-inline">
-                          {{ $t('index.highRiskNote') }}
-                      </span>
-                  </div>
-              </template>
-              <el-table :data="highRiskStats" style="width: 100%">
-                  <el-table-column prop="name" :label="$t('index.indicator')"></el-table-column>
-                  <el-table-column prop="count" :label="$t('index.count')"></el-table-column>
-                  <el-table-column prop="percentage" :label="$t('index.proportionPercentage')"></el-table-column>
-              </el-table>
+    <el-main>
+      <!-- 关键指标 -->
+      <el-row :gutter="20" class="metric-row">
+        <el-col :xs="24" :sm="12" :md="6">
+          <el-card class="metric-card total-users-card">
+            <div class="card-content">
+              <div class="metric-icon-wrapper"><el-icon class="metric-icon">
+                  <User />
+                </el-icon></div>
+              <div class="metric-text">
+                <div class="metric-label">{{ $t('index.totalUsers') }}</div>
+                <div class="metric-value">
+                  <count-up :end-val="metrics.totalUsers" :duration="2.5" :decimals="0" />
+                </div>
+              </div>
+            </div>
           </el-card>
+        </el-col>
+        <el-col :xs="24" :sm="12" :md="6">
+          <el-card class="metric-card new-users-card">
+            <div class="card-content">
+              <div class="metric-icon-wrapper"><el-icon class="metric-icon">
+                  <UserFilled />
+                </el-icon></div>
+              <div class="metric-text">
+                <div class="metric-label">{{ $t('index.newUsersToday') }}</div>
+                <div class="metric-value">
+                  <count-up :end-val="metrics.newUsersToday" :duration="2.5" :decimals="0" />
+                </div>
+                <div class="metric-change" :class="metrics.newUserChange >= 0 ? 'positive' : 'negative'">
+                  {{ $t('index.comparedToYesterday') }} {{ metrics.newUserChange >= 0 ? '+' : '' }}<count-up
+                    :end-val="parseFloat(metrics.newUserChange)" :duration="2.5" :decimals="2" />%
+                </div>
+              </div>
+            </div>
+          </el-card>
+        </el-col>
+        <el-col :xs="24" :sm="12" :md="6">
+          <el-card class="metric-card total-checkups-card">
+            <div class="card-content">
+              <div class="metric-icon-wrapper"><el-icon class="metric-icon">
+                  <Files />
+                </el-icon></div>
+              <div class="metric-text">
+                <div class="metric-label">{{ $t('index.totalCheckups') }}</div>
+                <div class="metric-value">
+                  <count-up :end-val="metrics.totalCheckups" :duration="2.5" :decimals="0" />
+                </div>
+              </div>
+            </div>
+          </el-card>
+        </el-col>
+        <el-col :xs="24" :sm="12" :md="6">
+          <el-card class="metric-card today-checkups-card">
+            <div class="card-content">
+              <div class="metric-icon-wrapper"><el-icon class="metric-icon">
+                  <Calendar />
+                </el-icon></div>
+              <div class="metric-text">
+                <div class="metric-label">{{ $t('index.todayCheckups') }}</div>
+                <div class="metric-value">
+                  <count-up :end-val="metrics.todayCheckups" :duration="2.5" :decimals="0" />
+                </div>
+                <div class="metric-change" :class="metrics.newCheckupsChange >= 0 ? 'positive' : 'negative'">
+                  {{ $t('index.comparedToYesterday') }} {{ metrics.newCheckupsChange >= 0 ? '+' : '' }}<count-up
+                    :end-val="parseFloat(metrics.newCheckupsChange)" :duration="2.5" :decimals="2" />%
+                </div>
+              </div>
+            </div>
+          </el-card>
+        </el-col>
+      </el-row>
 
-          <!-- 其他统计信息 -->
-          
+      <!-- 图表展示 -->
+      <el-row :gutter="20">
+        <el-col :xs="24" :sm="24" :md="8">
+          <el-card>
+            <template #header>{{ $t('index.genderDistribution') }}</template>
+            <div ref="genderChartRef" class="chart-container"></div>
+          </el-card>
+        </el-col>
+        <el-col :xs="24" :sm="24" :md="8">
+          <el-card>
+            <template #header>{{ $t('index.ageDistribution') }}</template>
+            <div ref="ageChartRef" class="chart-container"></div>
+          </el-card>
+        </el-col>
+        <el-col :xs="24" :sm="24" :md="8">
+          <el-card>
+            <template #header>
+              <div class="card-header-with-filter">
+                <span>{{ $t('index.checkupItemProportion') }}</span>
+                <el-radio-group v-model="itemChartDateRange" size="small" @change="handleItemChartDateChange">
+                  <el-radio-button label="1">{{ $t('index.oneMonth') }}</el-radio-button>
+                  <el-radio-button label="3">{{ $t('index.threeMonths') }}</el-radio-button>
+                  <el-radio-button label="6">{{ $t('index.halfYear') }}</el-radio-button>
+                </el-radio-group>
+              </div>
+            </template>
+            <div ref="itemChartRef" class="chart-container"></div>
+          </el-card>
+        </el-col>
+      </el-row>
 
-      </el-main>
+      <!-- 三高统计 -->
+      <el-card>
+        <template #header>
+          <div class="card-header-with-note">
+            <span>{{ $t('index.highRiskCrowdStats') }}</span>
+            <span class="high-risk-note-inline">
+              {{ $t('index.highRiskNote') }}
+            </span>
+          </div>
+        </template>
+        <el-table :data="highRiskStats" style="width: 100%">
+          <el-table-column prop="name" :label="$t('index.indicator')"></el-table-column>
+          <el-table-column prop="count" :label="$t('index.count')"></el-table-column>
+          <el-table-column prop="percentage" :label="$t('index.proportionPercentage')"></el-table-column>
+        </el-table>
+      </el-card>
+
+      <!-- 其他统计信息 -->
+
+
+    </el-main>
   </el-container>
 </template>
 
@@ -136,7 +162,7 @@ const highRiskStats = ref([
 
 
 const ageChartData = ref(
- [ 0,0,0,0,0,0]
+  [0, 0, 0, 0, 0, 0]
 )
 
 const genderChartData = ref(
@@ -156,22 +182,22 @@ const ageChartRef = ref(null)
 const itemChartRef = ref(null)
 
 const checkupPercentageDefaultData = [
-    { value: 0, name: i18n.global.t('index.bloodFatLabel') + '0%' },
-    { value: 0, name: i18n.global.t('index.bloodOxygenLabel') + '0%' },
-    { value: 0, name: i18n.global.t('index.bloodPressureLabel') + '0%' },
-    { value: 0, name: i18n.global.t('index.bodyTemperatureLabel') + '0%' },
-    { value: 0, name: i18n.global.t('index.urineRoutineLabel') + '0%' },
-    { value: 0, name: i18n.global.t('index.visionLabel') + '0%' },
-    { value: 0, name: i18n.global.t('index.waistHipRatioLabel') + '0%' },
-    { value: 0, name: i18n.global.t('index.bodyCompositionLabel') + '0%' },
-    { value: 0, name: i18n.global.t('index.hemoglobinLabel') + '0%' },
-    { value: 0, name: i18n.global.t('index.bloodSugarLabel') + '0%' },
-    { value: 0, name: i18n.global.t('index.uricAcidLabel') + '0%' },
-    { value: 0, name: i18n.global.t('index.cholesterolLabel') + '0%' },
-    { value: 0, name: i18n.global.t('index.ecgLabel') + '0%' },
-    { value: 0, name: i18n.global.t('index.scl90Label') + '0%' },
-    { value: 0, name: i18n.global.t('index.tcmConstitutionLabel') + '0%' },
-  ];
+  { value: 0, name: i18n.global.t('index.bloodFatLabel') + '0%' },
+  { value: 0, name: i18n.global.t('index.bloodOxygenLabel') + '0%' },
+  { value: 0, name: i18n.global.t('index.bloodPressureLabel') + '0%' },
+  { value: 0, name: i18n.global.t('index.bodyTemperatureLabel') + '0%' },
+  { value: 0, name: i18n.global.t('index.urineRoutineLabel') + '0%' },
+  { value: 0, name: i18n.global.t('index.visionLabel') + '0%' },
+  { value: 0, name: i18n.global.t('index.waistHipRatioLabel') + '0%' },
+  { value: 0, name: i18n.global.t('index.bodyCompositionLabel') + '0%' },
+  { value: 0, name: i18n.global.t('index.hemoglobinLabel') + '0%' },
+  { value: 0, name: i18n.global.t('index.bloodSugarLabel') + '0%' },
+  { value: 0, name: i18n.global.t('index.uricAcidLabel') + '0%' },
+  { value: 0, name: i18n.global.t('index.cholesterolLabel') + '0%' },
+  { value: 0, name: i18n.global.t('index.ecgLabel') + '0%' },
+  { value: 0, name: i18n.global.t('index.scl90Label') + '0%' },
+  { value: 0, name: i18n.global.t('index.tcmConstitutionLabel') + '0%' },
+];
 
 const initCharts = () => {
   // 性别分布图
@@ -203,12 +229,12 @@ const initCharts = () => {
   ageChart.setOption({
     tooltip: {
       trigger: 'axis',
-      formatter: function(params) {
+      formatter: function (params) {
         return params[0].name + ': ' + params[0].value + ' ' + i18n.global.t('index.peopleUnit');
       }
     },
     grid: {
-      left: '2%', 
+      left: '2%',
       right: '2%',
       bottom: '2%',
       containLabel: true
@@ -236,7 +262,7 @@ const initCharts = () => {
 
   // 热门体检项目图
   itemChart = echarts.init(itemChartRef.value)
-  
+
   itemChart.setOption({
     title: {
       text: '',
@@ -270,7 +296,7 @@ const initCharts = () => {
       label: {
         show: true,
         position: 'outside',
-        formatter: function(params) {
+        formatter: function (params) {
           // 显示项目名称和百分比
           return params.name.split(':')[0] + '\n' + params.name.split(':')[1];
         },
@@ -317,7 +343,7 @@ function getHealthsStatistics() {
   getUserHealthsStatistics().then(res => {
     const statistics = res.data
     metrics.value.totalUsers = statistics.userCount
-  
+
     const todayNewUserCount = statistics.todayNewUserCount
     const yesterdayNewUserCount = statistics.yesterdayNewUserCount
     metrics.value.newUsersToday = todayNewUserCount
@@ -360,7 +386,7 @@ function getAgeStatistics() {
     const age61_75 = statistics.age61_75
     const age75Plus = statistics.age75Plus
 
-    ageChartData.value = [ age0_18, age19_30, age31_45, age46_60, age61_75, age75Plus]
+    ageChartData.value = [age0_18, age19_30, age31_45, age46_60, age61_75, age75Plus]
     if (ageChart) {
       ageChart.setOption({
         series: [{
@@ -401,14 +427,14 @@ function getCheckupStatistics(range) {
     const statistics = res.data
     const totalCount = statistics.checkupCount
     if (totalCount === 0) {
-        itemChart.setOption({
-          title: {
-            text: i18n.global.t('index.noData')
-          },
-          series: [{
-            data: checkupPercentageDefaultData
-          }]
-        })
+      itemChart.setOption({
+        title: {
+          text: i18n.global.t('index.noData')
+        },
+        series: [{
+          data: checkupPercentageDefaultData
+        }]
+      })
       return
     }
     const bfPercentage = (statistics.bfCount / totalCount * 100).toFixed(2) // 血脂
@@ -433,7 +459,7 @@ function getCheckupStatistics(range) {
       { value: bpPercentage, name: i18n.global.t('index.bloodPressureLabel') + bpPercentage + '%' },
       { value: ahPercentage, name: i18n.global.t('index.bodyTemperatureLabel') + ahPercentage + '%' },
       { value: uePercentage, name: i18n.global.t('index.urineRoutineLabel') + uePercentage + '%' },
-      { value: visionPercentage, name: i18n.global.t('index.visionLabel') + visionPercentage + '%' },  
+      { value: visionPercentage, name: i18n.global.t('index.visionLabel') + visionPercentage + '%' },
       { value: waistPercentage, name: i18n.global.t('index.waistHipRatioLabel') + waistPercentage + '%' },
       { value: rtcfPercentage, name: i18n.global.t('index.bodyCompositionLabel') + rtcfPercentage + '%' },
       { value: xhdbPercentage, name: i18n.global.t('index.hemoglobinLabel') + xhdbPercentage + '%' },
@@ -447,8 +473,8 @@ function getCheckupStatistics(range) {
     if (itemChart) {
       itemChart.setOption({
         title: {
-            text: ''
-          },
+          text: ''
+        },
         series: [{
           data: newItemData
         }]
@@ -522,11 +548,13 @@ onUnmounted(() => {
   height: 300px;
   width: 100%;
 }
+
 .el-card {
   margin-bottom: 20px;
 }
+
 .metric-row {
-  margin-bottom: 20px;
+  margin-bottom: 0px;
 }
 
 .metric-row .el-col {
@@ -535,90 +563,114 @@ onUnmounted(() => {
 }
 
 .metric-card {
-  height: 100%;
-  margin-bottom: 0;
-  transition: all 0.3s ease;
+  height: 120px;
   border-radius: 8px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
-  overflow: hidden;
+  box-shadow: 0 2px 12px 0 rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
   position: relative;
+  overflow: hidden;
+  color: #fff;
+  /* 统一文字颜色为白色 */
 }
 
 .metric-card:hover {
   transform: translateY(-5px);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 4px 20px 0 rgba(0, 0, 0, 0.15);
 }
 
-.metric-card :deep(.el-card__body) {
+.card-content {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  padding: 0 20px;
+  /* 调整内边距 */
+}
+
+.metric-icon-wrapper {
+  width: 80px;
+  /* 图标区域宽度 */
+  height: 80px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-right: 20px;
+  /* 图标与文字内容的间距 */
+  background-color: rgba(255, 255, 255, 0.2);
+  /* 图标背景半透明白色 */
+}
+
+.metric-icon {
+  font-size: 40px;
+  color: #fff;
+  /* 图标颜色为白色 */
+}
+
+.metric-text {
   display: flex;
   flex-direction: column;
-  align-items: center;
   justify-content: center;
-  height: 150px;
-  padding: 20px;
-  position: relative;
-}
-.metric-icon {
-  position: absolute;
-  top: 15px;
-  right: 15px;
-  font-size: 2em;
-  color: rgba(64, 158, 255, 0.3);
-  transition: all 0.3s ease;
-}
-
-.metric-card:hover .metric-icon {
-  transform: scale(1.1);
-  color: rgba(64, 158, 255, 0.5);
 }
 
 .metric-value {
-  font-size: 2.5em;
+  font-size: 28px;
   font-weight: bold;
-  background: linear-gradient(45deg, #409EFF, #36D1DC);
-  background-clip: text;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
   margin-bottom: 5px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
 }
 
 .metric-label {
-  font-size: 1em;
-  color: #606266;
-  margin-bottom: 10px;
-  font-weight: 500;
-  letter-spacing: 0.5px;
+  font-size: 16px;
+  margin-bottom: 5px;
+  font-weight: bold;
 }
 
 .metric-change {
-  font-size: 0.85em;
-  color: #909399;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 2px 8px;
-  border-radius: 12px;
-  background-color: rgba(245, 245, 245, 0.8);
+  font-size: 14px;
 }
 
-.positive {
-  color: #67C23A;
-  background-color: rgba(103, 194, 58, 0.1);
+.metric-change.positive {
+  color: #a7e6a7;
+  /* 调整为更亮的绿色 */
 }
 
-.negative {
-  color: #F56C6C;
-  background-color: rgba(245, 108, 108, 0.1);
+.metric-change.negative {
+  color: #ff9999;
+  /* 调整为更亮的红色 */
 }
+
+/* 各个卡片的背景色 */
+.total-users-card {
+  background: #2193b0;  /* fallback for old browsers */
+  background: -webkit-linear-gradient(to right, #6dd5ed, #2193b0);  /* Chrome 10-25, Safari 5.1-6 */
+  background: linear-gradient(to right, #6dd5ed, #2193b0); /* W3C, IE 10+/ Edge, Firefox 16+, Chrome 26+, Opera 12+, Safari 7+ */
+}
+
+.new-users-card {
+  background: #59C173;  /* fallback for old browsers */
+  background: -webkit-linear-gradient(to right, #5D26C1, #a17fe0);  /* Chrome 10-25, Safari 5.1-6 */
+  background: linear-gradient(to right, #5D26C1, #a17fe0); /* W3C, IE 10+/ Edge, Firefox 16+, Chrome 26+, Opera 12+, Safari 7+ */
+}
+
+.total-checkups-card {
+  background: #ffe259;  /* fallback for old browsers */
+  background: -webkit-linear-gradient(to right, #ffa751, #ffe259);  /* Chrome 10-25, Safari 5.1-6 */
+  background: linear-gradient(to right, #ffa751, #ffe259); /* W3C, IE 10+/ Edge, Firefox 16+, Chrome 26+, Opera 12+, Safari 7+ */
+}
+
+.today-checkups-card {
+  background: #3CA55C;  /* fallback for old browsers */
+  background: -webkit-linear-gradient(to right, #B5AC49, #3CA55C);  /* Chrome 10-25, Safari 5.1-6 */
+  background: linear-gradient(to right, #B5AC49, #3CA55C); /* W3C, IE 10+/ Edge, Firefox 16+, Chrome 26+, Opera 12+, Safari 7+ */
+}
+
 .chart-container {
   position: relative;
   height: 300px;
   width: 100%;
 }
-.el-table th, .el-table td {
+
+.el-table th,
+.el-table td {
   text-align: center;
 }
 
@@ -626,7 +678,7 @@ onUnmounted(() => {
   font-size: 0.85em;
   color: #909399;
   margin-bottom: 10px;
-  padding: 0 20px; /* 与卡片内容对齐 */
+  padding: 0 20px;
+  /* 与卡片内容对齐 */
 }
-
 </style>
