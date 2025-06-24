@@ -246,9 +246,6 @@ const stopScroll = () => {
   }
 };
 
-let annualChart = null;
-const annualChartRef = ref(null);
-
 const chartRef = ref(null)
 let chartInstance = null
 
@@ -394,8 +391,7 @@ const handleResize = () => {
 .module-3 {
   flex: 3; 
   margin-right: 5px;
-  border: 0.1rem solid rgba(32, 188, 252, .7) 
-  
+  border: 0.1rem solid rgba(32, 188, 252, .7);
 }
 .module-4 {
   flex: 2; 
@@ -424,6 +420,7 @@ const handleResize = () => {
   min-height: 0;
   display: flex;
   flex-direction: column;
+   border: 0.1rem solid rgba(32, 188, 252, .7);
 }
 
 .main-title {
@@ -483,13 +480,26 @@ const handleResize = () => {
 
 .horn {
   position: absolute;
-  width: 15px; /* Adjust size as needed */
-  height: 15px; /* Adjust size as needed */
+  width: 15px;
+  height: 15px;
+  z-index: 2;
 }
-.horn-lt { top: -1px; left: -1px; }
-.horn-rt { top: -1px; right: -1px; }
-.horn-lb { bottom: -1px; left: -1px; }
-.horn-rb { bottom: -1px; right: -1px; }
+.horn-lt { 
+  top: -1px; 
+  left: -1px; 
+}
+.horn-rt { 
+  top: -1px; 
+  right: -1px; 
+}
+.horn-lb { 
+  bottom: -1px; 
+  left: -1px; 
+}
+.horn-rb { 
+  bottom: -1px; 
+  right: -1px; 
+}
 
 .module-content {
   flex: 1 1 0%;
