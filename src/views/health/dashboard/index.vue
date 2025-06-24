@@ -67,7 +67,7 @@
             <span class="module-title-text">监测数据年度分布</span>
           </div>
           <div class="module-content chart-placeholder">
-            <!-- Placeholder for Chart -->
+            <div ref="chartRef" style="width:100%;height:100%;"></div>
           </div>
         </div>
         <div class="data-module module-4">
@@ -88,6 +88,7 @@
 </template>
 
 <script setup>
+import * as echarts from 'echarts';
 import { onMounted, onUnmounted, ref } from 'vue';
 
 const tableData = ref([
@@ -187,8 +188,7 @@ const tableData = ref([
     metrics: '血氧:98%;良好',
     source: '健康驿站',
     hospital: '广州市中山大学附属第一医院'
-  },
-  {
+  },{
     time: '2024-11-31',
     name: '王**',
     gender: '女',
@@ -246,6 +246,78 @@ const stopScroll = () => {
   }
 };
 
+let annualChart = null;
+const annualChartRef = ref(null);
+
+const chartRef = ref(null)
+let chartInstance = null
+
+const annualData = ref([
+    { date: '2024-01-01', count: 80 },
+    { date: '2024-02-01', count: 120 },
+    { date: '2024-03-01', count: 150 },
+    { date: '2024-04-01', count: 90 },
+    { date: '2024-05-01', count: 200 },
+    { date: '2024-06-01', count: 170 },
+    { date: '2024-07-01', count: 220 },
+    { date: '2024-08-01', count: 180 },
+    { date: '2024-09-01', count: 210 },
+    { date: '2024-10-01', count: 160 },
+    { date: '2024-11-01', count: 230 },
+    { date: '2024-12-01', count: 50 },
+    { date: '2024-12-01', count: 1250 },
+    { date: '2024-12-01', count: 4250 },
+  ]);
+
+const initChart = () => { 
+    const option = {
+      tooltip: {
+        trigger: 'axis',
+        formatter: function(params) {
+          const d = params[0];
+          return `${d.axisValue}<br/>检测数: ${d.data}`;
+        }
+      },
+      xAxis: {
+        type: 'category',
+        data: annualData.value.map(item => item.date),
+        axisLabel: { color: '#7ec6ff' },
+        axisLine: { lineStyle: { color: '#0f3460' } }
+      },
+      yAxis: {
+        type: 'value',
+        axisLabel: { color: '#7ec6ff' },
+        splitLine: { lineStyle: { color: '#0f3460' } }
+      },
+      grid: { 
+        left: 0, 
+        right: 0, 
+        top: 10, 
+        bottom: 60,
+        containLabel: true
+      },
+      series: [
+        {
+          data: annualData.value.map(item => item.count),
+          type: 'line',
+          smooth: true,
+          symbol: 'circle',
+          symbolSize: 8,
+          lineStyle: { color: '#7ec6ff', width: 3 },
+          itemStyle: { color: '#7ec6ff' },
+          areaStyle: { color: 'rgba(126,198,255,0.15)' }
+        }
+      ]
+    };
+    
+  if (chartInstance) {
+    chartInstance.dispose()
+  }
+  
+  chartInstance = echarts.init(chartRef.value)
+  chartInstance.setOption(option)
+  };
+
 onMounted(() => {
   updateDateTime();
   timer = setInterval(updateDateTime, 1000);
@@ -256,6 +328,9 @@ onMounted(() => {
     tableContainer.addEventListener('mouseenter', stopScroll);
     tableContainer.addEventListener('mouseleave', startScroll);
   }
+
+  initChart()
+  window.addEventListener('resize', handleResize)
 });
 
 onUnmounted(() => {
@@ -268,7 +343,15 @@ onUnmounted(() => {
     tableContainer.removeEventListener('mouseenter', stopScroll);
     tableContainer.removeEventListener('mouseleave', startScroll);
   }
+  if (chartInstance) {
+    chartInstance.dispose()
+  }
+  window.removeEventListener('resize', handleResize)
 });
+
+const handleResize = () => {
+  chartInstance && chartInstance.resize()
+}
 
 </script>
 
@@ -305,13 +388,19 @@ onUnmounted(() => {
 .bottom-content-section {
   display: flex;
   flex-direction: row;
-  height: 20vh; /* Fixed height for the bottom column */
+  height: 25vh; /* Fixed height for the bottom column */
 }
 
-.module-3,
+.module-3 {
+  flex: 3; 
+  margin-right: 5px;
+  border: 0.1rem solid rgba(32, 188, 252, .7) 
+  
+}
 .module-4 {
-  flex: 1; /* Distribute space equally within the column */
-  margin-bottom: 10px; /* Add some spacing between modules */
+  flex: 2; 
+  margin-left: 5px;
+  border: 0.1rem solid rgba(32, 188, 252, .7);
 }
 
 .header-bg-img {
