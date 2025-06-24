@@ -480,25 +480,21 @@ tbody tr:nth-child(even) {
   border-radius: 4px;
 }
 
-/* Custom scrollbar for WebKit browsers */
+/* Hide scrollbar for WebKit browsers */
 .module-content::-webkit-scrollbar,
 .table-container::-webkit-scrollbar {
-  width: 6px;
+  width: 0px; /* For Chrome, Safari, and Opera */
 }
 
-.module-content::-webkit-scrollbar-track,
-.table-container::-webkit-scrollbar-track {
-  background: #0a1930;
+/* Hide scrollbar for Firefox */
+.module-content,
+.table-container {
+  scrollbar-width: none; /* For Firefox */
 }
 
-.module-content::-webkit-scrollbar-thumb,
-.table-container::-webkit-scrollbar-thumb {
-  background: #0f3460;
-  border-radius: 3px;
-}
-
-.module-content::-webkit-scrollbar-thumb:hover,
-.table-container::-webkit-scrollbar-thumb:hover {
-  background: #1c4a7e;
+/* Hide scrollbar for IE and Edge */
+.module-content,
+.table-container {
+  -ms-overflow-style: none; /* For Internet Explorer and Edge */
 }
 </style>
