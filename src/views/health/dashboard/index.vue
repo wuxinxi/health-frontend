@@ -3,6 +3,9 @@
     <!-- Top Header -->
     <div class="main-header">
       <img src="@/assets/dashboard/pic-top-bg.png" alt="Header Background" class="header-bg-img">
+      <div class="fullscreen-icon" @click="toggleFullScreen">
+        <svg-icon :icon-class="isFullscreen ? 'exit-fullscreen' : 'fullscreen'" />
+      </div>
       <div class="main-title-container">
         <h1 class="main-title">互联网+医疗大健康管理系统</h1>
       </div>
@@ -88,6 +91,7 @@
 </template>
 
 <script setup>
+import SvgIcon from '@/components/SvgIcon/index.vue';
 import * as echarts from 'echarts';
 import { onMounted, onUnmounted, ref } from 'vue';
 
@@ -315,10 +319,34 @@ const initChart = () => {
   chartInstance.setOption(option)
   };
 
+const isFullscreen = ref(false);
+
+const toggleFullScreen = async () => {
+  if (!document.fullscreenElement) {
+    try {
+      await document.documentElement.requestFullscreen();
+      isFullscreen.value = true;
+    } catch (err) {
+      console.error('Error attempting to enable fullscreen:', err);
+    }
+  } else {
+    if (document.exitFullscreen) {
+      await document.exitFullscreen();
+      isFullscreen.value = false;
+    }
+  }
+};
+
+// 监听全屏变化
+const handleFullscreenChange = () => {
+  isFullscreen.value = !!document.fullscreenElement;
+};
+
 onMounted(() => {
   updateDateTime();
   timer = setInterval(updateDateTime, 1000);
   startScroll();
+  document.addEventListener('fullscreenchange', handleFullscreenChange);
 
   const tableContainer = document.querySelector('.table-container');
   if (tableContainer) {
@@ -344,6 +372,7 @@ onUnmounted(() => {
     chartInstance.dispose()
   }
   window.removeEventListener('resize', handleResize)
+  document.removeEventListener('fullscreenchange', handleFullscreenChange);
 });
 
 const handleResize = () => {
@@ -599,5 +628,25 @@ tbody tr:nth-child(even) {
 .module-content,
 .table-container {
   -ms-overflow-style: none; /* For Internet Explorer and Edge */
+}
+
+.fullscreen-icon {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  z-index: 10;
+  cursor: pointer;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #7ec6ff;
+  transition: all 0.3s;
+}
+
+.fullscreen-icon:hover {
+  color: #ffffff;
+  transform: scale(1.1);
 }
 </style>
