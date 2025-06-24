@@ -88,7 +88,7 @@
 </template>
 
 <script setup>
-import { ref, onMounted, onUnmounted } from 'vue';
+import { onMounted, onUnmounted, ref } from 'vue';
 
 const tableData = ref([
   {
@@ -132,13 +132,6 @@ const tableData = ref([
     hospital: '广州市中山大学附属第一医院'
   },
   {
-    time: '2024-11-20',
-    name: '王**',
-    gender: '女',
-    metrics: '血氧:98%;良好',
-    source: '健康驿站',
-    hospital: '广州市中山大学附属第一医院'
-  }, {
     time: '2024-11-20',
     name: '王**',
     gender: '女',
@@ -297,10 +290,12 @@ onUnmounted(() => {
 }
 
 .content-grid {
-  flex: 1; /* Allow content-grid to take remaining space */
+  flex: 1 1 0%;
   display: flex;
   flex-direction: column;
-  overflow-y: auto; /* Enable vertical scrolling for content */
+  overflow: hidden;
+  padding: 15px;
+  gap: 15px;
 }
 
 .bottom-content-section {
@@ -332,8 +327,10 @@ onUnmounted(() => {
 }
 
 .top-content-section {
-  flex: 1;
-  overflow-y: auto;
+  flex: 1 1 0%;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
 }
 
 .main-title {
@@ -366,34 +363,11 @@ onUnmounted(() => {
   margin-left: auto; /* Pushes datetime to the right */
 }
 
-.content-grid {
-  grid-template-columns: 1fr 2fr 1fr; /* Adjust ratios as needed */
-  gap: 15px;
-  padding: 15px;
-  overflow: hidden; /* Prevent internal scrollbars if content overflows grid cells */
-}
-
-.column {
-  display: flex;
-  flex-direction: row;
-  gap: 15px;
-  overflow: hidden; /* Prevent scrollbars within columns */
-}
-
-.data-module {
-  background-color: rgba(10, 36, 80, 0.5); /* Semi-transparent dark blue */
-  border: 1px solid #0f3460;
-  border-radius: 5px;
-  position: relative;
-  padding: 10px;
+.data-display-module {
   display: flex;
   flex-direction: column;
-  flex-grow: 1; /* Allow modules to grow and fill column space */
-  min-height: 0; /* Important for flex children to shrink properly */
-}
-
-.data-display-module {
-  flex-grow: 2; /* Make central table module larger */
+  flex: 1 1 0%;
+  min-height: 0;
 }
 
 .module-title-bar {
@@ -425,10 +399,13 @@ onUnmounted(() => {
 .horn-rb { bottom: -1px; right: -1px; }
 
 .module-content {
-  flex-grow: 1;
-  overflow-y: auto; /* Allow content within modules to scroll if needed */
+  flex: 1 1 0%;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
   padding: 10px;
-  color: #c0c0c0; /* Lighter text for content */
+  color: #c0c0c0;
+  overflow: hidden;
 }
 
 .module-content p {
@@ -437,9 +414,12 @@ onUnmounted(() => {
 }
 
 .table-container {
+  flex: 1 1 0%;
+  min-height: 0;
   width: 100%;
-  max-height: calc(100% - 40px); /* Adjust based on header-stats height */
+  height: 100%;
   overflow-y: auto;
+  position: relative;
 }
 
 table {
@@ -459,8 +439,8 @@ th {
   background-color: #0f3460;
   color: #ffffff;
   position: sticky;
-  top: 0;
-  z-index: 1;
+  top: -1px;
+  z-index: 2;
 }
 
 tbody tr:nth-child(even) {
