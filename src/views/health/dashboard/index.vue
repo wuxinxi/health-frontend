@@ -116,129 +116,95 @@ const tableData = ref([
     hospital: '广州市中山大学附属第一医院'
   },
   {
-    time: '2024-11-20',
-    name: '王**',
-    gender: '女',
-    metrics: '血氧:98%;良好',
-    source: '健康驿站',
-    hospital: '广州市中山大学附属第一医院'
-  },
-  {
-    time: '2024-11-20',
-    name: '王**',
-    gender: '女',
-    metrics: '血氧:98%;良好',
-    source: '健康驿站',
-    hospital: '广州市中山大学附属第一医院'
-  },
-  {
-    time: '2024-11-20',
-    name: '王**',
-    gender: '女',
-    metrics: '血氧:98%;良好',
-    source: '健康驿站',
-    hospital: '广州市中山大学附属第一医院'
-  }, {
-    time: '2024-11-20',
-    name: '王**',
-    gender: '女',
-    metrics: '血氧:98%;良好',
-    source: '健康驿站',
-    hospital: '广州市中山大学附属第一医院'
-  }, {
-    time: '2024-11-20',
-    name: '王**',
-    gender: '女',
-    metrics: '血氧:98%;良好',
-    source: '健康驿站',
-    hospital: '广州市中山大学附属第一医院'
-  }, {
-    time: '2024-11-20',
-    name: '王**',
-    gender: '女',
-    metrics: '血氧:98%;良好',
-    source: '健康驿站',
-    hospital: '广州市中山大学附属第一医院'
-  }, {
-    time: '2024-11-20',
-    name: '王**',
-    gender: '女',
-    metrics: '血氧:98%;良好',
-    source: '健康驿站',
-    hospital: '广州市中山大学附属第一医院'
-  }, {
-    time: '2024-11-20',
-    name: '王**',
-    gender: '女',
-    metrics: '血氧:98%;良好',
-    source: '健康驿站',
-    hospital: '广州市中山大学附属第一医院'
-  }, {
-    time: '2024-11-20',
-    name: '王**',
-    gender: '女',
-    metrics: '血氧:98%;良好',
-    source: '健康驿站',
-    hospital: '广州市中山大学附属第一医院'
-  }, {
-    time: '2024-11-20',
-    name: '王**',
-    gender: '女',
-    metrics: '血氧:98%;良好',
-    source: '健康驿站',
-    hospital: '广州市中山大学附属第一医院'
-  }, {
-    time: '2024-11-20',
-    name: '王**',
-    gender: '女',
-    metrics: '血氧:98%;良好',
-    source: '健康驿站',
-    hospital: '广州市中山大学附属第一医院'
-  }, {
-    time: '2024-11-20',
-    name: '王**',
-    gender: '女',
-    metrics: '血氧:98%;良好',
-    source: '健康驿站',
-    hospital: '广州市中山大学附属第一医院'
-  }, {
-    time: '2024-11-20',
-    name: '王**',
-    gender: '女',
-    metrics: '血氧:98%;良好',
-    source: '健康驿站',
-    hospital: '广州市中山大学附属第一医院'
-  }, {
-    time: '2024-11-20',
-    name: '王**',
-    gender: '女',
-    metrics: '血氧:98%;良好',
-    source: '健康驿站',
-    hospital: '广州市中山大学附属第一医院'
-  }, {
-    time: '2024-11-20',
-    name: '王**',
-    gender: '女',
-    metrics: '血氧:98%;良好',
-    source: '健康驿站',
-    hospital: '广州市中山大学附属第一医院'
-  },
-  {
     time: '2024-11-21',
-    name: '赵**',
-    gender: '男',
-    metrics: '体温:36.5℃;正常',
-    source: '智能手表',
-    hospital: '深圳市人民医院'
+    name: '王**',
+    gender: '女',
+    metrics: '血氧:98%;良好',
+    source: '健康驿站',
+    hospital: '广州市中山大学附属第一医院'
   },
   {
     time: '2024-11-22',
-    name: '刘**',
+    name: '王**',
     gender: '女',
-    metrics: '心率:75bpm;安静心率',
-    source: '健康一体机',
-    hospital: '杭州市浙江大学医学院附属第一医院'
-  }
+    metrics: '血氧:98%;良好',
+    source: '健康驿站',
+    hospital: '广州市中山大学附属第一医院'
+  },
+  {
+    time: '2024-11-23',
+    name: '王**',
+    gender: '女',
+    metrics: '血氧:98%;良好',
+    source: '健康驿站',
+    hospital: '广州市中山大学附属第一医院'
+  }, {
+    time: '2024-11-24',
+    name: '王**',
+    gender: '女',
+    metrics: '血氧:98%;良好',
+    source: '健康驿站',
+    hospital: '广州市中山大学附属第一医院'
+  }, {
+    time: '2024-11-25',
+    name: '王**',
+    gender: '女',
+    metrics: '血氧:98%;良好',
+    source: '健康驿站',
+    hospital: '广州市中山大学附属第一医院'
+  }, {
+    time: '2024-11-26',
+    name: '王**',
+    gender: '女',
+    metrics: '血氧:98%;良好',
+    source: '健康驿站',
+    hospital: '广州市中山大学附属第一医院'
+  }, {
+    time: '2024-11-27',
+    name: '王**',
+    gender: '女',
+    metrics: '血氧:98%;良好',
+    source: '健康驿站',
+    hospital: '广州市中山大学附属第一医院'
+  }, {
+    time: '2024-11-28',
+    name: '王**',
+    gender: '女',
+    metrics: '血氧:98%;良好',
+    source: '健康驿站',
+    hospital: '广州市中山大学附属第一医院'
+  }, {
+    time: '2024-11-29',
+    name: '王**',
+    gender: '女',
+    metrics: '血氧:98%;良好',
+    source: '健康驿站',
+    hospital: '广州市中山大学附属第一医院'
+  },{
+    time: '2024-11-30',
+    name: '王**',
+    gender: '女',
+    metrics: '血氧:98%;良好',
+    source: '健康驿站',
+    hospital: '广州市中山大学附属第一医院'
+  },
+  {
+    time: '2024-11-31',
+    name: '王**',
+    gender: '女',
+    metrics: '血氧:98%;良好',
+    source: '健康驿站',
+    hospital: '广州市中山大学附属第一医院'
+  },
+  {
+    time: '2024-11-32',
+    name: '王**',
+    gender: '女',
+    metrics: '血氧:98%;良好',
+    source: '健康驿站',
+    hospital: '广州市中山大学附属第一医院'
+  },
+  
 ]);
 
 const currentDateTime = ref('');
@@ -255,14 +221,52 @@ const updateDateTime = () => {
   currentDateTime.value = `${year}年${month}月${day}日 ${hours}:${minutes}:${seconds}`;
 };
 
+const scrollInterval = ref(null);
+const scrollSpeed = 50; // 滚动速度，值越小越快
+const scrollStep = 1; // 每次滚动的像素
+
+const startScroll = () => {
+  const tableContainer = document.querySelector('.table-container');
+  if (!tableContainer) return;
+
+  scrollInterval.value = setInterval(() => {
+    if (tableContainer.scrollTop + tableContainer.clientHeight >= tableContainer.scrollHeight) {
+      // 滚动到底部，重置到顶部
+      tableContainer.scrollTop = 0;
+    } else {
+      tableContainer.scrollTop += scrollStep;
+    }
+  }, scrollSpeed);
+};
+
+const stopScroll = () => {
+  if (scrollInterval.value) {
+    clearInterval(scrollInterval.value);
+    scrollInterval.value = null;
+  }
+};
+
 onMounted(() => {
   updateDateTime();
   timer = setInterval(updateDateTime, 1000);
+  startScroll();
+
+  const tableContainer = document.querySelector('.table-container');
+  if (tableContainer) {
+    tableContainer.addEventListener('mouseenter', stopScroll);
+    tableContainer.addEventListener('mouseleave', startScroll);
+  }
 });
 
 onUnmounted(() => {
   if (timer) {
     clearInterval(timer);
+  }
+  stopScroll();
+  const tableContainer = document.querySelector('.table-container');
+  if (tableContainer) {
+    tableContainer.removeEventListener('mouseenter', stopScroll);
+    tableContainer.removeEventListener('mouseleave', startScroll);
   }
 });
 
