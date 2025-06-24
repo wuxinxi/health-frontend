@@ -1,6 +1,10 @@
 <template>
   <div class="login">
-    <el-form ref="loginRef" :model="loginForm" :rules="loginRules" class="login-form">
+    <h2 v-if="!isMobile">互联网+医疗大健康管理系统</h2>  
+    <div class="login-box"> 
+      <img src="../assets/images/login-img.png" class="login-img" v-if="!isMobile" />
+
+      <el-form ref="loginRef" :model="loginForm" :rules="loginRules" class="login-form">
       <h3 class="title">{{ title }}</h3>
       <el-form-item prop="username">
         <el-input
@@ -57,6 +61,8 @@
         </div>
       </el-form-item>
     </el-form>
+    </div>
+   
     <!--  底部  -->
     <div class="el-login-footer">
       <span>Copyright © 码云智能 All Rights Reserved.</span>
@@ -76,9 +82,21 @@ const route = useRoute();
 const router = useRouter();
 const { proxy } = getCurrentInstance();
 
+const isMobile = ref(false);
+
+function isMobileDevice() {
+  const isMobileUA = /Mobile|iP(hone|od|ad)|Android|BlackBerry|IEMobile|Kindle|NetFront|Silk-Accelerated|(hpw|web)OS|Fennec|Minimo|Opera M(obi|ini)|Blazer|Dolfin|Dolphin|Skyfire|Zune/i.test(navigator.userAgent);
+  const isSmallScreen = window.innerWidth < 768;
+  return isMobileUA || isSmallScreen;
+}
+
+onMounted(() => {
+  isMobile.value = isMobileDevice();
+});
+
 const loginForm = ref({
-  username: "admin",
-  password: "admin123",
+  username: "",
+  password: "",
   rememberMe: false,
   code: "",
   uuid: ""
@@ -169,7 +187,7 @@ getCookie();
   justify-content: center;
   align-items: center;
   height: 100%;
-  background-image: url("../assets/images/login-background.jpg");
+  background-image: url("../assets/images/login-bg.jpg");
   background-size: cover;
 }
 .title {
@@ -177,6 +195,17 @@ getCookie();
   text-align: center;
   color: #707070;
 }
+
+h2 {
+    font-family: STKaiti;
+    font-size: 51px;
+    color: white;
+    background-image: -webkit-gradient(linear, 0 0, 0 bottom, from(rgb(235, 240, 249)), to(rgb(198, 217, 232)));
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    align-self: flex-start;
+  }
 
 .login-form {
   border-radius: 6px;
@@ -195,6 +224,30 @@ getCookie();
     margin-left: 0px;
   }
 }
+
+@media (min-width: 768px) {
+  
+}
+
+@media (max-width: 767px) {
+  .login-form {
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+.login-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+}
+
+.login-img {
+  width: 40%;
+  height: 40%;
+  transform: translateX(-50%);
+}
+
 .login-tip {
   font-size: 13px;
   text-align: center;
