@@ -15,36 +15,7 @@
 
     <!-- Content Sections -->
     <div class="content-grid">
-      <!-- Left Column -->
-      <div class="column column-left">
-        <div class="data-module module-1">
-          <div class="module-title-bar">
-            <img src="@/assets/dashboard/horn-L-t.png" class="horn horn-lt" alt="horn">
-            <img src="@/assets/dashboard/horn-R-t.png" class="horn horn-rt" alt="horn">
-            <img src="@/assets/dashboard/horn-L-b.png" class="horn horn-lb" alt="horn">
-            <img src="@/assets/dashboard/horn-R-b.png" class="horn horn-rb" alt="horn">
-            <span class="module-title-text">实时预警</span>
-          </div>
-          <div class="module-content">
-            <!-- Placeholder for real-time alerts -->
-            <p>暂无实时预警信息</p>
-          </div>
-        </div>
-        <div class="data-module module-2">
-          <div class="module-title-bar">
-            <img src="@/assets/dashboard/horn-L-t.png" class="horn horn-lt" alt="horn">
-            <img src="@/assets/dashboard/horn-R-t.png" class="horn horn-rt" alt="horn">
-            <img src="@/assets/dashboard/horn-L-b.png" class="horn horn-lb" alt="horn">
-            <img src="@/assets/dashboard/horn-R-b.png" class="horn horn-rb" alt="horn">
-            <span class="module-title-text">设备状态</span>
-          </div>
-          <div class="module-content">
-            <!-- Placeholder for device status -->
-            <p>所有设备运行正常</p>
-          </div>
-        </div>
-      </div>
-
+     
       <!-- Center Column (Data Display Table) -->
       <div class="column column-center">
         <div class="data-module data-display-module">
@@ -229,6 +200,7 @@ onUnmounted(() => {
 .main-title {
   font-size: 1.8em; /* Adjusted for better presence */
   color: #ffffff;
+  margin-top: -30px;
   font-weight: bold;
   text-shadow: 0 0 10px rgba(0, 123, 255, 0.7);
   /* The title text is centered by text-align: center on .main-title-container */
@@ -256,8 +228,6 @@ onUnmounted(() => {
 }
 
 .content-grid {
-  flex-grow: 1;
-  display: grid;
   grid-template-columns: 1fr 2fr 1fr; /* Adjust ratios as needed */
   gap: 15px;
   padding: 15px;
@@ -266,7 +236,7 @@ onUnmounted(() => {
 
 .column {
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
   gap: 15px;
   overflow: hidden; /* Prevent scrollbars within columns */
 }
