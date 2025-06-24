@@ -16,8 +16,8 @@
     <!-- Content Sections -->
     <div class="content-grid">
      
-      <!-- Center Column (Data Display Table) -->
-      <div class="column column-center">
+      <!-- top -->
+      <div class="top-content-section">
         <div class="data-module data-display-module">
           <div class="module-title-bar">
             <img src="@/assets/dashboard/horn-L-t.png" class="horn horn-lt" alt="horn">
@@ -56,8 +56,8 @@
         </div>
       </div>
 
-      <!-- Right Column -->
-      <div class="column column-right">
+      <!-- Bottom Column -->
+      <div class="bottom-content-section">
         <div class="data-module module-3">
           <div class="module-title-bar">
             <img src="@/assets/dashboard/horn-L-t.png" class="horn horn-lt" alt="horn">
@@ -108,6 +108,121 @@ const tableData = ref([
     hospital: '北京市协和医院'
   },
   {
+    time: '2024-11-20',
+    name: '王**',
+    gender: '女',
+    metrics: '血氧:98%;良好',
+    source: '健康驿站',
+    hospital: '广州市中山大学附属第一医院'
+  },
+  {
+    time: '2024-11-20',
+    name: '王**',
+    gender: '女',
+    metrics: '血氧:98%;良好',
+    source: '健康驿站',
+    hospital: '广州市中山大学附属第一医院'
+  },
+  {
+    time: '2024-11-20',
+    name: '王**',
+    gender: '女',
+    metrics: '血氧:98%;良好',
+    source: '健康驿站',
+    hospital: '广州市中山大学附属第一医院'
+  },
+  {
+    time: '2024-11-20',
+    name: '王**',
+    gender: '女',
+    metrics: '血氧:98%;良好',
+    source: '健康驿站',
+    hospital: '广州市中山大学附属第一医院'
+  }, {
+    time: '2024-11-20',
+    name: '王**',
+    gender: '女',
+    metrics: '血氧:98%;良好',
+    source: '健康驿站',
+    hospital: '广州市中山大学附属第一医院'
+  }, {
+    time: '2024-11-20',
+    name: '王**',
+    gender: '女',
+    metrics: '血氧:98%;良好',
+    source: '健康驿站',
+    hospital: '广州市中山大学附属第一医院'
+  }, {
+    time: '2024-11-20',
+    name: '王**',
+    gender: '女',
+    metrics: '血氧:98%;良好',
+    source: '健康驿站',
+    hospital: '广州市中山大学附属第一医院'
+  }, {
+    time: '2024-11-20',
+    name: '王**',
+    gender: '女',
+    metrics: '血氧:98%;良好',
+    source: '健康驿站',
+    hospital: '广州市中山大学附属第一医院'
+  }, {
+    time: '2024-11-20',
+    name: '王**',
+    gender: '女',
+    metrics: '血氧:98%;良好',
+    source: '健康驿站',
+    hospital: '广州市中山大学附属第一医院'
+  }, {
+    time: '2024-11-20',
+    name: '王**',
+    gender: '女',
+    metrics: '血氧:98%;良好',
+    source: '健康驿站',
+    hospital: '广州市中山大学附属第一医院'
+  }, {
+    time: '2024-11-20',
+    name: '王**',
+    gender: '女',
+    metrics: '血氧:98%;良好',
+    source: '健康驿站',
+    hospital: '广州市中山大学附属第一医院'
+  }, {
+    time: '2024-11-20',
+    name: '王**',
+    gender: '女',
+    metrics: '血氧:98%;良好',
+    source: '健康驿站',
+    hospital: '广州市中山大学附属第一医院'
+  }, {
+    time: '2024-11-20',
+    name: '王**',
+    gender: '女',
+    metrics: '血氧:98%;良好',
+    source: '健康驿站',
+    hospital: '广州市中山大学附属第一医院'
+  }, {
+    time: '2024-11-20',
+    name: '王**',
+    gender: '女',
+    metrics: '血氧:98%;良好',
+    source: '健康驿站',
+    hospital: '广州市中山大学附属第一医院'
+  }, {
+    time: '2024-11-20',
+    name: '王**',
+    gender: '女',
+    metrics: '血氧:98%;良好',
+    source: '健康驿站',
+    hospital: '广州市中山大学附属第一医院'
+  }, {
+    time: '2024-11-20',
+    name: '王**',
+    gender: '女',
+    metrics: '血氧:98%;良好',
+    source: '健康驿站',
+    hospital: '广州市中山大学附属第一医院'
+  }, {
     time: '2024-11-20',
     name: '王**',
     gender: '女',
@@ -181,6 +296,25 @@ onUnmounted(() => {
   align-items: center;
 }
 
+.content-grid {
+  flex: 1; /* Allow content-grid to take remaining space */
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto; /* Enable vertical scrolling for content */
+}
+
+.bottom-content-section {
+  display: flex;
+  flex-direction: row;
+  height: 20vh; /* Fixed height for the bottom column */
+}
+
+.module-3,
+.module-4 {
+  flex: 1; /* Distribute space equally within the column */
+  margin-bottom: 10px; /* Add some spacing between modules */
+}
+
 .header-bg-img {
   position: absolute;
   top: 0;
@@ -195,6 +329,11 @@ onUnmounted(() => {
   position: relative;
   z-index: 2;
   text-align: center;
+}
+
+.top-content-section {
+  flex: 1;
+  overflow-y: auto;
 }
 
 .main-title {
