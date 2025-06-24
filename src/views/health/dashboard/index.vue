@@ -557,26 +557,88 @@ const handleResize = () => {
 table {
   width: 100%;
   border-collapse: collapse;
+  font-size: 1.1em;
 }
 
 th,
 td {
-  border: 1px solid #0f3460;
-  padding: 8px 10px;
+  padding: 12px 15px;
   text-align: left;
-  font-size: 0.9em;
+  border: 1px solid rgba(32, 188, 252, 0.2);
 }
 
 th {
-  background-color: #0f3460;
+  background: linear-gradient(180deg, rgba(0, 147, 233, 0.9) 0%, rgba(0, 108, 172, 0.9) 100%);
   color: #ffffff;
+  font-weight: bold;
   position: sticky;
   top: -1px;
   z-index: 2;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+tbody tr {
+  transition: all 0.3s;
+  background-color: rgba(16, 42, 90, 0.6);
 }
 
 tbody tr:nth-child(even) {
-  background-color: rgba(28, 42, 74, 0.3);
+  background-color: rgba(22, 57, 120, 0.6);
+}
+
+tbody tr:hover {
+  background-color: rgba(32, 188, 252, 0.2);
+  transform: scale(1.01);
+}
+
+td {
+  color: #7ec6ff;
+  font-size: 1em;
+}
+
+/* 为不同类型的数据添加不同的颜色 */
+td:nth-child(4) {  /* 指标列 */
+  color: #00ff9d;  /* 医疗相关的绿色 */
+}
+
+td:nth-child(5) {  /* 数据来源列 */
+  color: #ffc107;  /* 醒目的黄色 */
+}
+
+td:nth-child(6) {  /* 医院列 */
+  color: #00d4ff;  /* 浅蓝色 */
+}
+
+/* 添加表格内容的滚动动画效果 */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+tbody tr {
+  animation: fadeIn 0.5s ease-out forwards;
+  animation-delay: calc(var(--row-index, 0) * 0.1s);
+}
+
+/* 自定义滚动条样式 */
+.table-container::-webkit-scrollbar {
+  width: 6px;
+  background-color: rgba(16, 42, 90, 0.1);
+}
+
+.table-container::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #0093e9 0%, #006cac 100%);
+  border-radius: 3px;
+}
+
+.table-container::-webkit-scrollbar-track {
+  background-color: rgba(16, 42, 90, 0.1);
 }
 
 .header-stats {
