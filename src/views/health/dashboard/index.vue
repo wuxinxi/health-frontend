@@ -10,9 +10,21 @@
         <h1 class="main-title">互联网+医疗大健康管理系统</h1>
       </div>
       <div class="header-stats-top">
-        <span>总检测数 617</span>
-        <span>今日检测数 0</span>
-        <span class="datetime">{{ currentDateTime }}</span>
+        <div class="stats-left">
+          <div class="stat-item">
+            <div class="stat-label">总检测数</div>
+            <div class="stat-value">617</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-label">今日检测数</div>
+            <div class="stat-value">0</div>
+          </div>
+        </div>
+        <div class="stats-right">
+          <div class="stat-item datetime">
+            <div class="stat-value">{{ currentDateTime }}</div>
+          </div>
+        </div>
       </div>
     </div>
 
@@ -463,23 +475,77 @@ const handleResize = () => {
 
 .header-stats-top {
   position: absolute;
-  bottom: 10px; /* Adjust as needed */
-  left: 15px; /* Corresponds to content-grid padding */
-  right: 15px; /* Corresponds to content-grid padding */
+  bottom: 10px;
+  left: 15px;
+  right: 15px;
   display: flex;
   justify-content: space-between;
   align-items: center;
   font-size: 0.9em;
-  color: #7ec6ff; /* Theme color for text */
+  color: #7ec6ff;
   z-index: 2;
+  padding: 10px 20px;
+  background: linear-gradient(90deg, rgba(0, 147, 233, 0.2) 0%, rgba(0, 108, 172, 0.2) 100%);
+  border: 1px solid rgba(32, 188, 252, 0.3);
+  border-radius: 4px;
+  box-shadow: 0 0 20px rgba(32, 188, 252, 0.1);
 }
 
-.header-stats-top span {
-  margin: 0 10px;
+.stats-left {
+  display: flex;
+  gap: 40px;
+}
+
+.stats-right {
+  margin-left: auto;
+}
+
+.stat-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 25px;
+  position: relative;
+}
+
+.stats-left .stat-item:first-child::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 1px;
+  height: 70%;
+  background: linear-gradient(180deg, transparent, rgba(32, 188, 252, 0.5), transparent);
+}
+
+.stat-label {
+  font-size: 1.1em;
+  color: rgba(126, 198, 255, 0.8);
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-weight: 500;
+}
+
+.stat-value {
+  font-size: 1.8em;
+  font-weight: bold;
+  color: #ffffff;
+  text-shadow: 0 0 15px rgba(32, 188, 252, 0.8),
+               0 0 30px rgba(32, 188, 252, 0.4);
+  letter-spacing: 2px;
 }
 
 .header-stats-top .datetime {
-  margin-left: auto; /* Pushes datetime to the right */
+  min-width: 300px;
+}
+
+.header-stats-top .datetime .stat-value {
+  font-size: 1.5em;
+  color: #00ff9d;
+  text-shadow: 0 0 15px rgba(0, 255, 157, 0.8),
+               0 0 30px rgba(0, 255, 157, 0.4);
 }
 
 .data-display-module {
