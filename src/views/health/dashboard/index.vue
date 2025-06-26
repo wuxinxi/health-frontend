@@ -486,7 +486,7 @@ const handleResize = () => {
   z-index: 2;
   padding: 10px 20px;
   background: linear-gradient(90deg, rgba(0, 147, 233, 0.2) 0%, rgba(0, 108, 172, 0.2) 100%);
-  border: 1px solid rgba(32, 188, 252, 0.3);
+  /* border: 1px solid rgba(32, 188, 252, 0.3); */
   border-radius: 4px;
   box-shadow: 0 0 20px rgba(32, 188, 252, 0.1);
 }
