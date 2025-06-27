@@ -451,7 +451,7 @@ const handleResize = () => {
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  padding: 15px;
+  padding: 0px 15px;
   gap: 15px;
 }
 
@@ -570,7 +570,7 @@ const handleResize = () => {
 }
 
 .header-stats-top .datetime {
-  min-width: 300px;
+  min-width: 350px;
 }
 
 .header-stats-top .datetime .stat-value {
@@ -633,7 +633,7 @@ const handleResize = () => {
   min-height: 0;
   display: flex;
   flex-direction: column;
-  padding: 10px;
+  padding: 0px 10px;
   color: #c0c0c0;
   overflow: hidden;
 }
@@ -887,5 +887,7 @@ tbody tr {
 .ranking-list {
   flex: 1 1 0%;
   overflow-y: auto;
+  scrollbar-color: #00d4ff #102a5a;
 }
+
 </style>
