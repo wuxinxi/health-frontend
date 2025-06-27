@@ -91,10 +91,18 @@
             <img src="@/assets/dashboard/horn-R-t.png" class="horn horn-rt" alt="horn">
             <img src="@/assets/dashboard/horn-L-b.png" class="horn horn-lb" alt="horn">
             <img src="@/assets/dashboard/horn-R-b.png" class="horn horn-rb" alt="horn">
-            <span class="module-title-text">医院监测数排名</span>
+            <span class="module-title-text">医院年度监测数排名</span>
           </div>
           <div class="module-content ranking-placeholder">
-            <!-- Placeholder for Ranking -->
+            <div class="ranking-list">
+              <div v-for="(item, index) in deptRankingData" :key="index" class="ranking-item">
+                <span class="dept-name">{{ item.deptName }}</span>
+                <div class="progress-bar-container">
+                  <div class="progress-bar" :style="{ width: (item.count / maxCount * 100) + '%' }"></div>
+                </div>
+                <span class="dept-count">{{ item.count }}</span>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -105,9 +113,9 @@
 <script setup>
 import SvgIcon from '@/components/SvgIcon/index.vue';
 import * as echarts from 'echarts';
-import { onMounted, onUnmounted, ref } from 'vue';
+import { computed, onMounted, onUnmounted, ref } from 'vue';
 
-import { getUserAnnualStatistics, getUserCheckupCountStatistics } from '@/api/health/dashboard';
+import { getUserAnnualStatistics, getUserCheckupCountStatistics, getUserAnnualStatisticsByDeptId } from '@/api/health/dashboard';
 
 const tableData = ref([
   {
@@ -287,8 +295,22 @@ function getCheckupCountStatistics() {
   })
 }
 
+function getAnnualStatisticsByDeptId() {
+  getUserAnnualStatisticsByDeptId().then(res => {
+    deptRankingData.value = res.rows;
+  })
+}
+
 getAnnualStatistics()
 getCheckupCountStatistics()
+getAnnualStatisticsByDeptId()
+
+const deptRankingData = ref([]);
+
+const maxCount = computed(() => {
+  if (deptRankingData.value.length === 0) return 0;
+  return Math.max(...deptRankingData.value.map(item => parseInt(item.count)));
+});
 
 const annualData = ref([]);
 
@@ -743,11 +765,66 @@ tbody tr {
   height: 100%;
   background-color: rgba(15, 52, 96, 0.3);
   display: flex;
+  flex-direction: column;
   justify-content: center;
   align-items: center;
   font-size: 1.2em;
   color: #5a7a9c;
   border-radius: 4px;
+  padding: 10px;
+}
+
+.ranking-list {
+  width: 100%;
+  height: 100%;
+  overflow-y: auto;
+}
+
+.ranking-item {
+  display: flex;
+  align-items: center;
+  margin-bottom: 5px;
+  background-color: rgba(16, 42, 90, 0.6);
+  padding: 5px 12px;
+  border-radius: 4px;
+  transition: all 0.3s;
+}
+
+.ranking-item:hover {
+  background-color: rgba(32, 188, 252, 0.2);
+}
+
+.dept-name {
+  flex-basis: 120px;
+  color: #7ec6ff;
+  font-size: 0.75em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.progress-bar-container {
+  flex-grow: 1;
+  height: 10px;
+  background-color: rgba(0, 147, 233, 0.2);
+  border-radius: 5px;
+  margin: 0 10px;
+  overflow: hidden;
+}
+
+.progress-bar {
+  height: 100%;
+  background: linear-gradient(90deg, #00ff9d, #00d4ff);
+  border-radius: 5px;
+  transition: width 0.5s ease-in-out;
+}
+
+.dept-count {
+  color: #00ff9d;
+  font-weight: bold;
+  font-size: 1em;
+  min-width: 30px;
+  text-align: right;
 }
 
 /* Hide scrollbar for WebKit browsers */

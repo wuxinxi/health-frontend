@@ -24,3 +24,14 @@ export function getUserCheckupCountStatistics(query) {
     params: query
   })
 }
+
+/**
+ * 
+ * @returns 体检机构统计
+ */
+export function getUserAnnualStatisticsByDeptId() {
+  return request({
+    url: '/health/manager/dashboard/getUserAnnualStatisticsByDeptId',
+    method: 'get'
+  })
+}
