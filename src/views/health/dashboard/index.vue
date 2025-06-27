@@ -115,7 +115,7 @@ import SvgIcon from '@/components/SvgIcon/index.vue';
 import * as echarts from 'echarts';
 import { computed, onMounted, onUnmounted, ref } from 'vue';
 
-import { getUserAnnualStatistics, getUserCheckupCountStatistics, getUserAnnualStatisticsByDeptId } from '@/api/health/dashboard';
+import { getUserAnnualStatistics, getUserAnnualStatisticsByDeptId, getUserCheckupCountStatistics } from '@/api/health/dashboard';
 
 const tableData = ref([
   {
@@ -863,5 +863,29 @@ tbody tr {
 .fullscreen-icon:hover {
   color: #ffffff;
   transform: scale(1.1);
+}
+
+/* 只影响右侧医院年度监测数排名区域的高度和滚动，不影响其他UI */
+.bottom-content-section,
+.module-4,
+.ranking-placeholder,
+.ranking-list {
+  min-height: 0 !important;
+}
+
+.module-4 {
+  display: flex;
+  flex-direction: column;
+}
+
+.ranking-placeholder {
+  flex: 1 1 0%;
+  display: flex;
+  flex-direction: column;
+}
+
+.ranking-list {
+  flex: 1 1 0%;
+  overflow-y: auto;
 }
 </style>
