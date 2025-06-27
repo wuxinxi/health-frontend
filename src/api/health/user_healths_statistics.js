@@ -2,7 +2,7 @@ import request from '@/utils/request'
 
 export function getUserHealthsStatistics(query) {
   return request({
-    url: '/health/manager/dashboard/getUserStatistics',
+    url: '/health/manager/index/dashboard/getUserStatistics',
     method: 'get',
     params: query
   })
@@ -10,7 +10,7 @@ export function getUserHealthsStatistics(query) {
 
 export function getUserCheckupCountStatistics(query) {
   return request({
-    url: '/health/manager/dashboard/getUserCheckupCountStatistics',
+    url: '/health/manager/index/dashboard/getUserCheckupCountStatistics',
     method: 'get',
     params: query
   })
@@ -18,7 +18,7 @@ export function getUserCheckupCountStatistics(query) {
 
 export function getUserAgeStatistics(query) {
   return request({
-    url: '/health/manager/dashboard/getAgeStatistics',
+    url: '/health/manager/index/dashboard/getAgeStatistics',
     method: 'get',
     params: query
   })
@@ -26,7 +26,7 @@ export function getUserAgeStatistics(query) {
 
 export function getUserGenderStatistics(query) {
   return request({
-    url: '/health/manager/dashboard/getGenderStatistics',
+    url: '/health/manager/index/dashboard/getGenderStatistics',
     method: 'get',
     params: query
   })
@@ -34,14 +34,14 @@ export function getUserGenderStatistics(query) {
 
 export function getUserCheckupStatistics(range) {
   return request({
-    url: '/health/manager/dashboard/getCheckupStatistics/' + range,
+    url: '/health/manager/index/dashboard/getCheckupStatistics/' + range,
     method: 'get'
   })
 }
 
 export function getUserHighRiskStatistics(query) {
   return request({
-    url: '/health/manager/dashboard/getHighRiskStatistics',
+    url: '/health/manager/index/dashboard/getHighRiskStatistics',
     method: 'get',
     params: query
   })

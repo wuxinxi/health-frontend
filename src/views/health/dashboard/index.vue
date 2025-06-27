@@ -13,11 +13,11 @@
         <div class="stats-left">
           <div class="stat-item">
             <div class="stat-label">总检测数</div>
-            <div class="stat-value">617</div>
+            <div class="stat-value">{{ checkupStatistics.medicalCount }}</div>
           </div>
           <div class="stat-item">
             <div class="stat-label">今日检测数</div>
-            <div class="stat-value">0</div>
+            <div class="stat-value">{{ checkupStatistics.todayNewMedicalCount }}</div>
           </div>
         </div>
         <div class="stats-right">
@@ -107,7 +107,7 @@ import SvgIcon from '@/components/SvgIcon/index.vue';
 import * as echarts from 'echarts';
 import { onMounted, onUnmounted, ref } from 'vue';
 
-import { getUserAnnualStatistics } from '@/api/health/dashboard';
+import { getUserAnnualStatistics, getUserCheckupCountStatistics } from '@/api/health/dashboard';
 
 const tableData = ref([
   {
@@ -225,6 +225,11 @@ const tableData = ref([
   
 ]);
 
+const checkupStatistics = ref({
+  medicalCount: 0,
+  todayNewMedicalCount: 0
+})
+
 const currentDateTime = ref('');
 let timer = null;
 
@@ -275,8 +280,15 @@ function getAnnualStatistics() {
     initChart()
   })
 }
+function getCheckupCountStatistics() {
+  getUserCheckupCountStatistics().then(res => {
+    const statistics = res.data
+    checkupStatistics.value = statistics
+  })
+}
 
 getAnnualStatistics()
+getCheckupCountStatistics()
 
 const annualData = ref([]);
 
