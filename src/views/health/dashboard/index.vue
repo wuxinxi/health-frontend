@@ -107,6 +107,8 @@ import SvgIcon from '@/components/SvgIcon/index.vue';
 import * as echarts from 'echarts';
 import { onMounted, onUnmounted, ref } from 'vue';
 
+import { getUserAnnualStatistics } from '@/api/health/dashboard';
+
 const tableData = ref([
   {
     time: '2024-11-18',
@@ -265,22 +267,18 @@ const stopScroll = () => {
 const chartRef = ref(null)
 let chartInstance = null
 
-const annualData = ref([
-    { date: '2024-01-01', count: 80 },
-    { date: '2024-02-01', count: 120 },
-    { date: '2024-03-01', count: 150 },
-    { date: '2024-04-01', count: 90 },
-    { date: '2024-05-01', count: 200 },
-    { date: '2024-06-01', count: 170 },
-    { date: '2024-07-01', count: 220 },
-    { date: '2024-08-01', count: 180 },
-    { date: '2024-09-01', count: 210 },
-    { date: '2024-10-01', count: 160 },
-    { date: '2024-11-01', count: 230 },
-    { date: '2024-12-01', count: 50 },
-    { date: '2024-12-01', count: 1250 },
-    { date: '2024-12-01', count: 4250 },
-  ]);
+
+function getAnnualStatistics() {
+  getUserAnnualStatistics().then(res => {
+    annualData.value = res.rows
+
+    initChart()
+  })
+}
+
+getAnnualStatistics()
+
+const annualData = ref([]);
 
 const initChart = () => { 
     const option = {
@@ -317,7 +315,7 @@ const initChart = () => {
           symbol: 'circle',
           symbolSize: 8,
           lineStyle: { color: '#7ec6ff', width: 3 },
-          itemStyle: { color: '#7ec6ff' },
+          itemStyle: { color: '#ffc107' },
           areaStyle: { color: 'rgba(126,198,255,0.15)' }
         }
       ]
@@ -366,7 +364,7 @@ onMounted(() => {
     tableContainer.addEventListener('mouseleave', startScroll);
   }
 
-  initChart()
+  // initChart()
   window.addEventListener('resize', handleResize)
 });
 
