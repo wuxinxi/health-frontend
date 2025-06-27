@@ -62,6 +62,11 @@
                 </span>
               </template>
             </el-table-column>
+            <el-table-column :label="$t('views.gender')" align="center" prop="gender" width="80">
+              <template #default="scope">
+                <dict-tag :options="sys_user_sex" :value="scope.row.gender" />
+              </template>
+            </el-table-column>
             <el-table-column :label="$t('checkups.table.content')" align="center">
               <template #default="scope">
                 <div v-if="scope.row.content" class="content-container"
@@ -160,7 +165,7 @@ import i18n from '@/language';
 import { getContentSummary } from '@/utils/checkups';
 
 const { proxy } = getCurrentInstance();
-const { sys_health_check_type, sys_data_status } = proxy.useDict('sys_health_check_type', 'sys_data_status');
+const { sys_health_check_type, sys_data_status, sys_user_sex } = proxy.useDict('sys_health_check_type', 'sys_data_status', 'sys_user_sex');
 
 const checkupsList = ref([]);
 const open = ref(false);

@@ -35,3 +35,12 @@ export function getUserAnnualStatisticsByDeptId() {
     method: 'get'
   })
 }
+
+export function getUserMedicalCheckupsList(query) {
+  return request({
+    url: '/health/manager/dashboard/getUserMedicalCheckupsList',
+    method: 'get',
+    params: query
+  })
+
+}

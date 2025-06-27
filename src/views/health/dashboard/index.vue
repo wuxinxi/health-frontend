@@ -50,18 +50,18 @@
                     <th>姓名</th>
                     <th>性别</th>
                     <th>指标</th>
-                    <th>数据来源</th>
+                    <th>类型</th>
                     <th>医院</th>
                   </tr>
                 </thead>
                 <tbody>
                   <tr v-for="(item, index) in tableData" :key="index">
-                    <td>{{ item.time }}</td>
-                    <td>{{ item.name }}</td>
-                    <td>{{ item.gender }}</td>
-                    <td>{{ item.metrics }}</td>
-                    <td>{{ item.source }}</td>
-                    <td>{{ item.hospital }}</td>
+                    <td>{{ item.checkupDate }}</td>
+                    <td>{{ item.archiveName }}</td>
+                    <td>{{ getGenderLabel(item.gender) }}</td>
+                    <td>{{ getContentSummary(item.content) }}</td>
+                    <td>{{ checkTypeLabel(item.checkType) }}</td>
+                    <td>{{ item.deptName }}</td>
                   </tr>
                 </tbody>
               </table>
@@ -112,126 +112,15 @@
 
 <script setup>
 import SvgIcon from '@/components/SvgIcon/index.vue';
+import { checkTypeLabel } from '@/language';
+import { getContentSummary } from '@/utils/checkups';
 import * as echarts from 'echarts';
-import { computed, onMounted, onUnmounted, ref } from 'vue';
+import { getGenderLabel } from '@/utils';
 
-import { getUserAnnualStatistics, getUserAnnualStatisticsByDeptId, getUserCheckupCountStatistics } from '@/api/health/dashboard';
+import { getUserAnnualStatistics, getUserAnnualStatisticsByDeptId, getUserCheckupCountStatistics, getUserMedicalCheckupsList } from '@/api/health/dashboard';
 
-const tableData = ref([
-  {
-    time: '2024-11-18',
-    name: '张**',
-    gender: '女',
-    metrics: '血压:120/80;正常范围',
-    source: '智能手环',
-    hospital: '上海市第一人民医院'
-  },
-  {
-    time: '2024-11-19',
-    name: '李**',
-    gender: '男',
-    metrics: '血糖:5.5mmol/L;正常',
-    source: '健康一体机',
-    hospital: '北京市协和医院'
-  },
-  {
-    time: '2024-11-20',
-    name: '王**',
-    gender: '女',
-    metrics: '血氧:98%;良好',
-    source: '健康驿站',
-    hospital: '广州市中山大学附属第一医院'
-  },
-  {
-    time: '2024-11-21',
-    name: '王**',
-    gender: '女',
-    metrics: '血氧:98%;良好',
-    source: '健康驿站',
-    hospital: '广州市中山大学附属第一医院'
-  },
-  {
-    time: '2024-11-22',
-    name: '王**',
-    gender: '女',
-    metrics: '血氧:98%;良好',
-    source: '健康驿站',
-    hospital: '广州市中山大学附属第一医院'
-  },
-  {
-    time: '2024-11-23',
-    name: '王**',
-    gender: '女',
-    metrics: '血氧:98%;良好',
-    source: '健康驿站',
-    hospital: '广州市中山大学附属第一医院'
-  }, {
-    time: '2024-11-24',
-    name: '王**',
-    gender: '女',
-    metrics: '血氧:98%;良好',
-    source: '健康驿站',
-    hospital: '广州市中山大学附属第一医院'
-  }, {
-    time: '2024-11-25',
-    name: '王**',
-    gender: '女',
-    metrics: '血氧:98%;良好',
-    source: '健康驿站',
-    hospital: '广州市中山大学附属第一医院'
-  }, {
-    time: '2024-11-26',
-    name: '王**',
-    gender: '女',
-    metrics: '血氧:98%;良好',
-    source: '健康驿站',
-    hospital: '广州市中山大学附属第一医院'
-  }, {
-    time: '2024-11-27',
-    name: '王**',
-    gender: '女',
-    metrics: '血氧:98%;良好',
-    source: '健康驿站',
-    hospital: '广州市中山大学附属第一医院'
-  }, {
-    time: '2024-11-28',
-    name: '王**',
-    gender: '女',
-    metrics: '血氧:98%;良好',
-    source: '健康驿站',
-    hospital: '广州市中山大学附属第一医院'
-  }, {
-    time: '2024-11-29',
-    name: '王**',
-    gender: '女',
-    metrics: '血氧:98%;良好',
-    source: '健康驿站',
-    hospital: '广州市中山大学附属第一医院'
-  },{
-    time: '2024-11-30',
-    name: '王**',
-    gender: '女',
-    metrics: '血氧:98%;良好',
-    source: '健康驿站',
-    hospital: '广州市中山大学附属第一医院'
-  },{
-    time: '2024-11-31',
-    name: '王**',
-    gender: '女',
-    metrics: '血氧:98%;良好',
-    source: '健康驿站',
-    hospital: '广州市中山大学附属第一医院'
-  },
-  {
-    time: '2024-11-32',
-    name: '王**',
-    gender: '女',
-    metrics: '血氧:98%;良好',
-    source: '健康驿站',
-    hospital: '广州市中山大学附属第一医院'
-  },
-  
-]);
+
+const tableData = ref([]);
 
 const checkupStatistics = ref({
   medicalCount: 0,
@@ -280,6 +169,16 @@ const stopScroll = () => {
 const chartRef = ref(null)
 let chartInstance = null
 
+function getListCheckups() {
+  const query = {
+    pageNum: 1,
+    pageSize: 30
+  }
+  getUserMedicalCheckupsList(query).then(res => {
+    tableData.value = res.rows
+  })
+
+}
 
 function getAnnualStatistics() {
   getUserAnnualStatistics().then(res => {
@@ -301,6 +200,7 @@ function getAnnualStatisticsByDeptId() {
   })
 }
 
+getListCheckups()
 getAnnualStatistics()
 getCheckupCountStatistics()
 getAnnualStatisticsByDeptId()
@@ -694,17 +594,30 @@ td {
   font-size: 1em;
 }
 
-/* 为不同类型的数据添加不同的颜色 */
-td:nth-child(4) {  /* 指标列 */
-  color: #00ff9d;  /* 医疗相关的绿色 */
+td:nth-child(1) {  /* 时间列 */
+  width: 230px;
 }
 
-td:nth-child(5) {  /* 数据来源列 */
-  color: #ffc107;  /* 醒目的黄色 */
+td:nth-child(2) {  /* 姓名列 */
+  width: 150px;
+}
+
+td:nth-child(3) {  /* 性别列 */
+  width: 100px;
+}
+
+td:nth-child(4) {  /* 指标列 */
+  color: #00ff9d;  
+}
+
+td:nth-child(5) {  /* 类型列 */
+  color: #ffc107;  
+  width: 200px;
 }
 
 td:nth-child(6) {  /* 医院列 */
-  color: #00d4ff;  /* 浅蓝色 */
+  color: #00d4ff;
+  width: 300px;
 }
 
 /* 添加表格内容的滚动动画效果 */
