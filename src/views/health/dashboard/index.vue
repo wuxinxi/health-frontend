@@ -30,7 +30,7 @@
 
     <!-- Content Sections -->
     <div class="content-grid">
-     
+
       <!-- top -->
       <div class="top-content-section">
         <div class="data-module data-display-module">
@@ -59,7 +59,11 @@
                     <td>{{ item.checkupDate }}</td>
                     <td>{{ item.archiveName }}</td>
                     <td>{{ getGenderLabel(item.gender) }}</td>
-                    <td>{{ getContentSummary(item.content) }}</td>
+                    <td>
+                      <div class="ellipsis-2">
+                        {{ getContentSummary(item.content) }}
+                      </div>
+                    </td>
                     <td>{{ checkTypeLabel(item.checkType) }}</td>
                     <td>{{ item.deptName }}</td>
                   </tr>
@@ -609,6 +613,17 @@ td:nth-child(3) {  /* 性别列 */
 td:nth-child(4) {  /* 指标列 */
   color: #00ff9d;  
 }
+.ellipsis-2 {
+     display: -webkit-box;
+     -webkit-line-clamp: 2;
+     -webkit-box-orient: vertical;
+     overflow: hidden;
+     text-overflow: ellipsis;
+     white-space: normal;
+     word-break: break-all;
+     /* 可选：限制最大高度，防止撑开行高 */
+     max-height: 2.8em;
+   }
 
 td:nth-child(5) {  /* 类型列 */
   color: #ffc107;  
