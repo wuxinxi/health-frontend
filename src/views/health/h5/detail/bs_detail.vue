@@ -51,9 +51,9 @@
       <TrendChart :data="chartData" />
     </div>
     
-    <h5-record-card :records="records">
+    <h5-record-card :records="records" :trailing="false">
       <template #leading-content="{ record} ">
-        {{ $t('views.bs.indicators.bs') }}
+        <span class="leading-wrapper">{{ record.bs }}</span>
       </template>
       <template #trailing-content="{ record }">
          {{ record.bs }}
