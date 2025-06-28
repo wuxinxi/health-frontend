@@ -7,11 +7,11 @@
                     <div class="leading-values">
                         <slot name="leading-content" :record="record"></slot>
                     </div>
-                    <div class="tailing-value" v-if="tailing">
+                    <div class="trailing-value" v-if="trailing">
                         <el-icon>
                             <Timer />
                         </el-icon>
-                        <slot name="tailing-content" :record="record"></slot>
+                        <slot name="trailing-content" :record="record"></slot>
                     </div>
                 </div>
                 <div class="card-footer">
@@ -34,7 +34,7 @@ const props = defineProps({
     type: Array,
     default: () => [],
   },
-  tailing: {
+  trailing: {
     type: Boolean,
     default: true,
   }
@@ -84,7 +84,7 @@ const props = defineProps({
     align-items: baseline;
 }
 
-.tailing-value {
+.trailing-value {
     display: flex;
     align-items: center;
     gap: 8px;

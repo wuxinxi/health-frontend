@@ -67,7 +67,7 @@
         <span class="bp-dia">{{ record.diastolicPressure }}</span>
         <span class="bp-unit">mmHg</span>
       </template>
-      <template #tailing-content="{ record }">
+      <template #trailing-content="{ record }">
        <span> {{ record.heartRate }} bpm</span>
       </template>
       <template #tag="{ record }">
