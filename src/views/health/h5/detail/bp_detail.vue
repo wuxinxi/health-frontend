@@ -127,16 +127,6 @@ const toggleCollapse = () => {
   isCollapsed.value = !isCollapsed.value;
 };
 
-const expandedIndexes = ref([]);
-const isAdviceExpanded = (idx) => expandedIndexes.value.includes(idx);
-const toggleAdvice = (idx) => {
-  if (isAdviceExpanded(idx)) {
-    expandedIndexes.value = expandedIndexes.value.filter(i => i !== idx);
-  } else {
-    expandedIndexes.value.push(idx);
-  }
-};
-
 const getBpLevelClass = (systolicPressure, diastolicPressure) => {
   if (systolicPressure >= 180 || diastolicPressure >= 110) {
     return 'bp-level-3';
@@ -345,12 +335,14 @@ const getBpLevelText = (systolicPressure, diastolicPressure) => {
 .advice-text {
   display: -webkit-box;
   -webkit-line-clamp: 3;
+  line-clamp: 3;
   -webkit-box-orient: vertical;
   overflow: hidden;
   word-break: break-all;
 }
 .ai-advice.expanded .advice-text {
   -webkit-line-clamp: unset;
+  line-clamp: unset;
   max-height: none;
   overflow: visible;
 }

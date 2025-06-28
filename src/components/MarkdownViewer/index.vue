@@ -23,12 +23,13 @@
       class="markdown-toggle"
       @click="toggleExpand"
     >
-      {{ isExpanded ? '收起' : '展开' }}
+      {{ isExpanded ? i18n.global.t('common.collapse') : i18n.global.t('common.expand') }}
     </div>
   </div>
 </template>
 
 <script setup>
+import i18n from '@/language'
 import { computed, ref } from 'vue'
 import Markdown from 'vue3-markdown-it'
 
@@ -47,6 +48,7 @@ const props = defineProps({
 const isExpanded = ref(false)
 const contentRef = ref(null)
 const fullHeight = ref(0)
+const scrollPosition = ref(0)
 
 const contentStyle = computed(() => {
   if (props.maxLines <= 0) {
@@ -62,6 +64,9 @@ const contentStyle = computed(() => {
 
 const toggleExpand = async () => {
   if (!isExpanded.value && contentRef.value) {
+    // 展开时，记录当前滚动位置
+    scrollPosition.value = window.scrollY || window.pageYOffset
+    
     // 展开时，先获取完整高度
     const wrapper = contentRef.value
     const content = wrapper.querySelector('.markdown-content')
@@ -75,6 +80,15 @@ const toggleExpand = async () => {
       
       fullHeight.value = content.scrollHeight + paddingTop + paddingBottom + marginTop + marginBottom + 10
     }
+  } else {
+    window.scrollTo({ top: scrollPosition.value })
+    // 收起时，延迟滚动回原位置，等待动画完成
+    // setTimeout(() => {
+    //   window.scrollTo({
+    //     top: scrollPosition.value,
+    //     behavior: 'smooth'
+    //   })
+    // }, 300) // 等待动画完成
   }
   
   isExpanded.value = !isExpanded.value
