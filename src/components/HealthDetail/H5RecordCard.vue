@@ -20,7 +20,7 @@
                         <slot name="tag" :record="record"></slot>
                     </div>
                 </div>
-                <MarkdownViewer :content="record.aiSuggestion" :max-lines="2" />
+                <MarkdownViewer :content="record.aiSuggestion" :max-lines="2" mask-color="#f8f9f9" />
             </div>
         </div>
     </div>

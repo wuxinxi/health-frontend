@@ -42,6 +42,10 @@ const props = defineProps({
   maxLines: {
     type: Number,
     default: 5
+  },
+  maskColor: {
+    type: String,
+    default: 'white'
   }
 })
 
@@ -58,7 +62,10 @@ const contentStyle = computed(() => {
   if (isExpanded.value) {
     return { maxHeight: `${fullHeight.value}px` }
   } else {
-    return { maxHeight: `${props.maxLines * 1.6}em` }
+    return { 
+      maxHeight: `${props.maxLines * 1.6}em`,
+      '--mask-color': props.maskColor
+    }
   }
 })
 
@@ -116,7 +123,7 @@ const toggleExpand = async () => {
   left: 0;
   right: 0;
   height: 2em;
-  background: linear-gradient(transparent, white);
+  background: linear-gradient(transparent, var(--mask-color, white));
   pointer-events: none;
 }
 
