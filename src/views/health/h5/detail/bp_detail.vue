@@ -34,15 +34,21 @@
           <div class="advice-title">{{ $t('common.measurementSuggestions') }}</div>
           <div class="advice-content">
             <div class="advice-item">
-              <el-icon><Timer /></el-icon>
+              <el-icon>
+                <Timer />
+              </el-icon>
               <span>测量时间：每天早晨（6:00-9:00）和晚上（18:00-21:00）各测一次</span>
             </div>
             <div class="advice-item">
-              <el-icon><Warning /></el-icon>
+              <el-icon>
+                <Warning />
+              </el-icon>
               <span>测量前：安静休息10-15分钟</span>
             </div>
             <div class="advice-item">
-              <el-icon><Position /></el-icon>
+              <el-icon>
+                <Position />
+              </el-icon>
               <span>测量姿势：血压计与心脏、肱动脉保持同一水平</span>
             </div>
           </div>
@@ -53,36 +59,21 @@
       <div class="chart-title">{{ $t('common.historyTrends') }}</div>
       <TrendChart :data="chartData" />
     </div>
-    
-    <div class="records-container">
-      <div class="records-title">{{ $t('views.recentList') }}</div>
-      <div class="records-cards">
-        <div
-          class="record-card"
-          v-for="(record, index) in records"
-          :key="index"
-          :class="getBpLevelClass(record.systolicPressure, record.diastolicPressure)"
-        >
-          <div class="card-main">
-            <div class="bp-values">
-              <span class="bp-sys">{{ record.systolicPressure }}</span>
-              <span class="bp-sep">/</span>
-              <span class="bp-dia">{{ record.diastolicPressure }}</span>
-              <span class="bp-unit">mmHg</span>
-            </div>
-            <div class="heart-rate">
-              <el-icon><Timer /></el-icon>
-              {{ record.heartRate }} bpm
-            </div>
-          </div>
-          <div class="card-footer">
-            <span class="measured-at">{{ record.measuredAt }}</span>
-            <span class="bp-level">{{ getBpLevelText(record.systolicPressure, record.diastolicPressure) }}</span>
-          </div>
-          <MarkdownViewer :content="record.aiSuggestion" />
-        </div>
-      </div>
-    </div>
+
+    <h5-record-card :records="records">
+      <template #leading-content="{ record }">
+        <span class="bp-sys">{{ record.systolicPressure }}</span>
+        <span class="bp-sep">/</span>
+        <span class="bp-dia">{{ record.diastolicPressure }}</span>
+        <span class="bp-unit">mmHg</span>
+      </template>
+      <template #tailing-content="{ record }">
+       <span> {{ record.heartRate }} bpm</span>
+      </template>
+      <template #tag="{ record }">
+        {{ getBpLevelText(record.systolicPressure, record.diastolicPressure) }}
+      </template>
+    </h5-record-card>
   </div>
 </template>
 
@@ -93,7 +84,7 @@ import { CHECK_TYPE } from '@/constants/check_type_constants';
 import i18n from '@/language';
 import useH5Store from '@/store/modules/h5';
 import { ArrowDown, Position, Timer, Warning } from '@element-plus/icons-vue';
-import MarkdownViewer from '@/components/MarkdownViewer'
+import H5RecordCard from '@/components/HealthDetail/H5RecordCard';
 
 const h5Store = useH5Store()
 const records = ref([]);
@@ -227,49 +218,6 @@ const getBpLevelText = (systolicPressure, diastolicPressure) => {
   color: #909399;
   margin-bottom: 5px;
 }
-
-.info-value {
-  font-size: 18px;
-  font-weight: bold;
-  color: #303133;
-}
-
-.records-container {
-  background-color: #fff;
-  border-radius: 8px;
-  padding: 15px;
-  box-shadow: 0 2px 12px 0 rgba(0, 0, 0, 0.1);
-}
-
-.records-title {
-  font-size: 16px;
-  font-weight: bold;
-  color: #303133;
-  margin-bottom: 15px;
-  text-align: center;
-}
-
-.records-cards {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.record-card {
-  width: 100%;
-  box-sizing: border-box;
-  margin: 0 auto;
-  padding: 14px 12px;
-  border-radius: 10px;
-  font-size: 15px;
-}
-
-.card-main {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
 .bp-values {
   display: flex;
   align-items: baseline;
@@ -300,59 +248,10 @@ const getBpLevelText = (systolicPressure, diastolicPressure) => {
   font-size: 14px;
 }
 
-.card-footer {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-top: 12px;
-}
-
-.measured-at {
-  font-size: 14px;
-  color: #909399;
-}
-
 .bp-level {
   font-size: 14px;
   font-weight: bold;
   color: #303133;
-}
-
-.ai-advice {
-  margin-top: 8px;
-  background: #f4f8fb;
-  color: #409eff;
-  border-radius: 8px;
-  padding: 8px 12px;
-  font-size: 13px;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 6px;
-  position: relative;
-  word-break: break-all;
-}
-.advice-text {
-  display: -webkit-box;
-  -webkit-line-clamp: 3;
-  line-clamp: 3;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-  word-break: break-all;
-}
-.ai-advice.expanded .advice-text {
-  -webkit-line-clamp: unset;
-  line-clamp: unset;
-  max-height: none;
-  overflow: visible;
-}
-.ai-advice-toggle {
-  color: #409eff;
-  font-size: 13px;
-  margin-top: 4px;
-  cursor: pointer;
-  user-select: none;
-  align-self: flex-end;
 }
 
 .header-card {
@@ -456,21 +355,4 @@ const getBpLevelText = (systolicPressure, diastolicPressure) => {
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
 }
 
-/* 适配大屏时多列 */
-@media (min-width: 600px) {
-  .records-cards {
-    flex-direction: row;
-    flex-wrap: wrap;
-    gap: 16px;
-  }
-  .record-card {
-    width: calc(50% - 16px);
-    font-size: 16px;
-  }
-}
-@media (min-width: 900px) {
-  .record-card {
-    width: calc(33.33% - 16px);
-  }
-}
 </style>
