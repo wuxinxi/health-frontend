@@ -51,16 +51,15 @@
       <TrendChart :data="chartData" />
     </div>
     
-    <h5-record-card :records="records" :trailing="false">
+    <!-- <h5-record-card :records="records" :trailing="false">
       <template #leading-content="{ record} ">
         <span class="leading-wrapper">{{ record.bs }}</span>
       </template>
       <template #trailing-content="{ record }">
          {{ record.bs }}
       </template>
-
-    </h5-record-card>
-    <!-- <div class="records-container">
+    </h5-record-card> -->
+    <div class="records-container">
       <div class="records-title">{{ $t('views.recentList') }}</div>
       <div class="records-table">
         <div class="table-header">
@@ -74,7 +73,7 @@
           </div>
         </div>
       </div>
-    </div> -->
+    </div>
   </div>
 </template>
 

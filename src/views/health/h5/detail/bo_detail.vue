@@ -60,6 +60,7 @@
       <template #trailing-content="{ record }">
        <span> {{ record.heartRate }} bpm</span>
       </template>
+
     </h5-record-card>
     
     <!-- <div class="records-container">
