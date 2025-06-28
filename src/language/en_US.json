@@ -139,7 +139,13 @@
     "viewDetail": "View details",
     "lastDetail": "Last Detail",
     "result": "Result",
-    "navigation": "Navigation"
+    "navigation": "Navigation",
+    "other": "Other",
+    "notQuiteClear": "Not quite clear",
+    "yes": "Yes",
+    "no": "No",
+    "expand": "Expand",
+    "collapse": "Collapse"
   },
   "user": {
     "name": "Name",

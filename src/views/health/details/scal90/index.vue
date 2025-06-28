@@ -114,8 +114,8 @@ function getArchiveInfo(archiveId) {
 function getScal90Info(checkupId) {
   getScal90ByCheckupId(checkupId).then((response) => {
     const scal90Info = response.data;
-    checkTime.value = scal90Info.ai_suggestion_time || new Date(scal90Info.create_time).toLocaleString(); // Use ai_suggestion_time or a fallback
-    aiEvaluation.value = scal90Info.ai_suggestion;
+    checkTime.value = scal90Info.aiSuggestionTime || new Date(scal90Info.createTime).toLocaleString(); // Use ai_suggestion_time or a fallback
+    aiEvaluation.value = scal90Info.aiSuggestion;
 
     // 更新主要指标
     indicators.value[0].value = scal90Info.total_score;

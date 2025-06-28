@@ -1,41 +1,140 @@
 <template>
-  <Markdown 
-    :source="content"
-    v-if="content"
-    :options="{
-      html: true,
-      linkify: true,
-      typographer: true,
-      breaks: true
-    }"
-    class="markdown-content"
-  />
+  <div class="markdown-wrapper">
+    <div 
+      ref="contentRef"
+      class="markdown-content-wrapper"
+      :class="{ 'truncated': !isExpanded && maxLines > 0 }"
+      :style="contentStyle"
+    >
+      <Markdown 
+        :source="content"
+        v-if="content"
+        :options="{
+          html: true,
+          linkify: true,
+          typographer: true,
+          breaks: true
+        }"
+        class="markdown-content"
+      />
+    </div>
+    <div 
+      v-if="maxLines > 0 && content && content.length > 100" 
+      class="markdown-toggle"
+      @click="toggleExpand"
+    >
+      {{ isExpanded ? '收起' : '展开' }}
+    </div>
+  </div>
 </template>
 
 <script setup>
+import { computed, ref } from 'vue'
 import Markdown from 'vue3-markdown-it'
 
-defineProps({
+const props = defineProps({
   content: {
     type: String,
     required: false,
     default: ''
+  },
+  maxLines: {
+    type: Number,
+    default: 5
   }
 })
+
+const isExpanded = ref(false)
+const contentRef = ref(null)
+const fullHeight = ref(0)
+
+const contentStyle = computed(() => {
+  if (props.maxLines <= 0) {
+    return {}
+  }
+  
+  if (isExpanded.value) {
+    return { maxHeight: `${fullHeight.value}px` }
+  } else {
+    return { maxHeight: `${props.maxLines * 1.6}em` }
+  }
+})
+
+const toggleExpand = async () => {
+  if (!isExpanded.value && contentRef.value) {
+    // 展开时，先获取完整高度
+    const wrapper = contentRef.value
+    const content = wrapper.querySelector('.markdown-content')
+    if (content) {
+      // 获取内容的完整高度，并添加缓冲空间确保内容完全显示
+      const computedStyle = window.getComputedStyle(content)
+      const paddingTop = parseFloat(computedStyle.paddingTop)
+      const paddingBottom = parseFloat(computedStyle.paddingBottom)
+      const marginTop = parseFloat(computedStyle.marginTop)
+      const marginBottom = parseFloat(computedStyle.marginBottom)
+      
+      fullHeight.value = content.scrollHeight + paddingTop + paddingBottom + marginTop + marginBottom + 10
+    }
+  }
+  
+  isExpanded.value = !isExpanded.value
+}
 </script>
 
 <style>
+.markdown-wrapper {
+  position: relative;
+}
+
+.markdown-content-wrapper {
+  transition: max-height 0.3s ease-in-out;
+  overflow: hidden;
+}
+
+.markdown-content-wrapper.truncated {
+  position: relative;
+}
+
+.markdown-content-wrapper.truncated::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 2em;
+  background: linear-gradient(transparent, white);
+  pointer-events: none;
+}
+
 .markdown-content {
   line-height: 1.6;
+  word-break: break-word;
 }
+
 .markdown-content h1,
 .markdown-content h2 {
   border-bottom: 1px solid #eee;
   padding-bottom: 0.3em;
 }
+
 .markdown-content pre {
   background-color: #f6f8fa;
   padding: 16px;
   border-radius: 6px;
+}
+
+.markdown-toggle {
+  color: #409eff;
+  font-size: 14px;
+  margin-top: 8px;
+  cursor: pointer;
+  user-select: none;
+  text-align: center;
+  padding: 4px 0;
+  transition: color 0.2s ease;
+}
+
+.markdown-toggle:hover {
+  color: #66b1ff;
 }
 </style>

@@ -56,20 +56,30 @@
     
     <div class="records-container">
       <div class="records-title">{{ $t('views.recentList') }}</div>
-      <div class="records-table">
-        <div class="table-header">
-          <div class="header-cell">{{ $t('views.bp.indicators.systolic') }}</div>
-          <div class="header-cell">{{ $t('views.bp.indicators.diastolic') }}</div>
-          <div class="header-cell">{{ $t('views.bp.indicators.heartRate') }}</div>
-          <div class="header-cell">{{ $t('common.checkupTime') }}</div>
-        </div>
-        <div class="table-body">
-          <div class="table-row" v-for="(record, index) in records" :key="index">
-            <div class="body-cell">{{ record.systolicPressure }}</div>
-            <div class="body-cell">{{ record.diastolicPressure }}</div>
-            <div class="body-cell">{{ record.heartRate }}</div>
-            <div class="body-cell">{{ record.measuredAt }}</div>
+      <div class="records-cards">
+        <div
+          class="record-card"
+          v-for="(record, index) in records"
+          :key="index"
+          :class="getBpLevelClass(record.systolicPressure, record.diastolicPressure)"
+        >
+          <div class="card-main">
+            <div class="bp-values">
+              <span class="bp-sys">{{ record.systolicPressure }}</span>
+              <span class="bp-sep">/</span>
+              <span class="bp-dia">{{ record.diastolicPressure }}</span>
+              <span class="bp-unit">mmHg</span>
+            </div>
+            <div class="heart-rate">
+              <el-icon><Timer /></el-icon>
+              {{ record.heartRate }} bpm
+            </div>
           </div>
+          <div class="card-footer">
+            <span class="measured-at">{{ record.measuredAt }}</span>
+            <span class="bp-level">{{ getBpLevelText(record.systolicPressure, record.diastolicPressure) }}</span>
+          </div>
+          <MarkdownViewer :content="record.aiSuggestion" />
         </div>
       </div>
     </div>
@@ -77,13 +87,13 @@
 </template>
 
 <script setup>
-import { ref, reactive, onMounted } from 'vue';
-import { ArrowDown, Timer, Warning, Position } from '@element-plus/icons-vue';
-import i18n from '@/language';
+import { getRecentCheckupListByCheckType } from '@/api/health/h5';
 import TrendChart from '@/components/TrendChart';
 import { CHECK_TYPE } from '@/constants/check_type_constants';
-import { getRecentCheckupListByCheckType } from '@/api/health/h5';
-import useH5Store from '@/store/modules/h5'
+import i18n from '@/language';
+import useH5Store from '@/store/modules/h5';
+import { ArrowDown, Position, Timer, Warning } from '@element-plus/icons-vue';
+import MarkdownViewer from '@/components/MarkdownViewer'
 
 const h5Store = useH5Store()
 const records = ref([]);
@@ -109,13 +119,46 @@ onMounted(() => {
     chartData.labels = records.value.map(item => item.measuredAt);
     chartData.datasets[0].data = records.value.map(item => item.systolicPressure);
     chartData.datasets[1].data = records.value.map(item => item.diastolicPressure);
-  
   })
 });
 
 const isCollapsed = ref(true);
 const toggleCollapse = () => {
   isCollapsed.value = !isCollapsed.value;
+};
+
+const expandedIndexes = ref([]);
+const isAdviceExpanded = (idx) => expandedIndexes.value.includes(idx);
+const toggleAdvice = (idx) => {
+  if (isAdviceExpanded(idx)) {
+    expandedIndexes.value = expandedIndexes.value.filter(i => i !== idx);
+  } else {
+    expandedIndexes.value.push(idx);
+  }
+};
+
+const getBpLevelClass = (systolicPressure, diastolicPressure) => {
+  if (systolicPressure >= 180 || diastolicPressure >= 110) {
+    return 'bp-level-3';
+  } else if (systolicPressure >= 160 || diastolicPressure >= 100) {
+    return 'bp-level-2';
+  } else if (systolicPressure >= 140 || diastolicPressure >= 90) {
+    return 'bp-level-1';
+  } else {
+    return 'bp-level-normal';
+  }
+};
+
+const getBpLevelText = (systolicPressure, diastolicPressure) => {
+  if (systolicPressure >= 180 || diastolicPressure >= 110) {
+    return '三级高血压';
+  } else if (systolicPressure >= 160 || diastolicPressure >= 100) {
+    return '二级高血压';
+  } else if (systolicPressure >= 140 || diastolicPressure >= 90) {
+    return '一级高血压';
+  } else {
+    return '正常血压';
+  }
 };
 </script>
 
@@ -216,42 +259,108 @@ const toggleCollapse = () => {
   text-align: center;
 }
 
-.records-table {
+.records-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.record-card {
   width: 100%;
-  border-collapse: collapse;
+  box-sizing: border-box;
+  margin: 0 auto;
+  padding: 14px 12px;
+  border-radius: 10px;
+  font-size: 15px;
 }
 
-.table-header {
+.card-main {
   display: flex;
-  background-color: #f5f7fa;
-  padding: 10px 0;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.bp-values {
+  display: flex;
+  align-items: baseline;
+}
+
+.bp-sys, .bp-dia {
+  font-size: 18px;
   font-weight: bold;
-  color: #606266;
-  border-bottom: 1px solid #ebeef5;
+  color: #303133;
 }
 
-.header-cell {
-  flex: 1;
-  text-align: center;
+.bp-sep {
   font-size: 14px;
+  color: #909399;
+  margin: 0 4px;
 }
 
-.table-body {
-  max-height: 300px;
-  overflow-y: auto;
+.bp-unit {
+  font-size: 14px;
+  color: #909399;
 }
 
-.table-row {
+.heart-rate {
   display: flex;
-  padding: 10px 0;
-  border-bottom: 1px solid #ebeef5;
+  align-items: center;
+  gap: 8px;
+  color: #909399;
+  font-size: 14px;
 }
 
-.body-cell {
-  flex: 1;
-  text-align: center;
+.card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 12px;
+}
+
+.measured-at {
   font-size: 14px;
-  color: #606266;
+  color: #909399;
+}
+
+.bp-level {
+  font-size: 14px;
+  font-weight: bold;
+  color: #303133;
+}
+
+.ai-advice {
+  margin-top: 8px;
+  background: #f4f8fb;
+  color: #409eff;
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 13px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  position: relative;
+  word-break: break-all;
+}
+.advice-text {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  word-break: break-all;
+}
+.ai-advice.expanded .advice-text {
+  -webkit-line-clamp: unset;
+  max-height: none;
+  overflow: visible;
+}
+.ai-advice-toggle {
+  color: #409eff;
+  font-size: 13px;
+  margin-top: 4px;
+  cursor: pointer;
+  user-select: none;
+  align-self: flex-end;
 }
 
 .header-card {
@@ -353,5 +462,23 @@ const toggleCollapse = () => {
 
 .collapsed {
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+}
+
+/* 适配大屏时多列 */
+@media (min-width: 600px) {
+  .records-cards {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  .record-card {
+    width: calc(50% - 16px);
+    font-size: 16px;
+  }
+}
+@media (min-width: 900px) {
+  .record-card {
+    width: calc(33.33% - 16px);
+  }
 }
 </style>

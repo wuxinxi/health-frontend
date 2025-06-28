@@ -151,7 +151,9 @@
         "other": "其他",
         "notQuiteClear": "不详",
         "yes": "是",
-        "no": "否"
+        "no": "否",
+        "expand": "展开",
+        "collapse": "收起"
     },
     "user": {
         "name": "姓名",

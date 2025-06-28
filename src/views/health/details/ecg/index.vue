@@ -91,7 +91,7 @@ function getEcgInfo(checkupId) {
   getInfoByCheckupId(checkupId).then((response) => {
     const ecgInfo = response.data
     checkTime.value = ecgInfo.measuredAt
-    aiEvaluation.value = ecgInfo.ai_suggestion
+    aiEvaluation.value = ecgInfo.aiSuggestion
     
     // 更新心电图指标，过滤掉空值
     ecgIndicators.value = ecgIndicators.value.filter(indicator => {
