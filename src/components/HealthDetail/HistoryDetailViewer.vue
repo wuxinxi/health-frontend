@@ -16,7 +16,7 @@
           {{ item.value }}
         </el-descriptions-item>
       </el-descriptions>
-      <AiSuggestionViewer :aiSuggestion="aiSuggestion" :maxHeight="aiSuggestionMaxHeight" />
+      <AiSuggestionViewer :aiSuggestion="aiSuggestion" :maxHeight="aiSuggestionMaxHeight" :maxLines="-1"/>
     </div>
 
     <!-- 右侧：历史趋势 -->
@@ -31,12 +31,12 @@
 </template>
 
 <script setup>
-import { ElDescriptions, ElDescriptionsItem } from 'element-plus';
-import TrendCard from './TrendCard.vue';
-import AiSuggestionViewer from './AiSuggestionViewer.vue';
-import { getCheckupDetailPath } from '@/config/checkupRoutes'
-const { proxy } = getCurrentInstance();
+import { getCheckupDetailPath } from '@/config/checkupRoutes';
 import i18n from '@/language';
+import { ElDescriptions, ElDescriptionsItem } from 'element-plus';
+import AiSuggestionViewer from './AiSuggestionViewer.vue';
+import TrendCard from './TrendCard.vue';
+const { proxy } = getCurrentInstance();
 
 const props = defineProps({
   descriptionItems: {

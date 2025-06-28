@@ -3,7 +3,7 @@
     <span class="label" v-if="showTitle">{{ $t('common.aiSuggestion') }}：</span>
     <div class="value scrollable">
       <el-icon class="expand-icon" @click="showAiSuggestionDialog = true" v-if="expand"><ZoomIn /></el-icon>
-      <MarkdownViewer :content="aiSuggestion" />
+      <MarkdownViewer :content="aiSuggestion" :max-lines="maxLines"/>
     </div>
   </div>
 
@@ -13,16 +13,16 @@
     width="60%"
     destroy-on-close
   >
-    <MarkdownViewer :content="aiSuggestion" />
+    <MarkdownViewer :content="aiSuggestion" :max-lines="maxLines"/>
   </el-dialog>
 </template>
 
 <script setup>
-import { onMounted, ref } from 'vue';
-import { ElDialog, ElIcon } from 'element-plus';
-import { ZoomIn } from '@element-plus/icons-vue';
 import MarkdownViewer from '@/components/MarkdownViewer/index.vue';
 import i18n from '@/language';
+import { ZoomIn } from '@element-plus/icons-vue';
+import { ElDialog, ElIcon } from 'element-plus';
+import { onMounted, ref } from 'vue';
 
 const props = defineProps({
   aiSuggestion: {
@@ -41,6 +41,10 @@ const props = defineProps({
     type: String,
     default: i18n.global.t('common.aiSuggestion'),
   },
+  maxLines: {
+    type: Number,
+    default: 5
+  }
 });
 
 const showAiSuggestionDialog = ref(false);
