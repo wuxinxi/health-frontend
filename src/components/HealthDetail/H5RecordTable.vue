@@ -14,9 +14,11 @@
                             </slot>
                         </div>
                     </div>
-                    <!-- MarkdownViewer 组件，在每行数据下面 -->
-                    <div class="markdown-section" v-if="record.aiSuggestion">
-                        <MarkdownViewer :content="record.aiSuggestion" :max-lines="2" />
+                    <!-- AI 建议部分 -->
+                    <div class="ai-suggestion-section" v-if="record.aiSuggestion">
+                        <div class="ai-suggestion-content">
+                            <MarkdownViewer :content="record.aiSuggestion" :max-lines="2" />
+                        </div>
                     </div>
                 </div>
             </div>
@@ -54,18 +56,27 @@ const getCellValue = (record, key) => {
 
 <style scoped>
 .records-container {
-    background-color: #fff;
-    border-radius: 8px;
-    padding: 15px;
-    box-shadow: 0 2px 12px 0 rgba(0, 0, 0, 0.1);
+    background-color: #ffffff;
+    border-radius: 6px;
+    padding: 20px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    border: 1px solid #e0e0e0;
 }
 
 .records-title {
-    font-size: 16px;
-    font-weight: bold;
-    color: #303133;
-    margin-bottom: 15px;
+    font-size: 18px;
+    font-weight: 600;
+    color: #424242;
+    margin-bottom: 20px;
     text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.medical-icon {
+    font-size: 20px;
 }
 
 .records-table {
@@ -75,47 +86,68 @@ const getCellValue = (record, key) => {
 
 .table-header {
     display: flex;
-    background-color: #f5f7fa;
-    padding: 10px 0;
-    font-weight: bold;
-    color: #606266;
-    border-bottom: 1px solid #ebeef5;
+    background-color: #f5f5f5;
+    padding: 12px 0;
+    font-weight: 600;
+    color: #424242;
+    border-bottom: 1px solid #e0e0e0;
 }
 
 .header-cell {
     flex: 1;
     text-align: center;
     font-size: 14px;
+    font-weight: 600;
 }
 
 .table-body {
-    /* max-height: 300px; */
-    overflow-y: auto;
+    background-color: #ffffff;
 }
 
 .table-row {
     display: flex;
     flex-direction: column;
-    padding: 10px 0;
-    border-bottom: 1px solid #ebeef5;
+    background-color: #ffffff;
+    border-bottom: 1px solid #f0f0f0;
+    transition: background-color 0.2s ease;
+}
+
+.table-row:hover {
+    background-color: #fafafa;
 }
 
 .row-content {
     display: flex;
     width: 100%;
+    padding: 12px 0;
 }
 
 .body-cell {
     flex: 1;
     text-align: center;
     font-size: 14px;
-    color: #606266;
+    color: #616161;
+    padding: 8px 12px;
+    font-weight: 500;
+    border-right: 1px solid #f0f0f0;
 }
 
-.markdown-section {
+.body-cell:last-child {
+    border-right: none;
+}
+
+.ai-suggestion-section {
     width: 100%;
-    padding: 10px 0;
-    /* border-top: 1px solid #f0f0f0; */
-    margin-top: 10px;
+    background-color: #f8f9fa;
+    padding: 6px;
+    margin-bottom: 10px;
+}
+
+.ai-suggestion-content {
+    padding: 0px 10px 5px 10px;
+    background-color: #ffffff;
+    border-radius: 4px;
+    border-left: 3px solid #2196f3;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
 }
 </style>
