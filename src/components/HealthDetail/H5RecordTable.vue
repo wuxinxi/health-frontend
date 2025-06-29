@@ -91,6 +91,7 @@ const getCellValue = (record, key) => {
     font-weight: 600;
     color: #424242;
     border-bottom: 1px solid #e0e0e0;
+    align-items: center;
 }
 
 .header-cell {
@@ -98,6 +99,10 @@ const getCellValue = (record, key) => {
     text-align: center;
     font-size: 14px;
     font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 20px;
 }
 
 .table-body {
@@ -120,6 +125,7 @@ const getCellValue = (record, key) => {
     display: flex;
     width: 100%;
     padding: 12px 0;
+    align-items: center;
 }
 
 .body-cell {
@@ -130,6 +136,10 @@ const getCellValue = (record, key) => {
     padding: 8px 12px;
     font-weight: 500;
     border-right: 1px solid #f0f0f0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 20px;
 }
 
 .body-cell:last-child {

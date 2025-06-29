@@ -34,6 +34,7 @@
       <div class="chart-title">{{ $t('common.historyTrends') }}</div>
       <TrendChart :data="chartData" />
     </div>
+
     <h5-record-table :records="records" :headers="headers">
       <template #cell-temperature="{ record }">
           <span>
@@ -41,6 +42,7 @@
           </span>
         </template>
     </h5-record-table>
+    
     <!-- <div class="records-container">
       <div class="records-title">{{ $t('views.recentList') }}</div>
       <div class="records-table">
@@ -68,7 +70,6 @@ import { CHECK_TYPE } from '@/constants/check_type_constants';
 import { getRecentCheckupListByCheckType } from '@/api/health/h5';
 import useH5Store from '@/store/modules/h5'
 import H5RecordTable from '@/components/HealthDetail/H5RecordTable'
-
 
 const h5Store = useH5Store()
 const records = ref([]);
