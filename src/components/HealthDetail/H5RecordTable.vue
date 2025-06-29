@@ -7,10 +7,16 @@
             </div>
             <div class="table-body">
                 <div class="table-row" v-for="(record, index) in records" :key="index">
-                    <div class="body-cell" v-for="(header, cellIndex) in headers" :key="cellIndex">
-                        <slot :name="`cell-${header.key}`" :record="record" :index="index">
-                            {{ getCellValue(record, header.key) }}
-                        </slot>
+                    <div class="row-content">
+                        <div class="body-cell" v-for="(header, cellIndex) in headers" :key="cellIndex">
+                            <slot :name="`cell-${header.key}`" :record="record" :index="index">
+                                {{ getCellValue(record, header.key) }}
+                            </slot>
+                        </div>
+                    </div>
+                    <!-- MarkdownViewer 组件，在每行数据下面 -->
+                    <div class="markdown-section" v-if="record.aiSuggestion">
+                        <MarkdownViewer :content="record.aiSuggestion" :max-lines="2" />
                     </div>
                 </div>
             </div>
@@ -19,7 +25,7 @@
 </template>
 
 <script setup>
-import MarkdownViewer from '@/components/MarkdownViewer'
+import MarkdownViewer from '@/components/MarkdownViewer';
 
 const props = defineProps({
     records: {
@@ -89,8 +95,14 @@ const getCellValue = (record, key) => {
 
 .table-row {
     display: flex;
+    flex-direction: column;
     padding: 10px 0;
     border-bottom: 1px solid #ebeef5;
+}
+
+.row-content {
+    display: flex;
+    width: 100%;
 }
 
 .body-cell {
@@ -98,5 +110,12 @@ const getCellValue = (record, key) => {
     text-align: center;
     font-size: 14px;
     color: #606266;
+}
+
+.markdown-section {
+    width: 100%;
+    padding: 10px 0;
+    /* border-top: 1px solid #f0f0f0; */
+    margin-top: 10px;
 }
 </style>
