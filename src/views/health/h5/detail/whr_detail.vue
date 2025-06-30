@@ -50,6 +50,19 @@
       <TrendChart :data="chartData" />
     </div>
     
+
+    <h5-record-card :records="records">
+      <template #leading-content="{ record }">
+        <span class="leading-wrapper">{{ record.waistLine }}</span>
+        <span class="sep">/</span>
+        <span class="leading-wrapper">{{ record.hipLine }}</span>
+      </template>
+      <template #trailing-content="{ record }">
+       <span> {{ record.ratio }} </span>
+      </template>
+     
+    </h5-record-card>
+
     <div class="records-container">
       <div class="records-title">{{ $t('views.recentList') }}</div>
       <div class="records-table">
@@ -80,6 +93,7 @@ import TrendChart from '@/components/TrendChart';
 import { CHECK_TYPE } from '@/constants/check_type_constants';
 import { getRecentCheckupListByCheckType } from '@/api/health/h5';
 import useH5Store from '@/store/modules/h5'
+import H5RecordCard from '@/components/HealthDetail/H5RecordCard';
 
 const h5Store = useH5Store()
 const records = ref([]);
@@ -343,5 +357,12 @@ const toggleCollapse = () => {
 
 .collapsed {
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+}
+
+
+.sep {
+  font-size: 14px;
+  color: #909399;
+  margin: 0 4px;
 }
 </style>
