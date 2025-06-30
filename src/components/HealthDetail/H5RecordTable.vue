@@ -17,7 +17,7 @@
                     <!-- AI 建议部分 -->
                     <div class="ai-suggestion-section" v-if="record.aiSuggestion">
                         <div class="ai-suggestion-content">
-                            <MarkdownViewer :content="record.aiSuggestion" :max-lines="2" />
+                            <MarkdownViewer :content="record.aiSuggestion" :max-lines="2" v-if="record.aiSuggestion" />
                         </div>
                     </div>
                 </div>

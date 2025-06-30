@@ -50,7 +50,7 @@
                 <span class="item-label">{{ $t('views.urine.vitaminC') }}:</span>
                 <span class="item-value">{{ record.vc }}</span>
               </div>
-              <MarkdownViewer :content="record.aiSuggestion" :max-lines="2" />
+              <MarkdownViewer :content="record.aiSuggestion" :max-lines="2" v-if="record.aiSuggestion" />
             </div>
           </div>
         </template>
