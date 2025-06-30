@@ -34,6 +34,7 @@
                 <span class="item-label">{{ $t('views.scl90.result') }}:</span>
                 <span class="item-value">{{ record.result }}</span>
               </div>
+              <MarkdownViewer :content="record.aiSuggestion" :max-lines="2" />
             </div>
           </div>
         </template>
@@ -52,6 +53,7 @@ import { ref, onMounted } from 'vue';
 import { CHECK_TYPE } from '@/constants/check_type_constants';
 import { getRecentCheckupListByCheckType } from '@/api/health/h5';
 import useH5Store from '@/store/modules/h5'
+import MarkdownViewer from '@/components/MarkdownViewer'
 
 const h5Store = useH5Store()
 const records = ref([]);
