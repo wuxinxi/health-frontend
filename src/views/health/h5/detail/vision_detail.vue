@@ -34,7 +34,9 @@
       <TrendChart :data="chartData" />
     </div>
     
-    <div class="records-container">
+    <h5-record-table :records="records" :headers="headers" />
+
+    <!-- <div class="records-container">
       <div class="records-title">{{ $t('views.recentList') }}</div>
       <div class="records-table">
         <div class="table-header">
@@ -50,7 +52,7 @@
           </div>
         </div>
       </div>
-    </div>
+    </div> -->
   </div>
 </template>
 
@@ -62,9 +64,25 @@ import TrendChart from '@/components/TrendChart';
 import { CHECK_TYPE } from '@/constants/check_type_constants';
 import { getRecentCheckupListByCheckType } from '@/api/health/h5';
 import useH5Store from '@/store/modules/h5'
+import H5RecordTable from '@/components/HealthDetail/H5RecordTable';
 
 const h5Store = useH5Store()
 const records = ref([]);
+
+const headers = [
+ {
+   key: 'eleft',
+   label: i18n.global.t('views.vision.chart.leftEye'),
+ },
+ {
+   key: 'eright',
+   label: i18n.global.t('views.vision.chart.rightEye'),
+ },
+ {
+   key: 'measuredAt',
+   label: i18n.global.t('common.checkupTime'),
+ }
+]
 
 // 趋势图数据
 const chartData = reactive({

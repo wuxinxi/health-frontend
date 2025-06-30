@@ -63,7 +63,7 @@
      
     </h5-record-card>
 
-    <div class="records-container">
+    <!-- <div class="records-container">
       <div class="records-title">{{ $t('views.recentList') }}</div>
       <div class="records-table">
         <div class="table-header">
@@ -81,7 +81,7 @@
           </div>
         </div>
       </div>
-    </div>
+    </div> -->
   </div>
 </template>
 

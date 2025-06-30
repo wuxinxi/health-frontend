@@ -19,7 +19,7 @@
       />
     </div>
     <div 
-      v-if="maxLines > 0 && content && content.length > 100" 
+      v-if="maxLines > 0 && content && content.length > (isMobile ? 15 : 100)" 
       class="markdown-toggle"
       @click="toggleExpand"
     >
@@ -32,6 +32,7 @@
 import i18n from '@/language'
 import { computed, ref } from 'vue'
 import Markdown from 'vue3-markdown-it'
+import { isMobileDevice } from '@/utils'
 
 const props = defineProps({
   content: {
@@ -48,7 +49,7 @@ const props = defineProps({
     default: 'white'
   }
 })
-
+const isMobile = ref(false);
 const isExpanded = ref(false)
 const contentRef = ref(null)
 const fullHeight = ref(0)
@@ -100,6 +101,13 @@ const toggleExpand = async () => {
   
   isExpanded.value = !isExpanded.value
 }
+
+onMounted(() => {
+  isMobile.value = isMobileDevice();
+  console.log(isMobile.value);
+  
+})
+
 </script>
 
 <style>
