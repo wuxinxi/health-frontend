@@ -1,7 +1,7 @@
 <template>
   <div v-if="!item.hidden">
     <template v-if="hasOneShowingChild(item.children, item) && (!onlyOneChild.children || onlyOneChild.noShowingChildren) && !item.alwaysShow">
-      <app-link v-if="onlyOneChild.meta" :to="resolvePath(onlyOneChild.path, onlyOneChild.query)" :target="target(onlyOneChild.path)">
+      <app-link v-if="onlyOneChild.meta" :to="resolvePath(onlyOneChild.path, onlyOneChild.query)" :newWindow="newWindow">
         <el-menu-item :index="resolvePath(onlyOneChild.path)" :class="{ 'submenu-title-noDropdown': !isNest }">
           <svg-icon :icon-class="onlyOneChild.meta.icon || (item.meta && item.meta.icon)" v-if="hasIcon"/>
           <template #title><span class="menu-title" :title="hasTitle(onlyOneChild.meta.title)">{{ menusTitle(onlyOneChild.meta.title) }}</span></template>
@@ -53,6 +53,13 @@ const props = defineProps({
 
 const onlyOneChild = ref({});
 
+const newWindow = computed (()=>{
+  if (props.item.meta && props.item.meta.newWindow) {
+    return props.item.meta.newWindow
+  }
+  return false
+})
+
 const hasIcon = computed(() => {
   if (props.item.meta && props.item.meta.icon) {
     return props.item.meta.icon!=='#'
@@ -85,14 +92,6 @@ function hasOneShowingChild(children = [], parent) {
 
   return false
 };
-
-function target(routePath) {
-  if (isExternal(routePath) || isExternal(props.basePath)) {
-    return '_blank'
-  }
-  return '_self'
-}
-
 
 function resolvePath(routePath, routeQuery) {
   if (isExternal(routePath)) {

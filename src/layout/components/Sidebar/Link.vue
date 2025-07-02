@@ -11,6 +11,10 @@ const props = defineProps({
   to: {
     type: [String, Object],
     required: true
+  },
+  newWindow: {
+    type: Boolean,
+    default: false
   }
 })
 
@@ -26,7 +30,7 @@ const type = computed(() => {
 })
 
 function linkProps() {
-  if (isExt.value) {
+  if (isExt.value || props.newWindow) {
     return {
       href: props.to,
       target: '_blank',
