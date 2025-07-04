@@ -65,7 +65,7 @@
             <el-table-column :label="$t('device.createTime')" align="center" prop="createTime" width="160"/>
             <el-table-column :label="$t('views.operation')" align="center" class-name="small-padding fixed-width">
               <template #default="scope">
-                <el-button link type="primary" icon="Edit" @click.native.stop="handleUpdate(scope.row)"
+                <el-button link type="primary" icon="Edit" @click.native.stop="navigateToProfile(scope.row)"
                   v-hasPermi="['health:archive:edit']">{{ $t('views.edit') }}</el-button>
                 <el-button link type="primary" icon="Delete" @click.native.stop="handleDelete(scope.row)"
                   v-hasPermi="['health:archive:remove']">{{ $t('views.delete') }}</el-button>
@@ -121,7 +121,9 @@
 <script setup name="Archive">
 import { addArchive, delArchive, getArchive, listArchive, updateArchive } from "@/api/health/archive";
 import SplitPaneLayout from "@/components/SplitPaneLayout";
+import { REFRESH_ARCHIVE_LIST } from "@/constants/bus_constants";
 import i18n from '@/language';
+import emitter from "@/utils/bus";
 
 const { proxy } = getCurrentInstance();
 const { sys_user_sex } = proxy.useDict('sys_user_sex');
@@ -311,6 +313,16 @@ function getDeptNameById(deptId) {
   }
   return splitPaneRef.value?.getDeptNameById(deptId) || deptId;
 }
+
+onMounted(() => {
+  emitter.on(REFRESH_ARCHIVE_LIST, () => {
+    getList();
+  })
+});
+
+onUnmounted(() => {
+  emitter.off(REFRESH_ARCHIVE_LIST);
+});
 
 getList();
 </script>

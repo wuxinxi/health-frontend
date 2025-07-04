@@ -47,7 +47,6 @@ const tagType = computed(() => {
 
 const label = computed(() => {
   // 当 normal 是状态字符串时
-  console.log(props.ranges.normal,props.labels,props.value,typeof props.ranges.normal)
   if (typeof props.ranges.normal === 'string') {
     return props.value === props.ranges.normal 
       ? props.labels.positive 

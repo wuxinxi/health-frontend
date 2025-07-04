@@ -39,15 +39,6 @@ function handleUpdateClick() {
 }
 
 function addArchive() {
-  // const archiveVo = {
-  //   archive: {
-      
-  //   }
-  // }
-  // addArchiveDetail(archiveVo).then((res) => {
-
-  // })
-
   baseFormRef.value.handleCreateClick()
 }
 
@@ -56,6 +47,10 @@ onMounted(() => {
   if (archiveId === null || archiveId === undefined) {
     isEdit.value = false
   }
+})
+
+onUnmounted(() => {
+  console.log('unmounted .....')
 })
 
 </script>

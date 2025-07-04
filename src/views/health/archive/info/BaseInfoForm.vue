@@ -148,7 +148,9 @@
 <script setup>
 import { addArchiveDetail, updateArchive } from "@/api/health/archive";
 import { getArchiveBasicByArchiveId, saveOrUpdateArchiveBasic } from '@/api/health/archive_info';
+import { REFRESH_ARCHIVE_LIST } from "@/constants/bus_constants";
 import i18n from '@/language';
+import emitter from "@/utils/bus";
 import { diseaseTypeList, eduList, healthNeedList, jobList, livingHabitList, populationClassificationList, tagList } from './string/info_string';
 const { proxy } = getCurrentInstance()
 
@@ -263,7 +265,9 @@ function handleCreateClick() {
       addArchiveDetail(archiveVo).then((res) => {
         proxy.$message.success(res.msg)
         if (res.code === 200) {
+          emitter.emit(REFRESH_ARCHIVE_LIST)
           proxy.$tab.closePage();
+        
         }
       })
     }
