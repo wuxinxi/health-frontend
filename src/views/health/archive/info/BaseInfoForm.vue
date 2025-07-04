@@ -9,9 +9,8 @@
       <el-col :span="8">
         <el-form-item :label="$t('views.gender')">
           <el-radio-group v-model="form.gender" :disabled="true">
-            <el-radio :label="$t('common.male')" />
-            <el-radio :label="$t('common.female')" />
-            <el-radio :label="$t('common.unknown')" />
+            <el-radio :label="$t('common.male')" :value="0" />
+            <el-radio :label="$t('common.female')" :value="1" />
           </el-radio-group>
         </el-form-item>
       </el-col>
