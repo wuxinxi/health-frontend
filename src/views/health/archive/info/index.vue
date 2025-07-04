@@ -1,7 +1,7 @@
 <template>
   <el-card class="archive-card">
     <div class="header-bar">
-      <el-tabs v-model="activeTab" class="archive-tabs">
+      <el-tabs v-model="activeTab" class="header-tab">
         <el-tab-pane label="基本信息" name="base">
           <BaseInfoForm ref="baseFormRef" />
         </el-tab-pane>
@@ -28,11 +28,8 @@ const otherFormRef = ref()
 const activeTab = ref('base')
 
 function handleSaveClick() {
-  if(activeTab.value === 'base') {
-    baseFormRef.value.handleSaveClick()
-  } else {
-    otherFormRef.value.handleSaveClick()
-  }
+  baseFormRef.value.handleSaveClick()
+  otherFormRef.value.handleSaveClick()
 }
 
 </script>
@@ -50,5 +47,16 @@ function handleSaveClick() {
   margin: 12px 24px 0 0;
   font-size: 16px;
   color: #2b7bff;
+}
+
+.header-tab {
+    flex: auto;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+.header-tab:deep(.el-tabs__content) {
+    flex-grow: 1;
+    overflow-y: scroll;
 }
 </style>

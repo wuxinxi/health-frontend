@@ -24,7 +24,7 @@
       </el-col>
       <el-col :span="8">
         <el-form-item :label="$t('views.phone')">
-          <el-input v-model="form.phone" :disabled="true"/>
+          <el-input v-model="form.phone" />
         </el-form-item>
       </el-col>
       <el-col :span="8">
@@ -145,11 +145,16 @@
 </template>
 
 <script setup>
+import { updateArchive } from "@/api/health/archive";
 import { getArchiveBasicByArchiveId, saveOrUpdateArchiveBasic } from '@/api/health/archive_info';
+
 import { onMounted, reactive } from 'vue';
 import { diseaseTypeList, eduList, healthNeedList, jobList, livingHabitList, populationClassificationList, tagList } from './string/info_string';
 const { proxy } = getCurrentInstance()
 
+
+const lastPhone = ref('')
+const lastAddress = ref('')
 
 const form = reactive({
   id: '',
@@ -180,12 +185,25 @@ onMounted(() => {
   getArchiveBasicByArchiveId(archiveId).then((res) => {
     if(res.data) {
       Object.assign(form, res.data)
+      lastPhone.value = form.phone
+      lastAddress.value = form.address
     }
   })
 })
 
 function handleSaveClick() {
-  console.log(form)
+
+  if(form.phone !== lastPhone.value || form.address !== lastAddress.value) {
+    const archive = {
+      id: form.archiveId,
+      selfPhone: form.phone,
+      address: form.address
+    }
+    updateArchive(archive).then((res) => {
+      proxy.$message.success(res.msg)
+    })
+  }
+
   saveOrUpdateArchiveBasic(form).then((res) => {
     proxy.$message.success(res.msg)
   })
