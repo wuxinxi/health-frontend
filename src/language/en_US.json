@@ -84,6 +84,8 @@
     "home": "Home",
     "profile": "Profile",
     "archive": "Archive info",
+    "createArchive": "Create archive",
+    "reviewArchive": "Review archive",
     "bp": "Blood pressure",
     "temperature": "Temperature",
     "vision": "Vision",

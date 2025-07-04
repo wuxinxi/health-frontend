@@ -266,8 +266,8 @@ function handleCreateClick() {
         proxy.$message.success(res.msg)
         if (res.code === 200) {
           emitter.emit(REFRESH_ARCHIVE_LIST)
-          proxy.$tab.closePage();
-        
+          const obj = { path: "/health/archive" };
+          proxy.$tab.closeOpenPage(obj);
         }
       })
     }

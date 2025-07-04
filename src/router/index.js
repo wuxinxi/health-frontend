@@ -106,13 +106,13 @@ export const constantRoutes = [
         path: 'info/:id(\\d+)',
         component: () => import('@/views/health/archive/info/index'),
         name: 'Info',
-        meta: { title: getString('route.archive'), icon: 'user' }
+        meta: { title: getString('route.reviewArchive'), icon: 'user' }
       },
       {
         path: 'create',
         component: () => import('@/views/health/archive/info/create'),
         name: 'Create',
-        meta: { title: getString('route.archive'), icon: 'user' }
+        meta: { title: getString('route.createArchive'), icon: 'user' }
       }
     ]
   },

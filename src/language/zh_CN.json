@@ -91,6 +91,8 @@
         "home": "首页",
         "profile": "个人信息",
         "archive": "档案中心",
+        "createArchive": "创建档案",
+        "reviewArchive": "查看档案",
         "bp": "血压",
         "temperature": "体温",
         "vision": "视力",
