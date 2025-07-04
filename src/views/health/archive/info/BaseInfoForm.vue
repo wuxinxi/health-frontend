@@ -191,7 +191,7 @@ onMounted(() => {
   })
 })
 
-function handleSaveClick() {
+function handleUpdateClick() {
 
   if(form.phone !== lastPhone.value || form.address !== lastAddress.value) {
     const archive = {
@@ -210,7 +210,7 @@ function handleSaveClick() {
 }
 
 defineExpose({
-  handleSaveClick,
+  handleUpdateClick,
 })
 
 </script> 

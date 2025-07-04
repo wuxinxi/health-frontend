@@ -308,14 +308,14 @@ onMounted(() => {
   })
 })
 
-function handleSaveClick() {
+function handleUpdateClick() {
   saveOrUpdateArchiveBasicDetail(form).then((res) => {
     proxy.$message.success(res.msg)
   })
 }
 
 defineExpose({
-  handleSaveClick,
+  handleUpdateClick,
 })
 
 </script> 

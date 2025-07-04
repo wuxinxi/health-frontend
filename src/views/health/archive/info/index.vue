@@ -9,7 +9,7 @@
           <OtherInfoForm ref="otherFormRef" />
         </el-tab-pane>
       </el-tabs>
-      <el-button type="text" class="edit-btn" @click="handleSaveClick">
+      <el-button type="text" class="edit-btn" @click="handleUpdateClick">
         {{ '保存' }}
       </el-button>
     </div>
@@ -27,9 +27,9 @@ const otherFormRef = ref()
 
 const activeTab = ref('base')
 
-function handleSaveClick() {
-  baseFormRef.value.handleSaveClick()
-  otherFormRef.value.handleSaveClick()
+function handleUpdateClick() {
+  baseFormRef.value.handleUpdateClick()
+  otherFormRef.value.handleUpdateClick()
 }
 
 </script>
