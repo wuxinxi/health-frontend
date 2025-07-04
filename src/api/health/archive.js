@@ -50,3 +50,11 @@ export function delArchive(id) {
     method: 'delete'
   })
 }
+
+export function addArchiveDetail(data) {
+  return request({
+    url: '/health/manager/archive/addArchiveDetail',
+    method: 'post',
+    data: data
+  })
+}

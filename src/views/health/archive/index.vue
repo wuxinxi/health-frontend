@@ -24,7 +24,7 @@
 
           <el-row :gutter="10" class="mb8">
             <el-col :span="1.5">
-              <el-button type="primary" plain icon="Plus" @click="handleAdd" v-hasPermi="['health:archive:add']">{{
+              <el-button type="primary" plain icon="Plus" @click="handleAddArchive" v-hasPermi="['health:archive:add']">{{
                 $t('views.add') }}</el-button>
             </el-col>
             <el-col :span="1.5">
@@ -241,6 +241,10 @@ function handleAdd() {
   isUpdate.value = false;
   open.value = true;
   title.value = i18n.global.t('views.addArchive');
+}
+
+function handleAddArchive() {
+  proxy.$router.push({ path: `/archive/create` });
 }
 
 /** 修改按钮操作 */

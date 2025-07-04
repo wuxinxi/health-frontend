@@ -252,6 +252,7 @@ import { reactive } from 'vue';
 import { diseasesList, drugAllergyList, eatingHabitList, exposureList, geneticHistoryList, itemAllergyList, medicationHistoryList, sportFrequencyList, sportTimePerSessionList, sportTypeList, surgeriesList, symptomsList, timesList } from './string/info_string';
 const { proxy } = getCurrentInstance()
 
+const isEdit = ref(true)
 
 const form = reactive({
   symptoms: [],
@@ -300,6 +301,10 @@ const form = reactive({
 
 onMounted(() => {
   const archiveId = proxy.$route.params.id
+  if (archiveId === null || archiveId === undefined) {
+    isEdit.value = false
+    return
+  }
   form.archiveId = archiveId
   getArchiveBasicDetailByArchiveId(archiveId).then((res) => {
     if(res.data) {
@@ -308,14 +313,20 @@ onMounted(() => {
   })
 })
 
-function handleUpdateClick() {
+function handleSaveOrUpdateClick() {
   saveOrUpdateArchiveBasicDetail(form).then((res) => {
     proxy.$message.success(res.msg)
   })
 }
 
+function handleSaveDetailInfoClick(archiveId) {
+  form.archiveId = archiveId
+  handleSaveOrUpdateClick()
+}
+
 defineExpose({
-  handleUpdateClick,
+  handleSaveOrUpdateClick,
+  form
 })
 
 </script> 
