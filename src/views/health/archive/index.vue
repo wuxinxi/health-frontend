@@ -246,7 +246,8 @@ function handleAdd() {
 }
 
 function handleAddArchive() {
-  proxy.$router.push({ path: `/archive/create` });
+  const d_id = queryParams.value.deptId;
+  proxy.$router.push({ path: `/archive/create`, query: d_id === undefined ? { } : { d_id } });
 }
 
 /** 修改按钮操作 */

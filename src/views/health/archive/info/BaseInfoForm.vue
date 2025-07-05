@@ -229,7 +229,7 @@ function handleUpdateClick() {
   })
 }
 
-function handleCreateClick() {
+function handleCreateClick(deptId) {
   proxy.$refs["archiveBasicRef"].validate(valid => {
     if (valid) {
       const archiveVo = {
@@ -239,7 +239,8 @@ function handleCreateClick() {
           idCard: form.value.idCard,
           birthday: form.value.birthday,
           selfPhone: form.value.phone,
-          address: form.value.address
+          address: form.value.address,
+          deptId: deptId,
         },
         archiveBasic: form.value,
         archiveBasicDetail: props.otherInfoInstance.form.value

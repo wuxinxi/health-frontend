@@ -25,6 +25,7 @@ const { proxy } = getCurrentInstance()
 const baseFormRef = ref()
 const otherFormRef = ref()
 
+const deptId = ref(null)
 const isEdit = ref(true)
 
 const activeTab = ref('base')
@@ -39,7 +40,7 @@ function handleUpdateClick() {
 }
 
 function addArchive() {
-  baseFormRef.value.handleCreateClick()
+  baseFormRef.value.handleCreateClick(deptId.value)
 }
 
 onMounted(() => {
@@ -47,10 +48,11 @@ onMounted(() => {
   if (archiveId === null || archiveId === undefined) {
     isEdit.value = false
   }
-})
+  if (proxy.$route.query.d_id) {
+    deptId.value = proxy.$route.query.d_id
+  }
 
-onUnmounted(() => {
-  console.log('unmounted .....')
+  console.log('mounted.....', deptId.value)
 })
 
 </script>
