@@ -246,6 +246,12 @@ export const constantRoutes = [
     meta: { showAIFloatingWindow: false },
     hidden: true
   },
+  {
+    path: "/report",
+    component: () => import('@/views/health/report/index'),
+    meta: { showAIFloatingWindow: false },
+    hidden: true
+  },
 ]
 
 const h5Routes = [
