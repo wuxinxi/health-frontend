@@ -149,9 +149,10 @@
 import { addArchiveDetail, updateArchive } from "@/api/health/archive";
 import { getArchiveBasicByArchiveId, saveOrUpdateArchiveBasic } from '@/api/health/archive_info';
 import { REFRESH_ARCHIVE_LIST } from "@/constants/bus_constants";
-import i18n from '@/language';
 import emitter from "@/utils/bus";
+import { createFormRules } from '@/utils/validationRules';
 import { diseaseTypeList, eduList, healthNeedList, jobList, livingHabitList, populationClassificationList, tagList } from './string/info_string';
+
 const { proxy } = getCurrentInstance()
 
 const isEdit = ref(true)
@@ -189,26 +190,7 @@ const data = reactive({
     healthNeeds: [],
     address: '',
   },
-  rules: {
-    address: [
-      { required: true, message: i18n.global.t('views.required.address'), trigger: "blur" }
-    ],
-    birthday: [
-      { required: true, message: i18n.global.t('views.required.birthday'), trigger: "blur" }
-    ],
-    gender: [
-      { required: true, message: i18n.global.t('views.required.gender'), trigger: "change" }
-    ],
-    idCard: [
-      { required: true, message: i18n.global.t('views.required.idCard'), trigger: "blur" }
-    ],
-    name: [
-      { required: true, message: i18n.global.t('views.required.name'), trigger: "blur" }
-    ],
-    phone: [
-      { required: true, message: i18n.global.t('views.required.phone'), trigger: "blur" }
-    ],
-  },
+  rules: createFormRules(),
 })
 
 const { form, rules } = toRefs(data);

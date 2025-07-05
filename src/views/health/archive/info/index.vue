@@ -76,8 +76,4 @@ onUnmounted(() => {
     display: flex;
     flex-direction: column;
 }
-.header-tab:deep(.el-tabs__content) {
-    flex-grow: 1;
-    overflow-y: scroll;
-}
 </style>

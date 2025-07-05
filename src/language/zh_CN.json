@@ -889,7 +889,10 @@
             "gender": "性别不能为空",
             "idCard": "身份证不能为空",
             "name": "姓名不能为空",
-            "phone": "手机号不能为空"
+            "phone": "手机号不能为空",
+            "idCardMessage": "请输入正确的身份证号码",
+            "phoneMessage": "请输入正确的手机号码",
+            "nameMessage": "姓名不能超过20个字符"
         }
     },
     "health": {
