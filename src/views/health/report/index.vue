@@ -52,61 +52,32 @@
         </div>
       </div>
 
-      <!-- 个人信息 -->
-      <div class="section personal-info">
-        <h3 class="section-title">个人信息</h3>
-        <el-row :gutter="20">
-          <el-col :span="6">
-            <div class="info-item">
-              <label>姓名：</label>
-              <span>{{ reportData.personalInfo.name }}</span>
-            </div>
-          </el-col>
-          <el-col :span="6">
-            <div class="info-item">
-              <label>性别：</label>
-              <span>{{ reportData.personalInfo.gender === 1 ? '男' : '女' }}</span>
-            </div>
-          </el-col>
-          <el-col :span="6">
-            <div class="info-item">
-              <label>年龄：</label>
-              <span>{{ reportData.personalInfo.age }}岁</span>
-            </div>
-          </el-col>
-          <el-col :span="6">
-            <div class="info-item">
-              <label>身份证：</label>
-              <span>{{ reportData.personalInfo.idCard }}</span>
-            </div>
-          </el-col>
-        </el-row>
-        <el-row :gutter="20">
-          <el-col :span="6">
-            <div class="info-item">
-              <label>手机号：</label>
-              <span>{{ reportData.personalInfo.phone }}</span>
-            </div>
-          </el-col>
-          <el-col :span="6">
-            <div class="info-item">
-              <label>地址：</label>
-              <span>{{ reportData.personalInfo.address }}</span>
-            </div>
-          </el-col>
-          <el-col :span="6">
-            <div class="info-item">
-              <label>体检日期：</label>
-              <span>{{ reportData.personalInfo.checkupDate }}</span>
-            </div>
-          </el-col>
-          <el-col :span="6">
-            <div class="info-item">
-              <label>设备号：</label>
-              <span>{{ reportData.personalInfo.deviceId }}</span>
-            </div>
-          </el-col>
-        </el-row>
+      <!-- 个人信息（权威现代风格） -->
+      <div class="info-section">
+        <div class="info-row">
+          <div class="info-label">姓名：</div>
+          <div class="info-value">{{ reportData.personalInfo.name }}</div>
+          <div class="info-label">性别：</div>
+          <div class="info-value">{{ reportData.personalInfo.gender === 1 ? '男' : '女' }}</div>
+        </div>
+        <div class="info-row">
+          <div class="info-label">出生日期：</div>
+          <div class="info-value">{{ reportData.personalInfo.birthday || '-' }}</div>
+          <div class="info-label">手机号：</div>
+          <div class="info-value">{{ reportData.personalInfo.phone }}</div>
+        </div>
+        <div class="info-row">
+          <div class="info-label">身份证：</div>
+          <div class="info-value">{{ reportData.personalInfo.idCard }}</div>
+          <div class="info-label">体检日期：</div>
+          <div class="info-value">{{ reportData.personalInfo.checkupDate }}</div>
+        </div>
+        <div class="info-row">
+          <div class="info-label">设备号：</div>
+          <div class="info-value">{{ reportData.personalInfo.deviceId }}</div>
+          <div class="info-label">地址：</div>
+          <div class="info-value">{{ reportData.personalInfo.address }}</div>
+        </div>
       </div>
 
       <!-- 体检概况 -->
@@ -421,30 +392,30 @@
 
 <script setup>
 import {
-    getArchiveInfo,
-    getBloodFatData,
-    getBloodPressureData,
-    getBloodSugarData,
-    getBodyCompositionData,
-    getCheckupRecords,
-    getECGData,
-    getUrineTestData
+  getArchiveInfo,
+  getBloodFatData,
+  getBloodPressureData,
+  getBloodSugarData,
+  getBodyCompositionData,
+  getCheckupRecords,
+  getECGData,
+  getUrineTestData
 } from '@/api/health/report'
 import { mockCompleteReportData } from '@/mock/healthReport'
 import {
-    calculateAge,
-    formatDate,
-    generateReportNumber,
-    getBloodFatStatus,
-    getBloodPressureStatus,
-    getBloodSugarStatus,
-    getBMIStatus,
-    getBodyFatStatus,
-    getHealthScoreStatus,
-    getStatusClass,
-    getUrineTestStatus,
-    getVisceralFatStatus,
-    mergeCheckupData
+  calculateAge,
+  formatDate,
+  generateReportNumber,
+  getBloodFatStatus,
+  getBloodPressureStatus,
+  getBloodSugarStatus,
+  getBMIStatus,
+  getBodyFatStatus,
+  getHealthScoreStatus,
+  getStatusClass,
+  getUrineTestStatus,
+  getVisceralFatStatus,
+  mergeCheckupData
 } from '@/utils/healthReport'
 import { ElMessage } from 'element-plus'
 import { onMounted, reactive, ref } from 'vue'
@@ -1296,5 +1267,31 @@ onMounted(() => {
   .el-col {
     margin-bottom: 10px;
   }
+}
+
+/* 权威现代风格样式 */
+.info-section {
+  max-width: 800px;
+  margin: 32px auto 24px auto;
+  font-size: 16px;
+}
+.info-row {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 12px;
+}
+.info-label {
+  width: 90px;
+  color: #666;
+  font-weight: 500;
+  text-align: right;
+  margin-right: 8px;
+  flex-shrink: 0;
+}
+.info-value {
+  flex: 1;
+  color: #222;
+  word-break: break-all;
+  margin-right: 32px;
 }
 </style>
