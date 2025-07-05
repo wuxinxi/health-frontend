@@ -69,8 +69,10 @@
                   </tr>
                 </tbody>
               </table>
+              <div class="no-data" v-if="tableData.length === 0">
+                <span>暂无数据</span>
+              </div>
             </div>
-            <!-- Stats moved to top -->
           </div>
         </div>
       </div>
@@ -818,4 +820,12 @@ tbody tr {
   scrollbar-color: #00d4ff #102a5a;
 }
 
+.no-data {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 90%;
+  font-size: 1.2em;
+  color: #5a7a9c;
+}
 </style>
