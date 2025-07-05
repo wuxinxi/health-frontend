@@ -52,31 +52,35 @@
         </div>
       </div>
 
-      <!-- 个人信息（权威现代风格） -->
-      <div class="info-section">
+      <!-- 个人信息（垂直居中，无下划线，简洁大方） -->
+      <div class="info-section vertical-info center-info">
         <div class="info-row">
           <div class="info-label">姓名：</div>
           <div class="info-value">{{ reportData.personalInfo.name }}</div>
+        </div>
+        <div class="info-row">
           <div class="info-label">性别：</div>
           <div class="info-value">{{ reportData.personalInfo.gender === 1 ? '男' : '女' }}</div>
         </div>
         <div class="info-row">
           <div class="info-label">出生日期：</div>
           <div class="info-value">{{ reportData.personalInfo.birthday || '-' }}</div>
+        </div>
+        <div class="info-row">
           <div class="info-label">手机号：</div>
           <div class="info-value">{{ reportData.personalInfo.phone }}</div>
         </div>
         <div class="info-row">
-          <div class="info-label">身份证：</div>
-          <div class="info-value">{{ reportData.personalInfo.idCard }}</div>
           <div class="info-label">体检日期：</div>
           <div class="info-value">{{ reportData.personalInfo.checkupDate }}</div>
         </div>
         <div class="info-row">
           <div class="info-label">设备号：</div>
           <div class="info-value">{{ reportData.personalInfo.deviceId }}</div>
+        </div>
+        <div class="info-row address-row">
           <div class="info-label">地址：</div>
-          <div class="info-value">{{ reportData.personalInfo.address }}</div>
+          <div class="info-value address-value">{{ reportData.personalInfo.address }}</div>
         </div>
       </div>
 
@@ -625,7 +629,7 @@ const generateCheckupOverview = (checkupRecords) => {
     'RTCF': { icon: '⚖️', title: '人体成分' },
     'ECG': { icon: '🫀', title: '心电图' },
     'UE': { icon: '🧪', title: '尿常规' },
-    'BO': { icon: '🫁', title: '血氧' },
+    'BO': { icon: '🌡️', title: '血氧' },
     'AH': { icon: '🌡️', title: '体温' },
     'VISION': { icon: '👁️', title: '视力' },
     'WAIST': { icon: '📏', title: '腰臀比' },
@@ -1293,5 +1297,105 @@ onMounted(() => {
   color: #222;
   word-break: break-all;
   margin-right: 32px;
+}
+
+/* 地址字段样式优化 */
+.address-row {
+  align-items: flex-start;
+}
+.address-value {
+  word-break: break-all;
+  white-space: pre-line;
+  min-width: 120px;
+  max-width: 600px;
+}
+
+/* 垂直单列样式优化 */
+.info-section.vertical-info {
+  max-width: 600px;
+  margin: 32px auto 24px auto;
+  font-size: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+.info-section.vertical-info .info-row {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 12px;
+  border-bottom: 1px solid #f0f0f0;
+  padding-bottom: 8px;
+}
+.info-section.vertical-info .info-label {
+  width: 90px;
+  color: #666;
+  font-weight: 500;
+  text-align: right;
+  margin-right: 8px;
+  flex-shrink: 0;
+}
+.info-section.vertical-info .info-value {
+  flex: 1;
+  color: #222;
+  word-break: break-all;
+}
+.info-section.vertical-info .address-row {
+  align-items: flex-start;
+}
+.info-section.vertical-info .address-value {
+  word-break: break-all;
+  white-space: pre-line;
+  min-width: 120px;
+  max-width: 600px;
+}
+
+/* 垂直居中、无下划线、简洁大方 */
+.info-section.vertical-info.center-info {
+  max-width: 600px;
+  min-height: 380px;
+  margin: 0 auto;
+  font-size: 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center; /* 垂直居中 */
+  align-items: center;     /* 水平居中 */
+  gap: 0;
+  padding: 48px 0 32px 0;
+}
+.info-section.vertical-info.center-info .info-row {
+  display: flex;
+  justify-content: center;   /* 水平居中 */
+  align-items: center;
+  margin-bottom: 18px;
+  border-bottom: none;
+  padding-bottom: 0;
+  width: 100%;
+  max-width: 420px;
+}
+
+.info-section.vertical-info.center-info .info-label,
+.info-section.vertical-info.center-info .info-value {
+  text-align: center;
+  justify-content: center;
+  align-items: center;
+  font-size: 17px;
+  color: #222;
+  font-weight: 500;
+  margin: 0 8px;
+  flex-shrink: 0;
+}
+
+.info-section.vertical-info.center-info .info-label {
+  width: auto;
+  color: #666;
+  font-weight: 500;
+}
+
+.info-section.vertical-info.center-info .info-value {
+  flex: none;
+  word-break: break-all;
+  background: none;
+  min-width: 80px;
+  max-width: 320px;
 }
 </style>
