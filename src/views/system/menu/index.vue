@@ -276,6 +276,23 @@
                      </el-radio-group>
                   </el-form-item>
                </el-col>
+
+               <el-col :span="12">
+                  <el-form-item>
+                     <template #label>
+                        <span>
+                           <el-tooltip content="是否在新窗口打开这个页面（类似外链但是内部连接）" placement="top">
+                              <el-icon><question-filled /></el-icon>
+                           </el-tooltip>
+                           是否新窗
+                        </span>
+                     </template>
+                     <el-radio-group v-model="form.newWindow">
+                        <el-radio value="0">是</el-radio>
+                        <el-radio value="1">否</el-radio>
+                     </el-radio-group>
+                  </el-form-item>
+               </el-col>
             </el-row>
          </el-form>
          <template #footer>
@@ -290,8 +307,8 @@
 
 <script setup name="Menu">
 import { addMenu, delMenu, getMenu, listMenu, updateMenu } from "@/api/system/menu";
-import SvgIcon from "@/components/SvgIcon";
 import IconSelect from "@/components/IconSelect";
+import SvgIcon from "@/components/SvgIcon";
 
 const { proxy } = getCurrentInstance();
 const { sys_show_hide, sys_normal_disable } = proxy.useDict("sys_show_hide", "sys_normal_disable");

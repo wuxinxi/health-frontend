@@ -71,12 +71,8 @@
           <div class="info-value">{{ reportData.personalInfo.phone }}</div>
         </div>
         <div class="info-row">
-          <div class="info-label">体检日期：</div>
-          <div class="info-value">{{ reportData.personalInfo.checkupDate }}</div>
-        </div>
-        <div class="info-row">
-          <div class="info-label">设备号：</div>
-          <div class="info-value">{{ reportData.personalInfo.deviceId }}</div>
+          <div class="info-label">出生日期：</div>
+          <div class="info-value">{{ reportData.personalInfo.bir }}</div>
         </div>
         <div class="info-row address-row">
           <div class="info-label">地址：</div>

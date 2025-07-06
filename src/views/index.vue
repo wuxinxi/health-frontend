@@ -144,8 +144,8 @@
 </template>
 
 <script setup name="Index">
-import { ref, onMounted, onUnmounted } from 'vue'
 import * as echarts from 'echarts'
+import { onMounted, onUnmounted, ref } from 'vue'
 
 import i18n from '@/language'
 
@@ -153,9 +153,9 @@ import i18n from '@/language'
 import CountUp from './components/CountUp.vue'
 
 // 引入Element Plus图标
-import { User, UserFilled, Files, Calendar } from '@element-plus/icons-vue'
+import { Calendar, Files, User, UserFilled } from '@element-plus/icons-vue'
 
-import { getUserHealthsStatistics, getUserCheckupCountStatistics, getUserAgeStatistics, getUserGenderStatistics, getUserCheckupStatistics, getUserHighRiskStatistics } from '@/api/health/user_healths_statistics'
+import { getUserAgeStatistics, getUserCheckupCountStatistics, getUserCheckupStatistics, getUserGenderStatistics, getUserHealthsStatistics, getUserHighRiskStatistics } from '@/api/health/user_healths_statistics'
 
 // 体检项目图表日期范围选择
 const itemChartDateRange = ref(1)
@@ -214,14 +214,18 @@ const checkupPercentageDefaultData = [
   { value: 0, name: i18n.global.t('index.tcmConstitutionLabel') + '0%' },
 ];
 
+import hyperglycemia_icon from '@/assets/images/hyperglycemia_icon.svg'
+import hyperlipidemia_icon from '@/assets/images/hyperlipidemia_icon.svg'
+import hypertension_icon from '@/assets/images/hypertension_icon.svg'
+
 const getHighRiskIcon = (name) => {
   // 根据名称返回对应的图标路径
   if (name === i18n.global.t('health.hypertension')) {
-    return '/src/assets/images/hypertension_icon.svg';
+    return hypertension_icon;
   } else if (name === i18n.global.t('health.hyperlipidemia')) {
-    return '/src/assets/images/hyperlipidemia_icon.svg';
+    return hyperlipidemia_icon;
   } else if (name === i18n.global.t('health.hyperglycemia')) {
-    return '/src/assets/images/hyperglycemia_icon.svg';
+    return hyperglycemia_icon;
   }
   return '';
 };
