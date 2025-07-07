@@ -119,9 +119,9 @@
 <script setup>
 import SvgIcon from '@/components/SvgIcon/index.vue';
 import { checkTypeLabel } from '@/language';
+import { getGenderLabel } from '@/utils';
 import { getContentSummary } from '@/utils/checkups';
 import * as echarts from 'echarts';
-import { getGenderLabel } from '@/utils';
 
 import { getUserAnnualStatistics, getUserAnnualStatisticsByDeptId, getUserCheckupCountStatistics, getUserMedicalCheckupsList } from '@/api/health/dashboard';
 
@@ -147,28 +147,36 @@ const updateDateTime = () => {
   currentDateTime.value = `${year}年${month}月${day}日 ${hours}:${minutes}:${seconds}`;
 };
 
-const scrollInterval = ref(null);
-const scrollSpeed = 50; // 滚动速度，值越小越快
-const scrollStep = 1; // 每次滚动的像素
+const scrollAnimationFrame = ref(null); // 用于保存 requestAnimationFrame 的 id
+const scrollSpeed = 0.3; // 每帧滚动的像素，值越小越慢更丝滑
+let scrollRemainder = 0; // 用于累计小数进度
 
 const startScroll = () => {
   const tableContainer = document.querySelector('.table-container');
   if (!tableContainer) return;
 
-  scrollInterval.value = setInterval(() => {
+  const step = () => {
     if (tableContainer.scrollTop + tableContainer.clientHeight >= tableContainer.scrollHeight) {
       // 滚动到底部，重置到顶部
       tableContainer.scrollTop = 0;
+      scrollRemainder = 0;
     } else {
-      tableContainer.scrollTop += scrollStep;
+      scrollRemainder += scrollSpeed;
+      if (scrollRemainder >= 1) {
+        const move = Math.floor(scrollRemainder);
+        tableContainer.scrollTop += move;
+        scrollRemainder -= move;
+      }
     }
-  }, scrollSpeed);
+    scrollAnimationFrame.value = requestAnimationFrame(step);
+  };
+  scrollAnimationFrame.value = requestAnimationFrame(step);
 };
 
 const stopScroll = () => {
-  if (scrollInterval.value) {
-    clearInterval(scrollInterval.value);
-    scrollInterval.value = null;
+  if (scrollAnimationFrame.value) {
+    cancelAnimationFrame(scrollAnimationFrame.value);
+    scrollAnimationFrame.value = null;
   }
 };
 
