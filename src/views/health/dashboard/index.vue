@@ -121,6 +121,7 @@ import SvgIcon from '@/components/SvgIcon/index.vue';
 import { checkTypeLabel } from '@/language';
 import { getGenderLabel } from '@/utils';
 import { getContentSummary } from '@/utils/checkups';
+import dayjs from 'dayjs';
 import * as echarts from 'echarts';
 
 import { getUserAnnualStatistics, getUserAnnualStatisticsByDeptId, getUserCheckupCountStatistics, getUserMedicalCheckupsList } from '@/api/health/dashboard';
@@ -183,15 +184,26 @@ const stopScroll = () => {
 const chartRef = ref(null)
 let chartInstance = null
 
-function getListCheckups() {
+function getListCheckups(isIncrement = false) {
+  const now = dayjs().format('YYYY-MM-DD HH:mm:ss');
   const query = {
     pageNum: 1,
     pageSize: 30
+  };
+  if (isIncrement) {
+    query.checkupDate = lastQueryTime;
   }
   getUserMedicalCheckupsList(query).then(res => {
-    tableData.value = res.rows
-  })
-
+    if (isIncrement) {
+      // 增量拉取，追加新数据到表头
+      if (Array.isArray(res.rows) && res.rows.length > 0) {
+        tableData.value = res.rows.concat(tableData.value);
+      }
+    } else {
+      tableData.value = res.rows;
+    }
+    lastQueryTime = now;
+  });
 }
 
 function getAnnualStatistics() {
@@ -214,10 +226,59 @@ function getAnnualStatisticsByDeptId() {
   })
 }
 
-getListCheckups()
-getAnnualStatistics()
-getCheckupCountStatistics()
-getAnnualStatisticsByDeptId()
+let lastQueryTime = dayjs().format('YYYY-MM-DD HH:mm:ss');
+let incrementTimer = null;
+
+// 首次进入页面
+getListCheckups();
+getAnnualStatistics();
+getCheckupCountStatistics();
+getAnnualStatisticsByDeptId();
+
+// 每分钟增量拉取
+onMounted(() => {
+  updateDateTime();
+  timer = setInterval(updateDateTime, 1000);
+  startScroll();
+  document.addEventListener('fullscreenchange', handleFullscreenChange);
+
+  const tableContainer = document.querySelector('.table-container');
+  if (tableContainer) {
+    tableContainer.addEventListener('mouseenter', stopScroll);
+    tableContainer.addEventListener('mouseleave', startScroll);
+  }
+
+  // initChart()
+  window.addEventListener('resize', handleResize)
+  incrementTimer = setInterval(() => {
+    getListCheckups(true);
+  }, 60 * 100);
+});
+
+onUnmounted(() => {
+  if (timer) {
+    clearInterval(timer);
+  }
+  stopScroll();
+  const tableContainer = document.querySelector('.table-container');
+  if (tableContainer) {
+    tableContainer.removeEventListener('mouseenter', stopScroll);
+    tableContainer.removeEventListener('mouseleave', startScroll);
+  }
+  if (chartInstance) {
+    chartInstance.dispose()
+  }
+  window.removeEventListener('resize', handleResize)
+  document.removeEventListener('fullscreenchange', handleFullscreenChange);
+  if (incrementTimer) {
+    clearInterval(incrementTimer);
+    incrementTimer = null;
+  }
+});
+
+const handleResize = () => {
+  chartInstance && chartInstance.resize()
+}
 
 const deptRankingData = ref([]);
 
@@ -299,43 +360,6 @@ const toggleFullScreen = async () => {
 const handleFullscreenChange = () => {
   isFullscreen.value = !!document.fullscreenElement;
 };
-
-onMounted(() => {
-  updateDateTime();
-  timer = setInterval(updateDateTime, 1000);
-  startScroll();
-  document.addEventListener('fullscreenchange', handleFullscreenChange);
-
-  const tableContainer = document.querySelector('.table-container');
-  if (tableContainer) {
-    tableContainer.addEventListener('mouseenter', stopScroll);
-    tableContainer.addEventListener('mouseleave', startScroll);
-  }
-
-  // initChart()
-  window.addEventListener('resize', handleResize)
-});
-
-onUnmounted(() => {
-  if (timer) {
-    clearInterval(timer);
-  }
-  stopScroll();
-  const tableContainer = document.querySelector('.table-container');
-  if (tableContainer) {
-    tableContainer.removeEventListener('mouseenter', stopScroll);
-    tableContainer.removeEventListener('mouseleave', startScroll);
-  }
-  if (chartInstance) {
-    chartInstance.dispose()
-  }
-  window.removeEventListener('resize', handleResize)
-  document.removeEventListener('fullscreenchange', handleFullscreenChange);
-});
-
-const handleResize = () => {
-  chartInstance && chartInstance.resize()
-}
 
 </script>
 
