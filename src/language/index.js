@@ -99,6 +99,9 @@ export function joinStrings(...names) {
 }
 
 export function symptomLabel(item) {
+  if (item === null || item === undefined || item === '') {
+    return i18n.global.t('user.medicationHistory.none')
+  }
   const key = 'views.mediaDiagnosis.symptom.' + item;
   return i18n.global.t(key)
 }
