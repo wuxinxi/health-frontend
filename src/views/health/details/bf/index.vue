@@ -19,16 +19,16 @@
 </template>
 
 <script setup name="MedicalBfDetail">
-import { onMounted, ref, reactive } from 'vue'
+import AiSuggestionCard from '@/components/HealthDetail/AiSuggestionCard.vue'
 import BaseLayout from '@/components/HealthDetail/BaseLayout.vue'
 import IndicatorCard from '@/components/HealthDetail/IndicatorCard.vue'
 import ReferenceRangeCard from '@/components/HealthDetail/ReferenceRangeCard.vue'
 import TrendCard from '@/components/HealthDetail/TrendCard.vue'
-import AiSuggestionCard from '@/components/HealthDetail/AiSuggestionCard.vue'
+import { onMounted, reactive, ref } from 'vue'
 
-import { getArchiveById } from "@/api/health/archive";
-import { getInfoByCheckupId, getListByLatest } from "@/api/health/bf";
-import i18n from '@/language';
+import { getArchiveById } from "@/api/health/archive"
+import { getInfoByCheckupId, getListByLatest } from "@/api/health/bf"
+import i18n from '@/language'
 
 import { useRoute } from 'vue-router'
 const route = useRoute()

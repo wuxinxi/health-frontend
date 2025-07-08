@@ -19,18 +19,18 @@
 </template>
 
 <script setup name="MedicalTemperatureDetail">
-import { onMounted, ref, reactive } from 'vue'
+import { getArchiveById } from "@/api/health/archive"
+import { getInfoByCheckupId, getListByLatest } from "@/api/health/temperature"
+import AiSuggestionCard from '@/components/HealthDetail/AiSuggestionCard.vue'
 import BaseLayout from '@/components/HealthDetail/BaseLayout.vue'
 import IndicatorCard from '@/components/HealthDetail/IndicatorCard.vue'
 import ReferenceRangeCard from '@/components/HealthDetail/ReferenceRangeCard.vue'
 import TrendCard from '@/components/HealthDetail/TrendCard.vue'
-import AiSuggestionCard from '@/components/HealthDetail/AiSuggestionCard.vue'
+import { temperatureIndicatorRanges, temperatureReferenceData } from '@/config/indicatorRanges'
+import { onMounted, reactive, ref } from 'vue'
 
-import { getArchiveById } from "@/api/health/archive";
-import { getInfoByCheckupId, getListByLatest } from "@/api/health/temperature";
-
+import i18n from '@/language'
 import { useRoute } from 'vue-router'
-import i18n from '@/language';
 const route = useRoute()
 
 const userInfo = ref({
@@ -49,21 +49,9 @@ const indicators = ref([
   { name: i18n.global.t('views.temperature.indicators.temperature'), value: 0, unit: '°C' }
 ]);
 
-const indicatorRanges = {
-  [i18n.global.t('views.temperature.indicators.temperature')]: {
-    normal: [36.3, 37.2]
-  }
-};
+const indicatorRanges = temperatureIndicatorRanges
 
-const referenceData = ref([
-  {
-    index: i18n.global.t('views.temperature.indicators.temperature'),
-    low: '< 36.3°C',
-    normal: '36.3-37.2°C',
-    high: '> 37.2°C',
-    description: i18n.global.t('views.temperature.referenceData.description')
-  }
-]);
+const referenceData = temperatureReferenceData
 
 const measurementAdvice = ref(i18n.global.t('views.temperature.measurementAdvice'));
 

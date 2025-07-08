@@ -15,17 +15,17 @@
 </template>
 
 <script setup name="MedicalRtcfDetail">
-import { onMounted, ref, reactive, computed } from 'vue'
+import AiSuggestionCard from '@/components/HealthDetail/AiSuggestionCard.vue'
 import BaseLayout from '@/components/HealthDetail/BaseLayout.vue'
 import BodyCompositionVisual from '@/components/HealthDetail/BodyCompositionVisual.vue'
 import ReferenceRangeCard from '@/components/HealthDetail/ReferenceRangeCard.vue'
 import TrendCard from '@/components/HealthDetail/TrendCard.vue'
-import AiSuggestionCard from '@/components/HealthDetail/AiSuggestionCard.vue'
+import { onMounted, reactive, ref } from 'vue'
 
-import { getArchiveById } from "@/api/health/archive";
-import { getInfoByCheckupId, getListByLatest } from "@/api/health/rtcf";
+import { getArchiveById } from "@/api/health/archive"
+import { getInfoByCheckupId, getListByLatest } from "@/api/health/rtcf"
 
-import i18n from '@/language';
+import i18n from '@/language'
 
 import { useRoute } from 'vue-router'
 const route = useRoute()
@@ -64,7 +64,6 @@ function getRtcfInfo(checkupId) {
   getInfoByCheckupId(checkupId).then((response) => {
     response.data.gender = userInfo.value.gender
     rtcfData.value = response.data
-    console.log(rtcfData.value)
     checkTime.value = rtcfData.value.measuredAt
     aiEvaluation.value = rtcfData.value.aiSuggestion
   })
