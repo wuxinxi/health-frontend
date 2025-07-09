@@ -63,7 +63,7 @@
               </template>
             </el-table-column>
             <el-table-column :label="$t('device.createTime')" align="center" prop="createTime" width="160"/>
-            <el-table-column :label="$t('views.operation')" align="center" class-name="small-padding fixed-width">
+            <el-table-column :label="$t('views.operation')" align="center" class-name="small-padding fixed-width" width="150">
               <template #default="scope">
                 <el-button link type="primary" icon="Edit" @click.native.stop="navigateToProfile(scope.row)"
                   v-hasPermi="['health:archive:edit']">{{ $t('views.edit') }}</el-button>

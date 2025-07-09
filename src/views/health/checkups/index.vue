@@ -69,7 +69,7 @@
             </el-table-column>
             <el-table-column :label="$t('checkups.table.content')" align="center">
               <template #default="scope">
-                <div v-if="scope.row.content" class="content-container"
+                <div v-if="scope.row.content" class="content-container" :class="getContentStatusClass(scope.row)"
                   @mouseenter="startMarquee(scope.$index, scope.row.content)" @mouseleave="stopMarquee(scope.$index)">
                   <div class="marquee-text" :ref="el => { if (el) marqueeRefs[scope.$index] = el }">
                     {{ getContentSummary(scope.row.content) }}
@@ -100,7 +100,7 @@
                 <span>{{ getDeptNameById(scope.row.deptId) }}</span>
               </template>
             </el-table-column>
-            <el-table-column :label="$t('views.operation')" align="center" class-name="small-padding fixed-width">
+            <el-table-column :label="$t('views.operation')" align="center" class-name="small-padding fixed-width" width="150">
               <template #default="scope">
                 <el-button link type="primary" icon="Edit" @click.native.stop="handleUpdate(scope.row)"
                   v-hasPermi="['health:checkups:edit']">{{ $t('common.edit') }}</el-button>
@@ -162,7 +162,7 @@ import { addCheckups, delCheckups, getCheckups, listCheckups, updateCheckups } f
 import SplitPaneLayout from "@/components/SplitPaneLayout";
 import { getCheckupDetailPath } from '@/config/checkupRoutes';
 import i18n from '@/language';
-import { getContentSummary } from '@/utils/checkups';
+import { getContentStatusClass, getContentSummary } from '@/utils/checkups';
 
 const { proxy } = getCurrentInstance();
 const { sys_health_check_type, sys_data_status, sys_user_sex } = proxy.useDict('sys_health_check_type', 'sys_data_status', 'sys_user_sex');

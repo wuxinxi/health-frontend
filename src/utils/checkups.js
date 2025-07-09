@@ -1,3 +1,4 @@
+import { getIndicatorRange } from '@/config/indicatorRanges';
 import i18n, { symptomLabel } from '@/language';
 
 export function getContentSummary(content) {
@@ -19,6 +20,105 @@ export function getContentSummary(content) {
     }
   }
 
+
+  /**
+   * 判断 content 是否有低于/高于/正常标准
+   * @param {Array} content - 指标数组
+   * @param {String} checkType - 检查类型
+   * @param {String} gender - 性别（如有性别区分的标准）
+   * @returns {'low'|'high'|'normal'}
+   */
+  export function getContentStatus(content, checkType, gender) {
+    if (!Array.isArray(content)) return 'normal'
+    const indicatorRanges = getIndicatorRange(checkType)
+    if (!indicatorRanges) return 'normal'
+  
+    let hasLow = false
+    let hasHigh = false
+  
+    for (const item of content) {
+      const key = i18n.global.t(item.key)
+      const value = item.value
+      if (!indicatorRanges[key]) continue
+  
+      let range = indicatorRanges[key].normal
+      // 性别区分
+      if (indicatorRanges[key].gender && gender) {
+        range = indicatorRanges[key].gender[gender === '0' ? 'male' : 'female']
+      }
+      if (!range) continue
+  
+      const numValue = parseFloat(value)
+      if (isNaN(numValue)) continue
+  
+      if (numValue < range[0]) hasLow = true
+      else if (numValue > range[1]) hasHigh = true
+    }
+  
+    if (hasLow) return 'low'
+    if (hasHigh) return 'high'
+    return 'normal'
+  }
+
+  export function getContentStatusClass(row) {
+    // content 可能是字符串，需要转成对象
+    let contentArr = row.content
+    if (typeof contentArr === 'string') {
+      try {
+        contentArr = JSON.parse(contentArr)
+      } catch {
+        contentArr = []
+      }
+    }
+    // row.gender 可能是 '男'/'女' 或 'male'/'female'
+    const status = getContentStatus(contentArr, row.checkType, row.gender)
+    return {
+      'content-low': status === 'low',
+      'content-high': status === 'high',
+      'content-normal': status === 'normal',
+    }
+  }
+
+  export function getContentSummaryCssStyle(content,checkType) {
+    if (!content) return '';
+    try {
+      const parsedContent = JSON.parse(content);
+      return parsedContent.map(item => {
+        if(item.key === 'views.mediaDiagnosis.userSymptoms') {
+          return null;
+        }
+        const key = i18n.global.t(item.key) || item.key;
+
+        const indicatorRange = getIndicatorRange(checkType) 
+        if (indicatorRange){
+          const normalRange = indicatorRange[key].normal;
+          if (normalRange){
+            const value = item.values || '-1';
+            const numValue = Number(value)
+            if(numValue===-1){
+              return null;
+            }
+            if (Array.isArray(normalRange)){
+              if (numValue < normalRange[0]){
+                return 'low';
+              }
+              if (numValue > normalRange[1]){
+                return 'high';
+              }
+              return 'normal'
+            }
+          }
+        }
+        return null;
+
+        const value = item.value || '';
+        const unit = item.unit || '';
+        return `${key}: ${value}${unit}`;
+      });
+    } catch (e) {
+      return null; 
+    }
+  }
 
 function handleMediaDiagnosis(item) {
   const key = i18n.global.t(item.key) || item.key;
