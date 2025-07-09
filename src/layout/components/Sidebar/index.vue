@@ -25,13 +25,13 @@
 </template>
 
 <script setup>
-import Logo from './Logo'
-import SidebarItem from './SidebarItem'
 import variables from '@/assets/styles/variables.module.scss'
 import useAppStore from '@/store/modules/app'
-import useSettingsStore from '@/store/modules/settings'
-import usePermissionStore from '@/store/modules/permission'
 import { useModeStore } from '@/store/modules/mode'
+import usePermissionStore from '@/store/modules/permission'
+import useSettingsStore from '@/store/modules/settings'
+import Logo from './Logo'
+import SidebarItem from './SidebarItem'
 
 const modeStore = useModeStore()
 
@@ -40,13 +40,17 @@ const appStore = useAppStore()
 const settingsStore = useSettingsStore()
 const permissionStore = usePermissionStore()
 
-const sidebarRouters = computed(() =>{
+const sidebarRouters = computed(() => {
   if (modeStore.healthMode) {
-    // 慢病管理：过滤掉 System
-    return permissionStore.sidebarRouters.filter(item => item.name !== 'System')
+    // 慢病管理：不显示 System、Monitor、Tool
+    return permissionStore.sidebarRouters.filter(item =>
+      !['System', 'Monitor', 'Tool'].includes(item.name)
+    )
   } else {
-    // 系统管理：只显示 System
-    return permissionStore.sidebarRouters.filter(item => item.name === 'System')
+    // 系统管理：只显示 System、Monitor、Tool
+    return permissionStore.sidebarRouters.filter(item =>
+      ['System', 'Monitor', 'Tool'].includes(item.name)
+    )
   }
 });
 
