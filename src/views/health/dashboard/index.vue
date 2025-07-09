@@ -60,7 +60,7 @@
                     <td>{{ item.archiveName }}</td>
                     <td>{{ getGenderLabel(item.gender) }}</td>
                     <td>
-                      <div class="ellipsis-2">
+                      <div class="ellipsis-2" :class="getContentStatusClass(item)">
                         {{ getContentSummary(item.content) }}
                       </div>
                     </td>
@@ -120,7 +120,7 @@
 import SvgIcon from '@/components/SvgIcon/index.vue';
 import { checkTypeLabel } from '@/language';
 import { getGenderLabel } from '@/utils';
-import { getContentSummary } from '@/utils/checkups';
+import { getContentStatusClass, getContentSummary } from '@/utils/checkups';
 import dayjs from 'dayjs';
 import * as echarts from 'echarts';
 

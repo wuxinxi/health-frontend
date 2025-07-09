@@ -54,7 +54,8 @@
           <el-table v-loading="loading" :data="checkupsList" border @selection-change="handleSelectionChange"
             @row-click="naviagateToDetail">
             <el-table-column type="selection" width="55" align="center" />
-            <el-table-column :label="$t('checkups.table.serialNumber')" align="center" type="index" width="60" v-if="false"/>
+            <el-table-column :label="$t('checkups.table.serialNumber')" align="center" type="index" width="60"
+              v-if="false" />
             <el-table-column :label="$t('views.name')" align="center" prop="archiveName" width="100">
               <template #default="scope">
                 <span class="name-link" @click.stop="navigateToHistory(scope.row)">
@@ -69,13 +70,15 @@
             </el-table-column>
             <el-table-column :label="$t('checkups.table.content')" align="center">
               <template #default="scope">
-                <div v-if="scope.row.content" class="content-container" :class="getContentStatusClass(scope.row)"
-                  @mouseenter="startMarquee(scope.$index, scope.row.content)" @mouseleave="stopMarquee(scope.$index)">
-                  <div class="marquee-text" :ref="el => { if (el) marqueeRefs[scope.$index] = el }">
-                    {{ getContentSummary(scope.row.content) }}
+                <el-tooltip :content="getContentSummary(scope.row.content)" placement='right'>
+                  <div v-if="scope.row.content" class="content-container" :class="getContentStatusClass(scope.row)"
+                    @mouseenter="startMarquee(scope.$index, scope.row.content)" @mouseleave="stopMarquee(scope.$index)">
+                    <div class="marquee-text" :ref="el => { if (el) marqueeRefs[scope.$index] = el }">
+                      {{ getContentSummary(scope.row.content) }}
+                    </div>
                   </div>
-                </div>
-                <div v-else>{{ scope.row.content }}</div>
+                  <div v-else>{{ scope.row.content }}</div>
+                </el-tooltip>
               </template>
             </el-table-column>
             <el-table-column :label="$t('checkups.checkTypeLabel')" align="center" prop="checkType">
@@ -95,12 +98,13 @@
                 <span>{{ parseTime(scope.row.checkupDate, '{y}-{m}-{d} {h}:{i}:{s}') }}</span>
               </template>
             </el-table-column>
-            <el-table-column :label="$t('device.dept')" align="center" prop="deptId" >
+            <el-table-column :label="$t('device.dept')" align="center" prop="deptId">
               <template #default="scope">
                 <span>{{ getDeptNameById(scope.row.deptId) }}</span>
               </template>
             </el-table-column>
-            <el-table-column :label="$t('views.operation')" align="center" class-name="small-padding fixed-width" width="150">
+            <el-table-column :label="$t('views.operation')" align="center" class-name="small-padding fixed-width"
+              width="150">
               <template #default="scope">
                 <el-button link type="primary" icon="Edit" @click.native.stop="handleUpdate(scope.row)"
                   v-hasPermi="['health:checkups:edit']">{{ $t('common.edit') }}</el-button>
