@@ -23,7 +23,7 @@ const isExt = computed(() => {
 })
 
 const type = computed(() => {
-  if (isExt.value) {
+  if (isExt.value || props.newWindow) {
     return 'a'
   }
   return 'router-link'

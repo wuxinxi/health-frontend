@@ -5,9 +5,10 @@
   },
   "menus": {
     "首页": "Index",
-    "体检中心": "Health center",
+    "健康数据": "Health data",
     "设备管理": "Device",
-    "用户档案": "Archive",
+    "设备入库": "Device entry",
+    "健康档案": "Archive",
     "体检记录": "Record",
     "系统管理": "System",
     "系统监控": "System monitor",
