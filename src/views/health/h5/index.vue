@@ -56,6 +56,8 @@ import bf_icon from '@/assets/h5/bf_icon.png';
 import spo2_icon from '@/assets/h5/bo_icon.png';
 import bp_icon from '@/assets/h5/bp_icon.png';
 import bs_icon from '@/assets/h5/bs_icon.png';
+import cho_icon from '@/assets/h5/cho_icon.png';
+import diagnosis_icon from '@/assets/h5/diagnosis_icon.png';
 import ecg_icon from '@/assets/h5/ecg_icon.png';
 import hemoglobin_icon from '@/assets/h5/hemoglobin_icon.png';
 import rtcf_icon from '@/assets/h5/rtcf_icon.png';
@@ -83,9 +85,10 @@ const healthItems = ref([
   { name: i18n.global.t('route.urine'), icon: urine_icon, routePath: '/h5/me/urine' },
   { name: i18n.global.t('route.whr'), icon: whr_icon, routePath: '/h5/me/whr' },
   { name: i18n.global.t('route.vision'), icon: vision_icon, routePath: '/h5/me/vision' },
+  { name: i18n.global.t('views.bf.indicators.cholesterol'), icon: cho_icon, routePath: '/h5/me/cho' },
   { name: i18n.global.t('route.scl90'), icon: scl90_icon, routePath: '/h5/me/scl90' },
   { name: i18n.global.t('route.zytzbs'), icon: tcm_icon, routePath: '/h5/me/tcm' },
-  { name: i18n.global.t('route.diagnosis'), icon: tcm_icon, routePath: '/h5/me/diagnosis' },
+  { name: i18n.global.t('route.diagnosis'), icon: diagnosis_icon, routePath: '/h5/me/diagnosis' },
   { name: 'AI 报告', icon: ai_report_icon, routePath: '/h5/me/vision' },
 ]);
 

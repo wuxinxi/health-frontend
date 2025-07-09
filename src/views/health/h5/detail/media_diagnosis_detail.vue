@@ -1,46 +1,59 @@
 <template>
   <div class="media-diagnosis-history">
-    <div v-for="item in records" :key="item.id" class="history-item">
-      <div class="history-time-bar">
-        <i class="el-icon-time"></i>
-        <span>{{ item.measuredAt }}</span>
-      </div>
-      <div class="media-imgs-row">
-        <div class="media-img-card" v-for="(img, idx) in [item.faceImgUrl, item.tongueImgUrl]" :key="idx" @click="openPreview(item, idx)">
-          <img :src="img" :alt="idx === 0 ? '面诊图片' : '舌诊图片'" />
-          <div class="img-label">{{ idx === 0 ? '面诊' : '舌诊' }}</div>
+    <template v-if="records.length > 0">
+      <div v-for="item in records" :key="item.id" class="history-item">
+        <div class="history-time-bar">
+          <i class="el-icon-time"></i>
+          <span>{{ item.measuredAt }}</span>
         </div>
-      </div>
-      <div class="user-symptoms-card">
-        <div class="user-symptoms-title">
-          <i class="el-icon-edit"></i>
-          用户症状
-        </div>
-        <ul class="user-symptoms-list">
-          <li v-for="(symptom, idx) in item.symptomSurvey" :key="idx">
-            <i class="el-icon-circle-check"></i> {{ symptomLabel(symptom) }}
-          </li>
-        </ul>
-      </div>
-      <div class="ai-report-card">
-        <div class="ai-report-header" @click="toggleReport(item.id)">
-          <i class="el-icon-document"></i>
-          <span>AI 分析报告</span>
-          <i :class="['el-icon-arrow-down', { rotated: expandedReportId === item.id }]" />
-        </div>
-        <el-collapse-transition>
-          <div v-show="expandedReportId === item.id" class="ai-report-content">
-            <MarkdownViewer :content="item.aiAnalysis" />
+        <div class="media-imgs-row">
+          <div class="media-img-card" v-for="(img, idx) in [item.faceImgUrl, item.tongueImgUrl]" :key="idx"
+            @click="openPreview(item, idx)">
+            <img :src="img" :alt="idx === 0 ? '面诊图片' : '舌诊图片'" />
+            <div class="img-label">{{ idx === 0 ? '面诊' : '舌诊' }}</div>
           </div>
-        </el-collapse-transition>
+        </div>
+        <div class="user-symptoms-card">
+          <div class="user-symptoms-title">
+            <i class="el-icon-edit"></i>
+            用户症状
+          </div>
+          <ul class="user-symptoms-list">
+            <li v-for="(symptom, idx) in item.symptomSurvey" :key="idx">
+              <i class="el-icon-circle-check"></i> {{ symptomLabel(symptom) }}
+            </li>
+          </ul>
+        </div>
+        <div class="ai-report-card">
+          <div class="ai-report-header" @click="toggleReport(item.id)">
+            <i class="el-icon-document"></i>
+            <span>AI 分析报告</span>
+            <i :class="['el-icon-arrow-down', { rotated: expandedReportId === item.id }]" />
+          </div>
+          <el-collapse-transition>
+            <div v-show="expandedReportId === item.id" class="ai-report-content">
+              <MarkdownViewer :content="item.aiAnalysis" />
+            </div>
+          </el-collapse-transition>
+        </div>
       </div>
-    </div>
-    <el-dialog v-model="previewVisible" width="90vw" top="5vh" :show-close="true" class="img-preview-dialog" :close-on-click-modal="true">
+    </template>
+
+    <template v-else>
+      <div class="no-data-message">
+        {{ $t('index.noData') }}
+      </div>
+    </template>
+
+    <el-dialog v-model="previewVisible" width="90vw" top="5vh" :show-close="true" class="img-preview-dialog"
+      :close-on-click-modal="true">
       <div>
         <img :src="previewImg" class="preview-img" />
         <div class="preview-switch">
-          <el-button @click="switchImg(-1)"  :icon="DArrowLeft" :style="{ visibility: previewImgs.length <= 1 || previewIdx === 0 ? 'hidden' : 'visible' }"></el-button>
-          <el-button @click="switchImg(1)"   :icon="DArrowRight"  :style="{ visibility: previewImgs.length <= 1 || previewIdx === previewImgs.length - 1 ? 'hidden' : 'visible' }"></el-button>
+          <el-button @click="switchImg(-1)" :icon="DArrowLeft"
+            :style="{ visibility: previewImgs.length <= 1 || previewIdx === 0 ? 'hidden' : 'visible' }"></el-button>
+          <el-button @click="switchImg(1)" :icon="DArrowRight"
+            :style="{ visibility: previewImgs.length <= 1 || previewIdx === previewImgs.length - 1 ? 'hidden' : 'visible' }"></el-button>
         </div>
       </div>
     </el-dialog>
@@ -48,12 +61,12 @@
 </template>
 
 <script setup>
-import { CHECK_TYPE } from '@/constants/check_type_constants';
 import { getRecentCheckupListByCheckType } from '@/api/health/h5';
-import useH5Store from '@/store/modules/h5'
-import MarkdownViewer from '@/components/MarkdownViewer'
-import { DArrowLeft, DArrowRight } from '@element-plus/icons-vue'
-import { symptomLabel } from '@/language'
+import MarkdownViewer from '@/components/MarkdownViewer';
+import { CHECK_TYPE } from '@/constants/check_type_constants';
+import { symptomLabel } from '@/language';
+import useH5Store from '@/store/modules/h5';
+import { DArrowLeft, DArrowRight } from '@element-plus/icons-vue';
 
 const h5Store = useH5Store()
 const records = ref([]);
@@ -100,6 +113,7 @@ function switchImg(dir) {
   background: #f6fafd;
   min-height: 100vh;
 }
+
 .history-item {
   margin-bottom: 28px;
   border-radius: 18px;
@@ -107,6 +121,7 @@ function switchImg(dir) {
   background: #fff;
   padding: 0 0 18px 0;
 }
+
 .history-time-bar {
   display: flex;
   align-items: center;
@@ -122,12 +137,14 @@ function switchImg(dir) {
   gap: 6px;
   font-weight: 500;
 }
+
 .media-imgs-row {
   display: flex;
   justify-content: center;
   gap: 24px;
   margin-bottom: 14px;
 }
+
 .media-img-card {
   background: #fafdff;
   border-radius: 14px;
@@ -141,9 +158,11 @@ function switchImg(dir) {
   min-width: 120px;
   max-width: 150px;
 }
+
 .media-img-card:hover {
   box-shadow: 0 4px 18px rgba(64, 158, 255, 0.18);
 }
+
 .media-img-card img {
   width: 110px;
   height: 90px;
@@ -153,6 +172,7 @@ function switchImg(dir) {
   margin-bottom: 6px;
   background: #fff;
 }
+
 .img-label {
   font-size: 13px;
   color: #409eff;
@@ -161,6 +181,7 @@ function switchImg(dir) {
   padding: 2px 10px;
   margin-bottom: 2px;
 }
+
 .user-symptoms-card {
   margin: 0 16px 10px 16px;
   border-radius: 12px;
@@ -168,6 +189,7 @@ function switchImg(dir) {
   box-shadow: 0 1px 6px rgba(64, 158, 255, 0.08);
   padding: 10px 12px 8px 12px;
 }
+
 .user-symptoms-title {
   font-size: 15px;
   font-weight: bold;
@@ -177,6 +199,7 @@ function switchImg(dir) {
   gap: 6px;
   margin-bottom: 6px;
 }
+
 .user-symptoms-list {
   list-style: none;
   padding: 0;
@@ -185,6 +208,7 @@ function switchImg(dir) {
   flex-wrap: wrap;
   gap: 10px 18px;
 }
+
 .user-symptoms-list li {
   font-size: 14px;
   color: #409eff;
@@ -195,6 +219,7 @@ function switchImg(dir) {
   align-items: center;
   gap: 4px;
 }
+
 .ai-report-card {
   margin: 0 16px;
   border-radius: 12px;
@@ -202,6 +227,7 @@ function switchImg(dir) {
   box-shadow: 0 1px 6px rgba(64, 158, 255, 0.08);
   margin-top: 12px;
 }
+
 .ai-report-header {
   font-size: 15px;
   font-weight: bold;
@@ -213,13 +239,16 @@ function switchImg(dir) {
   user-select: none;
   padding: 12px 10px 8px 10px;
 }
+
 .ai-report-header .el-icon-arrow-down {
   font-size: 16px;
   transition: transform 0.2s;
 }
+
 .ai-report-header .rotated {
   transform: rotate(180deg);
 }
+
 .ai-report-content {
   font-size: 14px;
   color: #333;
@@ -229,6 +258,7 @@ function switchImg(dir) {
   padding: 12px 14px 14px 14px;
   margin: 0 10px 10px 10px;
 }
+
 .img-preview-dialog .el-dialog__body {
   padding: 0;
   background: #222;
@@ -244,6 +274,7 @@ function switchImg(dir) {
   background: #fff;
   box-shadow: 0 2px 16px rgba(64, 158, 255, 0.18);
 }
+
 .preview-switch {
   position: absolute;
   top: 50%;
@@ -254,6 +285,7 @@ function switchImg(dir) {
   width: 100%;
   pointer-events: none;
 }
+
 .preview-switch .el-button {
   pointer-events: auto;
   background: #fff;
@@ -261,37 +293,52 @@ function switchImg(dir) {
   border: none;
   box-shadow: 0 2px 8px rgba(64, 158, 255, 0.12);
 }
+
 @media (max-width: 480px) {
   .media-imgs-row {
     gap: 10px;
   }
+
   .media-img-card {
     min-width: 100px;
     max-width: 120px;
     padding: 8px 4px 2px 4px;
   }
+
   .media-img-card img {
     width: 90px;
     height: 70px;
   }
+
   .img-label {
     font-size: 12px;
     padding: 2px 8px;
   }
+
   .user-symptoms-card {
     margin: 0 2px 10px 2px;
     padding: 8px 6px 6px 6px;
   }
+
   .ai-report-card {
     margin: 0 2px;
   }
+
   .preview-img-wrap {
     height: 60vw;
     max-height: 60vw;
   }
+
   .preview-img {
     max-width: 90vw;
     max-height: 60vw;
   }
+}
+
+.no-data-message {
+  text-align: center;
+  color: #909399;
+  font-size: 16px;
+  margin-top: 20px;
 }
 </style>
