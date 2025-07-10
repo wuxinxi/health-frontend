@@ -3,11 +3,11 @@
     <IndicatorCard
       :title="$t('views.temperature.title')"
       :indicators="indicators"
-      :ranges="indicatorRanges"
+      :ranges="temperatureIndicatorRanges"
       :col-span="8" />
     
     <ReferenceRangeCard
-      :reference-data="referenceData"
+      :reference-data="temperatureReferenceData"
       :measurement-advice="measurementAdvice" />
     
     <TrendCard :chart-data="chartData" />
@@ -48,10 +48,6 @@ const aiEvaluation = ref('')
 const indicators = ref([
   { name: i18n.global.t('views.temperature.indicators.temperature'), value: 0, unit: '°C' }
 ]);
-
-const indicatorRanges = temperatureIndicatorRanges
-
-const referenceData = temperatureReferenceData
 
 const measurementAdvice = ref(i18n.global.t('views.temperature.measurementAdvice'));
 

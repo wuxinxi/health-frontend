@@ -541,7 +541,7 @@
         "spo2": {
             "title": "血氧指标",
             "indicators": {
-                "bloodOxygenSaturation": "血氧饱和度",
+                "bloodOxygenSaturation": "血氧",
                 "heartRate": "心率"
             },
             "descriptions": {

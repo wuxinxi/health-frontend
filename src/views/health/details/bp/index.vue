@@ -3,11 +3,11 @@
     <IndicatorCard
       :title="$t('views.bp.title')"
       :indicators="indicators"
-      :ranges="indicatorRanges"
+      :ranges="bpIndicatorRanges"
       :col-span="8" />
     
     <ReferenceRangeCard
-      :reference-data="referenceData"
+      :reference-data="bpReferenceData"
       :measurement-advice="measurementAdvice" />
     
     <TrendCard :chart-data="chartData" />
@@ -25,7 +25,7 @@ import IndicatorCard from '@/components/HealthDetail/IndicatorCard.vue'
 import ReferenceRangeCard from '@/components/HealthDetail/ReferenceRangeCard.vue'
 import TrendCard from '@/components/HealthDetail/TrendCard.vue'
 import AiSuggestionCard from '@/components/HealthDetail/AiSuggestionCard.vue'
-
+import { bpIndicatorRanges, bpReferenceData } from '@/config/indicatorRanges'
 import { getArchiveById } from "@/api/health/archive";
 import { getBpByCheckupId, listBpByLatest } from "@/api/health/bp";
 
@@ -51,19 +51,6 @@ const indicators = ref([
   { name: i18n.global.t('views.bp.indicators.diastolic'), value: 0, unit: 'mmHg', status: i18n.global.t('views.bp.status.unknown') },
   { name: i18n.global.t('views.bp.indicators.heartRate'), value: 0, unit: i18n.global.t('views.bp.units.bpm'), status: i18n.global.t('views.bp.status.unknown') }
 ])
-
-// 指标范围配置
-const indicatorRanges = {
-  [i18n.global.t('views.bp.indicators.systolic')]: {
-    normal: [90, 140]
-  },
-  [i18n.global.t('views.bp.indicators.diastolic')]: {
-    normal: [60, 90]
-  },
-  [i18n.global.t('views.bp.indicators.heartRate')]: {
-    normal: [60, 100]
-  }
-}
 
 onMounted(() => {
   const stateMeta = route.query
@@ -103,31 +90,6 @@ function getBpListByLatest(query) {
     chartData.datasets[2].data = bpList.map(item => item.heartRate)
   })
 }
-
-// 参考范围数据
-const referenceData = ref([
-  {
-    index: i18n.global.t('views.bp.indicators.systolic'),
-    low: '< 90 mmHg',
-    normal: '90-140 mmHg',
-     high: '> 140 mmHg',
-    description: i18n.global.t('views.bp.descriptions.systolic')
-  },
-  {
-    index: i18n.global.t('views.bp.indicators.diastolic'),
-    low: '< 60 mmHg',
-    normal: '60-90 mmHg',
-    high: '> 90 mmHg',
-    description: i18n.global.t('views.bp.descriptions.diastolic')
-  },
-  {
-    index: i18n.global.t('views.bp.indicators.heartRate'),
-    low: '< 60 '+i18n.global.t('views.bp.units.bpm'),
-    normal: '60-100 '+i18n.global.t('views.bp.units.bpm'),
-    high: '> 100 '+i18n.global.t('views.bp.units.bpm'),
-    description: i18n.global.t('views.bp.descriptions.heartRate')
-  }
-])
 
 // 测量建议
 const measurementAdvice = ref(i18n.global.t('views.bp.measurementAdvice'))

@@ -235,7 +235,7 @@ export const temperatureReferenceData = ref([
 ])
 
 // 尿酸
-const uaIndicatorRanges = {
+export const uaIndicatorRanges = {
   [i18n.global.t('views.ua.indicators.ua')]: {
     normal: [210, 420], // 男性范围，女性范围为[150, 360]
     gender: {
@@ -270,7 +270,7 @@ export const whrIndicatorRanges = {
   default: { normal: [0, 100] },
 }
 
-export const referenceData = ref([
+export const whrReferenceData = ref([
   {
     index: i18n.global.t('views.whr.indicators.waistLine'),
     low: '< 70',

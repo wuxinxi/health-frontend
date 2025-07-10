@@ -3,11 +3,11 @@
     <IndicatorCard
       :title="$t('views.ua.title')"
       :indicators="indicators"
-      :ranges="indicatorRanges"
+      :ranges="uaIndicatorRanges"
       :col-span="12" />
     
     <ReferenceRangeCard
-      :reference-data="referenceData"
+      :reference-data="uaReferenceData"
       :measurement-advice="measurementAdvice" />
     
     <TrendCard :chart-data="chartData" />
@@ -26,6 +26,7 @@ import ReferenceRangeCard from '@/components/HealthDetail/ReferenceRangeCard.vue
 import TrendCard from '@/components/HealthDetail/TrendCard.vue'
 import AiSuggestionCard from '@/components/HealthDetail/AiSuggestionCard.vue'
 import i18n from '@/language'
+import { uaIndicatorRanges, uaReferenceData } from '@/config/indicatorRanges'
 
 import { getArchiveById } from "@/api/health/archive";
 import { getUaByCheckupId, listUaByLatest } from "@/api/health/ua";
@@ -76,9 +77,9 @@ function getArchiveInfo(archiveId) {
     userInfo.value = response.data
     // 根据性别调整尿酸正常范围
     if (userInfo.value.gender === 0) { // 男性
-      indicatorRanges['尿酸'].normal = indicatorRanges['尿酸'].gender.male
+      uaIndicatorRanges[i18n.global.t('views.ua.indicators.ua')].normal = uaIndicatorRanges[i18n.global.t('views.ua.indicators.ua')].gender.male
     } else if (userInfo.value.gender === 1) { // 女性
-      indicatorRanges['尿酸'].normal = indicatorRanges['尿酸'].gender.female
+      uaIndicatorRanges[i18n.global.t('views.ua.indicators.ua')].normal = uaIndicatorRanges[i18n.global.t('views.ua.indicators.ua')].gender.female
     }
   })
 }

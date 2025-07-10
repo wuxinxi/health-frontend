@@ -3,11 +3,11 @@
     <IndicatorCard
       :title="$t('views.cho.title')"
       :indicators="cholesterolIndicators"
-      :ranges="indicatorRanges"
+      :ranges="choIndicatorRanges"
       :col-span="12" />
     
     <ReferenceRangeCard
-      :reference-data="referenceData"
+      :reference-data="choReferenceData"
       :measurement-advice="measurementAdvice" />
     
     <TrendCard :chart-data="chartData" />
@@ -25,7 +25,7 @@ import IndicatorCard from '@/components/HealthDetail/IndicatorCard.vue'
 import ReferenceRangeCard from '@/components/HealthDetail/ReferenceRangeCard.vue'
 import TrendCard from '@/components/HealthDetail/TrendCard.vue'
 import AiSuggestionCard from '@/components/HealthDetail/AiSuggestionCard.vue'
-
+import { choIndicatorRanges, choReferenceData } from '@/config/indicatorRanges'
 import { getArchiveById } from "@/api/health/archive";
 import { getInfoByCheckupId, getListByLatest } from "@/api/health/cholesterol";
 import i18n from '@/language';
@@ -87,16 +87,6 @@ function getCholesterolListByLatest(query) {
   })
 }
 
-const referenceData = ref([
-  {
-    index: i18n.global.t('views.cho.indicators.cholesterol'),
-    low: '< 3.1',
-    normal: '3.1-5.7',
-    high: '> 5.7',
-    description: i18n.global.t('views.cho.ranges.cholesterol.description')
-  }
-])
-
 const measurementAdvice = ref(i18n.global.t('views.cho.measurementAdvice'))
 
 const aiEvaluation = ref('')
@@ -118,11 +108,6 @@ const chartData = reactive({
   ]
 })
 
-const indicatorRanges = {
-  [i18n.global.t('views.cho.indicators.cholesterol')]: {
-    normal: [3.1, 5.7]
-  }
-}
 </script>
 
 <style scoped>

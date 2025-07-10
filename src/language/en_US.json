@@ -532,7 +532,7 @@
     "spo2": {
       "title": "SPO2 Indicators",
       "indicators": {
-        "bloodOxygenSaturation": "Blood Oxygen Saturation",
+        "bloodOxygenSaturation": "Spo2",
         "heartRate": "Heart Rate"
       },
       "descriptions": {

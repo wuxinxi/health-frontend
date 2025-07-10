@@ -74,7 +74,7 @@ const props = defineProps({
   // 左侧面板最大大小
   leftMaxSize: {
     type: Number,
-    default: 20
+    default: 18
   },
   // 右侧面板最小大小
   rightMinSize: {
@@ -84,7 +84,7 @@ const props = defineProps({
   // 右侧面板最大大小
   rightMaxSize: {
     type: Number,
-    default: 90
+    default: 100
   },
   // 行间距
   gutter: {

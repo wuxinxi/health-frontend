@@ -3,11 +3,11 @@
     <IndicatorCard
       :title="$t('views.spo2.title')"
       :indicators="spo2Indicators"
-      :ranges="indicatorRanges"
+      :ranges="spo2IndicatorRanges"
       :col-span="12" />
     
     <ReferenceRangeCard
-      :reference-data="referenceData"
+      :reference-data="spo2ReferenceData"
       :measurement-advice="measurementAdvice" />
     
     <TrendCard :chart-data="chartData" />
@@ -25,10 +25,9 @@ import IndicatorCard from '@/components/HealthDetail/IndicatorCard.vue'
 import ReferenceRangeCard from '@/components/HealthDetail/ReferenceRangeCard.vue'
 import TrendCard from '@/components/HealthDetail/TrendCard.vue'
 import AiSuggestionCard from '@/components/HealthDetail/AiSuggestionCard.vue'
-
 import { getArchiveById } from "@/api/health/archive";
 import { getInfoByCheckupId, getListByLatest } from "@/api/health/spo2";
-
+import { spo2IndicatorRanges, spo2ReferenceData } from "@/config/indicatorRanges";
 import { useRoute } from 'vue-router'
 const route = useRoute()
 
@@ -48,33 +47,6 @@ import i18n from '@/language';
 const spo2Indicators = ref([
   { name: i18n.global.t('views.spo2.indicators.bloodOxygenSaturation'), value: 0, key: 'bloodOxygenSaturation', unit: '%' },
   { name: i18n.global.t('views.spo2.indicators.heartRate'), value: 0, key: 'heartRate', unit: 'bpm' }
-]);
-
-// 指标范围配置
-const indicatorRanges = {
-  [i18n.global.t('views.spo2.indicators.bloodOxygenSaturation')]: {
-    normal: [95, 100]
-  },
-  [i18n.global.t('views.spo2.indicators.heartRate')]: {
-    normal: [60, 100]
-  }
-};
-
-const referenceData = ref([
-  {
-    index: i18n.global.t('views.spo2.indicators.bloodOxygenSaturation'),
-    low: '< 95%',
-    normal: '95-100%',
-    high: '-',
-    description: i18n.global.t('views.spo2.descriptions.bloodOxygenSaturation')
-  },
-  {
-    index: i18n.global.t('views.spo2.indicators.heartRate'),
-    low: '< 60',
-    normal: '60-100',
-    high: '> 100',
-    description: i18n.global.t('views.spo2.descriptions.heartRate')
-  }
 ]);
 
 const measurementAdvice = ref(i18n.global.t('views.spo2.measurementAdvice'));

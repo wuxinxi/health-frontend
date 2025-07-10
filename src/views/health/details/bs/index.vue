@@ -3,11 +3,11 @@
     <IndicatorCard
       :title="$t('views.bs.title')"
       :indicators="bsIndicators"
-      :ranges="indicatorRanges"
+      :ranges="bsIndicatorRanges"
       :col-span="12" />
     
     <ReferenceRangeCard
-      :reference-data="referenceData"
+      :reference-data="bsReferenceData"
       :measurement-advice="measurementAdvice" />
     
     <TrendCard :chart-data="chartData" />
@@ -25,7 +25,7 @@ import IndicatorCard from '@/components/HealthDetail/IndicatorCard.vue'
 import ReferenceRangeCard from '@/components/HealthDetail/ReferenceRangeCard.vue'
 import TrendCard from '@/components/HealthDetail/TrendCard.vue'
 import AiSuggestionCard from '@/components/HealthDetail/AiSuggestionCard.vue'
-
+import { bsIndicatorRanges, bsReferenceData } from '@/config/indicatorRanges'
 import { getArchiveById } from "@/api/health/archive";
 import { getInfoByCheckupId, getListByLatest } from "@/api/health/bs";
 import i18n from '@/language';
@@ -87,30 +87,6 @@ function getBsListByLatest(query) {
   })
 }
 
-const referenceData = ref([
-  {
-    index: i18n.global.t('views.bs.ranges.fasting.title'),
-    low: '< 3.9',
-    normal: '3.9-6.1',
-    high: '> 6.1',
-    description: i18n.global.t('views.bs.ranges.fasting.description')
-  },
-  {
-    index: i18n.global.t('views.bs.ranges.postprandial.title'),
-    low: '< 3.9',
-    normal: '3.9-7.8',
-    high: '> 7.8',
-    description: i18n.global.t('views.bs.ranges.postprandial.description')
-  },
-  {
-    index: i18n.global.t('views.bs.ranges.random.title'),
-    low: '< 3.9',
-    normal: '3.9-11.1',
-    high: '> 11.1',
-    description: i18n.global.t('views.bs.ranges.random.description')
-  }
-])
-
 const measurementAdvice = ref(i18n.global.t('views.bs.measurementAdvice'))
 
 const aiEvaluation = ref('')
@@ -133,11 +109,6 @@ const chartData = reactive({
   ]
 })
 
-const indicatorRanges = {
-  [i18n.global.t('views.bs.indicators.bs')]: {
-    normal: [3.9, 6.1]
-  }
-}
 </script>
 
 <style scoped>

@@ -3,11 +3,11 @@
     <IndicatorCard
       :title="$t('views.hemoglobin.title')"
       :indicators="indicators"
-      :ranges="indicatorRanges"
+      :ranges="hemoglobinIndicatorRanges"
       :col-span="12" />
     
     <ReferenceRangeCard
-      :reference-data="referenceData"
+      :reference-data="hemoglobinReferenceData"
       :measurement-advice="$t('views.hemoglobin.measurementAdvice')" />
     
     <TrendCard :chart-data="chartData" default-type="bar"/>
@@ -26,6 +26,7 @@ import IndicatorCard from '@/components/HealthDetail/IndicatorCard.vue'
 import ReferenceRangeCard from '@/components/HealthDetail/ReferenceRangeCard.vue'
 import TrendCard from '@/components/HealthDetail/TrendCard.vue'
 import AiSuggestionCard from '@/components/HealthDetail/AiSuggestionCard.vue'
+import { hemoglobinIndicatorRanges, hemoglobinReferenceData } from '@/config/indicatorRanges'
 
 import { getArchiveById } from "@/api/health/archive";
 import { getHemoglobinByCheckupId, listHemoglobinByLatest } from "@/api/health/hemoglobin";

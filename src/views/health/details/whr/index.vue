@@ -3,11 +3,11 @@
     <IndicatorCard
       :title="$t('views.whr.title')"
       :indicators="whrIndicators"
-      :ranges="indicatorRanges"
+      :ranges="whrIndicatorRanges"
       :col-span="8" />
     
     <ReferenceRangeCard
-      :reference-data="referenceData"
+      :reference-data="whrReferenceData"
       :measurement-advice="measurementAdvice" />
     
     <TrendCard :chart-data="chartData" />
@@ -24,7 +24,7 @@ import BaseLayout from '@/components/HealthDetail/BaseLayout.vue'
 import IndicatorCard from '@/components/HealthDetail/IndicatorCard.vue'
 import ReferenceRangeCard from '@/components/HealthDetail/ReferenceRangeCard.vue'
 import TrendCard from '@/components/HealthDetail/TrendCard.vue'
-import { onMounted, reactive, ref } from 'vue'
+import { whrIndicatorRanges, whrReferenceData } from '@/config/indicatorRanges'
 
 import i18n from '@/language'
 
@@ -59,30 +59,6 @@ const indicatorRanges = {
   [i18n.global.t('views.whr.indicators.ratio')]: { normal: [0.75, 0.85] },
   default: { normal: [0, 100] }
 }
-
-const referenceData = ref([
-  {
-    index: i18n.global.t('views.whr.indicators.waistLine'),
-    low: '< 70',
-    normal: '70-85',
-    high: '> 85',
-    description: i18n.global.t('views.whr.descriptions.waistLine')
-  },
-  {
-    index: i18n.global.t('views.whr.indicators.hipLine'),
-    low: '< 90',
-    normal: '90-100',
-    high: '> 100',
-    description: i18n.global.t('views.whr.descriptions.hipLine')
-  },
-  {
-    index: i18n.global.t('views.whr.indicators.ratio'),
-    low: '< 0.75',
-    normal: '0.75-0.85',
-    high: '> 0.85',
-    description: i18n.global.t('views.whr.descriptions.ratio')
-  }
-])
 
 const measurementAdvice = ref(i18n.global.t('views.whr.measurementAdvice'))
 

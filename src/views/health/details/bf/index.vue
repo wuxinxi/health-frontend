@@ -3,11 +3,11 @@
     <IndicatorCard
       :title="$t('views.bf.title')"
       :indicators="lipidIndicators"
-      :ranges="indicatorRanges"
+      :ranges="bfIndicatorRanges"
       :col-span="6" />
     
     <ReferenceRangeCard
-      :reference-data="referenceData"
+      :reference-data="bfReferenceData"
       :measurement-advice="measurementAdvice" />
     
     <TrendCard :chart-data="chartData" />
@@ -24,8 +24,7 @@ import BaseLayout from '@/components/HealthDetail/BaseLayout.vue'
 import IndicatorCard from '@/components/HealthDetail/IndicatorCard.vue'
 import ReferenceRangeCard from '@/components/HealthDetail/ReferenceRangeCard.vue'
 import TrendCard from '@/components/HealthDetail/TrendCard.vue'
-import { onMounted, reactive, ref } from 'vue'
-
+import { bfIndicatorRanges, bfReferenceData } from '@/config/indicatorRanges'
 import { getArchiveById } from "@/api/health/archive"
 import { getInfoByCheckupId, getListByLatest } from "@/api/health/bf"
 import i18n from '@/language'
@@ -93,37 +92,6 @@ function getBfListByLatest(query) {
   })
 }
 
-const referenceData = ref([
-  {
-    index: i18n.global.t('views.bf.indicators.cholesterol'),
-    low: '< 3.1',
-    normal: '3.1-5.7',
-    high: '> 5.7',
-    description: i18n.global.t('views.bf.descriptions.cholesterol')
-  },
-  {
-    index: i18n.global.t('views.bf.indicators.hdl'),
-    low: '< 1.0',
-    normal: '1.0-2.0',
-    high: '> 2.0',
-    description: i18n.global.t('views.bf.descriptions.hdl')
-  },
-  {
-    index: i18n.global.t('views.bf.indicators.ldl'),
-    low: '< 0',
-    normal: '0-3.4',
-    high: '> 3.4',
-    description: i18n.global.t('views.bf.descriptions.ldl')
-  },
-  {
-    index: i18n.global.t('views.bf.indicators.trig'),
-    low: '< 0.4',
-    normal: '0.4-1.7',
-    high: '> 1.7',
-    description: i18n.global.t('views.bf.descriptions.trig')
-  }
-])
-
 const measurementAdvice = ref(i18n.global.t('views.bf.measurementAdvice'))
 
 const aiEvaluation = ref('')
@@ -159,20 +127,7 @@ const chartData = reactive({
     }
   ]
 })
-const indicatorRanges = {
-  [i18n.global.t('views.bf.indicators.cholesterol')]: {
-    normal: [3.1, 5.7]
-  },
-  [i18n.global.t('views.bf.indicators.hdl')]: {
-    normal: [1.0, 2.0]
-  },
-  [i18n.global.t('views.bf.indicators.ldl')]: {
-    normal: [0, 3.4]
-  },
-  [i18n.global.t('views.bf.indicators.trig')]: {
-    normal: [0.4, 1.7]
-  }
-}
+
 </script>
 
 <style scoped>
