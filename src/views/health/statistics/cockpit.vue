@@ -51,6 +51,20 @@
           </span>
         </template>
       </el-table-column>
+      <el-table-column label="占比" align="center" min-width="180">
+        <template #default="scope">
+          <div style="display:flex;align-items:center;gap:8px;">
+            <el-progress
+              :percentage="getPercent(scope.row.archiveCount)"
+              :stroke-width="14"
+              color="#409EFF"
+              style="flex:1"
+              :show-text="false"
+            />
+            <span style="width:48px;text-align:right;">{{ getPercent(scope.row.archiveCount) }}%</span>
+          </div>
+        </template>
+      </el-table-column>
       <el-table-column label="创建时间" align="center" prop="createTime" min-width="180">
         <template #default="scope">
           <span>{{ parseTime(scope.row.createTime) }}</span>
@@ -79,8 +93,12 @@ function getDeptList() {
   });
 }
 
+function getPercent(count) {
+  if (!archiveTotal.value) return 0;
+  return ((count / archiveTotal.value) * 100).toFixed(1);
+}
+
 getDeptList();
-// parseTime 方法请确保已全局引入或在 proxy 上可用
 </script>
 
 <style scoped>
