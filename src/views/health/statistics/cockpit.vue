@@ -31,14 +31,13 @@
       class="dept-table"
       default-expand-all="true"
       border
-      stripe
       size="large"
       highlight-current-row
       style="width: 100%"
     >
       <el-table-column prop="deptName" label="部门名称" min-width="260">
         <template #default="scope">
-          <span :class="{'highlight': scope.row.archiveCount > 0}">
+          <span :class="{'highlight': scope.row.archiveCount > 0}" style="font-size: 16px;">
             <i class="el-icon-s-flag" style="margin-right:6px;color:#409EFF"></i>
             {{ scope.row.deptName }}
           </span>
@@ -46,7 +45,7 @@
       </el-table-column>
       <el-table-column prop="archiveCount" label="注册人数" min-width="120" align="center">
         <template #default="scope">
-          <span :class="{'zero': scope.row.archiveCount === 0}">
+          <span :class="{'zero': scope.row.archiveCount === 0}" style="font-size: 16px;">
             {{ scope.row.archiveCount }}
           </span>
         </template>
@@ -61,11 +60,11 @@
               style="flex:1"
               :show-text="false"
             />
-            <span style="width:48px;text-align:right;">{{ getPercent(scope.row.archiveCount) }}%</span>
+            <span style="min-width:48px;text-align:right;">{{ getPercent(scope.row.archiveCount) }}%</span>
           </div>
         </template>
       </el-table-column>
-      <el-table-column label="创建时间" align="center" prop="createTime" min-width="180">
+      <el-table-column label="创建时间" align="center" prop="createTime" min-width="150" style="font-size: 16px;">
         <template #default="scope">
           <span>{{ parseTime(scope.row.createTime) }}</span>
         </template>
