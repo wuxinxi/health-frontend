@@ -47,7 +47,13 @@
             <el-table-column type="selection" width="55" align="center" />
             <el-table-column :label="$t('views.serialNumber')" align="center" type="index" width="60" v-if="false" />
             <el-table-column label="ID" align="center" prop="id" v-if="false" />
-            <el-table-column :label="$t('views.name')" align="center" prop="name" width="110"/>
+            <el-table-column :label="$t('views.name')" align="center" prop="name" width="110">
+              <template #default="scope">
+                <span class="name-link" @click.stop="navigateToReport(scope.row)">
+                  {{ scope.row.name }}
+                </span>
+              </template>
+            </el-table-column>
             <el-table-column :label="$t('views.gender')" align="center" prop="gender" width="80">
               <template #default="scope">
                 <dict-tag :options="sys_user_sex" :value="scope.row.gender" />
@@ -181,6 +187,13 @@ const { queryParams, form, rules } = toRefs(data);
 function navigateToProfile(row) {
   const id = row.id;
   proxy.$router.push({ path: `/archive/info/${id}` });
+}
+
+function navigateToReport(row) {
+  const id = row.id
+  proxy.$router.push({
+    path: `/archive/report/${id}`,
+  })
 }
 
 /** 查询用户档案列表 */
@@ -327,3 +340,15 @@ onUnmounted(() => {
 
 getList();
 </script>
+
+<style scoped>
+.name-link {
+  cursor: pointer;
+  color: #409EFF;
+  text-decoration: none;
+}
+
+.name-link:hover {
+  text-decoration: underline;
+}
+</style>

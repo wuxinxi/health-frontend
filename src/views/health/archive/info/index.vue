@@ -51,8 +51,6 @@ onMounted(() => {
   if (proxy.$route.query.d_id) {
     deptId.value = proxy.$route.query.d_id
   }
-
-  console.log('mounted.....', deptId.value)
 })
 
 </script>

@@ -113,7 +113,14 @@ export const constantRoutes = [
         component: () => import('@/views/health/archive/info/create'),
         name: 'Create',
         meta: { title: getString('route.createArchive'), icon: 'user' }
-      }
+      },
+      {
+        path: 'report/:id(\\d+)',
+        component: () => import('@/views/health/report/index'),
+        name: 'HealthReport',
+        meta: { title: getString('route.report'), showAIFloatingWindow: false },
+        hidden: true
+      },
     ]
   },
   {
@@ -243,12 +250,6 @@ export const constantRoutes = [
   {
     path: "/statistics/dashboard2",
     component: () => import('@/views/health/dashboard/index2'),
-    meta: { showAIFloatingWindow: false },
-    hidden: true
-  },
-  {
-    path: "/report",
-    component: () => import('@/views/health/report/index'),
     meta: { showAIFloatingWindow: false },
     hidden: true
   },
