@@ -50,3 +50,11 @@ export function delDept(deptId) {
     method: 'delete'
   })
 }
+
+// 院长驾驶舱
+export function getDeptListInfo() {
+  return request({
+    url: '/health/analysis/dept/list',
+    method: 'get'
+  })
+}
