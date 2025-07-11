@@ -38,7 +38,7 @@ onMounted(() => {
 }
 
 .scroll-area {
-  max-height: 77vh; /* 你可以调整为 60vh、500px 等 */
+  max-height: calc(100vh - 220px);
   overflow: auto;
   padding: 16px;
 }
