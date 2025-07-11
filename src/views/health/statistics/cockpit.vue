@@ -6,7 +6,7 @@
         <div class="card-content">
           <i class="el-icon-office-building card-icon"></i>
           <div>
-            <div class="card-title">部门总数</div>
+            <div class="card-title">医院总数</div>
             <div class="card-value">{{ deptTotal }}</div>
           </div>
         </div>
@@ -35,7 +35,7 @@
       highlight-current-row
       style="width: 100%"
     >
-      <el-table-column prop="deptName" label="部门名称" min-width="260">
+      <el-table-column prop="deptName" label="医院名称" min-width="260">
         <template #default="scope">
           <span :class="{'highlight': scope.row.archiveCount > 0}" style="font-size: 16px;">
             <i class="el-icon-s-flag" style="margin-right:6px;color:#409EFF"></i>
