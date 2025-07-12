@@ -14,7 +14,7 @@
             </div>
         </div>
 
-        <!-- 个人信息 -->
+        <!--个人信息 -->
         <div class="info-section vertical-info center-info">
             <div class="info-row">
                 <div class="info-label">姓名：</div>

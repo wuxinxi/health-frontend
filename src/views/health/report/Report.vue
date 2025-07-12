@@ -29,13 +29,13 @@ onMounted(() => {
 <style scoped>
 .app-container {
   padding: 20px;
-  background-color: #f5f5f5;
   min-height: 100vh;
 }
 
 .health-report {
   background: white;
   padding: 40px;
+  border: 1px solid #eaeaea;
   border-radius: 8px;
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
   max-width: 1000px;

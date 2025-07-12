@@ -27,18 +27,19 @@ onMounted(() => {
 
 <style scoped>
 .archive-card {
-  margin: 24px;
+  margin: 12px;
   padding: 0;
 }
 
 .header-bar {
+  padding: 0px 12px;
   background: #fff;
   box-shadow: 0 2px 8px #f0f1f2;
   z-index: 1;
 }
 
 .scroll-area {
-  max-height: calc(100vh - 220px);
+  max-height: calc(100vh - 200px);
   overflow: auto;
   padding: 16px;
 }
