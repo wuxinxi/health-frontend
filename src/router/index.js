@@ -36,15 +36,15 @@ export const constantRoutes = [
     children: [
       {
         path: '/redirect/:path(.*)',
-        component: () => import('@/views/redirect/index.vue')
-      }
-    ]
+        component: () => import('@/views/redirect/index.vue'),
+      },
+    ],
   },
   {
     path: '/login',
     component: () => import('@/views/login'),
     hidden: true,
-    meta: { showAIFloatingWindow: false }
+    meta: { showAIFloatingWindow: false },
   },
   // {
   //   path: '/register',
@@ -52,16 +52,16 @@ export const constantRoutes = [
   //   hidden: true
   // },
   {
-    path: "/:pathMatch(.*)*",
+    path: '/:pathMatch(.*)*',
     component: () => import('@/views/error/404'),
     hidden: true,
-    meta: { showAIFloatingWindow: false }
+    meta: { showAIFloatingWindow: false },
   },
   {
     path: '/401',
     component: () => import('@/views/error/401'),
     hidden: true,
-    meta: { showAIFloatingWindow: false }
+    meta: { showAIFloatingWindow: false },
   },
   {
     path: '',
@@ -72,9 +72,13 @@ export const constantRoutes = [
         path: '/index',
         component: () => import('@/views/index'),
         name: 'Index',
-        meta: { title: getString('route.home'), icon: 'dashboard', affix: true }
-      }
-    ]
+        meta: {
+          title: getString('route.home'),
+          icon: 'dashboard',
+          affix: true,
+        },
+      },
+    ],
   },
   {
     path: '/user',
@@ -86,12 +90,12 @@ export const constantRoutes = [
         path: 'profile',
         component: () => import('@/views/system/user/profile/index'),
         name: 'Profile',
-        meta: { title: getString('route.profile'), icon: 'user' }
-      }
-    ]
+        meta: { title: getString('route.profile'), icon: 'user' },
+      },
+    ],
   },
   {
-    path:'/archive',
+    path: '/archive',
     component: Layout,
     hidden: true,
     redirect: 'noredirect',
@@ -100,31 +104,31 @@ export const constantRoutes = [
         path: 'detail/:id(\\d+)',
         component: () => import('@/views/health/archive/detail/index'),
         name: 'Detail',
-        meta: { title: getString('route.archive'), icon: 'user' }
+        meta: { title: getString('route.archive'), icon: 'user' },
       },
       {
         path: 'info/:id(\\d+)',
         component: () => import('@/views/health/archive/info/index'),
         name: 'Info',
-        meta: { title: getString('route.reviewArchive'), icon: 'user' }
+        meta: { title: getString('route.reviewArchive'), icon: 'user' },
       },
       {
         path: 'create',
         component: () => import('@/views/health/archive/info/create'),
         name: 'Create',
-        meta: { title: getString('route.createArchive'), icon: 'user' }
+        meta: { title: getString('route.createArchive'), icon: 'user' },
       },
       {
         path: 'report/:id(\\d+)',
-        component: () => import('@/views/health/report/index'),
+        component: () => import('@/views/health/report2/index'),
         name: 'HealthReport',
         meta: { title: getString('route.report'), showAIFloatingWindow: false },
-        hidden: true
+        hidden: true,
       },
-    ]
+    ],
   },
   {
-    path:'/history',
+    path: '/history',
     component: Layout,
     hidden: true,
     redirect: 'noredirect',
@@ -133,9 +137,9 @@ export const constantRoutes = [
         path: 'checkups/:id(\\d+)/:userId(\\d+)',
         component: () => import('@/views/health/history/index'),
         name: 'HealthHistory',
-        meta: { title: getString('route.history'), icon: 'user' }
-      }
-    ]
+        meta: { title: getString('route.history'), icon: 'user' },
+      },
+    ],
   },
   {
     path: '/medical',
@@ -147,117 +151,117 @@ export const constantRoutes = [
         path: 'bp/:id(\\d+)', // 血压
         component: () => import('@/views/health/details/bp/index'),
         name: 'MedicalBpDetail',
-        meta: { title: getString('route.bp'), icon: 'user' }
+        meta: { title: getString('route.bp'), icon: 'user' },
       },
       {
         path: 'temperature/:id(\\d+)', // 体温
         component: () => import('@/views/health/details/temperature/index'),
         name: 'MedicalTemperatureDetail',
-        meta: { title: getString('route.temperature'), icon: 'user' }
+        meta: { title: getString('route.temperature'), icon: 'user' },
       },
       {
         path: 'vision/:id(\\d+)', // 视力
         component: () => import('@/views/health/details/vision/index'),
         name: 'MedicalVisionDetail',
-        meta: { title: getString('route.vision'), icon: 'user' }
+        meta: { title: getString('route.vision'), icon: 'user' },
       },
       {
         path: 'bf/:id(\\d+)', // 血脂
         component: () => import('@/views/health/details/bf/index'),
         name: 'MedicalBfDetail',
-        meta: { title: getString('route.bf'), icon: 'user' }
+        meta: { title: getString('route.bf'), icon: 'user' },
       },
       {
         path: 'whr/:id(\\d+)', // 腰臀比
         component: () => import('@/views/health/details/whr/index'),
         name: 'MedicalWhrDetail',
-        meta: { title: getString('route.whr'), icon: 'user' }
+        meta: { title: getString('route.whr'), icon: 'user' },
       },
       {
         path: 'urine/:id(\\d+)', // 尿常规
         component: () => import('@/views/health/details/urine/index'),
         name: 'MedicalUrineDetail',
-        meta: { title: getString('route.urine'), icon: 'user' }
+        meta: { title: getString('route.urine'), icon: 'user' },
       },
       {
         path: 'spo2/:id(\\d+)', // 血氧
         component: () => import('@/views/health/details/spo2/index'),
         name: 'MedicalSpoDetail',
-        meta: { title: getString('route.spo'), icon: 'user' }
+        meta: { title: getString('route.spo'), icon: 'user' },
       },
       {
         path: 'scl90/:id(\\d+)',
         component: () => import('@/views/health/details/scl90/index'),
         name: 'MedicalScal90Detail',
-        meta: { title: getString('route.scl90'), icon: 'user' }
+        meta: { title: getString('route.scl90'), icon: 'user' },
       },
       {
         path: 'bs/:id(\\d+)', // 血糖
         component: () => import('@/views/health/details/bs/index'),
         name: 'MedicalBsDetail',
-        meta: { title: getString('route.bs'), icon: 'user' }
+        meta: { title: getString('route.bs'), icon: 'user' },
       },
       {
         path: 'rtcf/:id(\\d+)', // 人体成分
         component: () => import('@/views/health/details/rtcf/index'),
         name: 'MedicalRtcfDetail',
-        meta: { title: getString('route.rtcf'), icon: 'user' }
+        meta: { title: getString('route.rtcf'), icon: 'user' },
       },
       {
         path: 'ua/:id(\\d+)', // 尿酸
         component: () => import('@/views/health/details/ua/index'),
         name: 'MedicalUaDetail',
-        meta: { title: getString('route.ua'), icon: 'user' }
+        meta: { title: getString('route.ua'), icon: 'user' },
       },
       {
         path: 'hemoglobin/:id(\\d+)', // 血红蛋白
         component: () => import('@/views/health/details/hemoglobin/index'),
         name: 'MedicalHemoglobinDetail',
-        meta: { title: getString('route.hemoglobin'), icon: 'user' }
+        meta: { title: getString('route.hemoglobin'), icon: 'user' },
       },
       {
         path: 'ecg/:id(\\d+)', // 心电图
         component: () => import('@/views/health/details/ecg/index'),
         name: 'MedicalEcgDetail',
-        meta: { title: getString('route.ecg'), icon: 'user' }
+        meta: { title: getString('route.ecg'), icon: 'user' },
       },
       {
         path: 'cho/:id(\\d+)', // 胆固醇
         component: () => import('@/views/health/details/cho/index'),
         name: 'MedicalChoDetail',
-        meta: { title: getString('route.cho'), icon: 'user' }
+        meta: { title: getString('route.cho'), icon: 'user' },
       },
       {
         path: 'tcm/:id(\\d+)', // 中医体质辨识
         component: () => import('@/views/health/details/tcm/index'),
         name: 'MedicalTcmDetail',
-        meta: { title: getString('route.zytzbs'), icon: 'user' }
+        meta: { title: getString('route.zytzbs'), icon: 'user' },
       },
       {
         path: 'diagnosis/:id(\\d+)', // AI望颜观舌
         component: () => import('@/views/health/details/diagnosis/index'),
         name: 'MediaDiagnosisDetail',
-        meta: { title: getString('route.diagnosis'), icon: 'user' }
+        meta: { title: getString('route.diagnosis'), icon: 'user' },
       },
-    ]
+    ],
   },
   {
-    path: "/statistics/dashboard",
+    path: '/statistics/dashboard',
     component: () => import('@/views/health/dashboard/index'),
     meta: { showAIFloatingWindow: false },
-    hidden: true
+    hidden: true,
   },
   {
-    path: "/statistics/dashboard2",
+    path: '/statistics/dashboard2',
     component: () => import('@/views/health/dashboard/index2'),
     meta: { showAIFloatingWindow: false },
-    hidden: true
+    hidden: true,
   },
 ]
 
 const h5Routes = [
   {
-    path: "/h5",
+    path: '/h5',
     hidden: true,
     meta: { showAIFloatingWindow: false },
     beforeEnter: h5Guard,
@@ -273,87 +277,88 @@ const h5Routes = [
         hidden: true,
       },
       {
-        path:'me/bp',
+        path: 'me/bp',
         component: () => import('@/views/health/h5/detail/bp_detail'),
         hidden: true,
       },
       {
-        path:'me/bs',
+        path: 'me/bs',
         component: () => import('@/views/health/h5/detail/bs_detail'),
         hidden: true,
       },
       {
-        path:'me/bo',
+        path: 'me/bo',
         component: () => import('@/views/health/h5/detail/bo_detail'),
         hidden: true,
       },
       {
-        path:'me/temperature',
+        path: 'me/temperature',
         component: () => import('@/views/health/h5/detail/temperature_detail'),
         hidden: true,
       },
       {
-        path:'me/ua',
+        path: 'me/ua',
         component: () => import('@/views/health/h5/detail/ua_detail'),
         hidden: true,
       },
       {
-        path:'me/bf',
+        path: 'me/bf',
         component: () => import('@/views/health/h5/detail/bf_detail'),
         hidden: true,
       },
       {
-        path:'me/rtcf',
+        path: 'me/rtcf',
         component: () => import('@/views/health/h5/detail/rtcf_detail'),
         hidden: true,
       },
       {
-        path:'me/ecg',
+        path: 'me/ecg',
         component: () => import('@/views/health/h5/detail/ecg_detail'),
         hidden: true,
       },
       {
-        path:'me/hemoglobin',
+        path: 'me/hemoglobin',
         component: () => import('@/views/health/h5/detail/hemoglobin_detail'),
         hidden: true,
       },
       {
-        path:'me/urine',
+        path: 'me/urine',
         component: () => import('@/views/health/h5/detail/urine_detail'),
         hidden: true,
       },
       {
-        path:'me/whr',
+        path: 'me/whr',
         component: () => import('@/views/health/h5/detail/whr_detail'),
         hidden: true,
       },
       {
-        path:'me/vision',
+        path: 'me/vision',
         component: () => import('@/views/health/h5/detail/vision_detail'),
         hidden: true,
       },
       {
-        path:'me/cho',
+        path: 'me/cho',
         component: () => import('@/views/health/h5/detail/cho_detail'),
         hidden: true,
       },
       {
-        path:'me/scl90',
+        path: 'me/scl90',
         component: () => import('@/views/health/h5/detail/scl90_detail'),
         hidden: true,
       },
       {
-        path:'me/tcm',
+        path: 'me/tcm',
         component: () => import('@/views/health/h5/detail/tcm_detail'),
         hidden: true,
       },
       {
-        path:'me/diagnosis',
-        component: () => import('@/views/health/h5/detail/media_diagnosis_detail'),
+        path: 'me/diagnosis',
+        component: () =>
+          import('@/views/health/h5/detail/media_diagnosis_detail'),
         hidden: true,
       },
-    ]
-  }
+    ],
+  },
 ]
 
 // 动态路由，基于用户权限动态去加载
@@ -368,9 +373,9 @@ export const dynamicRoutes = [
         path: 'role/:userId(\\d+)',
         component: () => import('@/views/system/user/authRole'),
         name: 'AuthRole',
-        meta: { title: '分配角色', activeMenu: '/system/user' }
-      }
-    ]
+        meta: { title: '分配角色', activeMenu: '/system/user' },
+      },
+    ],
   },
   {
     path: '/system/role-auth',
@@ -382,9 +387,9 @@ export const dynamicRoutes = [
         path: 'user/:roleId(\\d+)',
         component: () => import('@/views/system/role/authUser'),
         name: 'AuthUser',
-        meta: { title: '分配用户', activeMenu: '/system/role' }
-      }
-    ]
+        meta: { title: '分配用户', activeMenu: '/system/role' },
+      },
+    ],
   },
   {
     path: '/system/dict-data',
@@ -396,9 +401,9 @@ export const dynamicRoutes = [
         path: 'index/:dictId(\\d+)',
         component: () => import('@/views/system/dict/data'),
         name: 'Data',
-        meta: { title: '字典数据', activeMenu: '/system/dict' }
-      }
-    ]
+        meta: { title: '字典数据', activeMenu: '/system/dict' },
+      },
+    ],
   },
   {
     path: '/monitor/job-log',
@@ -410,9 +415,9 @@ export const dynamicRoutes = [
         path: 'index/:jobId(\\d+)',
         component: () => import('@/views/monitor/job/log'),
         name: 'JobLog',
-        meta: { title: '调度日志', activeMenu: '/monitor/job' }
-      }
-    ]
+        meta: { title: '调度日志', activeMenu: '/monitor/job' },
+      },
+    ],
   },
   {
     path: '/tool/gen-edit',
@@ -424,10 +429,10 @@ export const dynamicRoutes = [
         path: 'index/:tableId(\\d+)',
         component: () => import('@/views/tool/gen/editTable'),
         name: 'GenEdit',
-        meta: { title: '修改生成配置', activeMenu: '/tool/gen' }
-      }
-    ]
-  }
+        meta: { title: '修改生成配置', activeMenu: '/tool/gen' },
+      },
+    ],
+  },
 ]
 
 const router = createRouter({
@@ -439,6 +444,6 @@ const router = createRouter({
     }
     return { top: 0 }
   },
-});
+})
 
-export default router;
+export default router
