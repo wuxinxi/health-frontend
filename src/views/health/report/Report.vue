@@ -1,20 +1,15 @@
 <template>
   <div class="app-container">
 
-    <div class="print" @click="handlePrint">打印</div>
-    <div class="health-report" v-print="printOptions" id="printContent">
+    <button class="print" v-print="print">打印</button>
+    <div id="printMe" class="health-report">
 
       <!-- 封面 -->
       <ReportCover />
-      
-      <div class="test-results">
-        <TestItemCard 
-          v-for="item in testItems" 
-          :key="item.type"
-          :test-data="item"
-        />
+      <div class="trend-chart">
+        <h4 class="chart-title">历史趋势图</h4>
+        <div class="chart-container" ref="chartRef"></div>
       </div>
-      
 
     </div>
 
@@ -23,167 +18,135 @@
 
 <script setup>
 import useTagsViewStore from '@/store/modules/tagsView';
-import { onMounted } from 'vue';
+import * as echarts from 'echarts';
+import { getCurrentInstance, onMounted, ref } from 'vue';
 import ReportCover from './components/ReportCover.vue';
-import TestItemCard from './components/TestItemCard.vue';
 
 const { proxy } = getCurrentInstance();
 const tagsViewStore = useTagsViewStore()
+const chartRef = ref(null);
+let chartInstance = null; // 提升作用域
+
 onMounted(() => {
   tagsViewStore.updateVisitedView({
     path: proxy.$route.path,
     title: "new tiot"
-  })
-})
+  });
 
-function handlePrint() {
- 
-}
-
-
-const testItems = reactive([
-  {
-    type: 'bp',
-    name: '血压检测',
-    unit: 'mmHg',
-    currentValue: { systolic: 120, diastolic: 80, heartRate: 72 },
-    referenceRange: { systolic: '90-140', diastolic: '60-90', heartRate: '60-100' },
-    status: 'normal',
-    aiSuggestion: '血压正常，建议保持健康的生活方式，定期监测。',
-    historyData: [
-      { date: '2024-01-15', systolic: 120, diastolic: 80, heartRate: 72 },
-      { date: '2024-01-08', systolic: 118, diastolic: 78, heartRate: 70 },
-      { date: '2024-01-01', systolic: 125, diastolic: 82, heartRate: 75 },
-      { date: '2023-12-25', systolic: 122, diastolic: 79, heartRate: 73 },
-      { date: '2023-12-18', systolic: 128, diastolic: 85, heartRate: 78 },
-      { date: '2023-12-11', systolic: 115, diastolic: 75, heartRate: 68 },
-      { date: '2023-12-04', systolic: 130, diastolic: 88, heartRate: 80 },
-      { date: '2023-11-27', systolic: 125, diastolic: 82, heartRate: 76 },
-      { date: '2023-11-20', systolic: 118, diastolic: 77, heartRate: 71 },
-      { date: '2023-11-13', systolic: 122, diastolic: 80, heartRate: 74 }
-    ]
-  },
-  {
-    type: 'bo',
-    name: '血氧检测',
-    unit: '%',
-    currentValue: { bloodOxygen: 98, heartRate: 72 },
-    referenceRange: { bloodOxygen: '95-100', heartRate: '60-100' },
-    status: 'normal',
-    aiSuggestion: '血氧饱和度正常，心肺功能良好。',
-    historyData: [
-      { date: '2024-01-15', bloodOxygen: 98, heartRate: 72 },
-      { date: '2024-01-08', bloodOxygen: 97, heartRate: 70 },
-      { date: '2024-01-01', bloodOxygen: 99, heartRate: 75 },
-      { date: '2023-12-25', bloodOxygen: 98, heartRate: 73 },
-      { date: '2023-12-18', bloodOxygen: 96, heartRate: 78 },
-      { date: '2023-12-11', bloodOxygen: 97, heartRate: 68 },
-      { date: '2023-12-04', bloodOxygen: 98, heartRate: 80 },
-      { date: '2023-11-27', bloodOxygen: 99, heartRate: 76 },
-      { date: '2023-11-20', bloodOxygen: 97, heartRate: 71 },
-      { date: '2023-11-13', bloodOxygen: 98, heartRate: 74 }
-    ]
-  },
-  {
-    type: 'temperature',
-    name: '体温检测',
-    unit: '°C',
-    currentValue: 36.5,
-    referenceRange: '36.0-37.2',
-    status: 'normal',
-    aiSuggestion: '体温正常，无发热症状。',
-    historyData: [
-      { date: '2024-01-15', temperature: 36.5 },
-      { date: '2024-01-08', temperature: 36.3 },
-      { date: '2024-01-01', temperature: 36.7 },
-      { date: '2023-12-25', temperature: 36.4 },
-      { date: '2023-12-18', temperature: 36.8 },
-      { date: '2023-12-11', temperature: 36.2 },
-      { date: '2023-12-04', temperature: 36.6 },
-      { date: '2023-11-27', temperature: 36.5 },
-      { date: '2023-11-20', temperature: 36.3 },
-      { date: '2023-11-13', temperature: 36.4 }
-    ]
-  },
-  {
-    type: 'bf',
-    name: '血脂检测',
-    unit: 'mmol/L',
-    currentValue: { cholesterol: 4.2, hdl: 1.2, ldl: 2.8, trig: 1.5 },
-    referenceRange: { cholesterol: '<5.2', hdl: '>1.0', ldl: '<3.4', trig: '<1.7' },
-    status: 'normal',
-    aiSuggestion: '血脂水平正常，建议继续保持低脂饮食和适量运动。',
-    historyData: [
-      { date: '2024-01-15', cholesterol: 4.2, hdl: 1.2, ldl: 2.8, trig: 1.5 },
-      { date: '2024-01-08', cholesterol: 4.5, hdl: 1.1, ldl: 3.0, trig: 1.6 },
-      { date: '2024-01-01', cholesterol: 4.0, hdl: 1.3, ldl: 2.6, trig: 1.4 },
-      { date: '2023-12-25', cholesterol: 4.8, hdl: 1.0, ldl: 3.2, trig: 1.8 },
-      { date: '2023-12-18', cholesterol: 3.8, hdl: 1.4, ldl: 2.4, trig: 1.3 },
-      { date: '2023-12-11', cholesterol: 4.3, hdl: 1.2, ldl: 2.9, trig: 1.5 },
-      { date: '2023-12-04', cholesterol: 4.6, hdl: 1.1, ldl: 3.1, trig: 1.7 },
-      { date: '2023-11-27', cholesterol: 4.1, hdl: 1.3, ldl: 2.7, trig: 1.4 },
-      { date: '2023-11-20', cholesterol: 4.4, hdl: 1.2, ldl: 2.8, trig: 1.6 },
-      { date: '2023-11-13', cholesterol: 4.0, hdl: 1.3, ldl: 2.6, trig: 1.5 }
-    ]
-  },
-  {
-    type: 'bs',
-    name: '血糖检测',
-    unit: 'mmol/L',
-    currentValue: 5.2,
-    referenceRange: '3.9-6.1',
-    status: 'normal',
-    aiSuggestion: '血糖水平正常，建议保持规律饮食和适量运动。',
-    historyData: [
-      { date: '2024-01-15', bs: 5.2 },
-      { date: '2024-01-08', bs: 5.0 },
-      { date: '2024-01-01', bs: 5.5 },
-      { date: '2023-12-25', bs: 4.8 },
-      { date: '2023-12-18', bs: 5.8 },
-      { date: '2023-12-11', bs: 4.9 },
-      { date: '2023-12-04', bs: 5.3 },
-      { date: '2023-11-27', bs: 5.1 },
-      { date: '2023-11-20', bs: 4.7 },
-      { date: '2023-11-13', bs: 5.4 }
-    ]
+  if (chartRef.value) {
+    chartInstance = echarts.init(chartRef.value);
+    const dates = testData.historyData.map(item => item.date);
+    const option = {
+      tooltip: {
+        trigger: 'axis',
+        axisPointer: { type: 'cross' }
+      },
+      legend: {
+        data: ['收缩压', '舒张压', '心率']
+      },
+      grid: {
+        left: '3%',
+        right: '4%',
+        bottom: '15%',
+        top: '10%',
+        containLabel: true
+      },
+      xAxis: {
+        type: 'category',
+        data: dates,
+        axisLabel: {
+          rotate: 45,
+          fontSize: 10
+        }
+      },
+      yAxis: {
+        type: 'value',
+        name: testData.unit,
+        nameLocation: 'middle',
+        nameGap: 30,
+        axisLabel: {
+          fontSize: 10
+        }
+      },
+      series: [
+        {
+          name: '收缩压',
+          type: 'line',
+          data: testData.historyData.map(item => item.systolic),
+          smooth: true,
+          lineStyle: { color: '#e74c3c' },
+          itemStyle: { color: '#e74c3c' }
+        },
+        {
+          name: '舒张压',
+          type: 'line',
+          data: testData.historyData.map(item => item.diastolic),
+          smooth: true,
+          lineStyle: { color: '#3498db' },
+          itemStyle: { color: '#3498db' }
+        },
+        {
+          name: '心率',
+          type: 'line',
+          data: testData.historyData.map(item => item.heartRate),
+          smooth: true,
+          lineStyle: { color: '#2ecc71' },
+          itemStyle: { color: '#2ecc71' }
+        }
+      ]
+    };
+    chartInstance.setOption(option);
+    window.addEventListener('resize', () => chartInstance.resize());
   }
-])
+});
 
-const summaryData = reactive({
-  totalTests: testItems.length,
-  normalTests: testItems.filter(item => item.status === 'normal').length,
-  abnormalTests: testItems.filter(item => item.status === 'abnormal').length,
-  overallAssessment: '体检结果总体良好，各项指标基本正常。建议继续保持健康的生活方式，定期进行体检。',
-  recommendations: [
-    '保持规律作息，保证充足睡眠',
-    '均衡饮食，多摄入蔬菜水果',
-    '适量运动，每周至少150分钟中等强度运动',
-    '定期体检，建议每年进行一次全面体检',
-    '如有不适及时就医'
+// 打印前后回调
+const print = {
+  id: 'printMe',
+  popTitle: '打印报告',
+  beforeOpenCallback: () => {
+  },
+  closeCallback: () => {
+  }
+};
+
+const testData = {
+  type: 'bp',
+  name: '血压检测',
+  unit: 'mmHg',
+  currentValue: { systolic: 120, diastolic: 80, heartRate: 72 },
+  referenceRange: { systolic: '90-140', diastolic: '60-90', heartRate: '60-100' },
+  status: 'normal',
+  aiSuggestion: '血压正常，建议保持健康的生活方式，定期监测。',
+  historyData: [
+    { date: '2024-01-15', systolic: 120, diastolic: 80, heartRate: 72 },
+    { date: '2024-01-08', systolic: 118, diastolic: 78, heartRate: 70 },
+    { date: '2024-01-01', systolic: 125, diastolic: 82, heartRate: 75 },
+    { date: '2023-12-25', systolic: 122, diastolic: 79, heartRate: 73 },
+    { date: '2023-12-18', systolic: 128, diastolic: 85, heartRate: 78 },
+    { date: '2023-12-11', systolic: 115, diastolic: 75, heartRate: 68 },
+    { date: '2023-12-04', systolic: 130, diastolic: 88, heartRate: 80 },
+    { date: '2023-11-27', systolic: 125, diastolic: 82, heartRate: 76 },
+    { date: '2023-11-20', systolic: 118, diastolic: 77, heartRate: 71 },
+    { date: '2023-11-13', systolic: 122, diastolic: 80, heartRate: 74 }
   ]
-})
-
-const printOptions = {
-  id: 'printContent',
-  popTitle: '打印预览',
-  extraHead: '<link href="https://cdn.tailwindcss.com" rel="stylesheet">',
-  // 其他配置选项...
 }
+
 
 </script>
 
 <style scoped>
 .app-container {
-  padding: 20px;
+  /* padding: 20px; */
   min-height: 100vh;
 }
 
 .health-report {
   background: white;
-  padding: 40px;
-  
+  /* padding: 40px; */
+
   border-radius: 8px;
-  max-width: 1000px;
+  /* max-width: 1000px; */
   margin: 0 auto;
 }
 
@@ -193,5 +156,129 @@ const printOptions = {
   padding: 10px 15px;
   border-radius: 10px;
   color: #fff;
+}
+
+.test-item-card {
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.1);
+  margin-bottom: 20px;
+  overflow: hidden;
+  page-break-inside: avoid;
+}
+
+.card-header {
+  background: #667eea;
+  color: white;
+  padding: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.test-name {
+  font-size: 18px;
+  font-weight: bold;
+  margin: 0;
+}
+
+.status-badge {
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.status-badge.normal {
+  background: rgba(46, 204, 113, 0.2);
+  color: #27ae60;
+}
+
+.status-badge.abnormal {
+  background: rgba(231, 76, 60, 0.2);
+  color: #e74c3c;
+}
+
+.card-content {
+  padding: 20px;
+}
+
+.current-values h4,
+.ai-suggestion h4 {
+  font-size: 16px;
+  font-weight: 600;
+  color: #2c3e50;
+  margin: 0 0 15px 0;
+}
+
+.values-grid {
+  display: grid;
+  gap: 12px;
+}
+
+.value-item {
+  display: flex;
+  align-items: center;
+  padding: 10px;
+  background: #f8f9fa;
+  border-radius: 6px;
+}
+
+.value-label {
+  font-size: 14px;
+  color: #7f8c8d;
+  font-weight: 600;
+  min-width: 80px;
+  margin-right: 8px;
+}
+
+.value-number {
+  font-size: 18px;
+  font-weight: bold;
+  color: #2c3e50;
+  margin-right: 4px;
+}
+
+.value-unit {
+  font-size: 12px;
+  color: #95a5a6;
+}
+
+.ai-suggestion {
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid #ecf0f1;
+}
+
+.ai-suggestion p {
+  margin: 0;
+  font-size: 14px;
+  color: #2c3e50;
+  line-height: 1.6;
+}
+
+.trend-chart {
+  margin-top: 20px;
+}
+
+.chart-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: #2c3e50;
+  margin: 0 0 15px 0;
+}
+
+.chart-container {
+  width: 600px;
+  height: 300px;
+}
+
+@media print {
+  .chart-container {
+    width: 600px !important;
+    /* 你可以根据实际页面宽度调整 */
+    height: 300px !important;
+
+  }
 }
 </style>
