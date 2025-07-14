@@ -34,6 +34,7 @@
     "vue-i18n": "^9.14.4",
     "vue-router": "4.4.0",
     "vue3-markdown-it": "^1.0.10",
+    "vue3-print-nb": "^0.1.4",
     "vuedraggable": "4.1.0"
   },
   "devDependencies": {

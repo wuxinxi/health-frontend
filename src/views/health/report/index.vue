@@ -2,8 +2,8 @@
   <el-card class="archive-card">
     <div class="header-bar">
       <el-tabs v-model="activeTab" class="header-tab">
-        <el-tab-pane label="健康报告(简版)" name="simple" />
-        <el-tab-pane label="健康报告" name="report" />
+        <el-tab-pane label="健康报告" name="simple" />
+        <el-tab-pane label="健康趋势" name="report" />
       </el-tabs>
     </div>
     <div class="scroll-area">
