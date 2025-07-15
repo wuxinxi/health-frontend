@@ -4,10 +4,12 @@
             <h4 class="checkup-title">{{ props.data.title }}</h4>
 
             <el-row :gutter="20">
-                <el-col v-for="(item, index) in props.data.items" :key="index" :span="item.span || props.data.span">
+                <el-col v-for="(item, index) in props.data.items" :key="index" style="flex: 1;">
                     <div class="result-item">
-                        <label>{{ item.label }}：</label>
-                        <div class="value">{{ item.value }}</div>
+                        <div class="label-value-row">
+                            <label>{{ item.label }}：</label>
+                            <div class="value">{{ item.value }}</div>
+                        </div>
                         <span class="status" :class="getStatusClass(item.status)">
                             {{ getStatusLabel(item.status) }}
                         </span>
@@ -94,5 +96,20 @@ function getStatusLabel(status) {
     .report-container {
         border: 0px;
     }
+}
+
+.result-item {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.label-value-row {
+    display: flex;
+    align-items: center;
+}
+
+.value {
+    margin-left: 8px;
 }
 </style>

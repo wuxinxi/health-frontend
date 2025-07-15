@@ -9,7 +9,8 @@
                     <img src="@/assets/images/bp_range.svg" />
                 </div>
             </ReportItem>
-            <ReportItem2 />
+            <ReportItem :data="bfData" />
+
         </div>
     </div>
 
@@ -19,7 +20,6 @@
 import ReportCover from './components/ReportCover.vue';
 import ReportIntroduction from './components/ReportIntroduction.vue';
 import ReportItem from './components/ReportItem.vue';
-import ReportItem2 from './components/ReportItem2.vue';
 
 
 const print = {
@@ -31,7 +31,40 @@ const print = {
     }
 };
 
+const bfData = {
+    measuredAt: '2025-08-03 10:00:00',
+    title: '血脂检查',
+    icon: 'icon',
+    aiSuggestion: '哈哈哈哈哈',
+    span: 6,
+    items: [
+        {
+            label: '总胆固醇',
+            value: '100 mmol/L',
+            status: 0, //正常
+        },
+        {
+            label: 'HDL',
+            value: '99 mmol/L',
+            status: 1, //过大
+        },
+        {
+            label: 'LDL',
+            value: '99 次/分',
+            status: -1, // 过低
+            span: 7,
+        },
+        {
+            label: '甘油三酯',
+            value: '99 mmol/L',
+            status: -1, // 过低
+        }
+    ]
+}
+
+
 const bpData = {
+    measuredAt: '2025-01-01 10:00:00',
     title: '血压检查',
     icon: 'icon-bp',
     aiSuggestion: '哈哈哈哈哈',
@@ -52,7 +85,6 @@ const bpData = {
             value: '99 次/分',
             status: -1, // 过低
             span: 7,
-
         }
     ]
 }
