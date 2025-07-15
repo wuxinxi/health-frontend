@@ -30,9 +30,9 @@
 
 <script setup>
 import i18n from '@/language'
+import { isMobileDevice } from '@/utils'
 import { computed, ref } from 'vue'
 import Markdown from 'vue3-markdown-it'
-import { isMobileDevice } from '@/utils'
 
 const props = defineProps({
   content: {
@@ -104,8 +104,6 @@ const toggleExpand = async () => {
 
 onMounted(() => {
   isMobile.value = isMobileDevice();
-  console.log(isMobile.value);
-  
 })
 
 </script>

@@ -11,6 +11,7 @@
         <div class="chart-container" ref="chartRef"></div>
       </div>
 
+      <ReportTrend :data="chartData" />
     </div>
 
   </div>
@@ -21,11 +22,23 @@ import useTagsViewStore from '@/store/modules/tagsView';
 import * as echarts from 'echarts';
 import { getCurrentInstance, onMounted, ref } from 'vue';
 import ReportCover from './components/ReportCover.vue';
+import ReportTrend from './components/ReportTrend.vue';
 
 const { proxy } = getCurrentInstance();
 const tagsViewStore = useTagsViewStore()
 const chartRef = ref(null);
 let chartInstance = null; // 提升作用域
+
+const chartData = reactive({
+  labels: ['2021-12-12 12:12:23', '2021-12-12 12:12:23', '2021-12-12 12:12:23', '2021-12-12 12:12:23', '2021-12-12 12:12:23', '2021-12-12 12:12:23', '2021-12-12 12:12:23', '2021-12-12 12:12:23'],
+  datasets: [
+    {
+      label: 'BS',
+      data: [10, 20, 30, 20, 30, 40, 50, 20],
+      borderColor: '#FF6384'
+    }
+  ]
+})
 
 onMounted(() => {
   tagsViewStore.updateVisitedView({

@@ -4,12 +4,14 @@
         <div class="report-content" id="printMe">
             <ReportCover />
             <ReportIntroduction />
-            <ReportItem :data="bpData">
+            <ReportItem :data="bpData" :chart-data="chartData">
                 <div class="bp-range">
                     <img src="@/assets/images/bp_range.svg" />
                 </div>
             </ReportItem>
-            <ReportItem :data="bfData" />
+
+            <ReportItem :data="bfData" :chart-data="chartData"/>
+            <ReportItem :data="bsData" :chart-data="chartData" />
 
         </div>
     </div>
@@ -17,6 +19,7 @@
 </template>
 
 <script setup>
+import i18n from '@/language';
 import ReportCover from './components/ReportCover.vue';
 import ReportIntroduction from './components/ReportIntroduction.vue';
 import ReportItem from './components/ReportItem.vue';
@@ -31,12 +34,23 @@ const print = {
     }
 };
 
+
+const chartData = reactive({
+    labels: ['2021-12-12 12:12:23', '2021-12-12 12:12:23', '2021-12-12 12:12:23', '2021-12-12 12:12:23', '2021-12-12 12:12:23', '2021-12-12 12:12:23', '2021-12-12 12:12:23', '2021-12-12 12:12:23'],
+    datasets: [
+        {
+            label: i18n.global.t('views.bs.indicators.bs'),
+            data: [10, 20, 30, 20, 30, 40, 50, 20],
+            borderColor: '#FF6384'
+        }
+    ]
+})
+
 const bfData = {
     measuredAt: '2025-08-03 10:00:00',
     title: '血脂检查',
     icon: 'icon',
     aiSuggestion: '哈哈哈哈哈',
-    span: 6,
     items: [
         {
             label: '总胆固醇',
@@ -63,12 +77,26 @@ const bfData = {
 }
 
 
+const bsData = {
+    measuredAt: '2025-08-03 10:00:00',
+    title: '血糖检查',
+    icon: 'icon',
+    aiSuggestion: '哈哈哈哈哈',
+    items: [
+        {
+            label: '血糖',
+            value: '100 mmol/L',
+            status: 0, //正常
+        }
+    ]
+}
+
+
 const bpData = {
     measuredAt: '2025-01-01 10:00:00',
     title: '血压检查',
     icon: 'icon-bp',
     aiSuggestion: '哈哈哈哈哈',
-    span: 8,
     items: [
         {
             label: '收缩压',
@@ -84,7 +112,6 @@ const bpData = {
             label: '心率',
             value: '99 次/分',
             status: -1, // 过低
-            span: 7,
         }
     ]
 }

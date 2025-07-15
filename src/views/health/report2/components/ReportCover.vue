@@ -235,9 +235,4 @@
     max-width: 320px;
 }
 
-@media print {
-    .report-container {
-        border: 0px;
-    }
-}
 </style>

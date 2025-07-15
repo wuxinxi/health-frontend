@@ -44,9 +44,4 @@ p {
     text-indent: 2rem;
 }
 
-@media print {
-    .report-container {
-        border: 0px;
-    }
-}
 </style>

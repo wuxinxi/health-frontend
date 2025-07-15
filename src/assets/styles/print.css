@@ -1,0 +1,10 @@
+@media print {
+  /* .chart-container {
+    width: 600px !important;
+    height: 300px !important;
+  } */
+
+  .report-container {
+    border: 0px !important;
+  }
+}
