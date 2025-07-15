@@ -4,7 +4,7 @@
             <h4 class="checkup-title">{{ props.data.title }}</h4>
 
             <el-row :gutter="20">
-                <el-col v-for="(item, index) in props.data.items" :key="index" :span="item.span">
+                <el-col v-for="(item, index) in props.data.items" :key="index" :span="item.span || props.data.span">
                     <div class="result-item">
                         <label>{{ item.label }}：</label>
                         <div class="value">{{ item.value }}</div>

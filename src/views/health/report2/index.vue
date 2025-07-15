@@ -35,18 +35,17 @@ const bpData = {
     title: '血压检查',
     icon: 'icon-bp',
     aiSuggestion: '哈哈哈哈哈',
+    span: 8,
     items: [
         {
             label: '收缩压',
             value: '100 mmHg',
             status: 0, //正常
-            span: 8,
         },
         {
             label: '舒张压',
             value: '99 mmHg',
             status: 1, //过大
-            span: 8,
         },
         {
             label: '心率',
