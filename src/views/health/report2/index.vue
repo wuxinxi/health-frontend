@@ -10,16 +10,15 @@
             <BpHistory v-if="data.bpCheckupList" :data="data.bpCheckupList" :userDefault="false"/>
             <Spo2History v-if="data.boCheckupList" :data="data.boCheckupList" :userDefault="false"/>
 
-            <p>{{ data.boCheckupList }}</p>
-<!-- 
-            <ReportItem :data="bpData" :chart-data="chartData">
+
+            <!-- <ReportItem :data="bpData" :chart-data="chartData">
                 <div class="bp-range">
                     <img src="@/assets/images/bp_range.svg" />
                 </div>
             </ReportItem>
 
             <ReportItem :data="bfData" :chart-data="chartData" />
-            <ReportItem :data="bsData" :chart-data="chartData" /> -->
+            <ReportItem :data="bsData" :chart-data="chartData" />  -->
 
         </div>
     </div>

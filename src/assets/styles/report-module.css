@@ -24,6 +24,7 @@
 }
 
 .result-item label {
+  font-size: 14px;
   font-weight: bold;
   color: #333;
   min-width: 100px;

@@ -121,7 +121,7 @@ const initBarChart = () => {
         grid: grid,
         xAxis: {
             type: 'category',
-            boundaryGap: false,
+            boundaryGap: true,
             data: props.data.labels,
             axisLabel: {
                 rotate: 45,

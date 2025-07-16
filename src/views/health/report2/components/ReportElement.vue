@@ -2,7 +2,7 @@
     <div class="report-container">
         <div class="checkup-item">
             <div class="report-container-header">
-                <h4 class="checkup-title">{{ title }}</h4>
+                <h1 class="checkup-title">{{ title }}</h1>
                 <el-text class="text-muted">{{ $t('common.checkupTime') }}：{{ descriptionItems[0].value }}</el-text>
             </div>
         
