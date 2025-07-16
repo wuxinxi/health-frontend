@@ -26,9 +26,9 @@ const latestData = computed(() => {
 
 const descriptionItems = computed(() => [
   { label: i18n.global.t('common.checkupTime'), value: latestData.value.measuredAt },
-  { label: i18n.global.t('views.bp.indicators.systolic'), value: `${latestData.value.systolicPressure}` },
-  { label: i18n.global.t('views.bp.indicators.diastolic'), value: `${latestData.value.diastolicPressure}` },
-  { label: i18n.global.t('views.bp.indicators.heartRate'), value: `${latestData.value.heartRate}` },
+  { label: i18n.global.t('views.bp.indicators.systolic'), value: `${latestData.value.systolicPressure} mmHg` },
+  { label: i18n.global.t('views.bp.indicators.diastolic'), value: `${latestData.value.diastolicPressure} mmHg` },
+  { label: i18n.global.t('views.bp.indicators.heartRate'), value: `${latestData.value.heartRate} 次/分` },
 ]);
 
 const chartData = reactive({

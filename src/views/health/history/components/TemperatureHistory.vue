@@ -26,7 +26,7 @@ const latestData = computed(() => {
 
 const descriptionItems = computed(() => [
   { label: i18n.global.t('common.checkupTime'), value: latestData.value.measuredAt },
-  { label: i18n.global.t('views.temperature.indicators.temperature'), value: `${latestData.value.temperature}` },
+  { label: i18n.global.t('views.temperature.indicators.temperature'), value: `${latestData.value.temperature} °C` },
 ]);
 
 const chartData = reactive({
