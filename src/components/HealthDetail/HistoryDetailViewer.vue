@@ -100,6 +100,8 @@ function handleDetail() {
   padding: 20px;
   display: flex;
   gap: 20px;
+  max-width: 100% !important;
+  width: 100% !important;
 }
 
 .latest-details, .trend-chart {

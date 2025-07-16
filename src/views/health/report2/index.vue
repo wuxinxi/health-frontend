@@ -6,7 +6,9 @@
             <ReportCover />
             <ReportIntroduction />
 
-            <BpHistory v-if="data.bpCheckupList" :data="data.bpCheckupList" :userDefault="false"></BpHistory>
+            <BfHistory v-if="data.bfCheckupList" :data="data.bfCheckupList" :userDefault="false"/>
+            <BpHistory v-if="data.bpCheckupList" :data="data.bpCheckupList" :userDefault="false"/>
+
 
             <ReportItem :data="bpData" :chart-data="chartData">
                 <div class="bp-range">
@@ -27,6 +29,7 @@ import { getHistoryInfo } from '@/api/health/history';
 import { PRINT_ENDING, PRINT_PREPARE } from "@/constants/bus_constants";
 import i18n from '@/language';
 import emitter from "@/utils/bus";
+import BfHistory from '@/views/health/history/components/BfHistory.vue';
 import BpHistory from '@/views/health/history/components/BpHistory.vue';
 import { Printer } from '@element-plus/icons-vue';
 import ReportCover from './components/ReportCover.vue';

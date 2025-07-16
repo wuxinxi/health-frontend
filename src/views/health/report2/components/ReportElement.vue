@@ -13,7 +13,7 @@
                             <label>{{ item.label }}：</label>
                             <div class="value">{{ item.value }} {{ item.unit }}</div>
                         </div>
-                        <span class="status" :class="item.status">
+                        <span class="status" :class="getStatusClass(item.status)">
                             {{ getStatusLabel(item.status) }}
                         </span>
                     </div>

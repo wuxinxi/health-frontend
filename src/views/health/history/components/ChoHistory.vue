@@ -5,8 +5,9 @@
 
 <script setup>
 import HistoryDetailViewer from '@/components/HealthDetail/HistoryDetailViewer.vue';
+import { CHECK_TYPE } from '@/constants/check_type_constants';
 import i18n from '@/language';
-import { computed, onMounted, reactive } from 'vue';
+import { getIndicatorStatus } from '@/utils/checkups';
 
 const props = defineProps({
   data: {
@@ -19,9 +20,24 @@ const latestData = computed(() => {
   return props.data[props.data.length - 1] || {};
 });
 
+function getStatus(indicator, value) {
+  return getIndicatorStatus({
+    checkType: CHECK_TYPE.CHO,
+    indicator,
+    value,
+  });
+}
+
 const descriptionItems = computed(() => [
-  { label: i18n.global.t('common.checkupTime'), value: latestData.value.measuredAt },
-  { label: i18n.global.t('views.ua.indicators.ua'), value: latestData.value.cholesterol, unit: 'mmolL' },
+  {
+    label: i18n.global.t('common.checkupTime'),
+    value: latestData.value.measuredAt
+  },
+  {
+    label: i18n.global.t('views.cho.indicators.cholesterol'),
+    value: latestData.value.cholesterol, unit: 'mmolL',
+    status: getStatus(i18n.global.t('views.cho.indicators.cholesterol'), latestData.value.cholesterol)
+  },
 ]);
 
 const chartData = reactive({

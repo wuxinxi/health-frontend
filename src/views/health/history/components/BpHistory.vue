@@ -2,20 +2,20 @@
   <HistoryDetailViewer v-if="userDefault" :descriptionItems="descriptionItems" :latestData="latestData"
     :aiSuggestion="latestData.aiSuggestion" aiSuggestionMaxHeight="180px" :chartData="chartData" chart-type="bar" />
 
-  <ReportElement :chart-data="chartData" :descriptionItems="descriptionItems" :latestData="latestData" chartType="bar"
-    title="血压检测" v-else>
+  <ReportElement v-else :chart-data="chartData" :descriptionItems="descriptionItems" :latestData="latestData"
+    chartType="bar" title="血压检测">
     <div class="bp-range">
       <img src="@/assets/images/bp_range.svg" />
     </div>
   </ReportElement>
-
 </template>
 
 <script setup>
 import HistoryDetailViewer from '@/components/HealthDetail/HistoryDetailViewer.vue';
+import { CHECK_TYPE } from '@/constants/check_type_constants';
 import i18n from '@/language';
+import { getIndicatorStatus } from '@/utils/checkups';
 import ReportElement from '@/views/health/report2/components/ReportElement.vue';
-import { computed, onMounted, reactive } from 'vue';
 
 const props = defineProps({
   data: {
@@ -32,11 +32,24 @@ const latestData = computed(() => {
   return props.data[props.data.length - 1] || {};
 });
 
+const bpFields = [
+  { key: 'systolicPressure', label: i18n.global.t('views.bp.indicators.systolic'), unit: 'mmHg' },
+  { key: 'diastolicPressure', label: i18n.global.t('views.bp.indicators.diastolic'), unit: 'mmHg' },
+  { key: 'heartRate', label: i18n.global.t('views.bp.indicators.heartRate'), unit: i18n.global.t('views.ecg.units.bpm') },
+];
+
 const descriptionItems = computed(() => [
   { label: i18n.global.t('common.checkupTime'), value: latestData.value.measuredAt },
-  { label: i18n.global.t('views.bp.indicators.systolic'), value: latestData.value.systolicPressure, unit: 'mmHg' },
-  { label: i18n.global.t('views.bp.indicators.diastolic'), value: latestData.value.diastolicPressure, unit: 'mmHg' },
-  { label: i18n.global.t('views.bp.indicators.heartRate'), value: latestData.value.heartRate, unit: `${i18n.global.t('views.ecg.units.bpm')}` },
+  ...bpFields.map(f => ({
+    label: f.label,
+    value: latestData.value[f.key],
+    unit: f.unit,
+    status: getIndicatorStatus({
+      checkType: CHECK_TYPE.BP,
+      indicator: f.label,
+      value: latestData.value[f.key],
+    })
+  }))
 ]);
 
 const chartData = reactive({

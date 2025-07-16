@@ -11,7 +11,7 @@
           <span style="font-weight: bold">{{ scope.row.index }}</span>
         </template>
       </el-table-column>
-      <el-table-column :label="$t('common.referenceRange')" width="400">
+      <el-table-column :label="$t('common.referenceRange')" :width="rangeWidth">
         <template #default="scope">
           <el-row justify="space-around" align="middle">
             <el-col :span="8">
@@ -43,7 +43,7 @@
 </template>
 
 <script setup>
-import { Warning } from '@element-plus/icons-vue'
+import { Warning } from '@element-plus/icons-vue';
 
 defineProps({
   referenceData: {
@@ -53,6 +53,10 @@ defineProps({
   measurementAdvice: {
     type: String,
     required: true
+  },
+  rangeWidth: {
+    type: Number,
+    default: 400
   }
 })
 </script>

@@ -132,3 +132,29 @@ function handleMediaDiagnosis(item) {
     return key;
   }
 }
+
+/**
+ * 判断值在区间内的状态
+ * @param {Object} params
+ * @param {String} checkType 检查类型
+ * @param {String} indicator 指标名
+ * @param {Number} value 检查值
+ * @param {String} [gender] 性别，可选
+ * @returns {Number} -1: 低于正常, 0: 正常, 1: 高于正常, null: 无法判断
+ */
+export function getIndicatorStatus({ checkType, indicator, value, gender }) {
+  const ranges = getIndicatorRange(checkType);
+  if (!ranges || !ranges[indicator]) return null;
+
+  let normalRange = ranges[indicator].normal;
+  // 如果有性别区分
+  if (gender && ranges[indicator].gender && ranges[indicator].gender[gender]) {
+    normalRange = ranges[indicator].gender[gender];
+  }
+  if (!normalRange || normalRange.length !== 2) return null;
+
+  const [low, high] = normalRange;
+  if (value < low) return -1;
+  if (value > high) return 1;
+  return 0;
+}
