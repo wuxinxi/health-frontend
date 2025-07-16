@@ -43,7 +43,8 @@ const xAxis = {
     data: props.data.labels,
     axisLabel: {
         rotate: 45,
-        fontSize: 10
+        fontSize: 10,
+        color: '#C0C0C0' 
     },
     axisLine: {
         lineStyle: {
@@ -63,7 +64,7 @@ const yAxis = {
 
 const initLineChart = () => {
     const option = {
-        animation: false, //
+        animation: false,
         tooltip: {
             trigger: 'axis',
             axisPointer: {
@@ -108,6 +109,7 @@ const initLineChart = () => {
 
 const initBarChart = () => {
     const option = {
+        animation: false,
         tooltip: {
             trigger: 'axis',
             axisPointer: {
