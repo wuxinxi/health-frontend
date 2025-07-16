@@ -5,7 +5,7 @@
                 <h1 class="checkup-title">{{ title }}</h1>
                 <el-text class="text-muted">{{ $t('common.checkupTime') }}：{{ descriptionItems[0].value }}</el-text>
             </div>
-        
+
             <el-row :gutter="20">
                 <el-col v-for="(item, index) in descriptionItems.slice(1)" :key="index" style="flex: 1;">
                     <div class="result-item">
@@ -27,6 +27,10 @@
                 <label>AI建议：</label>
                 <MarkdownViewer :content="latestData.aiSuggestion" :maxLines="-1" />
             </div>
+        </div>
+
+        <div class="record-tips">
+            提示：本评估报告结论和建议不能作为诊断和治疗依据，仅供参考
         </div>
     </div>
 </template>
