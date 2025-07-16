@@ -8,8 +8,10 @@
 
             <BfHistory v-if="data.bfCheckupList" :data="data.bfCheckupList" :userDefault="false"/>
             <BpHistory v-if="data.bpCheckupList" :data="data.bpCheckupList" :userDefault="false"/>
+            <Spo2History v-if="data.boCheckupList" :data="data.boCheckupList" :userDefault="false"/>
 
-
+            <p>{{ data.boCheckupList }}</p>
+<!-- 
             <ReportItem :data="bpData" :chart-data="chartData">
                 <div class="bp-range">
                     <img src="@/assets/images/bp_range.svg" />
@@ -17,7 +19,7 @@
             </ReportItem>
 
             <ReportItem :data="bfData" :chart-data="chartData" />
-            <ReportItem :data="bsData" :chart-data="chartData" />
+            <ReportItem :data="bsData" :chart-data="chartData" /> -->
 
         </div>
     </div>
@@ -31,10 +33,10 @@ import i18n from '@/language';
 import emitter from "@/utils/bus";
 import BfHistory from '@/views/health/history/components/BfHistory.vue';
 import BpHistory from '@/views/health/history/components/BpHistory.vue';
+import Spo2History from '@/views/health/history/components/Spo2History.vue';
 import { Printer } from '@element-plus/icons-vue';
 import ReportCover from './components/ReportCover.vue';
 import ReportIntroduction from './components/ReportIntroduction.vue';
-import ReportItem from './components/ReportItem.vue';
 
 const data = ref({})
 const printButtonRef = ref(null);
