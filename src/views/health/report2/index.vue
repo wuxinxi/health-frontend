@@ -1,6 +1,7 @@
 <template>
     <div class="app-container">
-        <button class="print" v-print="print">print</button>
+        <button class="print" @click="handlePrint">点击打印</button>
+        <button ref="printButtonRef" :style="{ display: 'none' }" v-print="print">print</button>
         <div class="report-content" id="printMe">
             <ReportCover />
             <ReportIntroduction />
@@ -10,7 +11,7 @@
                 </div>
             </ReportItem>
 
-            <ReportItem :data="bfData" :chart-data="chartData"/>
+            <ReportItem :data="bfData" :chart-data="chartData" />
             <ReportItem :data="bsData" :chart-data="chartData" />
 
         </div>
@@ -19,19 +20,39 @@
 </template>
 
 <script setup>
+import { PRINT_ENDING, PRINT_PREPARE } from "@/constants/bus_constants";
 import i18n from '@/language';
+import emitter from "@/utils/bus";
 import ReportCover from './components/ReportCover.vue';
 import ReportIntroduction from './components/ReportIntroduction.vue';
 import ReportItem from './components/ReportItem.vue';
 
+const printButtonRef = ref(null);
 
 const print = {
     id: 'printMe',
-    popTitle: ' ',
-    beforeOpenCallback: () => {
-    },
+    popTitle: '',
     closeCallback: () => {
+        handleAfterPrint()
     }
+};
+
+const handlePrint = () => {
+    handleBeforePrint()
+    setTimeout(() => {
+        if (printButtonRef.value) {
+            printButtonRef.value.click();
+        }
+    }, 300);
+
+};
+
+const handleBeforePrint = () => {
+    emitter.emit(PRINT_PREPARE);
+};
+
+const handleAfterPrint = () => {
+    emitter.emit(PRINT_ENDING);
 };
 
 

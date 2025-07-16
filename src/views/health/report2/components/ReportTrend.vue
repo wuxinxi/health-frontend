@@ -1,12 +1,19 @@
 <template>
     <div class="trend-chart">
         <h4 class="chart-title">历史趋势图</h4>
-        <div class="chart-container" ref="chartRef"></div>
+        <div class="chart-container" ref="chartRef" v-show="!isPrinting"></div>
+        <div v-show="isPrinting">
+            <img :src="chartImageUrl" style="width:100%; height:300px;"  />
+        </div>
     </div>
 </template>
 
 <script setup>
-import * as echarts from 'echarts'
+import { PRINT_ENDING, PRINT_PREPARE } from "@/constants/bus_constants";
+import emitter from "@/utils/bus";
+import * as echarts from 'echarts';
+const isPrinting = ref(false);
+const chartImageUrl = ref('')
 
 const props = defineProps({
     defaultType: {
@@ -56,6 +63,7 @@ const yAxis = {
 
 const initLineChart = () => {
     const option = {
+        animation: false, //
         tooltip: {
             trigger: 'axis',
             axisPointer: {
@@ -93,7 +101,9 @@ const initLineChart = () => {
     }
 
     chartInstance = echarts.init(chartRef.value)
-    chartInstance.setOption(option)
+    chartInstance.setOption(option, {
+        animation: false
+    })
 }
 
 const initBarChart = () => {
@@ -138,19 +148,35 @@ const initChart = () => {
     } else {
         initBarChart()
     }
+
+    chartImageUrl.value = chartInstance.getDataURL({ pixelRatio: 2 })
 }
 
 onMounted(() => {
     initChart()
     window.addEventListener('resize', handleResize)
+
+    emitter.on(PRINT_PREPARE, handleBeforePrint)
+    emitter.on(PRINT_ENDING, handleAfterPrint)
 })
 
 onUnmounted(() => {
+    emitter.off(PRINT_PREPARE, handleBeforePrint)
+    emitter.off(PRINT_ENDING, handleAfterPrint)
     if (chartInstance) {
         chartInstance.dispose()
     }
     window.removeEventListener('resize', handleResize)
 })
+
+
+function handleBeforePrint() {
+    isPrinting.value = true
+}
+
+function handleAfterPrint(){
+    isPrinting.value = false
+}
 
 const handleResize = () => {
     chartInstance && chartInstance.resize()

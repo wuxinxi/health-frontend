@@ -22,7 +22,7 @@
             <ReportTrend :data="props.chartData" :default-type="props.defalutType"/>
             <div class="ai-suggestion">
                 <label>AI建议：</label>
-                <MarkdownViewer :content="props.data.aiSuggestion" maxLines="-1" />
+                <MarkdownViewer :content="props.data.aiSuggestion" :maxLines= "-1"/>
             </div>
         </div>
     </div>
@@ -71,11 +71,6 @@ function getStatusLabel(status) {
         return '正常';
     }
 }
-
-onMounted(() => { 
-    console.log(props.chartData);
-    
-});
 
 </script>
 
