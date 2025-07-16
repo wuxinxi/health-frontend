@@ -4,12 +4,11 @@
     height: 300px !important;
   } */
 
-   /* 去除页眉页脚信息 */
+  /* 去除页眉页脚信息 */
   @page {
     margin-top: 0;
     margin-bottom: 0;
   }
-
 
   .report-container {
     border: 0px !important;

@@ -6,9 +6,12 @@
             <ReportCover />
             <ReportIntroduction />
 
-            <BfHistory v-if="data.bfCheckupList" :data="data.bfCheckupList" :userDefault="false"/>
-            <BpHistory v-if="data.bpCheckupList" :data="data.bpCheckupList" :userDefault="false"/>
-            <Spo2History v-if="data.boCheckupList" :data="data.boCheckupList" :userDefault="false"/>
+            <BfHistory v-if="data.bfCheckupList && data.bfCheckupList.length > 0" :data="data.bfCheckupList"
+                :userDefault="false" />
+            <BpHistory v-if="data.bpCheckupList && data.bpCheckupList.length > 0" :data="data.bpCheckupList"
+                :userDefault="false" />
+            <Spo2History v-if="data.boCheckupList && data.boCheckupList.length > 0" :data="data.boCheckupList"
+                :userDefault="false" />
 
 
             <!-- <ReportItem :data="bpData" :chart-data="chartData">
@@ -50,11 +53,11 @@ const print = {
 
 onMounted(() => {
     const query = {
-    archiveId: 24001
-  }
-  getHistoryInfo(query).then((response) => {
-    data.value = response.data;
-  })
+        archiveId: 1
+    }
+    getHistoryInfo(query).then((response) => {
+        data.value = response.data;
+    })
 });
 
 const handlePrint = () => {
