@@ -30,10 +30,10 @@ const descriptionItems = computed(() => [
   { label: i18n.global.t('views.rtcf.bodyDetail.height'), value: `${latestData.value.height}` },
   { label: i18n.global.t('views.rtcf.bodyDetail.visceralFatLevel'), value: `${latestData.value.visfat}` },
   { label: i18n.global.t('views.rtcf.chartData.bmi.label'), value: `${latestData.value.bmi}` },
-  { label: i18n.global.t('views.rtcf.chartData.bodyFat.label'), value: `${latestData.value.bodyFat}%` },
-  { label: i18n.global.t('views.rtcf.bodyDetail.muscleMass'), value: `${latestData.value.muscle}kg` },
-  { label: i18n.global.t('views.rtcf.bodyDetail.boneMass'), value: `${latestData.value.bone}kg` },
-  { label: i18n.global.t('views.rtcf.bodyDetail.waterContent'), value: `${latestData.value.water}%` },
+  { label: i18n.global.t('views.rtcf.chartData.bodyFat.label'), value: `${latestData.value.bodyFat}`, unit: '%' },
+  { label: i18n.global.t('views.rtcf.bodyDetail.muscleMass'), value: `${latestData.value.muscle}`, unit: 'kg' },
+  { label: i18n.global.t('views.rtcf.bodyDetail.boneMass'), value: `${latestData.value.bone}`, unit: 'kg' },
+  { label: i18n.global.t('views.rtcf.bodyDetail.waterContent'), value: `${latestData.value.water}`, unit: '%' },
 ]);
 
 const chartData = reactive({
@@ -65,7 +65,7 @@ const chartData = reactive({
 onMounted(() => {
   const rtcfList = props.data || [];
   chartData.labels = rtcfList.map(item => item.measuredAt)
-  
+
   // 更新图表数据，选择几个重要指标展示
   chartData.datasets[0].data = rtcfList.map(item => item.weight)
   chartData.datasets[1].data = rtcfList.map(item => item.bodyFat)

@@ -26,10 +26,10 @@ const latestData = computed(() => {
 
 const descriptionItems = computed(() => [
   { label: i18n.global.t('common.checkupTime'), value: latestData.value.measuredAt },
-  { label: i18n.global.t('views.bf.indicators.cholesterol'), value: `${latestData.value.cholesterol} mmol/L` },
-  { label: i18n.global.t('views.bf.indicators.hdl'), value: `${latestData.value.hdl} mmol/L` },
-  { label: i18n.global.t('views.bf.indicators.ldl'), value: `${latestData.value.ldl} mmol/L` },
-  { label: i18n.global.t('views.bf.indicators.trig'), value: `${latestData.value.trig} mmol/L` },
+  { label: i18n.global.t('views.bf.indicators.cholesterol'), value: latestData.value.cholesterol, unit: 'mmol/L' },
+  { label: i18n.global.t('views.bf.indicators.hdl'), value: latestData.value.hdl, unit: 'mmol/L' },
+  { label: i18n.global.t('views.bf.indicators.ldl'), value: latestData.value.ldl, unit: 'mmol/L' },
+  { label: i18n.global.t('views.bf.indicators.trig'), value: latestData.value.trig, unit: 'mmol/L' },
 ]);
 
 const chartData = reactive({

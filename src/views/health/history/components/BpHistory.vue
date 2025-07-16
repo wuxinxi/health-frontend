@@ -1,16 +1,20 @@
 <template>
-  <HistoryDetailViewer
-    :descriptionItems="descriptionItems"   
-    :latestData="latestData"
-    :aiSuggestion="latestData.aiSuggestion"
-    aiSuggestionMaxHeight="180px"
-    :chartData="chartData"
-    chart-type="bar" />
+  <HistoryDetailViewer v-if="userDefault" :descriptionItems="descriptionItems" :latestData="latestData"
+    :aiSuggestion="latestData.aiSuggestion" aiSuggestionMaxHeight="180px" :chartData="chartData" chart-type="bar" />
+
+  <ReportElement :chart-data="chartData" :descriptionItems="descriptionItems" :latestData="latestData" chartType="bar"
+    title="血压检测" v-else>
+    <div class="bp-range">
+      <img src="@/assets/images/bp_range.svg" />
+    </div>
+  </ReportElement>
+
 </template>
 
 <script setup>
 import HistoryDetailViewer from '@/components/HealthDetail/HistoryDetailViewer.vue';
 import i18n from '@/language';
+import ReportElement from '@/views/health/report2/components/ReportElement.vue';
 import { computed, onMounted, reactive } from 'vue';
 
 const props = defineProps({
@@ -18,6 +22,10 @@ const props = defineProps({
     type: Object,
     default: () => ({}),
   },
+  userDefault: {
+    type: Boolean,
+    default: true
+  }
 });
 
 const latestData = computed(() => {
@@ -26,9 +34,9 @@ const latestData = computed(() => {
 
 const descriptionItems = computed(() => [
   { label: i18n.global.t('common.checkupTime'), value: latestData.value.measuredAt },
-  { label: i18n.global.t('views.bp.indicators.systolic'), value: `${latestData.value.systolicPressure} mmHg` },
-  { label: i18n.global.t('views.bp.indicators.diastolic'), value: `${latestData.value.diastolicPressure} mmHg` },
-  { label: i18n.global.t('views.bp.indicators.heartRate'), value: `${latestData.value.heartRate} 次/分` },
+  { label: i18n.global.t('views.bp.indicators.systolic'), value: latestData.value.systolicPressure, unit: 'mmHg' },
+  { label: i18n.global.t('views.bp.indicators.diastolic'), value: latestData.value.diastolicPressure, unit: 'mmHg' },
+  { label: i18n.global.t('views.bp.indicators.heartRate'), value: latestData.value.heartRate, unit: `${i18n.global.t('views.ecg.units.bpm')}` },
 ]);
 
 const chartData = reactive({
@@ -58,3 +66,11 @@ onMounted(() => {
 });
 
 </script>
+<style scoped>
+.bp-range {
+  margin-top: 20px;
+  margin-bottom: -20px;
+  display: flex;
+  justify-content: center;
+}
+</style>

@@ -26,8 +26,8 @@ const latestData = computed(() => {
 
 const descriptionItems = computed(() => [
   { label: i18n.global.t('common.checkupTime'), value: latestData.value.measuredAt },
-  { label: i18n.global.t('views.spo2.indicators.bloodOxygenSaturation'), value: `${latestData.value.bloodOxygenSaturation} %` },
-  { label: i18n.global.t('views.spo2.indicators.heartRate'), value: `${latestData.value.heartRate} ${i18n.global.t('views.ecg.units.bpm')}` },
+  { label: i18n.global.t('views.spo2.indicators.bloodOxygenSaturation'), value: latestData.value.bloodOxygenSaturation, unit: '%' },
+  { label: i18n.global.t('views.spo2.indicators.heartRate'), value: latestData.value.heartRate, unit: `${i18n.global.t('views.ecg.units.bpm')}` },
 ]);
 
 const chartData = reactive({

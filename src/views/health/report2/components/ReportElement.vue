@@ -1,16 +1,19 @@
 <template>
     <div class="report-container">
         <div class="checkup-item">
-            <h4 class="checkup-title">{{ props.data.title }}</h4>
-
+            <div class="report-container-header">
+                <h4 class="checkup-title">{{ title }}</h4>
+                <el-text class="text-muted">{{ $t('common.checkupTime') }}：{{ descriptionItems[0].value }}</el-text>
+            </div>
+        
             <el-row :gutter="20">
-                <el-col v-for="(item, index) in props.data.items" :key="index" style="flex: 1;">
+                <el-col v-for="(item, index) in descriptionItems.slice(1)" :key="index" style="flex: 1;">
                     <div class="result-item">
                         <div class="label-value-row">
                             <label>{{ item.label }}：</label>
-                            <div class="value">{{ item.value }}</div>
+                            <div class="value">{{ item.value }} {{ item.unit }}</div>
                         </div>
-                        <span class="status" :class="getStatusClass(item.status)">
+                        <span class="status" :class="item.status">
                             {{ getStatusLabel(item.status) }}
                         </span>
                     </div>
@@ -19,10 +22,10 @@
 
             <!-- range -->
             <slot></slot>
-            <ReportTrend :data="props.chartData" :default-type="props.defalutType"/>
+            <ReportTrend :data="chartData" :default-type="chartType" />
             <div class="ai-suggestion">
                 <label>AI建议：</label>
-                <MarkdownViewer :content="props.data.aiSuggestion" :maxLines= "-1"/>
+                <MarkdownViewer :content="latestData.aiSuggestion" :maxLines="-1" />
             </div>
         </div>
     </div>
@@ -34,11 +37,17 @@ import MarkdownViewer from '@/components/MarkdownViewer';
 import ReportTrend from './ReportTrend';
 
 const props = defineProps({
-    data: {
+    title: {
+        type: String,
+        default: '',
+    },
+    descriptionItems: {
+        type: Array,
+        default: () => [],
+    },
+    latestData: {
         type: Object,
-        default: () => {
-            return {};
-        }
+        default: () => ({}),
     },
     chartData: {
         type: Object,
@@ -46,11 +55,12 @@ const props = defineProps({
             return {};
         }
     },
-    defalutType: {
+    chartType: {
         type: String,
         default: 'line'
     }
 })
+
 
 function getStatusClass(status) {
     if (status === -1) {
@@ -75,6 +85,11 @@ function getStatusLabel(status) {
 </script>
 
 <style>
+.report-container-header {
+    display: flex;
+    justify-content: space-between;
+}
+
 .result-item {
     display: flex;
     flex-direction: column;

@@ -13,7 +13,7 @@
           :key="item.label"
           :label="item.label"
         >
-          {{ item.value }}
+          {{ item.value }} {{ item.unit }}
         </el-descriptions-item>
       </el-descriptions>
       <AiSuggestionViewer :aiSuggestion="aiSuggestion" :maxHeight="aiSuggestionMaxHeight" :maxLines="-1"/>

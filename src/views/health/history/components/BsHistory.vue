@@ -1,11 +1,6 @@
 <template>
-  <HistoryDetailViewer
-    :descriptionItems="descriptionItems" 
-    :latestData="latestData"
-    :aiSuggestion="latestData.aiSuggestion"
-    aiSuggestionMaxHeight="260px"
-    :chartData="chartData"
-    chart-type="line" />
+  <HistoryDetailViewer :descriptionItems="descriptionItems" :latestData="latestData"
+    :aiSuggestion="latestData.aiSuggestion" aiSuggestionMaxHeight="260px" :chartData="chartData" chart-type="line" />
 </template>
 
 <script setup>
@@ -26,7 +21,7 @@ const latestData = computed(() => {
 
 const descriptionItems = computed(() => [
   { label: i18n.global.t('common.checkupTime'), value: latestData.value.measuredAt },
-  { label: i18n.global.t('views.bs.indicators.bs'), value: `${latestData.value.bs}` },
+  { label: i18n.global.t('views.bs.indicators.bs'), value: latestData.value.bs, unit: 'mmolL' },
 ]);
 
 const chartData = reactive({

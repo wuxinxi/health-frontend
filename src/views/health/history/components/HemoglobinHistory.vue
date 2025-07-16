@@ -26,8 +26,8 @@ const latestData = computed(() => {
 
 const descriptionItems = computed(() => [
   { label: i18n.global.t('common.checkupTime'), value: latestData.value.measuredAt },
-  { label: i18n.global.t('views.hemoglobin.indicators.hb'), value: `${latestData.value.systolicPressure}g/L` },
-  { label: i18n.global.t('views.hemoglobin.indicators.hct'), value: `${latestData.value.systolicPressure}%` },
+  { label: i18n.global.t('views.hemoglobin.indicators.hb'), value: latestData.value.hb, unit: 'g/L' },
+  { label: i18n.global.t('views.hemoglobin.indicators.hct'), value: latestData.value.hct, unit: '%' },
 ]);
 
 const chartData = reactive({

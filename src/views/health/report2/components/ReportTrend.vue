@@ -3,7 +3,7 @@
         <h4 class="chart-title">历史趋势图</h4>
         <div class="chart-container" ref="chartRef" v-show="!isPrinting"></div>
         <div v-show="isPrinting">
-            <img :src="chartImageUrl" style="width:100%; height:300px;"  />
+            <img :src="chartImageUrl" style="width:100%; height:300px;" />
         </div>
     </div>
 </template>
@@ -37,22 +37,6 @@ const grid = {
     containLabel: true
 }
 
-const xAxis = {
-    type: 'category',
-    boundaryGap: false,
-    data: props.data.labels,
-    axisLabel: {
-        rotate: 45,
-        fontSize: 10,
-        color: '#C0C0C0' 
-    },
-    axisLine: {
-        lineStyle: {
-            color: '#ddd'
-        }
-    }
-}
-
 const yAxis = {
     type: 'value',
     splitLine: {
@@ -75,7 +59,22 @@ const initLineChart = () => {
             data: props.data.datasets.map(item => item.label)
         },
         grid: grid,
-        xAxis: xAxis,
+        xAxis: {
+            type: 'category',
+            boundaryGap: false,
+            data: props.data.labels,
+            axisLabel: {
+                rotate: 45,
+                fontSize: 10,
+                color: '#C0C0C0'
+            },
+            axisLine: {
+                lineStyle: {
+                    color: '#ddd'
+                }
+            }
+        }
+        ,
         yAxis: yAxis,
         series: props.data.datasets.map(dataset => ({
             name: dataset.label,
@@ -120,7 +119,21 @@ const initBarChart = () => {
             data: props.data.datasets.map(item => item.label)
         },
         grid: grid,
-        xAxis: xAxis,
+        xAxis: {
+            type: 'category',
+            boundaryGap: false,
+            data: props.data.labels,
+            axisLabel: {
+                rotate: 45,
+                fontSize: 10,
+                color: '#C0C0C0'
+            },
+            axisLine: {
+                lineStyle: {
+                    color: '#ddd'
+                }
+            }
+        },
         yAxis: yAxis,
         series: props.data.datasets.map(dataset => ({
             name: dataset.label,
@@ -176,7 +189,7 @@ function handleBeforePrint() {
     isPrinting.value = true
 }
 
-function handleAfterPrint(){
+function handleAfterPrint() {
     isPrinting.value = false
 }
 
@@ -206,5 +219,4 @@ watch(() => props.data, () => {
     width: 100%;
     height: 300px;
 }
-
 </style>

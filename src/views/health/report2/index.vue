@@ -5,6 +5,9 @@
         <div class="report-content" id="printMe">
             <ReportCover />
             <ReportIntroduction />
+
+            <BpHistory v-if="data.bpCheckupList" :data="data.bpCheckupList" :userDefault="false"></BpHistory>
+
             <ReportItem :data="bpData" :chart-data="chartData">
                 <div class="bp-range">
                     <img src="@/assets/images/bp_range.svg" />
@@ -20,14 +23,17 @@
 </template>
 
 <script setup>
+import { getHistoryInfo } from '@/api/health/history';
 import { PRINT_ENDING, PRINT_PREPARE } from "@/constants/bus_constants";
 import i18n from '@/language';
 import emitter from "@/utils/bus";
+import BpHistory from '@/views/health/history/components/BpHistory.vue';
 import { Printer } from '@element-plus/icons-vue';
 import ReportCover from './components/ReportCover.vue';
 import ReportIntroduction from './components/ReportIntroduction.vue';
 import ReportItem from './components/ReportItem.vue';
 
+const data = ref({})
 const printButtonRef = ref(null);
 
 const print = {
@@ -37,6 +43,15 @@ const print = {
         handleAfterPrint()
     }
 };
+
+onMounted(() => {
+    const query = {
+    archiveId: 24001
+  }
+  getHistoryInfo(query).then((response) => {
+    data.value = response.data;
+  })
+});
 
 const handlePrint = () => {
     handleBeforePrint()
