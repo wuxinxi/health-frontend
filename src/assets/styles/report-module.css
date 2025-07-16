@@ -3,6 +3,8 @@
   overflow: hidden;
   margin: 10px;
   width: 756px;
+   /* 强制分页 */
+  page-break-after: always;
 }
 
 .checkup-item {
