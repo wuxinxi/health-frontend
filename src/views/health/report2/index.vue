@@ -1,9 +1,6 @@
 <template>
     <div class="app-container">
-        <el-button-group class="ml-4 print">
-            <el-button type="primary" :icon="Printer" @click="handlePrint">打印</el-button>
-            <el-button type="primary" :icon="Download" >保存</el-button>
-        </el-button-group>
+        <el-button type="primary" class="print" :icon="Printer" @click="handlePrint">打印</el-button>
         <button ref="printButtonRef" :style="{ display: 'none' }" v-print="print">print</button>
         <div class="report-content" id="printMe">
             <ReportCover />
@@ -26,7 +23,7 @@
 import { PRINT_ENDING, PRINT_PREPARE } from "@/constants/bus_constants";
 import i18n from '@/language';
 import emitter from "@/utils/bus";
-import { Download, Printer } from '@element-plus/icons-vue';
+import { Printer } from '@element-plus/icons-vue';
 import ReportCover from './components/ReportCover.vue';
 import ReportIntroduction from './components/ReportIntroduction.vue';
 import ReportItem from './components/ReportItem.vue';
