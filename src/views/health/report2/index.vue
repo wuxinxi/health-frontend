@@ -77,12 +77,12 @@ const componentDataMap = [
     { name: 'BfHistory', listKey: 'bfCheckupList', component: BfHistory },
     { name: 'BpHistory', listKey: 'bpCheckupList', component: BpHistory },
     { name: 'Spo2History', listKey: 'boCheckupList', component: Spo2History },
-    { name: 'ChoHistory', listKey: 'choCheckupList', component: ChoHistory },
+    { name: 'ChoHistory', listKey: 'cholesterolCheckupList', component: ChoHistory },
     { name: 'HemoglobinHistory', listKey: 'hemoglobinCheckupList', component: HemoglobinHistory },
-    { name: 'TemperatureHistory', listKey: 'temperatureCheckupList', component: TemperatureHistory },
+    { name: 'TemperatureHistory', listKey: 'temperatureList', component: TemperatureHistory },
     { name: 'UaHistory', listKey: 'uaCheckupList', component: UaHistory },
-    { name: 'UrineHistory', listKey: 'urineCheckupList', component: UrineHistory },
-    { name: 'WhrHistory', listKey: 'whrCheckupList', component: WhrHistory },
+    { name: 'UrineHistory', listKey: 'urineList', component: UrineHistory },
+    { name: 'WhrHistory', listKey: 'waistHipRateList', component: WhrHistory },
     { name: 'BsHistory', listKey: 'bsCheckupList', component: BsHistory },
 ];
 

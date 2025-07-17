@@ -4,7 +4,7 @@
 
   <ReportElement v-else :chart-data="chartData" :descriptionItems="descriptionItems" :latestData="latestData"
     chartType="line" title="血糖检查">
-    <ReferenceRangeCard :reference-data="bsReferenceData" :measurement-advice="measurementAdvice" :range-width="200" />
+    <ReferenceRangeCard :reference-data="bsReferenceData" :measurement-advice="measurementAdvice" :range-width="220" />
   </ReportElement>
 </template>
 

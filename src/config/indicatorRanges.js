@@ -294,6 +294,80 @@ export const whrReferenceData = ref([
   },
 ])
 
+// 尿常规
+export const urineReferenceData = ref([
+  {
+    index: i18n.global.t('views.urine.bilirubin'),
+    low: '-',
+    normal: i18n.global.t('views.urine.negative'),
+    high: i18n.global.t('views.urine.positive'),
+    description: i18n.global.t('views.urine.bilirubinDescription'),
+  },
+  {
+    index: i18n.global.t('views.urine.occultBlood'),
+    low: '-',
+    normal: i18n.global.t('views.urine.negative'),
+    high: i18n.global.t('views.urine.positive'),
+    description: i18n.global.t('views.urine.occultBloodDescription'),
+  },
+  {
+    index: i18n.global.t('views.urine.glucose'),
+    low: '-',
+    normal: i18n.global.t('views.urine.negative'),
+    high: i18n.global.t('views.urine.positive'),
+    description: i18n.global.t('views.urine.glucoseDescription'),
+  },
+  {
+    index: i18n.global.t('views.urine.leukocytes'),
+    low: '-',
+    normal: i18n.global.t('views.urine.negative'),
+    high: i18n.global.t('views.urine.positive'),
+    description: i18n.global.t('views.urine.leukocytesDescription'),
+  },
+  {
+    index: i18n.global.t('views.urine.nitrite'),
+    low: '-',
+    normal: i18n.global.t('views.urine.negative'),
+    high: i18n.global.t('views.urine.positive'),
+    description: i18n.global.t('views.urine.nitriteDescription'),
+  },
+  {
+    index: i18n.global.t('views.urine.ph'),
+    low: '< 4.6',
+    normal: '4.6-8.0',
+    high: '> 8.0',
+    description: i18n.global.t('views.urine.phDescription'),
+  },
+  {
+    index: i18n.global.t('views.urine.protein'),
+    low: '-',
+    normal: i18n.global.t('views.urine.negative'),
+    high: i18n.global.t('views.urine.positive'),
+    description: i18n.global.t('views.urine.proteinDescription'),
+  },
+  {
+    index: i18n.global.t('views.urine.specificGravity'),
+    low: '< 1.003',
+    normal: '1.003-1.030',
+    high: '> 1.030',
+    description: i18n.global.t('views.urine.specificGravityDescription'),
+  },
+  {
+    index: i18n.global.t('views.urine.urobilinogen'),
+    low: '-',
+    normal: '-',
+    high: '-',
+    description: i18n.global.t('views.urine.urobilinogenDescription'),
+  },
+  {
+    index: i18n.global.t('views.urine.vitaminC'),
+    low: '-',
+    normal: i18n.global.t('views.urine.negative'),
+    high: i18n.global.t('views.urine.positive'),
+    description: i18n.global.t('views.urine.vitaminCDescription'),
+  },
+])
+
 export const getIndicatorRange = (checkType) => {
   if (checkType === CHECK_TYPE.BF) {
     return bfIndicatorRanges

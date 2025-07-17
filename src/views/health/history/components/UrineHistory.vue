@@ -1,22 +1,32 @@
 <template>
-  <HistoryDetailViewer
-    :descriptionItems="descriptionItems" 
-    :latestData="latestData"
-    :aiSuggestion="latestData.aiSuggestion"
-    aiSuggestionMaxHeight="100px"
-    :chartData="chartData"
-    chart-type="bar" />
+  <HistoryDetailViewer v-if="userDefault" :descriptionItems="descriptionItems" :latestData="latestData"
+    :aiSuggestion="latestData.aiSuggestion" aiSuggestionMaxHeight="100px" :chartData="chartData" chart-type="bar" />
+
+  <ReportElement v-else :chart-data="chartData" :descriptionItems="descriptionItems" :latestData="latestData"
+    chartType="bar" title="尿常规检查">
+    <ReferenceRangeCard :reference-data="urineReferenceData" :measurement-advice="measurementAdvice"
+      :range-width="240" />
+  </ReportElement>
 </template>
 
 <script setup>
 import HistoryDetailViewer from '@/components/HealthDetail/HistoryDetailViewer.vue';
+import ReferenceRangeCard from '@/components/HealthDetail/ReferenceRangeCard.vue';
+import { urineReferenceData } from '@/config/indicatorRanges';
 import i18n from '@/language';
+import ReportElement from '@/views/health/report2/components/ReportElement.vue';
 import { computed, onMounted, reactive } from 'vue';
+
+const measurementAdvice = ref(i18n.global.t('views.urine.measurementAdvice'))
 
 const props = defineProps({
   data: {
     type: Object,
     default: () => ({}),
+  },
+  userDefault: {
+    type: Boolean,
+    default: true
   },
 });
 

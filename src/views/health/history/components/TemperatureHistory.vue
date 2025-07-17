@@ -4,7 +4,8 @@
 
   <ReportElement v-else :chart-data="chartData" :descriptionItems="descriptionItems" :latestData="latestData"
     chartType="line" title="体温检查">
-    <ReferenceRangeCard :reference-data="temperatureReferenceData" :measurement-advice="measurementAdvice" :range-width="200" />
+    <ReferenceRangeCard :reference-data="temperatureReferenceData" :measurement-advice="measurementAdvice"
+      :range-width="280" />
   </ReportElement>
 </template>
 

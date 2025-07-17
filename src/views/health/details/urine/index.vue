@@ -8,22 +8,22 @@
       </template>
       <div class="category-container">
         <div class="category-section">
-          <div >
-          <div class="category-title">{{ $t('views.urine.specificGravity') }}（sg）</div>
-          <el-progress :percentage="getSgPercent(sgValue)" :format="() => sgValue" :status="getSgStatus(sgValue)"
-            style="width: 300px;" />
-          <span>{{ sgValue }}</span>
-          <i :class="getSgIcon(sgValue)"></i>
-          <div style="margin-top: 8px; color: #909399;">{{ $t('common.referenceRange') }}：1.003-1.030</div>
-        </div>
-        <div >
-          <div class="category-title">pH</div>
-          <el-progress :percentage="getPhPercent(phValue)" :format="() => phValue" :status="getPhStatus(phValue)"
-            style="width: 300px;" />
-          <span>{{ phValue }}</span>
-          <i :class="getPhIcon(phValue)"></i>
-          <div style="margin-top: 8px; color: #909399;">{{ $t('common.referenceRange') }}：4.6-8.0</div>
-        </div>
+          <div>
+            <div class="category-title">{{ $t('views.urine.specificGravity') }}（sg）</div>
+            <el-progress :percentage="getSgPercent(sgValue)" :format="() => sgValue" :status="getSgStatus(sgValue)"
+              style="width: 300px;" />
+            <span>{{ sgValue }}</span>
+            <i :class="getSgIcon(sgValue)"></i>
+            <div style="margin-top: 8px; color: #909399;">{{ $t('common.referenceRange') }}：1.003-1.030</div>
+          </div>
+          <div>
+            <div class="category-title">pH</div>
+            <el-progress :percentage="getPhPercent(phValue)" :format="() => phValue" :status="getPhStatus(phValue)"
+              style="width: 300px;" />
+            <span>{{ phValue }}</span>
+            <i :class="getPhIcon(phValue)"></i>
+            <div style="margin-top: 8px; color: #909399;">{{ $t('common.referenceRange') }}：4.6-8.0</div>
+          </div>
         </div>
         <!-- 尿胆原（uro）特殊展示 -->
         <div class="category-section">
@@ -48,11 +48,9 @@
       </div>
     </el-card>
 
-    <ReferenceRangeCard
-      :reference-data="referenceData"
-      :measurement-advice="measurementAdvice" />
+    <ReferenceRangeCard :reference-data="urineReferenceData" :measurement-advice="measurementAdvice" />
 
-      <TrendCard :chart-data="chartData" default-type="bar"/>
+    <TrendCard :chart-data="chartData" default-type="bar" />
 
     <AiSuggestionCard :evaluation="aiEvaluation" :suggestions="suggestions" />
   </BaseLayout>
@@ -65,6 +63,7 @@ import AiSuggestionCard from '@/components/HealthDetail/AiSuggestionCard.vue'
 import BaseLayout from '@/components/HealthDetail/BaseLayout.vue'
 import ReferenceRangeCard from '@/components/HealthDetail/ReferenceRangeCard.vue'
 import TrendCard from '@/components/HealthDetail/TrendCard.vue'
+import { urineReferenceData } from '@/config/indicatorRanges'
 import i18n from '@/language'
 import { useRoute } from 'vue-router'
 const route = useRoute()
@@ -107,79 +106,6 @@ const chartData = reactive({
     borderColor: '#36A2EB'
   }]
 })
-
-const referenceData = ref([
-  {
-    index: i18n.global.t('views.urine.bilirubin'),
-    low: '-',
-    normal: i18n.global.t('views.urine.negative'),
-    high: i18n.global.t('views.urine.positive'),
-    description: i18n.global.t('views.urine.bilirubinDescription')
-  },
-  {
-    index: i18n.global.t('views.urine.occultBlood'),
-    low: '-',
-    normal: i18n.global.t('views.urine.negative'),
-    high: i18n.global.t('views.urine.positive'),
-    description: i18n.global.t('views.urine.occultBloodDescription')
-  },
-  {
-    index: i18n.global.t('views.urine.glucose'),
-    low: '-',
-    normal: i18n.global.t('views.urine.negative'),
-    high: i18n.global.t('views.urine.positive'),
-    description: i18n.global.t('views.urine.glucoseDescription')
-  },
-  {
-    index: i18n.global.t('views.urine.leukocytes'),
-    low: '-',
-    normal: i18n.global.t('views.urine.negative'),
-    high: i18n.global.t('views.urine.positive'),
-    description: i18n.global.t('views.urine.leukocytesDescription')
-  },
-  {
-    index: i18n.global.t('views.urine.nitrite'),
-    low: '-',
-    normal: i18n.global.t('views.urine.negative'),
-    high: i18n.global.t('views.urine.positive'),
-    description: i18n.global.t('views.urine.nitriteDescription')
-  },
-  {
-    index: i18n.global.t('views.urine.ph'),
-    low: '< 4.6',
-    normal: '4.6-8.0',
-    high: '> 8.0',
-    description: i18n.global.t('views.urine.phDescription')
-  },
-  {
-    index: i18n.global.t('views.urine.protein'),
-    low: '-',
-    normal: i18n.global.t('views.urine.negative'),
-    high: i18n.global.t('views.urine.positive'),
-    description: i18n.global.t('views.urine.proteinDescription')
-  },
-  {
-    index: i18n.global.t('views.urine.specificGravity'),
-    low: '< 1.003',
-    normal: '1.003-1.030',
-    high: '> 1.030',
-    description: i18n.global.t('views.urine.specificGravityDescription')
-  },
-  {
-    index: i18n.global.t('views.urine.urobilinogen'),
-    low: '-',
-    normal: '-',
-    high: '-',
-    description: i18n.global.t('views.urine.urobilinogenDescription')
-  },
-  {
-    index: i18n.global.t('views.urine.vitaminC'),
-    low: '-',
-    normal: i18n.global.t('views.urine.negative'),
-    high: i18n.global.t('views.urine.positive'),
-    description: i18n.global.t('views.urine.vitaminCDescription')
-  }
-])
 
 const sgValue = ref(0)
 const phValue = ref(0)
