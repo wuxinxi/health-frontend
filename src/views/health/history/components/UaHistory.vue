@@ -4,7 +4,7 @@
 
   <ReportElement v-else :chart-data="chartData" :descriptionItems="descriptionItems" :latestData="latestData"
     chartType="line" title="尿酸检查">
-    <ReferenceRangeCard :reference-data="uaReferenceData" :measurement-advice="measurementAdvice" :range-width="200" />
+    <ReferenceRangeCard :reference-data="uaReferenceData" :measurement-advice="measurementAdvice" :range-width="330" />
   </ReportElement>
 </template>
 

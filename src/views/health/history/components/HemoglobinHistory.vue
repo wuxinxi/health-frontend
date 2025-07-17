@@ -4,7 +4,8 @@
 
   <ReportElement v-else :chart-data="chartData" :descriptionItems="descriptionItems" :latestData="latestData"
     chartType="line" title="血红蛋白检查">
-    <ReferenceRangeCard :reference-data="hemoglobinReferenceData" :measurement-advice="measurementAdvice" :range-width="200" />
+    <ReferenceRangeCard :reference-data="hemoglobinReferenceData" :measurement-advice="measurementAdvice"
+      :range-width="270" />
   </ReportElement>
 </template>
 

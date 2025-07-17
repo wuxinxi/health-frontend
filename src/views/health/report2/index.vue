@@ -19,6 +19,7 @@ import { PRINT_ENDING, PRINT_PREPARE } from "@/constants/bus_constants";
 import emitter from "@/utils/bus";
 import BfHistory from '@/views/health/history/components/BfHistory.vue';
 import BpHistory from '@/views/health/history/components/BpHistory.vue';
+import BsHistory from '@/views/health/history/components/BsHistory.vue';
 import ChoHistory from '@/views/health/history/components/ChoHistory.vue';
 import HemoglobinHistory from '@/views/health/history/components/HemoglobinHistory.vue';
 import Spo2History from '@/views/health/history/components/Spo2History.vue';
@@ -82,6 +83,7 @@ const componentDataMap = [
     { name: 'UaHistory', listKey: 'uaCheckupList', component: UaHistory },
     { name: 'UrineHistory', listKey: 'urineCheckupList', component: UrineHistory },
     { name: 'WhrHistory', listKey: 'whrCheckupList', component: WhrHistory },
+    { name: 'BsHistory', listKey: 'bsCheckupList', component: BsHistory },
 ];
 
 // 根据时间排序
@@ -99,7 +101,7 @@ const sortedComponents = computed(() => {
         })
         .filter(item => item.show)
         .sort((a, b) => {
-            // 时间降序
+            // 时间升序
             if (!a.lastMeasureAt && !b.lastMeasureAt) return 0;
             if (!a.lastMeasureAt) return 1;
             if (!b.lastMeasureAt) return -1;

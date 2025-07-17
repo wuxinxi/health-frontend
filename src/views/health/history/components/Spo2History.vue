@@ -5,7 +5,7 @@
   <ReportElement v-else :chart-data="chartData" :descriptionItems="descriptionItems" :latestData="latestData"
     chartType="line" title="血氧检查">
     <ReferenceRangeCard :reference-data="spo2ReferenceData" :measurement-advice="measurementAdvice"
-      :range-width="200" />
+      :range-width="210" />
   </ReportElement>
 </template>
 
