@@ -38,11 +38,11 @@
 </template>
 
 <script setup>
-import { ElDescriptions, ElDescriptionsItem } from 'element-plus'
-import TrendCard from '@/components/HealthDetail/TrendCard.vue'
 import AiSuggestionViewer from '@/components/HealthDetail/AiSuggestionViewer.vue'
-import i18n from '@/language'
+import TrendCard from '@/components/HealthDetail/TrendCard.vue'
 import { getCheckupDetailPath } from '@/config/checkupRoutes'
+import i18n from '@/language'
+import { ElDescriptions, ElDescriptionsItem } from 'element-plus'
 const { proxy } = getCurrentInstance();
 
 const props = defineProps({
@@ -118,6 +118,8 @@ function handleDetail() {
   padding: 20px;
   display: flex;
   gap: 20px;
+  max-width: 100% !important;
+  width: 100% !important;
 }
 
 .latest-details, .trend-chart {

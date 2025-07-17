@@ -52,14 +52,6 @@ const whrIndicators = ref([
   { name: i18n.global.t('views.whr.indicators.ratio'), value: 0, key: 'ratio', unit: '' }
 ])
 
-// 指标范围配置
-const indicatorRanges = {
-  [i18n.global.t('views.whr.indicators.waistLine')]: { normal: [70, 85] },
-  [i18n.global.t('views.whr.indicators.hipLine')]: { normal: [90, 100] },
-  [i18n.global.t('views.whr.indicators.ratio')]: { normal: [0.75, 0.85] },
-  default: { normal: [0, 100] }
-}
-
 const measurementAdvice = ref(i18n.global.t('views.whr.measurementAdvice'))
 
 const aiEvaluation = ref('')

@@ -6,11 +6,7 @@
             <ReportCover />
             <ReportIntroduction />
 
-            <BfHistory v-if="data.bfCheckupList && data.bfCheckupList.length > 0" :data="data.bfCheckupList"
-                :userDefault="false" />
-            <BpHistory v-if="data.bpCheckupList && data.bpCheckupList.length > 0" :data="data.bpCheckupList"
-                :userDefault="false" />
-            <Spo2History v-if="data.boCheckupList && data.boCheckupList.length > 0" :data="data.boCheckupList"
+            <component v-for="item in sortedComponents" :is="item.component" :key="item.name" :data="item.data"
                 :userDefault="false" />
         </div>
     </div>
@@ -23,7 +19,13 @@ import { PRINT_ENDING, PRINT_PREPARE } from "@/constants/bus_constants";
 import emitter from "@/utils/bus";
 import BfHistory from '@/views/health/history/components/BfHistory.vue';
 import BpHistory from '@/views/health/history/components/BpHistory.vue';
+import ChoHistory from '@/views/health/history/components/ChoHistory.vue';
+import HemoglobinHistory from '@/views/health/history/components/HemoglobinHistory.vue';
 import Spo2History from '@/views/health/history/components/Spo2History.vue';
+import TemperatureHistory from '@/views/health/history/components/TemperatureHistory.vue';
+import UaHistory from '@/views/health/history/components/UaHistory.vue';
+import UrineHistory from '@/views/health/history/components/UrineHistory.vue';
+import WhrHistory from '@/views/health/history/components/WhrHistory.vue';
 import { Printer } from '@element-plus/icons-vue';
 import ReportCover from './components/ReportCover.vue';
 import ReportIntroduction from './components/ReportIntroduction.vue';
@@ -68,6 +70,42 @@ const handleBeforePrint = () => {
 const handleAfterPrint = () => {
     emitter.emit(PRINT_ENDING);
 };
+
+
+const componentDataMap = [
+    { name: 'BfHistory', listKey: 'bfCheckupList', component: BfHistory },
+    { name: 'BpHistory', listKey: 'bpCheckupList', component: BpHistory },
+    { name: 'Spo2History', listKey: 'boCheckupList', component: Spo2History },
+    { name: 'ChoHistory', listKey: 'choCheckupList', component: ChoHistory },
+    { name: 'HemoglobinHistory', listKey: 'hemoglobinCheckupList', component: HemoglobinHistory },
+    { name: 'TemperatureHistory', listKey: 'temperatureCheckupList', component: TemperatureHistory },
+    { name: 'UaHistory', listKey: 'uaCheckupList', component: UaHistory },
+    { name: 'UrineHistory', listKey: 'urineCheckupList', component: UrineHistory },
+    { name: 'WhrHistory', listKey: 'whrCheckupList', component: WhrHistory },
+];
+
+// 根据时间排序
+const sortedComponents = computed(() => {
+    return componentDataMap
+        .map(item => {
+            const list = data.value[item.listKey] || [];
+            const last = list.length > 0 ? list[list.length - 1] : null;
+            return {
+                ...item,
+                show: list.length > 0,
+                lastMeasureAt: last ? new Date(last.measureAt) : null,
+                data: list
+            };
+        })
+        .filter(item => item.show)
+        .sort((a, b) => {
+            // 时间降序
+            if (!a.lastMeasureAt && !b.lastMeasureAt) return 0;
+            if (!a.lastMeasureAt) return 1;
+            if (!b.lastMeasureAt) return -1;
+            return a.lastMeasureAt - b.lastMeasureAt;
+        });
+});
 
 </script>
 

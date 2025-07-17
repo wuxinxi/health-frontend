@@ -4,7 +4,7 @@
 
   <ReportElement v-else :chart-data="chartData" :descriptionItems="descriptionItems" :latestData="latestData"
     chartType="line" title="血脂检查">
-    <ReferenceRangeCard :reference-data="bfReferenceData" :measurement-advice="measurementAdvice" :range-width="200"/>
+    <ReferenceRangeCard :reference-data="bfReferenceData" :measurement-advice="measurementAdvice" :range-width="200" />
   </ReportElement>
 </template>
 
@@ -19,7 +19,6 @@ import ReportElement from '@/views/health/report2/components/ReportElement.vue';
 
 const measurementAdvice = ref(i18n.global.t('views.bf.measurementAdvice'))
 
-
 const props = defineProps({
   data: {
     type: Object,
@@ -28,7 +27,7 @@ const props = defineProps({
   userDefault: {
     type: Boolean,
     default: true
-  }
+  },
 });
 
 const latestData = computed(() => {

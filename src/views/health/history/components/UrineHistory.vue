@@ -26,15 +26,15 @@ const latestData = computed(() => {
 
 const descriptionItems = computed(() => [
   { label: i18n.global.t('common.checkupTime'), value: latestData.value.measuredAt },
-  { label: i18n.global.t('views.urine.occultBlood'), value: `${latestData.value.glu}` },
-  { label: i18n.global.t('views.urine.glucose'), value: `${latestData.value.ket}` },
-  { label: i18n.global.t('views.urine.leukocytes'), value: `${latestData.value.leu}` },
-  { label: i18n.global.t('views.urine.nitrite'), value: `${latestData.value.nit}` },
-  { label: i18n.global.t('views.urine.ph'), value: `${latestData.value.ph}` },
-  { label: i18n.global.t('views.urine.protein'), value: `${latestData.value.pro}` },
-  { label: i18n.global.t('views.urine.specificGravity'), value: `${latestData.value.sg}` },
-  { label: i18n.global.t('views.urine.urobilinogen'), value: `${latestData.value.uro}` },
-  { label: i18n.global.t('views.urine.vitaminC'), value: `${latestData.value.vc}` },
+  { label: i18n.global.t('views.urine.occultBlood'), value: `${latestData.value.glu || ''}` },
+  { label: i18n.global.t('views.urine.glucose'), value: `${latestData.value.ket || ''}` },
+  { label: i18n.global.t('views.urine.leukocytes'), value: `${latestData.value.leu || ''}` },
+  { label: i18n.global.t('views.urine.nitrite'), value: `${latestData.value.nit || ''}` },
+  { label: i18n.global.t('views.urine.ph'), value: `${latestData.value.ph || ''}` },
+  { label: i18n.global.t('views.urine.protein'), value: `${latestData.value.pro || ''}` },
+  { label: i18n.global.t('views.urine.specificGravity'), value: `${latestData.value.sg || ''}` },
+  { label: i18n.global.t('views.urine.urobilinogen'), value: `${latestData.value.uro || ''}` },
+  { label: i18n.global.t('views.urine.vitaminC'), value: `${latestData.value.vc || ''}` },
 ]);
 
 const chartData = reactive({

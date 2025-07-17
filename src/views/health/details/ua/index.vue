@@ -19,17 +19,17 @@
 </template>
 
 <script setup name="MedicalUaDetail">
-import { onMounted, ref, reactive } from 'vue'
+import AiSuggestionCard from '@/components/HealthDetail/AiSuggestionCard.vue'
 import BaseLayout from '@/components/HealthDetail/BaseLayout.vue'
 import IndicatorCard from '@/components/HealthDetail/IndicatorCard.vue'
 import ReferenceRangeCard from '@/components/HealthDetail/ReferenceRangeCard.vue'
 import TrendCard from '@/components/HealthDetail/TrendCard.vue'
-import AiSuggestionCard from '@/components/HealthDetail/AiSuggestionCard.vue'
-import i18n from '@/language'
 import { uaIndicatorRanges, uaReferenceData } from '@/config/indicatorRanges'
+import i18n from '@/language'
+import { onMounted, reactive, ref } from 'vue'
 
-import { getArchiveById } from "@/api/health/archive";
-import { getUaByCheckupId, listUaByLatest } from "@/api/health/ua";
+import { getArchiveById } from "@/api/health/archive"
+import { getUaByCheckupId, listUaByLatest } from "@/api/health/ua"
 
 import { useRoute } from 'vue-router'
 const route = useRoute()
@@ -102,24 +102,6 @@ function getUaListByLatest(query) {
     chartData.datasets[0].data = uaList.map(item => item.ua)
   })
 }
-
-// 参考范围数据
-const referenceData = ref([
-  {
-    index: i18n.global.t('views.ua.referenceData.male.index'),
-    low: '< 210 μmol/L',
-    normal: '210-420 μmol/L',
-    high: '> 420 μmol/L',
-    description: i18n.global.t('views.ua.referenceData.description')
-  },
-  {
-    index: i18n.global.t('views.ua.referenceData.female.index'),
-    low: '< 150 μmol/L',
-    normal: '150-360 μmol/L',
-    high: '> 360 μmol/L',
-    description: i18n.global.t('views.ua.referenceData.description')
-  }
-])
 
 // 测量建议
 const measurementAdvice = ref(i18n.global.t('views.ua.measurementAdvice'))

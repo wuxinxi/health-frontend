@@ -8,7 +8,7 @@
     
     <ReferenceRangeCard
       :reference-data="hemoglobinReferenceData"
-      :measurement-advice="$t('views.hemoglobin.measurementAdvice')" />
+      :measurement-advice="measurementAdvice" />
     
     <TrendCard :chart-data="chartData" default-type="bar"/>
     
@@ -19,19 +19,19 @@
 </template>
 
 <script setup name="MedicalHemoglobinDetail">
-import { onMounted, ref, reactive } from 'vue'
+import AiSuggestionCard from '@/components/HealthDetail/AiSuggestionCard.vue';
+import BaseLayout from '@/components/HealthDetail/BaseLayout.vue';
+import IndicatorCard from '@/components/HealthDetail/IndicatorCard.vue';
+import ReferenceRangeCard from '@/components/HealthDetail/ReferenceRangeCard.vue';
+import TrendCard from '@/components/HealthDetail/TrendCard.vue';
+import { hemoglobinIndicatorRanges, hemoglobinReferenceData } from '@/config/indicatorRanges';
 import i18n from '@/language';
-import BaseLayout from '@/components/HealthDetail/BaseLayout.vue'
-import IndicatorCard from '@/components/HealthDetail/IndicatorCard.vue'
-import ReferenceRangeCard from '@/components/HealthDetail/ReferenceRangeCard.vue'
-import TrendCard from '@/components/HealthDetail/TrendCard.vue'
-import AiSuggestionCard from '@/components/HealthDetail/AiSuggestionCard.vue'
-import { hemoglobinIndicatorRanges, hemoglobinReferenceData } from '@/config/indicatorRanges'
+import { onMounted, reactive, ref } from 'vue';
 
 import { getArchiveById } from "@/api/health/archive";
 import { getHemoglobinByCheckupId, listHemoglobinByLatest } from "@/api/health/hemoglobin";
 
-import { useRoute } from 'vue-router'
+import { useRoute } from 'vue-router';
 const route = useRoute()
 
 // 用户信息数据
@@ -114,38 +114,6 @@ function getHemoglobinListByLatest(query) {
     chartData.datasets[1].data = hemoglobinList.map(item => item.hct)
   })
 }
-
-// 参考范围数据
-const referenceData = ref([
-  {
-    index: i18n.global.t('views.hemoglobin.referenceData.male.hb.index'),
-    low: '< 130 g/L',
-    normal: '130-175 g/L',
-    high: '> 175 g/L',
-    description: i18n.global.t('views.hemoglobin.referenceData.male.hb.description')
-  },
-  {
-    index: i18n.global.t('views.hemoglobin.referenceData.female.hb.index'),
-    low: '< 115 g/L',
-    normal: '115-150 g/L',
-    high: '> 150 g/L',
-    description: i18n.global.t('views.hemoglobin.referenceData.female.hb.description')
-  },
-  {
-    index: i18n.global.t('views.hemoglobin.referenceData.male.hct.index'),
-    low: '< 40%',
-    normal: '40-50%',
-    high: '> 50%',
-    description: i18n.global.t('views.hemoglobin.referenceData.male.hct.description')
-  },
-  {
-    index: i18n.global.t('views.hemoglobin.referenceData.female.hct.index'),
-    low: '< 35%',
-    normal: '35-45%',
-    high: '> 45%',
-    description: i18n.global.t('views.hemoglobin.referenceData.female.hct.description')
-  }
-])
 
 // 测量建议
 const measurementAdvice = ref(i18n.global.t('views.hemoglobin.measurementAdvice'))

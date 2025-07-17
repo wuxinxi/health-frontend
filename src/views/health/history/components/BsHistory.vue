@@ -1,20 +1,33 @@
 <template>
-  <HistoryDetailViewer :descriptionItems="descriptionItems" :latestData="latestData"
+  <HistoryDetailViewer v-if="userDefault" :descriptionItems="descriptionItems" :latestData="latestData"
     :aiSuggestion="latestData.aiSuggestion" aiSuggestionMaxHeight="260px" :chartData="chartData" chart-type="line" />
+
+  <ReportElement v-else :chart-data="chartData" :descriptionItems="descriptionItems" :latestData="latestData"
+    chartType="line" title="血糖检查">
+    <ReferenceRangeCard :reference-data="bsReferenceData" :measurement-advice="measurementAdvice" :range-width="200" />
+  </ReportElement>
 </template>
 
 <script setup>
 import HistoryDetailViewer from '@/components/HealthDetail/HistoryDetailViewer.vue';
+import ReferenceRangeCard from '@/components/HealthDetail/ReferenceRangeCard.vue';
+import { bsReferenceData } from '@/config/indicatorRanges';
 import { CHECK_TYPE } from '@/constants/check_type_constants';
 import i18n from '@/language';
 import { getIndicatorStatus } from '@/utils/checkups';
-import { computed, onMounted, reactive } from 'vue';
+import ReportElement from '@/views/health/report2/components/ReportElement.vue';
+
+const measurementAdvice = ref(i18n.global.t('views.bs.measurementAdvice'))
+
 
 const props = defineProps({
   data: {
     type: Object,
     default: () => ({}),
-  },
+  }, userDefault: {
+    type: Boolean,
+    default: true
+  }
 });
 
 const latestData = computed(() => {
