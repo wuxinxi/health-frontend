@@ -51,7 +51,7 @@ label {
     overflow: hidden;
     position: relative;
     margin: 10px;
-    width: 756px;
+    width: 210mm;
     height: 297mm;
     /* 强制分页 */
     page-break-after: always;

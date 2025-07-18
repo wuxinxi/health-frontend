@@ -27,7 +27,8 @@ const introductions = [
     border: 1px solid #ccc;
     overflow: hidden;
     margin: 10px;
-    width: 756px;
+    width: 210mm;
+    height: 297mm;
     /* 强制分页 */
     page-break-after: always;
 }
@@ -43,5 +44,4 @@ p {
     text-align: justify;
     text-indent: 2rem;
 }
-
 </style>
