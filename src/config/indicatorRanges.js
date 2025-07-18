@@ -373,6 +373,72 @@ export const urineReferenceData = ref([
   },
 ])
 
+//心电图
+export const ecgIndicatorRanges = {
+  hr: {
+    normal: [60, 100],
+  },
+  pr: {
+    normal: [120, 200],
+  },
+  qrs: {
+    normal: [70, 110],
+  },
+  qt: {
+    normal: [350, 440],
+  },
+  qtc: {
+    normal: [350, 450],
+  },
+  pd: {
+    normal: [80, 110],
+  },
+}
+export const ecgReferenceData = ref([
+  {
+    index: i18n.global.t('views.ecg.indicators.hr'),
+    low: '< 60',
+    normal: '60-100',
+    high: '> 100',
+    description: i18n.global.t('views.ecg.description.hr'),
+  },
+  {
+    index: i18n.global.t('views.ecg.indicators.pr'),
+    low: '< 120',
+    normal: '120-200',
+    high: '> 200',
+    description: i18n.global.t('views.ecg.description.pr'),
+  },
+  {
+    index: i18n.global.t('views.ecg.indicators.qrs'),
+    low: '< 70',
+    normal: '70-110',
+    high: '> 110',
+    description: i18n.global.t('views.ecg.description.qrs'),
+  },
+  {
+    index: i18n.global.t('views.ecg.indicators.qt'),
+    low: '< 350',
+    normal: '350-440',
+    high: '> 440',
+    description: i18n.global.t('views.ecg.description.qt'),
+  },
+  {
+    index: i18n.global.t('views.ecg.indicators.qtc'),
+    low: '< 350',
+    normal: '350-450',
+    high: '> 450',
+    description: i18n.global.t('views.ecg.description.qtc'),
+  },
+  {
+    index: i18n.global.t('views.ecg.indicators.pd'),
+    low: '< 80',
+    normal: '80-110',
+    high: '> 110',
+    description: i18n.global.t('views.ecg.description.pd'),
+  },
+])
+
 export const getIndicatorRange = (checkType) => {
   if (checkType === CHECK_TYPE.BF) {
     return bfIndicatorRanges

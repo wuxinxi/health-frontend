@@ -3,7 +3,7 @@
   overflow: hidden;
   margin: 10px;
   width: 210mm;
-  min-height: 297mm;
+  /* min-height: 297mm; */
 
   /* 强制分页 */
   page-break-after: always;

@@ -21,31 +21,26 @@
         </div>
       </div>
     </el-card>
-    
-    <ReferenceRangeCard
-      :reference-data="referenceData"
-      :measurement-advice="measurementAdvice" />
-    
-    <TrendCard :chart-data="chartData" default-type="bar"/>
-    
-    <AiSuggestionCard
-      :evaluation="aiEvaluation"
-      :suggestions="suggestions" />
+
+    <ReferenceRangeCard :reference-data="ecgReferenceData" :measurement-advice="measurementAdvice" />
+
+    <TrendCard :chart-data="chartData" default-type="bar" />
+
+    <AiSuggestionCard :evaluation="aiEvaluation" :suggestions="suggestions" />
   </BaseLayout>
 </template>
 
 <script setup name="MedicalEcgDetail">
-import { onMounted, ref, reactive } from 'vue'
+import AiSuggestionCard from '@/components/HealthDetail/AiSuggestionCard.vue'
 import BaseLayout from '@/components/HealthDetail/BaseLayout.vue'
-import IndicatorCard from '@/components/HealthDetail/IndicatorCard.vue'
 import ReferenceRangeCard from '@/components/HealthDetail/ReferenceRangeCard.vue'
 import TrendCard from '@/components/HealthDetail/TrendCard.vue'
-import AiSuggestionCard from '@/components/HealthDetail/AiSuggestionCard.vue'
+import { ecgIndicatorRanges, ecgReferenceData } from '@/config/indicatorRanges'
 
-import { getArchiveById } from "@/api/health/archive";
-import { getInfoByCheckupId, getListByLatest } from "@/api/health/ecg";
+import { getArchiveById } from "@/api/health/archive"
+import { getInfoByCheckupId, getListByLatest } from "@/api/health/ecg"
 
-import i18n from '@/language';
+import i18n from '@/language'
 
 import { useRoute } from 'vue-router'
 const route = useRoute()
@@ -77,7 +72,7 @@ onMounted(() => {
   const archiveId = atob(stateMeta.ARCHIVE)
   getArchiveInfo(archiveId)
   getEcgInfo(checkupId)
-  const query = {archiveId: archiveId}
+  const query = { archiveId: archiveId }
   getEcgListByLatest(query)
 })
 
@@ -92,7 +87,7 @@ function getEcgInfo(checkupId) {
     const ecgInfo = response.data
     checkTime.value = ecgInfo.measuredAt
     aiEvaluation.value = ecgInfo.aiSuggestion
-    
+
     // 更新心电图指标，过滤掉空值
     ecgIndicators.value = ecgIndicators.value.filter(indicator => {
       // 只保留有值的指标
@@ -110,7 +105,7 @@ function getEcgListByLatest(query) {
   getListByLatest(query).then((response) => {
     const ecgList = response.rows
     chartData.labels = ecgList.map(item => item.measuredAt)
-    
+
     // 定义需要显示的指标及其对应的数据键名
     const indicators = [
       { index: 0, key: 'hr', label: i18n.global.t('views.ecg.indicators.hr') },
@@ -118,7 +113,7 @@ function getEcgListByLatest(query) {
       // { index: 2, key: 'qrs', label: i18n.global.t('views.ecg.indicators.qrs') },
       // { index: 3, key: 'qtc', label: i18n.global.t('views.ecg.indicators.qtc') }
     ]
-    
+
     // 更新主要指标的历史数据，过滤掉空值
     indicators.forEach(indicator => {
       // 检查第一条记录是否有该指标的数据
@@ -135,51 +130,6 @@ function getEcgListByLatest(query) {
     })
   })
 }
-
-const referenceData = ref([
-  {
-    index: i18n.global.t('views.ecg.indicators.hr'),
-    low: '< 60',
-    normal: '60-100',
-    high: '> 100',
-    description: i18n.global.t('views.ecg.description.hr')
-  },
-  {
-    index: i18n.global.t('views.ecg.indicators.pr'),
-    low: '< 120',
-    normal: '120-200',
-    high: '> 200',
-    description: i18n.global.t('views.ecg.description.pr')
-  },
-  {
-    index: i18n.global.t('views.ecg.indicators.qrs'),
-    low: '< 70',
-    normal: '70-110',
-    high: '> 110',
-    description: i18n.global.t('views.ecg.description.qrs')
-  },
-  {
-    index: i18n.global.t('views.ecg.indicators.qt'),
-    low: '< 350',
-    normal: '350-440',
-    high: '> 440',
-    description: i18n.global.t('views.ecg.description.qt')
-  },
-  {
-    index: i18n.global.t('views.ecg.indicators.qtc'),
-    low: '< 350',
-    normal: '350-450',
-    high: '> 450',
-    description: i18n.global.t('views.ecg.description.qtc')
-  },
-  {
-    index: i18n.global.t('views.ecg.indicators.pd'),
-    low: '< 80',
-    normal: '80-110',
-    high: '> 110',
-    description: i18n.global.t('views.ecg.description.pd')
-  }
-])
 
 const measurementAdvice = ref(i18n.global.t('views.ecg.measurementAdvice'))
 
@@ -218,32 +168,11 @@ const chartData = reactive({
   ]
 })
 
-const indicatorRanges = {
-  'hr': {
-    normal: [60, 100]
-  },
-  'pr': {
-    normal: [120, 200]
-  },
-  'qrs': {
-    normal: [70, 110]
-  },
-  'qt': {
-    normal: [350, 440]
-  },
-  'qtc': {
-    normal: [350, 450]
-  },
-  'pd': {
-    normal: [80, 110]
-  }
-}
-
 // 获取指标状态的CSS类名
 function getStatusClass(indicator) {
-  const range = indicatorRanges[indicator.key]?.normal || [0, 0]
+  const range = ecgIndicatorRanges[indicator.key]?.normal || [0, 0]
   if (!range || range.length !== 2) return 'status-unknown'
-  
+
   const value = indicator.value
   if (value < range[0]) return 'status-low'
   if (value > range[1]) return 'status-high'
@@ -252,9 +181,9 @@ function getStatusClass(indicator) {
 
 // 获取指标状态的文本描述
 function getStatusText(indicator) {
-  const range = indicatorRanges[indicator.key]?.normal || [0, 0]
+  const range = ecgIndicatorRanges[indicator.key]?.normal || [0, 0]
   if (!range || range.length !== 2) return i18n.global.t('common.unknown')
-  
+
   const value = indicator.value
   if (value < range[0]) return i18n.global.t('common.low')
   if (value > range[1]) return i18n.global.t('common.high')
@@ -263,9 +192,9 @@ function getStatusText(indicator) {
 
 // 获取指标的正常范围文本
 function getRange(indicatorKey) {
-  const range = indicatorRanges[indicatorKey]?.normal || [0, 0]
+  const range = ecgIndicatorRanges[indicatorKey]?.normal || [0, 0]
   if (!range || range.length !== 2) return i18n.global.t('common.unknown')
-  
+
   return `${range[0]}-${range[1]}`
 }
 </script>
@@ -274,19 +203,23 @@ function getRange(indicatorKey) {
 .text-center {
   text-align: center;
 }
+
 .card-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
 }
+
 .card-title {
   font-size: 16px;
   font-weight: bold;
   color: #303133;
 }
+
 .el-card {
   margin-bottom: 15px;
 }
+
 .indicator-name {
   font-size: 14px;
   color: #606266;

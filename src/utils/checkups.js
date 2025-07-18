@@ -166,3 +166,12 @@ export function determineResultStatus(value) {
   if (value.includes('阴性')) return 0
   return null
 }
+
+export function getEcgStatusClass(ecgIndicatorRanges, key, value) {
+  const range = ecgIndicatorRanges[key]?.normal || [0, 0]
+  if (!range || range.length !== 2) return null
+
+  if (value < range[0]) return -1
+  if (value > range[1]) return 1
+  return 0
+}

@@ -22,6 +22,7 @@ import BfHistory from '@/views/health/history/components/BfHistory.vue';
 import BpHistory from '@/views/health/history/components/BpHistory.vue';
 import BsHistory from '@/views/health/history/components/BsHistory.vue';
 import ChoHistory from '@/views/health/history/components/ChoHistory.vue';
+import EcgHistory from '@/views/health/history/components/ECGHistory.vue';
 import HemoglobinHistory from '@/views/health/history/components/HemoglobinHistory.vue';
 import Spo2History from '@/views/health/history/components/Spo2History.vue';
 import TemperatureHistory from '@/views/health/history/components/TemperatureHistory.vue';
@@ -93,6 +94,7 @@ const componentDataMap = [
     { name: 'UrineHistory', listKey: 'urineList', component: UrineHistory },
     { name: 'WhrHistory', listKey: 'waistHipRateList', component: WhrHistory },
     { name: 'BsHistory', listKey: 'bsCheckupList', component: BsHistory },
+    { name: 'EcgHistory', listKey: 'ecgCheckupList', component: EcgHistory },
 ];
 
 // 根据时间排序
