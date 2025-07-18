@@ -37,7 +37,7 @@ const latestData = computed(() => {
 
 function getStatus(indicator, value) {
   return getIndicatorStatus({
-    checkType: CHECK_TYPE.BO,
+    checkType: CHECK_TYPE.AH,
     indicator,
     value,
   });
