@@ -14,6 +14,15 @@
     border: 0px !important;
   }
 
+  /* 对小块内容进行分页保护，避免被吃掉 */
+  .markdown-content p,
+  .markdown-content li,
+  .markdown-content pre,
+  .markdown-content blockquote {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
   .record-tips {
     display: block;
     position: fixed;
