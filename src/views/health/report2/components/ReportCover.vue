@@ -4,19 +4,19 @@
         <div class="information">
             <dd>
                 <label>姓名：</label>
-                <span id="name">吴新喜</span>
+                <span id="name">{{ user.name }}</span>
             </dd>
             <dd>
                 <label>性别：</label>
-                <span id="sex">男</span>
+                <span id="sex">{{ getGenderLabel(user.gender) }} </span>
             </dd>
             <dd>
                 <label>出生日期：</label>
-                <span id="age">1993-12-30</span>
+                <span id="age">{{ user.birthday }}</span>
             </dd>
             <dd>
                 <label>手机号：</label>
-                <span id="mobile">18688798459</span>
+                <span id="mobile">{{ user.selfPhone }}</span>
             </dd>
         </div>
         <img src="@/assets/images/report-cover-bottom.png" class="indexbg">
@@ -24,6 +24,15 @@
 </template>
 
 <script setup>
+import { getGenderLabel } from '@/utils';
+
+defineProps({
+    user: {
+        type: Object,
+        default: () => ({}),
+    }
+})
+
 </script>
 
 <style scoped>

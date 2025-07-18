@@ -3,7 +3,7 @@
         <el-button type="primary" class="print" :icon="Printer" @click="handlePrint">打印</el-button>
         <button ref="printButtonRef" :style="{ display: 'none' }" v-print="print">print</button>
         <div class="report-content" id="printMe">
-            <ReportCover />
+            <ReportCover :user="userInfo" />
             <ReportIntroduction />
 
             <component v-for="item in sortedComponents" :is="item.component" :key="item.name" :data="item.data"
@@ -14,6 +14,7 @@
 </template>
 
 <script setup>
+import { getArchiveById } from "@/api/health/archive";
 import { getHistoryInfo } from '@/api/health/history';
 import { PRINT_ENDING, PRINT_PREPARE } from "@/constants/bus_constants";
 import emitter from "@/utils/bus";
@@ -33,6 +34,7 @@ import ReportIntroduction from './components/ReportIntroduction.vue';
 
 const { proxy } = getCurrentInstance();
 
+const userInfo = ref({})
 const data = ref({})
 const printButtonRef = ref(null);
 
@@ -49,10 +51,17 @@ onMounted(() => {
     const query = {
         archiveId: archiveId
     }
+    getArchiveInfo(archiveId)
     getHistoryInfo(query).then((response) => {
         data.value = response.data;
     })
 });
+
+function getArchiveInfo(archieId) {
+    getArchiveById(archieId).then((response) => {
+        userInfo.value = response.data
+    })
+}
 
 const handlePrint = () => {
     handleBeforePrint()
