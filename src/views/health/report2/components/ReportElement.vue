@@ -69,7 +69,7 @@ const props = defineProps({
 
 
 function getStatusClass(status) {
-    if (status === -1) {
+    if (status < 0) {
         return 'status-warning';
     } else if (status === 1) {
         return 'status-danger';
@@ -81,6 +81,8 @@ function getStatusClass(status) {
 function getStatusLabel(status) {
     if (status === -1) {
         return '偏低';
+    } else if (status === -2) {
+        return '异常';
     } else if (status === 1) {
         return '过高';
     } else {

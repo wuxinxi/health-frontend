@@ -295,6 +295,11 @@ export const whrReferenceData = ref([
 ])
 
 // 尿常规
+export const urineIndicatorRanges = {
+  [i18n.global.t('views.urine.specificGravity')]: { normal: [1.003, 1.03] },
+  [i18n.global.t('views.urine.ph')]: { normal: [4.6, 8.0] },
+}
+
 export const urineReferenceData = ref([
   {
     index: i18n.global.t('views.urine.bilirubin'),
@@ -387,6 +392,8 @@ export const getIndicatorRange = (checkType) => {
     return uaIndicatorRanges
   } else if (checkType === CHECK_TYPE.WAIST) {
     return whrIndicatorRanges
+  } else if (checkType === CHECK_TYPE.UE) {
+    return urineIndicatorRanges
   }
   return null
 }

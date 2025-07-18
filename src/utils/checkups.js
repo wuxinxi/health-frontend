@@ -1,135 +1,132 @@
-import { getIndicatorRange } from '@/config/indicatorRanges';
-import i18n, { symptomLabel } from '@/language';
+import { getIndicatorRange } from '@/config/indicatorRanges'
+import i18n, { symptomLabel } from '@/language'
 
 export function getContentSummary(content) {
-    if (!content) return '';
-    try {
-      const parsedContent = JSON.parse(content);
-      return parsedContent.map(item => {
-        if(item.key === 'views.mediaDiagnosis.userSymptoms') {
-          return handleMediaDiagnosis(item);
+  if (!content) return ''
+  try {
+    const parsedContent = JSON.parse(content)
+    return parsedContent
+      .map((item) => {
+        if (item.key === 'views.mediaDiagnosis.userSymptoms') {
+          return handleMediaDiagnosis(item)
         }
-        const key = i18n.global.t(item.key) || item.key;
-        const value = item.value || '';
-        const unit = item.unit || '';
-        return `${key}: ${value}${unit}`;
-      }).join('; ');
-    } catch (e) {
-      // 如果解析失败，返回原始内容
-      return content; 
+        const key = i18n.global.t(item.key) || item.key
+        const value = item.value || ''
+        const unit = item.unit || ''
+        return `${key}: ${value}${unit}`
+      })
+      .join('; ')
+  } catch (e) {
+    // 如果解析失败，返回原始内容
+    return content
+  }
+}
+
+/**
+ * 判断 content 是否有低于/高于/正常标准
+ * @param {Array} content - 指标数组
+ * @param {String} checkType - 检查类型
+ * @param {String} gender - 性别（如有性别区分的标准）
+ * @returns {'low'|'high'|'normal'}
+ */
+export function getContentStatus(content, checkType, gender) {
+  if (!Array.isArray(content)) return 'normal'
+  const indicatorRanges = getIndicatorRange(checkType)
+  if (!indicatorRanges) return 'normal'
+
+  let hasLow = false
+  let hasHigh = false
+
+  for (const item of content) {
+    const key = i18n.global.t(item.key)
+    const value = item.value
+    if (!indicatorRanges[key]) continue
+
+    let range = indicatorRanges[key].normal
+    // 性别区分
+    if (indicatorRanges[key].gender && gender) {
+      range = indicatorRanges[key].gender[gender === '0' ? 'male' : 'female']
     }
+    if (!range) continue
+
+    const numValue = parseFloat(value)
+    if (isNaN(numValue)) continue
+
+    if (numValue < range[0]) hasLow = true
+    else if (numValue > range[1]) hasHigh = true
   }
 
+  if (hasLow) return 'low'
+  if (hasHigh) return 'high'
+  return 'normal'
+}
 
-  /**
-   * 判断 content 是否有低于/高于/正常标准
-   * @param {Array} content - 指标数组
-   * @param {String} checkType - 检查类型
-   * @param {String} gender - 性别（如有性别区分的标准）
-   * @returns {'low'|'high'|'normal'}
-   */
-  export function getContentStatus(content, checkType, gender) {
-    if (!Array.isArray(content)) return 'normal'
-    const indicatorRanges = getIndicatorRange(checkType)
-    if (!indicatorRanges) return 'normal'
-  
-    let hasLow = false
-    let hasHigh = false
-  
-    for (const item of content) {
-      const key = i18n.global.t(item.key)
-      const value = item.value
-      if (!indicatorRanges[key]) continue
-  
-      let range = indicatorRanges[key].normal
-      // 性别区分
-      if (indicatorRanges[key].gender && gender) {
-        range = indicatorRanges[key].gender[gender === '0' ? 'male' : 'female']
-      }
-      if (!range) continue
-  
-      const numValue = parseFloat(value)
-      if (isNaN(numValue)) continue
-  
-      if (numValue < range[0]) hasLow = true
-      else if (numValue > range[1]) hasHigh = true
-    }
-  
-    if (hasLow) return 'low'
-    if (hasHigh) return 'high'
-    return 'normal'
-  }
-
-  export function getContentStatusClass(row) {
-    // content 可能是字符串，需要转成对象
-    let contentArr = row.content
-    if (typeof contentArr === 'string') {
-      try {
-        contentArr = JSON.parse(contentArr)
-      } catch {
-        contentArr = []
-      }
-    }
-    // row.gender 可能是 '男'/'女' 或 'male'/'female'
-    const status = getContentStatus(contentArr, row.checkType, row.gender)
-    return {
-      'content-low': status === 'low',
-      'content-high': status === 'high',
-      'content-normal': status === 'normal',
-    }
-  }
-
-  export function getContentSummaryCssStyle(content,checkType) {
-    if (!content) return '';
+export function getContentStatusClass(row) {
+  // content 可能是字符串，需要转成对象
+  let contentArr = row.content
+  if (typeof contentArr === 'string') {
     try {
-      const parsedContent = JSON.parse(content);
-      return parsedContent.map(item => {
-        if(item.key === 'views.mediaDiagnosis.userSymptoms') {
-          return null;
-        }
-        const key = i18n.global.t(item.key) || item.key;
+      contentArr = JSON.parse(contentArr)
+    } catch {
+      contentArr = []
+    }
+  }
+  // row.gender 可能是 '男'/'女' 或 'male'/'female'
+  const status = getContentStatus(contentArr, row.checkType, row.gender)
+  return {
+    'content-low': status === 'low',
+    'content-high': status === 'high',
+    'content-normal': status === 'normal',
+  }
+}
 
-        const indicatorRange = getIndicatorRange(checkType) 
-        if (indicatorRange){
-          const normalRange = indicatorRange[key].normal;
-          if (normalRange){
-            const value = item.values || '-1';
-            const numValue = Number(value)
-            if(numValue===-1){
-              return null;
+export function getContentSummaryCssStyle(content, checkType) {
+  if (!content) return ''
+  try {
+    const parsedContent = JSON.parse(content)
+    return parsedContent.map((item) => {
+      if (item.key === 'views.mediaDiagnosis.userSymptoms') {
+        return null
+      }
+      const key = i18n.global.t(item.key) || item.key
+
+      const indicatorRange = getIndicatorRange(checkType)
+      if (indicatorRange) {
+        const normalRange = indicatorRange[key].normal
+        if (normalRange) {
+          const value = item.values || '-1'
+          const numValue = Number(value)
+          if (numValue === -1) {
+            return null
+          }
+          if (Array.isArray(normalRange)) {
+            if (numValue < normalRange[0]) {
+              return 'low'
             }
-            if (Array.isArray(normalRange)){
-              if (numValue < normalRange[0]){
-                return 'low';
-              }
-              if (numValue > normalRange[1]){
-                return 'high';
-              }
-              return 'normal'
+            if (numValue > normalRange[1]) {
+              return 'high'
             }
+            return 'normal'
           }
         }
-        return null;
-
-        const value = item.value || '';
-        const unit = item.unit || '';
-        return `${key}: ${value}${unit}`;
-      });
-    } catch (e) {
-      return null; 
-    }
+      }
+      return null
+    })
+  } catch (e) {
+    return null
   }
+}
 
 function handleMediaDiagnosis(item) {
-  const key = i18n.global.t(item.key) || item.key;
-  const value = item.value || '';
-  if (value === "") return key;
+  const key = i18n.global.t(item.key) || item.key
+  const value = item.value || ''
+  if (value === '') return key
   try {
-    const values = value.slice(1, -1).split(', ');
-    const result = values.map(val => symptomLabel(val)).join('; ');
-    return `${key}: ${result}`;
-  } catch (e) { 
-    return key;
+    const values = value.slice(1, -1).split(', ')
+    const result = values.map((val) => symptomLabel(val)).join('; ')
+    return `${key}: ${result}`
+  } catch (e) {
+    return key
   }
 }
 
@@ -143,18 +140,29 @@ function handleMediaDiagnosis(item) {
  * @returns {Number} -1: 低于正常, 0: 正常, 1: 高于正常, null: 无法判断
  */
 export function getIndicatorStatus({ checkType, indicator, value, gender }) {
-  const ranges = getIndicatorRange(checkType);
-  if (!ranges || !ranges[indicator]) return null;
+  const ranges = getIndicatorRange(checkType)
+  if (!ranges || !ranges[indicator]) return null
 
-  let normalRange = ranges[indicator].normal;
+  let normalRange = ranges[indicator].normal
   // 如果有性别区分
   if (gender && ranges[indicator].gender && ranges[indicator].gender[gender]) {
-    normalRange = ranges[indicator].gender[gender];
+    normalRange = ranges[indicator].gender[gender]
   }
-  if (!normalRange || normalRange.length !== 2) return null;
+  if (!normalRange || normalRange.length !== 2) return null
 
-  const [low, high] = normalRange;
-  if (value < low) return -1;
-  if (value > high) return 1;
-  return 0;
+  const [low, high] = normalRange
+  if (value < low) return -1
+  if (value > high) return 1
+  return 0
+}
+
+/**
+ * 判断检测结果的状态
+ * @param {string} value - 结果描述文本
+ * @returns {number|null} - 阳性状态返回1，阴性返回0，无法判断返回null
+ */
+export function determineResultStatus(value) {
+  if (value.includes('阳性')) return -2
+  if (value.includes('阴性')) return 0
+  return null
 }

@@ -13,9 +13,10 @@
 import HistoryDetailViewer from '@/components/HealthDetail/HistoryDetailViewer.vue';
 import ReferenceRangeCard from '@/components/HealthDetail/ReferenceRangeCard.vue';
 import { urineReferenceData } from '@/config/indicatorRanges';
+import { CHECK_TYPE } from '@/constants/check_type_constants';
 import i18n from '@/language';
+import { determineResultStatus, getIndicatorStatus } from '@/utils/checkups';
 import ReportElement from '@/views/health/report2/components/ReportElement.vue';
-import { computed, onMounted, reactive } from 'vue';
 
 const measurementAdvice = ref(i18n.global.t('views.urine.measurementAdvice'))
 
@@ -34,17 +35,25 @@ const latestData = computed(() => {
   return props.data[props.data.length - 1] || {};
 });
 
+function getStatus(indicator, value) {
+  return getIndicatorStatus({
+    checkType: CHECK_TYPE.UE,
+    indicator,
+    value,
+  });
+}
+
 const descriptionItems = computed(() => [
   { label: i18n.global.t('common.checkupTime'), value: latestData.value.measuredAt },
-  { label: i18n.global.t('views.urine.occultBlood'), value: `${latestData.value.glu || ''}` },
-  { label: i18n.global.t('views.urine.glucose'), value: `${latestData.value.ket || ''}` },
-  { label: i18n.global.t('views.urine.leukocytes'), value: `${latestData.value.leu || ''}` },
-  { label: i18n.global.t('views.urine.nitrite'), value: `${latestData.value.nit || ''}` },
-  { label: i18n.global.t('views.urine.ph'), value: `${latestData.value.ph || ''}` },
-  { label: i18n.global.t('views.urine.protein'), value: `${latestData.value.pro || ''}` },
-  { label: i18n.global.t('views.urine.specificGravity'), value: `${latestData.value.sg || ''}` },
+  { label: i18n.global.t('views.urine.occultBlood'), value: `${latestData.value.glu || ''}`, status: determineResultStatus(`${latestData.value.glu || ''}`) },
+  { label: i18n.global.t('views.urine.glucose'), value: `${latestData.value.ket || ''}`, status: determineResultStatus(`${latestData.value.ket || ''}`) },
+  { label: i18n.global.t('views.urine.leukocytes'), value: `${latestData.value.leu || ''}`, status: determineResultStatus(`${latestData.value.leu || ''}`) },
+  { label: i18n.global.t('views.urine.nitrite'), value: `${latestData.value.nit || ''}`, status: determineResultStatus(`${latestData.value.nit || ''}`) },
+  { label: i18n.global.t('views.urine.ph'), value: `${latestData.value.ph || ''}`, status: getStatus(i18n.global.t('views.urine.ph'), latestData.value.ph || '') },
+  { label: i18n.global.t('views.urine.protein'), value: `${latestData.value.pro || ''}`, status: determineResultStatus(`${latestData.value.pro || ''}`) },
+  { label: i18n.global.t('views.urine.specificGravity'), value: `${latestData.value.sg || ''}`, status: getStatus(i18n.global.t('views.urine.specificGravity'), latestData.value.sg || '') },
   { label: i18n.global.t('views.urine.urobilinogen'), value: `${latestData.value.uro || ''}` },
-  { label: i18n.global.t('views.urine.vitaminC'), value: `${latestData.value.vc || ''}` },
+  { label: i18n.global.t('views.urine.vitaminC'), value: `${latestData.value.vc || ''}`, status: determineResultStatus(`${latestData.value.vc || ''}`) },
 ]);
 
 const chartData = reactive({
