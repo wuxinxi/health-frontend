@@ -52,7 +52,7 @@ label {
     position: relative;
     margin: 10px;
     width: 756px;
-    height: 1120px;
+    height: 297mm;
     /* 强制分页 */
     page-break-after: always;
 }

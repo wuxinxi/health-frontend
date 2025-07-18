@@ -2,7 +2,9 @@
   border: 1px solid #ccc;
   overflow: hidden;
   margin: 10px;
-  width: 756px;
+  width: 210mm;
+  min-height: 297mm;
+
   /* 强制分页 */
   page-break-after: always;
 }

@@ -25,7 +25,7 @@
             <!-- range -->
             <slot></slot>
             <ReportTrend :data="chartData" :default-type="chartType" />
-            <div class="ai-suggestion">
+            <div class="ai-suggestion" v-if="latestData.aiSuggestion">
                 <label>AI建议：</label>
                 <MarkdownViewer :content="latestData.aiSuggestion" :maxLines="-1" />
             </div>
