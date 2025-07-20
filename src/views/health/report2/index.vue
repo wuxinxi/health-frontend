@@ -28,6 +28,7 @@ import Spo2History from '@/views/health/history/components/Spo2History.vue';
 import TemperatureHistory from '@/views/health/history/components/TemperatureHistory.vue';
 import UaHistory from '@/views/health/history/components/UaHistory.vue';
 import UrineHistory from '@/views/health/history/components/UrineHistory.vue';
+import VisionHistory from '@/views/health/history/components/VisionHistory.vue';
 import WhrHistory from '@/views/health/history/components/WhrHistory.vue';
 import { Printer } from '@element-plus/icons-vue';
 import ReportCover from './components/ReportCover.vue';
@@ -86,6 +87,7 @@ const handleAfterPrint = () => {
 const componentDataMap = [
     { name: 'BfHistory', listKey: 'bfCheckupList', component: BfHistory },
     { name: 'BpHistory', listKey: 'bpCheckupList', component: BpHistory },
+    { name: 'VisionHistory', listKey: 'visionList', component: VisionHistory },
     { name: 'Spo2History', listKey: 'boCheckupList', component: Spo2History },
     { name: 'ChoHistory', listKey: 'cholesterolCheckupList', component: ChoHistory },
     { name: 'HemoglobinHistory', listKey: 'hemoglobinCheckupList', component: HemoglobinHistory },

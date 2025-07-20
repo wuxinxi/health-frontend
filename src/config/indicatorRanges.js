@@ -439,6 +439,45 @@ export const ecgReferenceData = ref([
   },
 ])
 
+// 视力
+export const visionReferenceData = ref([
+  {
+    index: i18n.global.t('views.vision.indicators.vision'),
+    low: '< 4.8',
+    normal: '4.8-5.2',
+    high: '> 5.2',
+    description: i18n.global.t('views.vision.ranges.vision.description')
+  },
+  {
+    index: i18n.global.t('views.vision.indicators.sphere'),
+    low: '< -0.5',
+    normal: '-0.5~0.5',
+    high: '> 0.5',
+    description: i18n.global.t('views.vision.ranges.sphere.description')
+  },
+  {
+    index: i18n.global.t('views.vision.indicators.cylinder'),
+    low: '< -0.5',
+    normal: '-0.5~0.5',
+    high: '> 0.5',
+    description: i18n.global.t('views.vision.ranges.cylinder.description')
+  },
+  {
+    index: i18n.global.t('views.vision.indicators.axis'),
+    low: '0°',
+    normal: '0-180°',
+    high: '> 180°',
+    description: i18n.global.t('views.vision.ranges.axis.description')
+  }
+])
+
+export const visionIndicatorRanges = {
+  [i18n.global.t('views.vision.indicators.vision')]: { normal: [4.8, 5.2] },
+  [i18n.global.t('views.vision.indicators.sphere')]: { normal: [-0.5, 0.5] },
+  [i18n.global.t('views.vision.indicators.cylinder')]: { normal: [-0.5, 0.5] },
+  [i18n.global.t('views.vision.indicators.axis')]: { normal: [0, 180] },
+}
+
 export const getIndicatorRange = (checkType) => {
   if (checkType === CHECK_TYPE.BF) {
     return bfIndicatorRanges
@@ -460,6 +499,8 @@ export const getIndicatorRange = (checkType) => {
     return whrIndicatorRanges
   } else if (checkType === CHECK_TYPE.UE) {
     return urineIndicatorRanges
+  } else if (checkType === CHECK_TYPE.VISION) {
+    return visionIndicatorRanges
   }
   return null
 }
