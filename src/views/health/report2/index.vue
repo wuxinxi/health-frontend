@@ -7,7 +7,7 @@
             <ReportIntroduction />
 
             <component v-for="item in sortedComponents" :is="item.component" :key="item.name" :data="item.data"
-                :userDefault="false" />
+                :userDefault="false" :gender="getGenderStringLabel(userInfo.gender)" />
         </div>
     </div>
 
@@ -17,6 +17,7 @@
 import { getArchiveById } from "@/api/health/archive";
 import { getHistoryInfo } from '@/api/health/history';
 import { PRINT_ENDING, PRINT_PREPARE } from "@/constants/bus_constants";
+import { getGenderStringLabel } from '@/utils';
 import emitter from "@/utils/bus";
 import BfHistory from '@/views/health/history/components/BfHistory.vue';
 import BpHistory from '@/views/health/history/components/BpHistory.vue';

@@ -29,6 +29,10 @@ const props = defineProps({
     type: Boolean,
     default: true
   },
+  gender: {
+    type: String,
+    default: 'male'
+  },
 });
 
 const latestData = computed(() => {
@@ -44,12 +48,19 @@ function getStatus(indicator, value) {
 }
 
 const descriptionItems = computed(() => [
-  { label: i18n.global.t('common.checkupTime'), value: latestData.value.measuredAt },
   {
-    label: i18n.global.t('views.hemoglobin.indicators.hb'), value: latestData.value.hb, unit: 'g/L', status: getStatus(i18n.global.t('views.hemoglobin.indicators.hb'), latestData.value.hb)
+    label: i18n.global.t('common.checkupTime'),
+    value: latestData.value.measuredAt
   },
   {
-    label: i18n.global.t('views.hemoglobin.indicators.hct'), value: latestData.value.hct, unit: '%', status: getStatus(i18n.global.t('views.hemoglobin.indicators.hct'), latestData.value.hct)
+    label: i18n.global.t('views.hemoglobin.indicators.hb'),
+    value: latestData.value.hb, unit: 'g/L',
+    status: getStatus(i18n.global.t('views.hemoglobin.indicators.hb'), latestData.value.hb, props.gender)
+  },
+  {
+    label: i18n.global.t('views.hemoglobin.indicators.hct'),
+    value: latestData.value.hct, unit: '%',
+    status: getStatus(i18n.global.t('views.hemoglobin.indicators.hct'), latestData.value.hct, props.gender)
   },
 ]);
 

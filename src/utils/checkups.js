@@ -136,7 +136,7 @@ function handleMediaDiagnosis(item) {
  * @param {String} checkType 检查类型
  * @param {String} indicator 指标名
  * @param {Number} value 检查值
- * @param {String} [gender] 性别，可选
+ * @param {Number} [gender] 性别，
  * @returns {Number} -1: 低于正常, 0: 正常, 1: 高于正常, null: 无法判断
  */
 export function getIndicatorStatus({ checkType, indicator, value, gender }) {
@@ -174,4 +174,34 @@ export function getEcgStatusClass(ecgIndicatorRanges, key, value) {
   if (value < range[0]) return -1
   if (value > range[1]) return 1
   return 0
+}
+
+// 根据BMI获取对应的状态
+export function getBmiStatus(bmi) {
+  if (!bmi || bmi === undefined) return null
+  if (bmi < 18.5) return -1
+  if (bmi > 24.9) return 1
+  return 0
+}
+
+// 根据体脂率获取对应的状态
+export function getBodyFatStatus(bodyFat, gender) {
+  if (!bodyFat || bodyFat === undefined) return null
+  // 0 男 1 女
+  if (gender == 'male' || gender == '0') {
+    if (bodyFat < 10) return -1
+    if (bodyFat > 20) return 1
+  } else {
+    if (bodyFat < 20) return -1
+    if (bodyFat > 30) return 1
+  }
+  return 0
+}
+
+// 根据内脏脂肪等级获取对应的状态
+export function getVisfatStatus(visfat) {
+  if (!visfat || visfat === undefined) return null
+  if (visfat < 1) return -1
+  if (visfat < 10) return 0
+  return 1
 }

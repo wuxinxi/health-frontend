@@ -446,29 +446,29 @@ export const visionReferenceData = ref([
     low: '< 4.8',
     normal: '4.8-5.2',
     high: '> 5.2',
-    description: i18n.global.t('views.vision.ranges.vision.description')
+    description: i18n.global.t('views.vision.ranges.vision.description'),
   },
   {
     index: i18n.global.t('views.vision.indicators.sphere'),
     low: '< -0.5',
     normal: '-0.5~0.5',
     high: '> 0.5',
-    description: i18n.global.t('views.vision.ranges.sphere.description')
+    description: i18n.global.t('views.vision.ranges.sphere.description'),
   },
   {
     index: i18n.global.t('views.vision.indicators.cylinder'),
     low: '< -0.5',
     normal: '-0.5~0.5',
     high: '> 0.5',
-    description: i18n.global.t('views.vision.ranges.cylinder.description')
+    description: i18n.global.t('views.vision.ranges.cylinder.description'),
   },
   {
     index: i18n.global.t('views.vision.indicators.axis'),
     low: '0°',
     normal: '0-180°',
     high: '> 180°',
-    description: i18n.global.t('views.vision.ranges.axis.description')
-  }
+    description: i18n.global.t('views.vision.ranges.axis.description'),
+  },
 ])
 
 export const visionIndicatorRanges = {
@@ -485,36 +485,35 @@ export const rtcfReferenceData = ref([
     low: '< 18.5',
     normal: '18.5-24.9',
     high: '> 24.9',
-    description: i18n.global.t('views.rtcf.referenceData.bmi.description')
+    description: i18n.global.t('views.rtcf.referenceData.bmi.description'),
   },
   {
     index: i18n.global.t('views.rtcf.referenceData.bodyFatMale.index'),
     low: '< 10%',
     normal: '10%-20%',
     high: '> 20%',
-    description: i18n.global.t('views.rtcf.referenceData.bodyFatMale.description')
+    description: i18n.global.t(
+      'views.rtcf.referenceData.bodyFatMale.description'
+    ),
   },
   {
     index: i18n.global.t('views.rtcf.referenceData.bodyFatFemale.index'),
     low: '< 20%',
     normal: '20%-30%',
     high: '> 30%',
-    description: i18n.global.t('views.rtcf.referenceData.bodyFatFemale.description')
-  },
-  {
-    index: i18n.global.t('views.rtcf.referenceData.muscle.index'),
-    low: '< 32%',
-    normal: '32%-45%',
-    high: '> 45%',
-    description: i18n.global.t('views.rtcf.referenceData.muscle.description')
+    description: i18n.global.t(
+      'views.rtcf.referenceData.bodyFatFemale.description'
+    ),
   },
   {
     index: i18n.global.t('views.rtcf.referenceData.visceralFat.index'),
     low: '< 1',
     normal: '1-9',
     high: '> 9',
-    description: i18n.global.t('views.rtcf.referenceData.visceralFat.description')
-  }
+    description: i18n.global.t(
+      'views.rtcf.referenceData.visceralFat.description'
+    ),
+  },
 ])
 
 export const getIndicatorRange = (checkType) => {

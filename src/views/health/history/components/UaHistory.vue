@@ -28,6 +28,10 @@ const props = defineProps({
     type: Boolean,
     default: true
   },
+  gender: {
+    type: String,
+    default: 'male'
+  },
 });
 
 const latestData = computed(() => {
@@ -39,6 +43,7 @@ function getStatus(indicator, value) {
     checkType: CHECK_TYPE.UA,
     indicator,
     value,
+    gender: props.gender,
   });
 }
 

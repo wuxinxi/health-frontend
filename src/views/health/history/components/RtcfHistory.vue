@@ -4,7 +4,8 @@
 
   <ReportElement v-else :chart-data="chartData" :descriptionItems="descriptionItems" :latestData="latestData"
     chartType="line" title="人体成分检查">
-    <ReferenceRangeCard :reference-data="rtcfReferenceData" :measurement-advice="measurementAdvice" :range-width="330" />
+    <ReferenceRangeCard :reference-data="rtcfReferenceData" :measurement-advice="measurementAdvice"
+      :range-width="330" />
   </ReportElement>
 </template>
 
@@ -13,6 +14,7 @@ import HistoryDetailViewer from '@/components/HealthDetail/HistoryDetailViewer.v
 import ReferenceRangeCard from '@/components/HealthDetail/ReferenceRangeCard.vue';
 import { rtcfReferenceData } from '@/config/indicatorRanges';
 import i18n from '@/language';
+import { getBmiStatus, getBodyFatStatus, getVisfatStatus } from '@/utils/checkups';
 import ReportElement from '@/views/health/report2/components/ReportElement.vue';
 
 const measurementAdvice = ref(i18n.global.t('views.rtcf.measurementAdvice'))
@@ -26,6 +28,10 @@ const props = defineProps({
     type: Boolean,
     default: true
   },
+  gender: {
+    type: String,
+    default: 'male'
+  },
 });
 
 const latestData = computed(() => {
@@ -36,9 +42,9 @@ const descriptionItems = computed(() => [
   { label: i18n.global.t('common.checkupTime'), value: latestData.value.measuredAt },
   { label: i18n.global.t('views.rtcf.chartData.weight.label'), value: `${latestData.value.weight}` },
   { label: i18n.global.t('views.rtcf.bodyDetail.height'), value: `${latestData.value.height}` },
-  { label: i18n.global.t('views.rtcf.bodyDetail.visceralFatLevel'), value: `${latestData.value.visfat}` },
-  { label: i18n.global.t('views.rtcf.chartData.bmi.label'), value: `${latestData.value.bmi}` },
-  { label: i18n.global.t('views.rtcf.chartData.bodyFat.label'), value: `${latestData.value.bodyFat}`, unit: '%' },
+  { label: i18n.global.t('views.rtcf.bodyDetail.visceralFatLevel'), value: `${latestData.value.visfat}`, status: getVisfatStatus(latestData.value.visfat) },
+  { label: i18n.global.t('views.rtcf.chartData.bmi.label'), value: `${latestData.value.bmi}`, status: getBmiStatus(latestData.value.bmi) },
+  { label: i18n.global.t('views.rtcf.chartData.bodyFat.label'), value: `${latestData.value.bodyFat}`, unit: '%', status: getBodyFatStatus(latestData.value.bodyFat, props.gender) },
   { label: i18n.global.t('views.rtcf.bodyDetail.muscleMass'), value: `${latestData.value.muscle}`, unit: 'kg' },
   { label: i18n.global.t('views.rtcf.bodyDetail.boneMass'), value: `${latestData.value.bone}`, unit: 'kg' },
   { label: i18n.global.t('views.rtcf.bodyDetail.waterContent'), value: `${latestData.value.water}`, unit: '%' },
