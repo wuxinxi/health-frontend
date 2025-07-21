@@ -24,7 +24,7 @@
 
             <!-- range -->
             <slot></slot>
-            <ReportTrend :data="chartData" :default-type="chartType" />
+            <ReportTrend :data="chartData" :default-type="chartType" v-if="showHistoryTrend" />
             <div class="ai-suggestion" v-if="latestData.aiSuggestion">
                 <label>AI建议：</label>
                 <MarkdownViewer :content="latestData.aiSuggestion" :maxLines="-1" />
@@ -64,6 +64,10 @@ const props = defineProps({
     chartType: {
         type: String,
         default: 'line'
+    },
+    showHistoryTrend: {
+        type: Boolean,
+        default: true
     }
 })
 

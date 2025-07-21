@@ -1,26 +1,31 @@
 <template>
-  <HistoryDetailViewer
-    :descriptionItems="descriptionItems"
-    :latestData="latestData"
-    :aiSuggestion="latestData.aiSuggestion"
-    aiSuggestionMaxHeight="100px"
-    :chartData="nonChartData"
-    :showChart="false"
-    :showCustomSlot="true"
-    chart-type="bar" >
-      <Scl90Chart :data="chartData" />
+  <HistoryDetailViewer v-if="userDefault" :descriptionItems="descriptionItems" :latestData="latestData"
+    :aiSuggestion="latestData.aiSuggestion" aiSuggestionMaxHeight="100px" :chartData="nonChartData" :showChart="false"
+    :showCustomSlot="true" chart-type="bar">
+    <Scl90Chart :data="chartData" />
   </HistoryDetailViewer>
+
+  <ReportElement v-else :chart-data="nonChartData" :show-history-trend="false" :descriptionItems="descriptionItems"
+    :latestData="latestData" chartType="line" title="SCL90检查">
+    <Scl90ChartCanvas :data="chartData" />
+  </ReportElement>
 </template>
 
 <script setup>
 import HistoryDetailViewer from '@/components/HealthDetail/HistoryDetailViewer.vue';
+import Scl90Chart from '@/components/HealthDetail/Scl90Chart.vue';
+import Scl90ChartCanvas from '@/components/HealthDetail/Scl90ChartCanvas.vue';
 import i18n from '@/language';
-import Scl90Chart from '@/components/HealthDetail/Scl90Chart.vue'
+import ReportElement from '@/views/health/report2/components/ReportElement.vue';
 
 const props = defineProps({
   data: {
     type: Object,
     default: () => ({}),
+  },
+  userDefault: {
+    type: Boolean,
+    default: true
   },
 });
 
