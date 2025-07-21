@@ -1,22 +1,30 @@
 <template>
-  <HistoryDetailViewer
-    :descriptionItems="descriptionItems" 
-    :latestData="latestData"
-    :aiSuggestion="latestData.aiSuggestion"
-    aiSuggestionMaxHeight="100px"
-    :chartData="chartData"
-    chart-type="bar" />
+  <HistoryDetailViewer v-if="userDefault" :descriptionItems="descriptionItems" :latestData="latestData"
+    :aiSuggestion="latestData.aiSuggestion" aiSuggestionMaxHeight="100px" :chartData="chartData" chart-type="bar" />
+
+  <ReportElement v-else :chart-data="chartData" :descriptionItems="descriptionItems" :latestData="latestData"
+    chartType="line" title="人体成分检查">
+    <ReferenceRangeCard :reference-data="rtcfReferenceData" :measurement-advice="measurementAdvice" :range-width="330" />
+  </ReportElement>
 </template>
 
 <script setup>
 import HistoryDetailViewer from '@/components/HealthDetail/HistoryDetailViewer.vue';
+import ReferenceRangeCard from '@/components/HealthDetail/ReferenceRangeCard.vue';
+import { rtcfReferenceData } from '@/config/indicatorRanges';
 import i18n from '@/language';
-import { computed, onMounted, reactive } from 'vue';
+import ReportElement from '@/views/health/report2/components/ReportElement.vue';
+
+const measurementAdvice = ref(i18n.global.t('views.rtcf.measurementAdvice'))
 
 const props = defineProps({
   data: {
     type: Object,
     default: () => ({}),
+  },
+  userDefault: {
+    type: Boolean,
+    default: true
   },
 });
 

@@ -3,8 +3,8 @@
     <BodyCompositionVisual :data="rtcfData" />
     
     <ReferenceRangeCard
-      :reference-data="referenceData"
-      :measurement-advice="$t('views.rtcf.measurementAdvice')" />
+      :reference-data="rtcfReferenceData"
+      :measurement-advice="measurementAdvice" />
     
     <TrendCard :chart-data="chartData" default-type="bar"/>
     
@@ -20,7 +20,7 @@ import BaseLayout from '@/components/HealthDetail/BaseLayout.vue'
 import BodyCompositionVisual from '@/components/HealthDetail/BodyCompositionVisual.vue'
 import ReferenceRangeCard from '@/components/HealthDetail/ReferenceRangeCard.vue'
 import TrendCard from '@/components/HealthDetail/TrendCard.vue'
-import { onMounted, reactive, ref } from 'vue'
+import { rtcfReferenceData } from '@/config/indicatorRanges'
 
 import { getArchiveById } from "@/api/health/archive"
 import { getInfoByCheckupId, getListByLatest } from "@/api/health/rtcf"
@@ -81,44 +81,6 @@ function getRtcfListByLatest(query) {
     chartData.datasets[3].data = rtcfList.map(item => item.bmi)
   })
 }
-
-const referenceData = ref([
-  {
-    index: i18n.global.t('views.rtcf.referenceData.bmi.index'),
-    low: '< 18.5',
-    normal: '18.5-24.9',
-    high: '> 24.9',
-    description: i18n.global.t('views.rtcf.referenceData.bmi.description')
-  },
-  {
-    index: i18n.global.t('views.rtcf.referenceData.bodyFatMale.index'),
-    low: '< 10%',
-    normal: '10%-20%',
-    high: '> 20%',
-    description: i18n.global.t('views.rtcf.referenceData.bodyFatMale.description')
-  },
-  {
-    index: i18n.global.t('views.rtcf.referenceData.bodyFatFemale.index'),
-    low: '< 20%',
-    normal: '20%-30%',
-    high: '> 30%',
-    description: i18n.global.t('views.rtcf.referenceData.bodyFatFemale.description')
-  },
-  {
-    index: i18n.global.t('views.rtcf.referenceData.muscle.index'),
-    low: '< 32%',
-    normal: '32%-45%',
-    high: '> 45%',
-    description: i18n.global.t('views.rtcf.referenceData.muscle.description')
-  },
-  {
-    index: i18n.global.t('views.rtcf.referenceData.visceralFat.index'),
-    low: '< 1',
-    normal: '1-9',
-    high: '> 9',
-    description: i18n.global.t('views.rtcf.referenceData.visceralFat.description')
-  }
-])
 
 const measurementAdvice = ref(i18n.global.t('views.rtcf.measurementAdvice'))
 
