@@ -7,6 +7,12 @@
 
   <ReportElement v-else :chart-data="nonChartData" :show-history-trend="false" :descriptionItems="descriptionItems"
     :latestData="latestData" chartType="line" title="SCL90检查">
+    <template #leading-content>
+      <div class="result-item">
+        <label>{{ $t('views.scl90.result') }}：</label>
+        <div class="value" style="margin-top: 5px;">{{ latestData.result }}</div>
+      </div>
+    </template>
     <Scl90ChartCanvas :data="chartData" />
   </ReportElement>
 </template>
@@ -37,7 +43,6 @@ const latestData = computed(() => {
 
 const descriptionItems = computed(() => [
   { label: i18n.global.t('common.checkupTime'), value: latestData.value.measuredAt },
-  { label: i18n.global.t('views.scl90.result'), value: latestData.value.result },
   { label: i18n.global.t('views.scl90.totalScore'), value: latestData.value.totalScore },
   { label: i18n.global.t('views.scl90.totalAvg'), value: latestData.value.totalAvg },
   { label: i18n.global.t('views.scl90.positiveAvg'), value: latestData.value.positiveAvg },

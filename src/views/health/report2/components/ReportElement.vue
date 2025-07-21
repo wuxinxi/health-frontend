@@ -6,6 +6,8 @@
                 <el-text class="text-muted">{{ $t('common.checkupTime') }}：{{ descriptionItems[0].value }}</el-text>
             </div>
 
+            <slot name="leading-content"></slot>
+
             <el-row :gutter="20" style="flex-wrap: wrap;">
                 <el-col v-for="(item, index) in descriptionItems.slice(1)" :key="index"
                     style="flex: 1; min-width: 200px;">
