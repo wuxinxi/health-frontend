@@ -25,6 +25,7 @@ import BsHistory from '@/views/health/history/components/BsHistory.vue';
 import ChoHistory from '@/views/health/history/components/ChoHistory.vue';
 import EcgHistory from '@/views/health/history/components/ECGHistory.vue';
 import HemoglobinHistory from '@/views/health/history/components/HemoglobinHistory.vue';
+import MediaDiagnosisHistory from '@/views/health/history/components/MediaDiagnosisHistory.vue';
 import RtcfHistory from '@/views/health/history/components/RtcfHistory.vue';
 import Scl90History from '@/views/health/history/components/Scl90History.vue';
 import Spo2History from '@/views/health/history/components/Spo2History.vue';
@@ -104,6 +105,7 @@ const componentDataMap = [
     { name: 'RtcfHistory', listKey: 'rtcfCheckupList', component: RtcfHistory },
     { name: 'Scl90History', listKey: 'scl90CheckupList', component: Scl90History },
     { name: 'TcmHistory', listKey: 'tcmCiCheckupList', component: TcmHistory },
+    { name: 'MediaDiagnosisHistory', listKey: 'mediaDiagnosisCheckupList', component: MediaDiagnosisHistory },
 ];
 
 // 根据时间排序
