@@ -1,1018 +1,1017 @@
 {
-    "home": {
-        "title": "首页",
-        "welcome": "欢迎使用若依"
+  "home": {
+    "title": "首页",
+    "welcome": "欢迎使用若依"
+  },
+  "menus": {
+    "首页": "首页",
+    "健康数据": "健康数据",
+    "设备管理": "设备管理",
+    "设备入库": "设备入库",
+    "健康档案": "健康档案",
+    "体检记录": "体检记录",
+    "系统管理": "系统管理",
+    "系统监控": "系统监控",
+    "在线用户": "在线用户",
+    "定时任务": "定时任务",
+    "数据监控": "数据监控",
+    "服务监控": "服务监控",
+    "缓存监控": "缓存监控",
+    "缓存列表": "缓存列表",
+    "系统工具": "系统工具",
+    "表单构建": "表单构建",
+    "代码生成": "代码生成",
+    "系统接口": "系统接口",
+    "用户管理": "用户管理",
+    "角色管理": "角色管理",
+    "菜单管理": "菜单管理",
+    "部门管理": "部门管理",
+    "岗位管理": "岗位管理",
+    "字典管理": "字典管理",
+    "参数设置": "参数设置",
+    "通知公告": "通知公告",
+    "日志管理": "日志管理",
+    "操作日志": "操作日志",
+    "登录日志": "登录日志"
+  },
+  "dicts": {
+    "男": "男",
+    "女": "女",
+    "未知": "未知",
+    "显示": "显示",
+    "隐藏": "隐藏",
+    "停用": "停用",
+    "暂停": "暂停",
+    "默认": "默认",
+    "系统": "系统",
+    "是": "是",
+    "否": "否",
+    "通知": "通知",
+    "公告": "公告",
+    "正常": "正常",
+    "关闭": "关闭",
+    "其他": "其他",
+    "新增": "新增",
+    "修改": "修改",
+    "删除": "删除",
+    "授权": "授权",
+    "导出": "导出",
+    "导入": "导入",
+    "强退": "强退",
+    "生成代码": "生成代码",
+    "清空数据": "清空数据",
+    "成功": "成功",
+    "失败": "失败",
+    "有效": "有效",
+    "无效": "无效",
+    "血脂": "血脂",
+    "血氧": "血氧",
+    "血压": "血压",
+    "体温": "体温",
+    "尿常规": "尿常规",
+    "视力": "视力",
+    "腰臀比": "腰臀比",
+    "人体成分": "人体成分",
+    "血红蛋白": "血红蛋白",
+    "血糖": "血糖",
+    "尿酸": "尿酸",
+    "胆固醇": "胆固醇",
+    "心电图": "心电图",
+    "Scl90": "Scl90",
+    "中医体质辨识": "中医体质辨识",
+    "AI望颜观舌": "AI望颜观舌",
+    "便携式健康一体机": "便携式健康一体机",
+    "分体式健康一体机": "分体式健康一体机",
+    "健康小站": "健康小站",
+    "健康小屋": "健康小屋",
+    "血压计": "血压计",
+    "血糖仪": "血糖仪",
+    "云手表": "云手表"
+  },
+  "route": {
+    "home": "首页",
+    "profile": "个人信息",
+    "archive": "档案中心",
+    "createArchive": "创建档案",
+    "reviewArchive": "查看档案",
+    "bp": "血压",
+    "temperature": "体温",
+    "vision": "视力",
+    "bf": "血脂",
+    "whr": "腰臀比",
+    "urine": "尿常规",
+    "spo": "血氧",
+    "bs": "血糖",
+    "rtcf": "人体成分",
+    "ua": "尿酸",
+    "ecg": "心电图",
+    "cho": "胆固醇",
+    "hemoglobin": "血红蛋白",
+    "scl90": "Scl90",
+    "zytzbs": "中医体质辨识",
+    "diagnosis": "望颜观舌",
+    "report": "健康报告",
+    "history": "历史趋势"
+  },
+  "common": {
+    "refreshPage": "刷新页面",
+    "closeCurrent": "关闭当前",
+    "closeOthers": "关闭其他",
+    "closeRight": "关闭右侧",
+    "closeLeft": "关闭左侧",
+    "closeAll": "关闭全部",
+    "add": "新增",
+    "edit": "编辑",
+    "delete": "删除",
+    "reset": "重置",
+    "submit": "提交",
+    "cancel": "取消",
+    "export": "导出",
+    "search": "搜索",
+    "low": "偏低",
+    "normal": "正常",
+    "high": "偏高",
+    "unknown": "未知",
+    "male": "男",
+    "female": "女",
+    "abnormal": "异常",
+    "dangerous": "危险",
+    "checkupTime": "检测时间",
+    "status": "状态",
+    "aiSuggestion": "AI健康建议",
+    "suggestionDetail": "具体建议",
+    "referenceRange": "参考范围",
+    "metricName": "指标",
+    "describe": "说明",
+    "measurementSuggestions": "测量建议",
+    "historyTrends": "历史趋势（近10次）",
+    "barChart": "柱状图",
+    "lineChart": "折线图",
+    "viewDetail": "查看详情",
+    "lastDetail": "最近一次体检详情",
+    "result": "结论",
+    "navigation": "快速导航",
+    "other": "其他",
+    "notQuiteClear": "不详",
+    "yes": "是",
+    "no": "否",
+    "expand": "展开",
+    "collapse": "收起"
+  },
+  "user": {
+    "name": "姓名",
+    "age": "年龄",
+    "ageSuffix": "岁",
+    "phone": "手机号码",
+    "address": "家庭住址",
+    "jobs": {
+      "job": "职业",
+      "government": "国家机关单位",
+      "stateEnterprise": "国有企事业单位",
+      "privateEnterprise": "民营企业",
+      "military": "军人",
+      "medical": "医护工作者",
+      "freelancer": "自由职业者"
     },
-    "menus": {
-        "首页": "首页",
-        "健康数据": "健康数据",
-        "设备管理": "设备管理",
-        "设备入库": "设备入库",
-        "健康档案": "健康档案",
-        "体检记录": "体检记录",
-        "系统管理": "系统管理",
-        "系统监控": "系统监控",
-        "在线用户": "在线用户",
-        "定时任务": "定时任务",
-        "数据监控": "数据监控",
-        "服务监控": "服务监控",
-        "缓存监控": "缓存监控",
-        "缓存列表": "缓存列表",
-        "系统工具": "系统工具",
-        "表单构建": "表单构建",
-        "代码生成": "代码生成",
-        "系统接口": "系统接口",
-        "用户管理": "用户管理",
-        "角色管理": "角色管理",
-        "菜单管理": "菜单管理",
-        "部门管理": "部门管理",
-        "岗位管理": "岗位管理",
-        "字典管理": "字典管理",
-        "参数设置": "参数设置",
-        "通知公告": "通知公告",
-        "日志管理": "日志管理",
-        "操作日志": "操作日志",
-        "登录日志": "登录日志"
+    "edu": {
+      "edu": "教育程度",
+      "postgraduate": "研究生",
+      "bachelor": "大学本科",
+      "college": "大学专科",
+      "vocational": "中等职业院校",
+      "highSchool": "高中"
     },
-    "dicts": {
-        "男": "男",
-        "女": "女",
-        "未知": "未知",
-        "显示": "显示",
-        "隐藏": "隐藏",
-        "停用": "停用",
-        "暂停": "暂停",
-        "默认": "默认",
-        "系统": "系统",
-        "是": "是",
-        "否": "否",
-        "通知": "通知",
-        "公告": "公告",
-        "正常": "正常",
-        "关闭": "关闭",
-        "其他": "其他",
-        "新增": "新增",
-        "修改": "修改",
-        "删除": "删除",
-        "授权": "授权",
-        "导出": "导出",
-        "导入": "导入",
-        "强退": "强退",
-        "生成代码": "生成代码",
-        "清空数据": "清空数据",
-        "成功": "成功",
-        "失败": "失败",
-        "有效": "有效",
-        "无效": "无效",
-        "血脂": "血脂",
-        "血氧": "血氧",
-        "血压": "血压",
-        "体温": "体温",
-        "尿常规": "尿常规",
-        "视力": "视力",
-        "腰臀比": "腰臀比",
-        "人体成分": "人体成分",
-        "血红蛋白": "血红蛋白",
-        "血糖": "血糖",
-        "尿酸": "尿酸",
-        "胆固醇": "胆固醇",
-        "心电图": "心电图",
-        "Scl90": "Scl90",
-        "中医体质辨识": "中医体质辨识",
-        "AI望颜观舌": "AI望颜观舌",
-        "便携式健康一体机": "便携式健康一体机",
-        "分体式健康一体机": "分体式健康一体机",
-        "健康小站": "健康小站",
-        "健康小屋": "健康小屋",
-        "血压计": "血压计",
-        "血糖仪": "血糖仪",
-        "云手表": "云手表"
+    "diseaseType": {
+      "diseaseType": "疾病类型",
+      "hypertension": "高血压",
+      "hyperglycemia": "高血糖",
+      "hyperlipidemia": "高血脂",
+      "stroke": "脑卒中",
+      "coronaryHeartDisease": "冠心病",
+      "obesity": "肥胖症",
+      "constipationDiarrhea": "便秘/便溏",
+      "nodulesCysts": "伴结节囊肿",
+      "coronaryIntervention": "冠状动脉介入",
+      "coronaryArteryBypass": "冠状动脉搭桥",
+      "tumor": "肿瘤"
     },
-    "route": {
-        "home": "首页",
-        "profile": "个人信息",
-        "archive": "档案中心",
-        "createArchive": "创建档案",
-        "reviewArchive": "查看档案",
-        "bp": "血压",
-        "temperature": "体温",
-        "vision": "视力",
-        "bf": "血脂",
-        "whr": "腰臀比",
-        "urine": "尿常规",
-        "spo": "血氧",
-        "bs": "血糖",
-        "rtcf": "人体成分",
-        "ua": "尿酸",
-        "ecg": "心电图",
-        "cho": "胆固醇",
-        "hemoglobin": "血红蛋白",
-        "scl90": "Scl90",
-        "zytzbs": "中医体质辨识",
-        "diagnosis": "望颜观舌",
-        "report": "健康报告",
-        "history": "历史趋势"
+    "livingHabits": {
+      "livingHabits": "生活习惯",
+      "coffee": "咖啡",
+      "smoking": "吸烟",
+      "alcohol": "饮酒",
+      "stayingUp": "熬夜",
+      "deskBound": "伏案",
+      "phoneAddict": "手机控",
+      "computerAddict": "电脑控"
     },
-    "common": {
-        "refreshPage": "刷新页面",
-        "closeCurrent": "关闭当前",
-        "closeOthers": "关闭其他",
-        "closeRight": "关闭右侧",
-        "closeLeft": "关闭左侧",
-        "closeAll": "关闭全部",
-        "add": "新增",
-        "edit": "编辑",
-        "delete": "删除",
-        "reset": "重置",
-        "submit": "提交",
-        "cancel": "取消",
-        "export": "导出",
-        "search": "搜索",
-        "low": "偏低",
-        "normal": "正常",
-        "high": "偏高",
-        "unknown": "未知",
-        "male": "男",
-        "female": "女",
-        "abnormal": "异常",
-        "dangerous": "危险",
-        "checkupTime": "检测时间",
-        "status": "状态",
-        "aiSuggestion": "AI健康建议",
-        "suggestionDetail": "具体建议",
-        "referenceRange": "参考范围",
-        "metricName": "指标",
-        "describe": "说明",
-        "measurementSuggestions": "测量建议",
-        "historyTrends": "历史趋势（近10次）",
-        "barChart": "柱状图",
-        "lineChart": "折线图",
-        "viewDetail": "查看详情",
-        "lastDetail": "最近一次体检详情",
-        "result": "结论",
-        "navigation": "快速导航",
-        "other": "其他",
-        "notQuiteClear": "不详",
-        "yes": "是",
-        "no": "否",
-        "expand": "展开",
-        "collapse": "收起"
+    "healthNeeds": {
+      "healthNeeds": "健康需求",
+      "exerciseGuidance": "运动指导",
+      "subhealthRegulation": "亚健康调理",
+      "chronicDiseaseRegulation": "慢性病调理",
+      "rehabilitation": "康复",
+      "dietNutritionGuidance": "膳食营养指导",
+      "culturalActivities": "文化活动",
+      "healthGuidance": "健康指导"
     },
-    "user": {
-        "name": "姓名",
-        "age": "年龄",
-        "ageSuffix": "岁",
-        "phone": "手机号码",
-        "address": "家庭住址",
-        "jobs": {
-            "job": "职业",
-            "government": "国家机关单位",
-            "stateEnterprise": "国有企事业单位",
-            "privateEnterprise": "民营企业",
-            "military": "军人",
-            "medical": "医护工作者",
-            "freelancer": "自由职业者"
-        },
-        "edu": {
-            "edu": "教育程度",
-            "postgraduate": "研究生",
-            "bachelor": "大学本科",
-            "college": "大学专科",
-            "vocational": "中等职业院校",
-            "highSchool": "高中"
-        },
-        "diseaseType": {
-            "diseaseType": "疾病类型",
-            "hypertension": "高血压",
-            "hyperglycemia": "高血糖",
-            "hyperlipidemia": "高血脂",
-            "stroke": "脑卒中",
-            "coronaryHeartDisease": "冠心病",
-            "obesity": "肥胖症",
-            "constipationDiarrhea": "便秘/便溏",
-            "nodulesCysts": "伴结节囊肿",
-            "coronaryIntervention": "冠状动脉介入",
-            "coronaryArteryBypass": "冠状动脉搭桥",
-            "tumor": "肿瘤"
-        },
-        "livingHabits": {
-            "livingHabits": "生活习惯",
-            "coffee": "咖啡",
-            "smoking": "吸烟",
-            "alcohol": "饮酒",
-            "stayingUp": "熬夜",
-            "deskBound": "伏案",
-            "phoneAddict": "手机控",
-            "computerAddict": "电脑控"
-        },
-        "healthNeeds": {
-            "healthNeeds": "健康需求",
-            "exerciseGuidance": "运动指导",
-            "subhealthRegulation": "亚健康调理",
-            "chronicDiseaseRegulation": "慢性病调理",
-            "rehabilitation": "康复",
-            "dietNutritionGuidance": "膳食营养指导",
-            "culturalActivities": "文化活动",
-            "healthGuidance": "健康指导"
-        },
-        "diseaseNeeds": {
-            "diseaseNeeds": "疾病需求",
-            "homeIntravenousInfusion": "上门静点",
-            "homeFirstAid": "家庭急救",
-            "medicationGuidance": "用药指导",
-            "healthIndicatorMonitoring": "健康指标监测",
-            "acupunctureMassage": "针灸推拿",
-            "chineseMedicineUsage": "中药用药",
-            "ethnicMedicine": "民族医药",
-            "medicalAccompaniment": "就医陪同"
-        },
-        "populationClassification": {
-            "populationClassification": "人群分类",
-            "generalPopulation": "一般人群",
-            "subHealthyPopulation": "亚健康人群",
-            "patientPopulation": "患病人群",
-            "chronicPatientGroup": "慢性病人群"
-        },
-        "symptoms": {
-            "symptoms": "健康症状",
-            "insomnia": "失眠",
-            "fatigue": "乏力",
-            "polyuria": "多尿",
-            "weightLoss": "体重下降",
-            "coldLimbs": "手脚发凉",
-            "numbLimbs": "手足发麻",
-            "skinItching": "皮肤瘙痒",
-            "snoring": "打鼾",
-            "constipation": "便秘",
-            "looseStool": "大便不成形",
-            "palpitation": "心慌心跳",
-            "headacheDizziness": "头痛头晕",
-            "periarthritis": "肩周炎",
-            "cervicalSpondylosis": "颈椎病",
-            "jointSnap": "关节弹响",
-            "osteogenesis": "骨质增生",
-            "memoryDecline": "记忆力下降",
-            "blurredVision": "视力模糊",
-            "pharyngitis": "咽炎",
-            "gynecologicalInflammation": "妇科炎症"
-        },
-        "medicationHistory": {
-            "medicationHistory": "用药史",
-            "none": "无",
-            "antihypertensive": "降压药",
-            "hypoglycemic": "降糖药",
-            "lipidLowering": "降脂药",
-            "antiarrhythmic": "抗心律失常药",
-            "antidepressant": "抗抑郁药",
-            "contraceptive": "避孕药",
-            "sedative": "镇静药或安眠药",
-            "laxative": "通便药"
-        },
-        "drugAllergy": {
-            "drugAllergy": "药物过敏史",
-            "none": "无",
-            "penicillin": "青霉素",
-            "sulfonamide": "磺胺",
-            "streptomycin": "链霉素",
-            "cephalosporin": "头孢类",
-            "other": "其他"
-        },
-        "itemAllergy": {
-            "itemAllergy": "物品过敏史",
-            "none": "无",
-            "egg": "鸡蛋",
-            "milk": "牛奶",
-            "seafood": "海鲜",
-            "pollen": "花粉",
-            "dust": "粉尘",
-            "other": "其他"
-        },
-        "exposure": {
-            "exposure": "暴露史",
-            "none": "无",
-            "chemical": "化学品",
-            "poison": "毒物",
-            "radiation": "射线"
-        },
-        "geneticHistory": {
-            "geneticHistory": "遗传病史",
-            "none": "无",
-            "hypertension": "高血压",
-            "diabetes": "糖尿病",
-            "cardioCerebrovascular": "心脑血管病",
-            "osteoporosis": "骨质疏松",
-            "malignantTumor": "恶性肿瘤",
-            "mentalIllness": "精神疾病",
-            "other": "其他"
-        },
-        "diseases": {
-            "pastmMedicalHistory": "既往史",
-            "familyMedicalHistory": "家族史",
-            "diseases": "疾病",
-            "father": "父亲",
-            "mather": "母亲",
-            "brothersAndSisters": "兄弟姐妹",
-            "children": "子女",
-            "none": "无",
-            "hypertension": "高血压",
-            "diabetes": "糖尿病",
-            "coronaryHeartDisease": "冠心病",
-            "chronicObstructivePulmonaryDisease": "慢性阻塞性肺疾病",
-            "malignantTumor": "恶性肿瘤",
-            "stroke": "脑卒中",
-            "severeMentalIllness": "重性精神疾病",
-            "tuberculosis": "结核病",
-            "fattyLiver": "脂肪肝",
-            "congenitalDeformity": "先天畸形",
-            "osteoporosis": "骨质疏松",
-            "hyperuricemia": "高尿酸症",
-            "hyperlipidemia": "高脂血症",
-            "other": "其他"
-        },
-        "surgeries": {
-            "surgeries": "手术",
-            "none": "无",
-            "heart": "心脏",
-            "brain": "脑部",
-            "hepatobiliary": "肝胆",
-            "kidney": "肾脏",
-            "gastrointestinal": "肠胃",
-            "spine": "脊柱",
-            "eye": "眼",
-            "mouth": "口",
-            "earNoseThroat": "耳鼻咽喉",
-            "other": "其他"
-        },
-        "pse": {
-            "pse": "体力与运动情况",
-            "sportFrequency": {
-                "sportFrequency": "锻炼频率",
-                "frequency1": ">5 次/周",
-                "frequency2": "3-4 次/周",
-                "frequency3": "<=2 次/周"
-            },
-            "sportTimePerSession": {
-                "sportTimePerSession": "每次锻炼时间",
-                "time1": "<=20 分钟",
-                "time2": "21-40 分钟",
-                "time3": "41-60 分钟",
-                "time4": ">60 分钟"
-            },
-            "sportType": {
-                "sportType": "锻炼方式",
-                "type1": "散步",
-                "type2": "跑步",
-                "type3": " 自行车",
-                "type4": "舞蹈或太极拳",
-                "type5": "上下楼梯",
-                "type6": "球类",
-                "type7": "游泳",
-                "type8": "其他"
-            },
-            "times": {
-                "nerver":  "从不",
-                "sometimes": "偶尔",
-                "often": "经常",
-                "always": "每天"
-            }
-        },
-        "drinkingSituation": {
-            "drinkingSituation": "饮酒情况",
-            "drinkingFrequency": "饮酒频率",
-            "drinkingAge": "酒龄"
-        },
-        "smokingSituation": {
-            "smokingSituation": "吸烟情况",
-            "smokingFrequency": "吸烟频率",
-            "smokingAge": "烟龄",
-            "passive": "被动吸烟"
-        },
-        "eatingHabit": {
-            "eatingHabit": "饮食习惯",
-            "habit1": "常清淡",
-            "habit2": "常素食",
-            "habit3": "常盐重",
-            "habit4": "常喜甜",
-            "habit5": "常油炸"
-        },
-        "tags": {
-            "tag": "标签",
-            "difficultyInSpeech": "言语不畅",
-            "lieInBed": "卧床",
-            "hemiplegia": "半身不遂",
-            "haveDifficultyGettingAbout": "行动不便",
-            "highUricAcid": "高尿酸"
-        }
-
+    "diseaseNeeds": {
+      "diseaseNeeds": "疾病需求",
+      "homeIntravenousInfusion": "上门静点",
+      "homeFirstAid": "家庭急救",
+      "medicationGuidance": "用药指导",
+      "healthIndicatorMonitoring": "健康指标监测",
+      "acupunctureMassage": "针灸推拿",
+      "chineseMedicineUsage": "中药用药",
+      "ethnicMedicine": "民族医药",
+      "medicalAccompaniment": "就医陪同"
     },
-    "views": {
-        "urine": {
-            "title": "尿常规指标",
-            "regularIndicators": "常规指标",
-            "booleanIndicators": "阴阳性指标",
-            "bilirubin": "胆红素",
-            "ket": "尿酮体",
-            "occultBlood": "尿潜血",
-            "glucose": "葡萄糖",
-            "leukocytes": "白细胞",
-            "nitrite": "亚硝酸盐",
-            "ph": "pH值",
-            "protein": "尿蛋白",
-            "specificGravity": "比重",
-            "urobilinogen": "尿胆原",
-            "vitaminC": "维生素C",
-            "bilirubinDescription": "反映胆红素代谢情况",
-            "occultBloodDescription": "反映泌尿系统出血情况",
-            "glucoseDescription": "反映血糖水平和肾脏对糖的重吸收功能",
-            "leukocytesDescription": "反映泌尿系统炎症情况",
-            "nitriteDescription": "反映泌尿系统细菌感染情况",
-            "phDescription": "反映尿液酸碱度",
-            "proteinDescription": "反映肾脏功能状况",
-            "specificGravityDescription": "反映肾脏浓缩功能",
-            "urobilinogenDescription": "反映胆红素代谢和肝功能状况",
-            "vitaminCDescription": "反映维生素C营养状况",
-            "measurementAdvice": "建议清晨第一次尿液，中段尿，避免月经期检查，检查前避免剧烈运动。",
-            "suggestion1": "保持充足的水分摄入",
-            "suggestion2": "保持良好的个人卫生习惯",
-            "suggestion3": "避免憋尿",
-            "suggestion4": "定期进行尿常规检查",
-            "negative": "阴性",
-            "positive": "阳性"
-        },
-        "whr": {
-            "title": "身体指标",
-            "indicators": {
-                "waistLine": "腰围",
-                "hipLine": "臀围",
-                "ratio": "腰臀比"
-            },
-            "descriptions": {
-                "waistLine": "反映腹部脂肪堆积情况",
-                "hipLine": "反映臀部发育情况",
-                "ratio": "反映身体脂肪分布情况"
-            },
-            "measurementAdvice": "测量时请保持自然站立，测量位置准确，测量时不要屏住呼吸，保持正常呼吸状态。",
-            "suggestions": {
-                "diet": "保持均衡饮食，控制总热量摄入",
-                "exercise": "进行适度的有氧运动和力量训练",
-                "lifestyle": "保持良好的作息习惯，避免久坐",
-                "checkup": "定期进行体测，关注身体变化"
-            }
-        },
-        "vision": {
-            "leftEye": {
-                "title": "左眼视力指标"
-            },
-            "rightEye": {
-                "title": "右眼视力指标"
-            },
-            "indicators": {
-                "vision": "视力",
-                "sphere": "球镜",
-                "cylinder": "柱镜",
-                "axis": "轴角"
-            },
-            "ranges": {
-                "vision": {
-                    "description": "反映眼睛的视觉清晰度"
-                },
-                "sphere": {
-                    "description": "反映近视或远视程度"
-                },
-                "cylinder": {
-                    "description": "反映散光程度"
-                },
-                "axis": {
-                    "description": "反映散光轴向"
-                }
-            },
-            "measurementAdvice": "建议在光线充足的环境下进行测量，保持正确的坐姿和适当的测试距离。测量前请保持眼睛充分休息。",
-            "suggestions": {
-                "habit": "保持正确的用眼习惯，注意工作学习时的环境光线",
-                "rest": "每隔45分钟用眼，建议休息10分钟",
-                "diet": "保持均衡饮食，多吃含维生素A的食物",
-                "checkup": "定期进行视力检查，发现问题及时就医"
-            },
-            "chart": {
-                "leftEye": "左眼视力",
-                "rightEye": "右眼视力"
-            }
-        },
-        "ua": {
-            "title": "尿酸指标",
-            "indicators": {
-                "ua": "尿酸"
-            },
-            "referenceData": {
-                "male": {
-                    "index": "尿酸(男性)"
-                },
-                "female": {
-                    "index": "尿酸(女性)"
-                },
-                "description": "反映体内嘌呤代谢产物的水平，是痛风和肾结石的重要指标"
-            },
-            "measurementAdvice": "建议空腹测量，避免测量前大量进食高嘌呤食物（如动物内脏、海鲜等）。测量前24小时内避免剧烈运动和饮酒。",
-            "suggestions": {
-                "diet": "控制高嘌呤食物摄入，如动物内脏、海鲜、啤酒等",
-                "water": "保持充足的水分摄入，每天至少2000ml水",
-                "exercise": "适度运动，控制体重",
-                "alcohol": "减少酒精摄入，特别是啤酒"
-            }
-        },
-        "temperature": {
-            "title": "体温指标",
-            "indicators": {
-                "temperature": "体温"
-            },
-            "referenceData": {
-                "description": "反映人体核心温度，是重要的生命体征指标"
-            },
-            "measurementAdvice": "建议在休息状态下测量，避免剧烈运动后立即测量。测量部位保持干燥清洁，确保温度计正确放置。",
-            "suggestions": {
-                "regular": "保持规律作息，注意保暖",
-                "exercise": "适度运动，增强体质",
-                "fever": "如有发热症状，及时就医"
-            },
-            "chartData": {
-                "label": "体温"
-            }
-        },
-        "spo2": {
-            "title": "血氧指标",
-            "indicators": {
-                "bloodOxygenSaturation": "血氧",
-                "heartRate": "心率"
-            },
-            "descriptions": {
-                "bloodOxygenSaturation": "反映血液中携带氧气的能力",
-                "heartRate": "反映心脏跳动的频率"
-            },
-            "measurementAdvice": "测量时保持安静，避免剧烈运动后立即测量，手指要保持清洁干燥。",
-            "suggestions": {
-                "sleep": "保持规律作息，确保充足睡眠",
-                "exercise": "适度运动，增强心肺功能",
-                "lifestyle": "保持良好的生活习惯，避免吸烟",
-                "checkup": "如有不适及时就医"
-            }
-        },
-        "rtcf": {
-            "title": "人体成分",
-            "measurementAdvice": "测量前请保持正常饮食和作息，避免剧烈运动，测量时请脱掉鞋袜，穿着轻便衣物，保持身体放松。",
-            "referenceData": {
-                "bmi": {
-                    "index": "BMI",
-                    "description": "体重指数，评估体重与身高的比例关系"
-                },
-                "bodyFatMale": {
-                    "index": "体脂率(男)",
-                    "description": "体内脂肪占总体重的百分比"
-                },
-                "bodyFatFemale": {
-                    "index": "体脂率(女)",
-                    "description": "体内脂肪占总体重的百分比"
-                },
-                "muscle": {
-                    "index": "肌肉率",
-                    "description": "肌肉占体重的百分比"
-                },
-                "visceralFat": {
-                    "index": "内脏脂肪等级",
-                    "description": "腹腔内脏周围脂肪的含量等级"
-                }
-            },
-            "suggestions": {
-                "diet": "保持均衡饮食，摄入足够的蛋白质",
-                "exercise": "规律运动，结合有氧和力量训练",
-                "sleep": "保持良好的作息习惯，确保充足睡眠",
-                "weight": "控制体重，避免肥胖",
-                "regularCheckups": "定期进行身体成分检测，跟踪健康状况变化"
-            },
-            "chartData": {
-                "weight": {
-                    "label": "体重"
-                },
-                "bodyFat": {
-                    "label": "体脂率"
-                },
-                "muscle": {
-                    "label": "肌肉量"
-                },
-                "bmi": {
-                    "label": "BMI"
-                }
-            },
-            "bodyDetail": {
-                "leftArm": "左臂",
-                "leftArmData": "左臂数据",
-                "rightArm": "右臂",
-                "rightArmData": "右臂数据 ",
-                "trunk": "躯干",
-                "trunkData": "躯干数据",
-                "leftLeg": "左腿",
-                "leftLegData": "左腿数据",
-                "rightLeg": "右腿",
-                "rightLegData": "右腿数据",
-                "fatRate": "脂肪率",
-                "visceralFatLevel": "内脏脂肪等级",
-                "bodyCompositionAnalysis": "身体成分分析",
-                "bodyCompositionReport": "此报告提供您身体各部位的肌肉和脂肪分布情况，帮助您了解身体状况",
-                "compositionDistribution": "身体成分分布",
-                "clickOrHover": "点击或悬停在标记点上查看详细数据",
-                "compositionRatioAnalysis": "体成分比例分析",
-                "heightWeight": "身高体重",
-                "height": "身高",
-                "weight": "体重",
-                "bodyComposition": "身体成分",
-                "bodyFatRate": "体脂率",
-                "muscleMass": "肌肉量",
-                "muscleRate": "肌肉率",
-                "boneMass": "骨量",
-                "waterContent": "水分",
-                "protein": "蛋白质",
-                "otherIndicators": "其他指标"
-            }
-        },
-        "ecg": {
-            "title": "心电图指标",
-            "indicators": {
-                "hr": "心率(HR)",
-                "pr": "PR间期",
-                "qrs": "QRS间期",
-                "qt": "QT间期",
-                "qtc": "QTc",
-                "pd": "P波持续时间"
-            },
-            "units": {
-                "bpm": "次/分",
-                "ms": "毫秒"
-            },
-            "normalRange": "正常范围",
-            "measurementAdvice": "建议在安静休息5分钟后进行测量，测量时保持正确坐姿，避免测量前剧烈运动或情绪激动。",
-            "suggestions": {
-                "exercise": "适度运动，增强心肺功能，但避免过度运动",
-                "diet": "均衡饮食，控制盐分和脂肪摄入",
-                "lifestyle": "避免吸烟和过量饮酒",
-                "checkup": "定期进行心电图检查，特别是有心脏病家族史的人群"
-            },
-            "description": {
-                "hr": "心率的正常范围是60-100次/分，低于60次/分为心动过缓，高于100次/分为心动过速。",
-                "pr": "PR间期的正常范围是120-200毫秒，低于120毫秒为PR间期缩短，高于200毫秒为PR间期延长。",
-                "qrs": "QRS间期的正常范围是70-110毫秒，低于70毫秒为QRS间期缩短，高于110毫秒为QRS间期延长。",
-                "qt": "QT间期的正常范围是350-440毫秒，低于350毫秒为QT间期缩短，高于440毫秒为QT间期延长。",
-                "qtc": "QTc的正常范围是350-450毫秒，低于350毫秒为QTc缩短，高于450毫秒为QTc延长。",
-                "pd": "P波持续时间的正常范围是80-110毫秒，低于80毫秒为P波缩短，高于110毫秒为P波延长。"
-            }
-        },
-        "cho": {
-            "title": "胆固醇指标",
-            "indicators": {
-                "cholesterol": "胆固醇"
-            },
-            "units": {
-                "mmolL": "mmol/L"
-            },
-            "ranges": {
-                "cholesterol": {
-                    "description": "反映血液中胆固醇的总量"
-                }
-            },
-            "measurementAdvice": "建议空腹8-12小时后进行检测，避免剧烈运动，保持正常作息，检测前一天避免饮酒。",
-            "suggestions": {
-                "diet": "保持均衡饮食，控制高脂肪食物的摄入",
-                "exercise": "规律运动，每周至少进行3-4次有氧运动",
-                "lifestyle": "保持良好的作息习惯，避免熬夜",
-                "checkup": "定期进行胆固醇检查，发现异常及时就医"
-            }
-        },
-        "bs": {
-            "title": "血糖指标",
-            "indicators": {
-                "bs": "血糖值"
-            },
-            "units": {
-                "mmolL": "mmol/L"
-            },
-            "ranges": {
-                "fasting": {
-                    "title": "空腹血糖",
-                    "description": "空腹8小时后测量的血糖值"
-                },
-                "postprandial": {
-                    "title": "餐后2小时血糖",
-                    "description": "餐后2小时测量的血糖值"
-                },
-                "random": {
-                    "title": "随机血糖",
-                    "description": "不考虑进餐时间的血糖值"
-                }
-            },
-            "measurementAdvice": "建议空腹8小时后测量空腹血糖，或在餐后2小时测量餐后血糖。测量前应避免剧烈运动，保持正常作息。",
-            "suggestions": {
-                "diet": "保持均衡饮食，控制碳水化合物摄入",
-                "exercise": "规律运动，每周至少进行3-4次有氧运动",
-                "lifestyle": "保持良好的作息习惯，避免熬夜",
-                "monitoring": "定期监测血糖，发现异常及时就医",
-                "weight": "控制体重，避免肥胖"
-            }
-        },
-        "bp": {
-            "title": "血压指标",
-            "indicators": {
-                "systolic": "收缩压",
-                "diastolic": "舒张压",
-                "heartRate": "心率"
-            },
-            "status": {
-                "unknown": "未知"
-            },
-            "units": {
-                "bpm": "次/分"
-            },
-            "descriptions": {
-                "systolic": "反映心脏收缩时对动脉血管壁的压力",
-                "diastolic": "反映心脏舒张时动脉血管内的压力",
-                "heartRate": "反映心脏跳动的频率，每分钟心跳次数"
-            },
-            "measurementAdvice": "建议在安静休息5分钟后进行测量，测量时保持正确坐姿，避免测量前剧烈运动或情绪激动。",
-            "suggestions": {
-                "sleep": "保持规律作息，每天保证7-8小时充足睡眠",
-                "exercise": "适度运动，建议每周进行3-4次有氧运动",
-                "diet": "控制饮食，减少高盐、高脂食物的摄入"
-            }
-        },
-        "bf": {
-            "title": "血脂指标",
-            "indicators": {
-                "cholesterol": "总胆固醇",
-                "hdl": "HDL",
-                "ldl": "LDL",
-                "trig": "甘油三酯"
-            },
-            "descriptions": {
-                "cholesterol": "反映血液中胆固醇的总量",
-                "hdl": "高密度脂蛋白胆固醇，俗称\"好胆固醇\"",
-                "ldl": "低密度脂蛋白胆固醇，俗称\"坏胆固醇\"",
-                "trig": "反映血液中脂肪的含量"
-            },
-            "measurementAdvice": "建议空腹8-12小时后进行检测，避免剧烈运动，保持正常作息，检测前一天避免饮酒。",
-            "suggestions": {
-                "diet": "保持均衡饮食，控制高脂肪食物的摄入",
-                "exercise": "规律运动，每周至少进行3-4次有氧运动",
-                "lifestyle": "保持良好的作息习惯，避免熬夜",
-                "checkup": "定期进行血脂检查，发现异常及时就医"
-            }
-        },
-        "hemoglobin": {
-            "title": "血红蛋白指标",
-            "indicators": {
-                "hb": "血红蛋白(Hb)",
-                "hct": "红细胞比容(Hct)"
-            },
-            "measurementAdvice": "建议空腹测量，避免测量前大量饮水。测量前24小时内避免剧烈运动。如有贫血症状或近期失血史，请告知医生。",
-            "suggestions": {
-                "diet": "保持均衡饮食，摄入富含铁质的食物，如瘦肉、动物肝脏、深绿色蔬菜等",
-                "medications": "避免长期服用可能影响铁吸收的药物，如抗酸剂",
-                "regularCheckups": "定期进行血常规检查，特别是有贫血家族史的人群",
-                "symptoms": "如有疲劳、头晕、气短症状，及时就医"
-            },
-            "referenceData": {
-                "male": {
-                    "hb": {
-                        "index": "血红蛋白(男性)",
-                        "description": "反映红细胞携带氧气的能力，是贫血和红细胞增多症的重要指标"
-                    },
-                    "hct": {
-                        "index": "红细胞比容(男性)",
-                        "description": "反映红细胞在全血中所占的体积比例，与血红蛋白共同评估贫血状况"
-                    }
-                },
-                "female": {
-                    "hb": {
-                        "index": "血红蛋白(女性)",
-                        "description": "反映红细胞携带氧气的能力，是贫血和红细胞增多症的重要指标"
-                    },
-                    "hct": {
-                        "index": "红细胞比容(女性)",
-                        "description": "反映红细胞在全血中所占的体积比例，与血红蛋白共同评估贫血状况"
-                    }
-                }
-            },
-            "chartData": {
-                "hb": {
-                    "label": "血红蛋白"
-                },
-                "hct": {
-                    "label": "红细胞比容"
-                }
-            }
-        },
-        "scl90": {
-            "title": "SCL90指标",
-            "totalScore": "总分",
-            "positiveCount": "阳性项数",
-            "negativeCount": "阴性项数",
-            "result": "结果",
-            "somatization": "躯体化",
-            "obsessiveCompulsive": "强迫症状",
-            "interpersonalSensitivity": "人际关系敏感",
-            "depression": "抑郁",
-            "anxiety": "焦虑",
-            "hostility": "敌对",
-            "phobicAnxiety": "恐怖",
-            "paranoidIdeation": "偏执",
-            "psychoticism": "精神病性",
-            "referenceValue": "参考值",
-            "yourScore": "您的分数",
-            "totalAvg": "总均分",
-            "positiveAvg": "阳性项目均分",
-            "factorScore": "因子得分",
-            "number": "编号",
-            "factor": "因子",
-            "originalScore": "原始分",
-            "factorScore3": "因子分",
-            "resultAnalysisDiagram": "结果剖析图"
-        },
-        "tcmCi": {
-            "title": "中医体质辨识",
-            "score": "体质得分",
-            "type": "体质类型"
-        },
-        "mediaDiagnosis": {
-            "title": "AI 望颜观舌",
-            "userSymptoms":  "用户症状",
-            "symptoms":  "症状",
-            "aiAnalysis":  "AI 分析",
-            "symptom": {
-                "symptom_fatigue": "容易疲乏，稍动即累",
-                "symptom_heat_sensitive": "怕热,常觉燥热/手心脚心发热",
-                "symptom_cold_sensitive": "怕冷，穿衣总比别人多",
-                "symptom_bitter_tongue": "口苦/异味明显，尤其晨起时",
-                "symptom_dry_mouth": "口干舌燥，喜冷饮但不解渴",
-                "symptom_dark_lips": "口唇色暗/皮肤易现青紫瘀斑",
-                "symptom_night_sweating": "夜间盗汗，醒后汗止",
-                "symptom_sticky_stool": "大便粘马桶/身体困重如裹",
-                "symptom_throat_irritation": "咽喉异物感/常感情绪压抑",
-                "symptom_allergy": "反复过敏/起疹"
-            }
-        },
-        "idCard": "身份证",
-        "name": "姓名",
-        "phone": "手机号",
-        "address": "地址",
-        "birthday": "出生日期",
-        "gender": "性别",
-        "search": "搜索",
-        "reset": "重置",
-        "add": "新增",
-        "edit": "修改",
-        "delete": "删除",
-        "export": "导出",
-        "operation": "操作",
-        "confirm": "确定",
-        "cancel": "取消",
-        "pleaseEnter": "请输入",
-        "pleaseSelect": "请选择",
-        "addArchive": "添加用户档案",
-        "editArchive": "修改用户档案",
-        "deleteConfirm": "是否确认删除用户档案编号为{id}的数据项？",
-        "addSuccess": "新增成功",
-        "editSuccess": "修改成功",
-        "deleteSuccess": "删除成功",
-        "pleaseEnterPhone": "请输入手机号",
-        "serialNumber": "序号",
-        "pleaseEnterIdCard": "请输入身份证",
-        "pleaseEnterName": "请输入姓名",
-        "recentList": "近期记录",
-        "required": {
-            "address": "地址不能为空",
-            "birthday": "生日不能为空",
-            "gender": "性别不能为空",
-            "idCard": "身份证不能为空",
-            "name": "姓名不能为空",
-            "phone": "手机号不能为空",
-            "idCardMessage": "请输入正确的身份证号码",
-            "phoneMessage": "请输入正确的手机号码",
-            "nameMessage": "姓名不能超过20个字符"
-        }
+    "populationClassification": {
+      "populationClassification": "人群分类",
+      "generalPopulation": "一般人群",
+      "subHealthyPopulation": "亚健康人群",
+      "patientPopulation": "患病人群",
+      "chronicPatientGroup": "慢性病人群"
     },
-    "health": {
-        "hypertension": "高血压",
-        "hyperlipidemia": "高血脂",
-        "hyperglycemia": "高血糖"
+    "symptoms": {
+      "symptoms": "健康症状",
+      "insomnia": "失眠",
+      "fatigue": "乏力",
+      "polyuria": "多尿",
+      "weightLoss": "体重下降",
+      "coldLimbs": "手脚发凉",
+      "numbLimbs": "手足发麻",
+      "skinItching": "皮肤瘙痒",
+      "snoring": "打鼾",
+      "constipation": "便秘",
+      "looseStool": "大便不成形",
+      "palpitation": "心慌心跳",
+      "headacheDizziness": "头痛头晕",
+      "periarthritis": "肩周炎",
+      "cervicalSpondylosis": "颈椎病",
+      "jointSnap": "关节弹响",
+      "osteogenesis": "骨质增生",
+      "memoryDecline": "记忆力下降",
+      "blurredVision": "视力模糊",
+      "pharyngitis": "咽炎",
+      "gynecologicalInflammation": "妇科炎症"
     },
-    "index": {
-        "totalUsers": "系统总用户数",
-        "newUsersToday": "今日新增用户",
-        "comparedToYesterday": "较昨日",
-        "totalCheckups": "总体检数",
-        "todayCheckups": "今日体检数",
-        "genderDistribution": "性别分布",
-        "ageDistribution": "年龄分布",
-        "checkupItemProportion": "体检项目占比",
-        "oneMonth": "1月",
-        "threeMonths": "3月",
-        "halfYear": "半年",
-        "highRiskCrowdStats": "三高人群统计",
-        "highRiskNote": "注：高血压、高血脂、高血糖的评判标准为相关指标连续3次检测均高于正常范围。",
-        "indicator": "指标",
-        "count": "人数",
-        "proportionPercentage": "占比 (%)",
-        "bloodFat": "血脂",
-        "bloodOxygen": "血氧",
-        "bloodPressure": "血压",
-        "bodyTemperature": "体温",
-        "urineRoutine": "尿常规",
-        "vision": "视力",
-        "waistHipRatio": "腰臀比",
-        "bodyComposition": "人体成分",
-        "hemoglobin": "血红蛋白",
-        "bloodSugar": "血糖",
-        "uricAcid": "尿酸",
-        "cholesterol": "胆固醇",
-        "ecg": "心电图",
-        "scl90": "SCL-90",
-        "tcmConstitution": "中医体质辨识",
-        "peopleUnit": "人",
-        "male": "男性",
-        "female": "女性",
-        "unknown": "未知",
-        "noData": "暂无数据",
-        "bloodFatLabel": "血脂:",
-        "bloodOxygenLabel": "血氧:",
-        "bloodPressureLabel": "血压:",
-        "bodyTemperatureLabel": "体温:",
-        "urineRoutineLabel": "尿常规:",
-        "visionLabel": "视力:",
-        "waistHipRatioLabel": "腰臀比:",
-        "bodyCompositionLabel": "人体成分:",
-        "hemoglobinLabel": "血红蛋白:",
-        "bloodSugarLabel": "血糖:",
-        "uricAcidLabel": "尿酸:",
-        "cholesterolLabel": "胆固醇:",
-        "ecgLabel": "心电图:",
-        "scl90Label": "SCL-90:",
-        "tcmConstitutionLabel": "中医体质辨识:"
+    "medicationHistory": {
+      "medicationHistory": "用药史",
+      "none": "无",
+      "antihypertensive": "降压药",
+      "hypoglycemic": "降糖药",
+      "lipidLowering": "降脂药",
+      "antiarrhythmic": "抗心律失常药",
+      "antidepressant": "抗抑郁药",
+      "contraceptive": "避孕药",
+      "sedative": "镇静药或安眠药",
+      "laxative": "通便药"
     },
-    "checkups": {
-        "checkTypeLabel": "类体检型",
-        "checkTypePlaceholder": "请选择类体检型",
-        "deviceTypeLabel": "设备类型",
-        "deviceTypePlaceholder": "请输入设备类型",
-        "deviceIdLabel": "设备号",
-        "deviceIdPlaceholder": "请输入设备号",
-        "isValidLabel": "是否有效",
-        "isValidPlaceholder": "有效性",
-        "table": {
-            "serialNumber": "序号",
-            "content": "体检内容",
-            "checkupDate": "体检日期"
-        },
-        "form": {
-            "contentLabel": "体检内容",
-            "contentPlaceholder": "请输入内容",
-            "isValidPlaceholder": "请选择是否有效",
-            "checkupDateLabel": "体检日期",
-            "checkupDatePlaceholder": "请选择体检日期",
-            "confirm": "确 定"
-        },
-        "rules": {
-            "checkTypeRequired": "类体检型不能为空",
-            "deviceTypeRequired": "设备类型不能为空",
-            "deviceIdRequired": "设备号不能为空",
-            "checkupDateRequired": "体检日期不能为空"
-        },
-        "unknownCheckupType": "未知的体检类型",
-        "addTitle": "添加体检记录主表",
-        "editTitle": "修改体检记录主表",
-        "deleteConfirm": "是否确认删除体检记录主表编号为{id}的数据项？"
+    "drugAllergy": {
+      "drugAllergy": "药物过敏史",
+      "none": "无",
+      "penicillin": "青霉素",
+      "sulfonamide": "磺胺",
+      "streptomycin": "链霉素",
+      "cephalosporin": "头孢类",
+      "other": "其他"
     },
-    "device": {
-        "deviceId": "设备编号",
-        "enterDeviceId": "请输入设备编号",
-        "selectStatus": "请选择状态",
-        "remark": "备注",
-        "createTime": "创建时间",
-        "updateTime": "更新时间",
-        "deviceIdRequired": "设备编号为必填项",
-        "deviceIdMinLength": "设备编号至少为8个字符",
-        "deviceIdMaxLength": "设备编号最多为20个字符",
-        "statusRequired": "状态为必填项",
-        "deptIdRequired": "入库机构为必填项",
-        "addDevice": "新增设备",
-        "editDevice": "编辑设备",
-        "editSuccess": "编辑成功",
-        "addSuccess": "新增成功",
-        "deleteConfirm": "确定要删除设备{id}吗？",
-        "deleteSuccess": "删除成功",
-        "wearableFlag": "可穿戴",
-        "deviceFactoryName": "厂家",
-        "deviceModelName": "型号",
-        "inputDept": "入库机构",
-        "productionTime": "出厂日期",
-        "forwardFlag": "是否转发",
-        "forwardUrl": "转发地址",
-        "selectInputDept": "请选择入库机构",
-        "dept": "所属机构"
+    "itemAllergy": {
+      "itemAllergy": "物品过敏史",
+      "none": "无",
+      "egg": "鸡蛋",
+      "milk": "牛奶",
+      "seafood": "海鲜",
+      "pollen": "花粉",
+      "dust": "粉尘",
+      "other": "其他"
+    },
+    "exposure": {
+      "exposure": "暴露史",
+      "none": "无",
+      "chemical": "化学品",
+      "poison": "毒物",
+      "radiation": "射线"
+    },
+    "geneticHistory": {
+      "geneticHistory": "遗传病史",
+      "none": "无",
+      "hypertension": "高血压",
+      "diabetes": "糖尿病",
+      "cardioCerebrovascular": "心脑血管病",
+      "osteoporosis": "骨质疏松",
+      "malignantTumor": "恶性肿瘤",
+      "mentalIllness": "精神疾病",
+      "other": "其他"
+    },
+    "diseases": {
+      "pastmMedicalHistory": "既往史",
+      "familyMedicalHistory": "家族史",
+      "diseases": "疾病",
+      "father": "父亲",
+      "mather": "母亲",
+      "brothersAndSisters": "兄弟姐妹",
+      "children": "子女",
+      "none": "无",
+      "hypertension": "高血压",
+      "diabetes": "糖尿病",
+      "coronaryHeartDisease": "冠心病",
+      "chronicObstructivePulmonaryDisease": "慢性阻塞性肺疾病",
+      "malignantTumor": "恶性肿瘤",
+      "stroke": "脑卒中",
+      "severeMentalIllness": "重性精神疾病",
+      "tuberculosis": "结核病",
+      "fattyLiver": "脂肪肝",
+      "congenitalDeformity": "先天畸形",
+      "osteoporosis": "骨质疏松",
+      "hyperuricemia": "高尿酸症",
+      "hyperlipidemia": "高脂血症",
+      "other": "其他"
+    },
+    "surgeries": {
+      "surgeries": "手术",
+      "none": "无",
+      "heart": "心脏",
+      "brain": "脑部",
+      "hepatobiliary": "肝胆",
+      "kidney": "肾脏",
+      "gastrointestinal": "肠胃",
+      "spine": "脊柱",
+      "eye": "眼",
+      "mouth": "口",
+      "earNoseThroat": "耳鼻咽喉",
+      "other": "其他"
+    },
+    "pse": {
+      "pse": "体力与运动情况",
+      "sportFrequency": {
+        "sportFrequency": "锻炼频率",
+        "frequency1": ">5 次/周",
+        "frequency2": "3-4 次/周",
+        "frequency3": "<=2 次/周"
+      },
+      "sportTimePerSession": {
+        "sportTimePerSession": "每次锻炼时间",
+        "time1": "<=20 分钟",
+        "time2": "21-40 分钟",
+        "time3": "41-60 分钟",
+        "time4": ">60 分钟"
+      },
+      "sportType": {
+        "sportType": "锻炼方式",
+        "type1": "散步",
+        "type2": "跑步",
+        "type3": " 自行车",
+        "type4": "舞蹈或太极拳",
+        "type5": "上下楼梯",
+        "type6": "球类",
+        "type7": "游泳",
+        "type8": "其他"
+      },
+      "times": {
+        "nerver": "从不",
+        "sometimes": "偶尔",
+        "often": "经常",
+        "always": "每天"
+      }
+    },
+    "drinkingSituation": {
+      "drinkingSituation": "饮酒情况",
+      "drinkingFrequency": "饮酒频率",
+      "drinkingAge": "酒龄"
+    },
+    "smokingSituation": {
+      "smokingSituation": "吸烟情况",
+      "smokingFrequency": "吸烟频率",
+      "smokingAge": "烟龄",
+      "passive": "被动吸烟"
+    },
+    "eatingHabit": {
+      "eatingHabit": "饮食习惯",
+      "habit1": "常清淡",
+      "habit2": "常素食",
+      "habit3": "常盐重",
+      "habit4": "常喜甜",
+      "habit5": "常油炸"
+    },
+    "tags": {
+      "tag": "标签",
+      "difficultyInSpeech": "言语不畅",
+      "lieInBed": "卧床",
+      "hemiplegia": "半身不遂",
+      "haveDifficultyGettingAbout": "行动不便",
+      "highUricAcid": "高尿酸"
     }
+  },
+  "views": {
+    "urine": {
+      "title": "尿常规指标",
+      "regularIndicators": "常规指标",
+      "booleanIndicators": "阴阳性指标",
+      "bilirubin": "胆红素",
+      "ket": "尿酮体",
+      "occultBlood": "尿潜血",
+      "glucose": "葡萄糖",
+      "leukocytes": "白细胞",
+      "nitrite": "亚硝酸盐",
+      "ph": "pH值",
+      "protein": "尿蛋白",
+      "specificGravity": "比重",
+      "urobilinogen": "尿胆原",
+      "vitaminC": "维生素C",
+      "bilirubinDescription": "反映胆红素代谢情况",
+      "occultBloodDescription": "反映泌尿系统出血情况",
+      "glucoseDescription": "反映血糖水平和肾脏对糖的重吸收功能",
+      "leukocytesDescription": "反映泌尿系统炎症情况",
+      "nitriteDescription": "反映泌尿系统细菌感染情况",
+      "phDescription": "反映尿液酸碱度",
+      "proteinDescription": "反映肾脏功能状况",
+      "specificGravityDescription": "反映肾脏浓缩功能",
+      "urobilinogenDescription": "反映胆红素代谢和肝功能状况",
+      "vitaminCDescription": "反映维生素C营养状况",
+      "measurementAdvice": "建议清晨第一次尿液，中段尿，避免月经期检查，检查前避免剧烈运动。",
+      "suggestion1": "保持充足的水分摄入",
+      "suggestion2": "保持良好的个人卫生习惯",
+      "suggestion3": "避免憋尿",
+      "suggestion4": "定期进行尿常规检查",
+      "negative": "阴性",
+      "positive": "阳性"
+    },
+    "whr": {
+      "title": "身体指标",
+      "indicators": {
+        "waistLine": "腰围",
+        "hipLine": "臀围",
+        "ratio": "腰臀比"
+      },
+      "descriptions": {
+        "waistLine": "反映腹部脂肪堆积情况",
+        "hipLine": "反映臀部发育情况",
+        "ratio": "反映身体脂肪分布情况"
+      },
+      "measurementAdvice": "测量时请保持自然站立，测量位置准确，测量时不要屏住呼吸，保持正常呼吸状态。",
+      "suggestions": {
+        "diet": "保持均衡饮食，控制总热量摄入",
+        "exercise": "进行适度的有氧运动和力量训练",
+        "lifestyle": "保持良好的作息习惯，避免久坐",
+        "checkup": "定期进行体测，关注身体变化"
+      }
+    },
+    "vision": {
+      "leftEye": {
+        "title": "左眼视力指标"
+      },
+      "rightEye": {
+        "title": "右眼视力指标"
+      },
+      "indicators": {
+        "vision": "视力",
+        "sphere": "球镜",
+        "cylinder": "柱镜",
+        "axis": "轴角"
+      },
+      "ranges": {
+        "vision": {
+          "description": "反映眼睛的视觉清晰度"
+        },
+        "sphere": {
+          "description": "反映近视或远视程度"
+        },
+        "cylinder": {
+          "description": "反映散光程度"
+        },
+        "axis": {
+          "description": "反映散光轴向"
+        }
+      },
+      "measurementAdvice": "建议在光线充足的环境下进行测量，保持正确的坐姿和适当的测试距离。测量前请保持眼睛充分休息。",
+      "suggestions": {
+        "habit": "保持正确的用眼习惯，注意工作学习时的环境光线",
+        "rest": "每隔45分钟用眼，建议休息10分钟",
+        "diet": "保持均衡饮食，多吃含维生素A的食物",
+        "checkup": "定期进行视力检查，发现问题及时就医"
+      },
+      "chart": {
+        "leftEye": "左眼视力",
+        "rightEye": "右眼视力"
+      }
+    },
+    "ua": {
+      "title": "尿酸指标",
+      "indicators": {
+        "ua": "尿酸"
+      },
+      "referenceData": {
+        "male": {
+          "index": "尿酸(男性)"
+        },
+        "female": {
+          "index": "尿酸(女性)"
+        },
+        "description": "反映体内嘌呤代谢产物的水平，是痛风和肾结石的重要指标"
+      },
+      "measurementAdvice": "建议空腹测量，避免测量前大量进食高嘌呤食物（如动物内脏、海鲜等）。测量前24小时内避免剧烈运动和饮酒。",
+      "suggestions": {
+        "diet": "控制高嘌呤食物摄入，如动物内脏、海鲜、啤酒等",
+        "water": "保持充足的水分摄入，每天至少2000ml水",
+        "exercise": "适度运动，控制体重",
+        "alcohol": "减少酒精摄入，特别是啤酒"
+      }
+    },
+    "temperature": {
+      "title": "体温指标",
+      "indicators": {
+        "temperature": "体温"
+      },
+      "referenceData": {
+        "description": "反映人体核心温度，是重要的生命体征指标"
+      },
+      "measurementAdvice": "建议在休息状态下测量，避免剧烈运动后立即测量。测量部位保持干燥清洁，确保温度计正确放置。",
+      "suggestions": {
+        "regular": "保持规律作息，注意保暖",
+        "exercise": "适度运动，增强体质",
+        "fever": "如有发热症状，及时就医"
+      },
+      "chartData": {
+        "label": "体温"
+      }
+    },
+    "spo2": {
+      "title": "血氧指标",
+      "indicators": {
+        "bloodOxygenSaturation": "血氧",
+        "heartRate": "心率"
+      },
+      "descriptions": {
+        "bloodOxygenSaturation": "反映血液中携带氧气的能力",
+        "heartRate": "反映心脏跳动的频率"
+      },
+      "measurementAdvice": "测量时保持安静，避免剧烈运动后立即测量，手指要保持清洁干燥。",
+      "suggestions": {
+        "sleep": "保持规律作息，确保充足睡眠",
+        "exercise": "适度运动，增强心肺功能",
+        "lifestyle": "保持良好的生活习惯，避免吸烟",
+        "checkup": "如有不适及时就医"
+      }
+    },
+    "rtcf": {
+      "title": "人体成分",
+      "measurementAdvice": "测量前请保持正常饮食和作息，避免剧烈运动，测量时请脱掉鞋袜，穿着轻便衣物，保持身体放松。",
+      "referenceData": {
+        "bmi": {
+          "index": "BMI",
+          "description": "体重指数，评估体重与身高的比例关系"
+        },
+        "bodyFatMale": {
+          "index": "体脂率(男)",
+          "description": "体内脂肪占总体重的百分比"
+        },
+        "bodyFatFemale": {
+          "index": "体脂率(女)",
+          "description": "体内脂肪占总体重的百分比"
+        },
+        "muscle": {
+          "index": "肌肉率",
+          "description": "肌肉占体重的百分比"
+        },
+        "visceralFat": {
+          "index": "内脏脂肪等级",
+          "description": "腹腔内脏周围脂肪的含量等级"
+        }
+      },
+      "suggestions": {
+        "diet": "保持均衡饮食，摄入足够的蛋白质",
+        "exercise": "规律运动，结合有氧和力量训练",
+        "sleep": "保持良好的作息习惯，确保充足睡眠",
+        "weight": "控制体重，避免肥胖",
+        "regularCheckups": "定期进行身体成分检测，跟踪健康状况变化"
+      },
+      "chartData": {
+        "weight": {
+          "label": "体重"
+        },
+        "bodyFat": {
+          "label": "体脂率"
+        },
+        "muscle": {
+          "label": "肌肉量"
+        },
+        "bmi": {
+          "label": "BMI"
+        }
+      },
+      "bodyDetail": {
+        "leftArm": "左臂",
+        "leftArmData": "左臂数据",
+        "rightArm": "右臂",
+        "rightArmData": "右臂数据 ",
+        "trunk": "躯干",
+        "trunkData": "躯干数据",
+        "leftLeg": "左腿",
+        "leftLegData": "左腿数据",
+        "rightLeg": "右腿",
+        "rightLegData": "右腿数据",
+        "fatRate": "脂肪率",
+        "visceralFatLevel": "内脏脂肪等级",
+        "bodyCompositionAnalysis": "身体成分分析",
+        "bodyCompositionReport": "此报告提供您身体各部位的肌肉和脂肪分布情况，帮助您了解身体状况",
+        "compositionDistribution": "身体成分分布",
+        "clickOrHover": "点击或悬停在标记点上查看详细数据",
+        "compositionRatioAnalysis": "体成分比例分析",
+        "heightWeight": "身高体重",
+        "height": "身高",
+        "weight": "体重",
+        "bodyComposition": "身体成分",
+        "bodyFatRate": "体脂率",
+        "muscleMass": "肌肉量",
+        "muscleRate": "肌肉率",
+        "boneMass": "骨量",
+        "waterContent": "水分",
+        "protein": "蛋白质",
+        "otherIndicators": "其他指标"
+      }
+    },
+    "ecg": {
+      "title": "心电图指标",
+      "indicators": {
+        "hr": "心率(HR)",
+        "pr": "PR间期",
+        "qrs": "QRS间期",
+        "qt": "QT间期",
+        "qtc": "QTc",
+        "pd": "P波持续时间"
+      },
+      "units": {
+        "bpm": "次/分",
+        "ms": "毫秒"
+      },
+      "normalRange": "正常范围",
+      "measurementAdvice": "建议在安静休息5分钟后进行测量，测量时保持正确坐姿，避免测量前剧烈运动或情绪激动。",
+      "suggestions": {
+        "exercise": "适度运动，增强心肺功能，但避免过度运动",
+        "diet": "均衡饮食，控制盐分和脂肪摄入",
+        "lifestyle": "避免吸烟和过量饮酒",
+        "checkup": "定期进行心电图检查，特别是有心脏病家族史的人群"
+      },
+      "description": {
+        "hr": "低于60次/分为心动过缓，高于100次/分为心动过速",
+        "pr": "低于120毫秒为PR间期缩短，高于200毫秒为PR间期延长",
+        "qrs": "低于70毫秒为QRS间期缩短，高于110毫秒为QRS间期延长",
+        "qt": "低于350毫秒为QT间期缩短，高于440毫秒为QT间期延长",
+        "qtc": "低于350毫秒为QTc缩短，高于450毫秒为QTc延长",
+        "pd": "低于80毫秒为P波缩短，高于110毫秒为P波延长"
+      }
+    },
+    "cho": {
+      "title": "胆固醇指标",
+      "indicators": {
+        "cholesterol": "胆固醇"
+      },
+      "units": {
+        "mmolL": "mmol/L"
+      },
+      "ranges": {
+        "cholesterol": {
+          "description": "反映血液中胆固醇的总量"
+        }
+      },
+      "measurementAdvice": "建议空腹8-12小时后进行检测，避免剧烈运动，保持正常作息，检测前一天避免饮酒。",
+      "suggestions": {
+        "diet": "保持均衡饮食，控制高脂肪食物的摄入",
+        "exercise": "规律运动，每周至少进行3-4次有氧运动",
+        "lifestyle": "保持良好的作息习惯，避免熬夜",
+        "checkup": "定期进行胆固醇检查，发现异常及时就医"
+      }
+    },
+    "bs": {
+      "title": "血糖指标",
+      "indicators": {
+        "bs": "血糖值"
+      },
+      "units": {
+        "mmolL": "mmol/L"
+      },
+      "ranges": {
+        "fasting": {
+          "title": "空腹血糖",
+          "description": "空腹8小时后测量的血糖值"
+        },
+        "postprandial": {
+          "title": "餐后2小时血糖",
+          "description": "餐后2小时测量的血糖值"
+        },
+        "random": {
+          "title": "随机血糖",
+          "description": "不考虑进餐时间的血糖值"
+        }
+      },
+      "measurementAdvice": "建议空腹8小时后测量空腹血糖，或在餐后2小时测量餐后血糖。测量前应避免剧烈运动，保持正常作息。",
+      "suggestions": {
+        "diet": "保持均衡饮食，控制碳水化合物摄入",
+        "exercise": "规律运动，每周至少进行3-4次有氧运动",
+        "lifestyle": "保持良好的作息习惯，避免熬夜",
+        "monitoring": "定期监测血糖，发现异常及时就医",
+        "weight": "控制体重，避免肥胖"
+      }
+    },
+    "bp": {
+      "title": "血压指标",
+      "indicators": {
+        "systolic": "收缩压",
+        "diastolic": "舒张压",
+        "heartRate": "心率"
+      },
+      "status": {
+        "unknown": "未知"
+      },
+      "units": {
+        "bpm": "次/分"
+      },
+      "descriptions": {
+        "systolic": "反映心脏收缩时对动脉血管壁的压力",
+        "diastolic": "反映心脏舒张时动脉血管内的压力",
+        "heartRate": "反映心脏跳动的频率，每分钟心跳次数"
+      },
+      "measurementAdvice": "建议在安静休息5分钟后进行测量，测量时保持正确坐姿，避免测量前剧烈运动或情绪激动。",
+      "suggestions": {
+        "sleep": "保持规律作息，每天保证7-8小时充足睡眠",
+        "exercise": "适度运动，建议每周进行3-4次有氧运动",
+        "diet": "控制饮食，减少高盐、高脂食物的摄入"
+      }
+    },
+    "bf": {
+      "title": "血脂指标",
+      "indicators": {
+        "cholesterol": "总胆固醇",
+        "hdl": "HDL",
+        "ldl": "LDL",
+        "trig": "甘油三酯"
+      },
+      "descriptions": {
+        "cholesterol": "反映血液中胆固醇的总量",
+        "hdl": "高密度脂蛋白胆固醇，俗称\"好胆固醇\"",
+        "ldl": "低密度脂蛋白胆固醇，俗称\"坏胆固醇\"",
+        "trig": "反映血液中脂肪的含量"
+      },
+      "measurementAdvice": "建议空腹8-12小时后进行检测，避免剧烈运动，保持正常作息，检测前一天避免饮酒。",
+      "suggestions": {
+        "diet": "保持均衡饮食，控制高脂肪食物的摄入",
+        "exercise": "规律运动，每周至少进行3-4次有氧运动",
+        "lifestyle": "保持良好的作息习惯，避免熬夜",
+        "checkup": "定期进行血脂检查，发现异常及时就医"
+      }
+    },
+    "hemoglobin": {
+      "title": "血红蛋白指标",
+      "indicators": {
+        "hb": "血红蛋白(Hb)",
+        "hct": "红细胞比容(Hct)"
+      },
+      "measurementAdvice": "建议空腹测量，避免测量前大量饮水。测量前24小时内避免剧烈运动。如有贫血症状或近期失血史，请告知医生。",
+      "suggestions": {
+        "diet": "保持均衡饮食，摄入富含铁质的食物，如瘦肉、动物肝脏、深绿色蔬菜等",
+        "medications": "避免长期服用可能影响铁吸收的药物，如抗酸剂",
+        "regularCheckups": "定期进行血常规检查，特别是有贫血家族史的人群",
+        "symptoms": "如有疲劳、头晕、气短症状，及时就医"
+      },
+      "referenceData": {
+        "male": {
+          "hb": {
+            "index": "血红蛋白(男性)",
+            "description": "反映红细胞携带氧气的能力，是贫血和红细胞增多症的重要指标"
+          },
+          "hct": {
+            "index": "红细胞比容(男性)",
+            "description": "反映红细胞在全血中所占的体积比例，与血红蛋白共同评估贫血状况"
+          }
+        },
+        "female": {
+          "hb": {
+            "index": "血红蛋白(女性)",
+            "description": "反映红细胞携带氧气的能力，是贫血和红细胞增多症的重要指标"
+          },
+          "hct": {
+            "index": "红细胞比容(女性)",
+            "description": "反映红细胞在全血中所占的体积比例，与血红蛋白共同评估贫血状况"
+          }
+        }
+      },
+      "chartData": {
+        "hb": {
+          "label": "血红蛋白"
+        },
+        "hct": {
+          "label": "红细胞比容"
+        }
+      }
+    },
+    "scl90": {
+      "title": "SCL90指标",
+      "totalScore": "总分",
+      "positiveCount": "阳性项数",
+      "negativeCount": "阴性项数",
+      "result": "结果",
+      "somatization": "躯体化",
+      "obsessiveCompulsive": "强迫症状",
+      "interpersonalSensitivity": "人际关系敏感",
+      "depression": "抑郁",
+      "anxiety": "焦虑",
+      "hostility": "敌对",
+      "phobicAnxiety": "恐怖",
+      "paranoidIdeation": "偏执",
+      "psychoticism": "精神病性",
+      "referenceValue": "参考值",
+      "yourScore": "您的分数",
+      "totalAvg": "总均分",
+      "positiveAvg": "阳性项目均分",
+      "factorScore": "因子得分",
+      "number": "编号",
+      "factor": "因子",
+      "originalScore": "原始分",
+      "factorScore3": "因子分",
+      "resultAnalysisDiagram": "结果剖析图"
+    },
+    "tcmCi": {
+      "title": "中医体质辨识",
+      "score": "体质得分",
+      "type": "体质类型"
+    },
+    "mediaDiagnosis": {
+      "title": "AI 望颜观舌",
+      "userSymptoms": "用户症状",
+      "symptoms": "症状",
+      "aiAnalysis": "AI 分析",
+      "symptom": {
+        "symptom_fatigue": "容易疲乏，稍动即累",
+        "symptom_heat_sensitive": "怕热,常觉燥热/手心脚心发热",
+        "symptom_cold_sensitive": "怕冷，穿衣总比别人多",
+        "symptom_bitter_tongue": "口苦/异味明显，尤其晨起时",
+        "symptom_dry_mouth": "口干舌燥，喜冷饮但不解渴",
+        "symptom_dark_lips": "口唇色暗/皮肤易现青紫瘀斑",
+        "symptom_night_sweating": "夜间盗汗，醒后汗止",
+        "symptom_sticky_stool": "大便粘马桶/身体困重如裹",
+        "symptom_throat_irritation": "咽喉异物感/常感情绪压抑",
+        "symptom_allergy": "反复过敏/起疹"
+      }
+    },
+    "idCard": "身份证",
+    "name": "姓名",
+    "phone": "手机号",
+    "address": "地址",
+    "birthday": "出生日期",
+    "gender": "性别",
+    "search": "搜索",
+    "reset": "重置",
+    "add": "新增",
+    "edit": "修改",
+    "delete": "删除",
+    "export": "导出",
+    "operation": "操作",
+    "confirm": "确定",
+    "cancel": "取消",
+    "pleaseEnter": "请输入",
+    "pleaseSelect": "请选择",
+    "addArchive": "添加用户档案",
+    "editArchive": "修改用户档案",
+    "deleteConfirm": "是否确认删除用户档案编号为{id}的数据项？",
+    "addSuccess": "新增成功",
+    "editSuccess": "修改成功",
+    "deleteSuccess": "删除成功",
+    "pleaseEnterPhone": "请输入手机号",
+    "serialNumber": "序号",
+    "pleaseEnterIdCard": "请输入身份证",
+    "pleaseEnterName": "请输入姓名",
+    "recentList": "近期记录",
+    "required": {
+      "address": "地址不能为空",
+      "birthday": "生日不能为空",
+      "gender": "性别不能为空",
+      "idCard": "身份证不能为空",
+      "name": "姓名不能为空",
+      "phone": "手机号不能为空",
+      "idCardMessage": "请输入正确的身份证号码",
+      "phoneMessage": "请输入正确的手机号码",
+      "nameMessage": "姓名不能超过20个字符"
+    }
+  },
+  "health": {
+    "hypertension": "高血压",
+    "hyperlipidemia": "高血脂",
+    "hyperglycemia": "高血糖"
+  },
+  "index": {
+    "totalUsers": "系统总用户数",
+    "newUsersToday": "今日新增用户",
+    "comparedToYesterday": "较昨日",
+    "totalCheckups": "总体检数",
+    "todayCheckups": "今日体检数",
+    "genderDistribution": "性别分布",
+    "ageDistribution": "年龄分布",
+    "checkupItemProportion": "体检项目占比",
+    "oneMonth": "1月",
+    "threeMonths": "3月",
+    "halfYear": "半年",
+    "highRiskCrowdStats": "三高人群统计",
+    "highRiskNote": "注：高血压、高血脂、高血糖的评判标准为相关指标连续3次检测均高于正常范围。",
+    "indicator": "指标",
+    "count": "人数",
+    "proportionPercentage": "占比 (%)",
+    "bloodFat": "血脂",
+    "bloodOxygen": "血氧",
+    "bloodPressure": "血压",
+    "bodyTemperature": "体温",
+    "urineRoutine": "尿常规",
+    "vision": "视力",
+    "waistHipRatio": "腰臀比",
+    "bodyComposition": "人体成分",
+    "hemoglobin": "血红蛋白",
+    "bloodSugar": "血糖",
+    "uricAcid": "尿酸",
+    "cholesterol": "胆固醇",
+    "ecg": "心电图",
+    "scl90": "SCL-90",
+    "tcmConstitution": "中医体质辨识",
+    "peopleUnit": "人",
+    "male": "男性",
+    "female": "女性",
+    "unknown": "未知",
+    "noData": "暂无数据",
+    "bloodFatLabel": "血脂:",
+    "bloodOxygenLabel": "血氧:",
+    "bloodPressureLabel": "血压:",
+    "bodyTemperatureLabel": "体温:",
+    "urineRoutineLabel": "尿常规:",
+    "visionLabel": "视力:",
+    "waistHipRatioLabel": "腰臀比:",
+    "bodyCompositionLabel": "人体成分:",
+    "hemoglobinLabel": "血红蛋白:",
+    "bloodSugarLabel": "血糖:",
+    "uricAcidLabel": "尿酸:",
+    "cholesterolLabel": "胆固醇:",
+    "ecgLabel": "心电图:",
+    "scl90Label": "SCL-90:",
+    "tcmConstitutionLabel": "中医体质辨识:"
+  },
+  "checkups": {
+    "checkTypeLabel": "类体检型",
+    "checkTypePlaceholder": "请选择类体检型",
+    "deviceTypeLabel": "设备类型",
+    "deviceTypePlaceholder": "请输入设备类型",
+    "deviceIdLabel": "设备号",
+    "deviceIdPlaceholder": "请输入设备号",
+    "isValidLabel": "是否有效",
+    "isValidPlaceholder": "有效性",
+    "table": {
+      "serialNumber": "序号",
+      "content": "体检内容",
+      "checkupDate": "体检日期"
+    },
+    "form": {
+      "contentLabel": "体检内容",
+      "contentPlaceholder": "请输入内容",
+      "isValidPlaceholder": "请选择是否有效",
+      "checkupDateLabel": "体检日期",
+      "checkupDatePlaceholder": "请选择体检日期",
+      "confirm": "确 定"
+    },
+    "rules": {
+      "checkTypeRequired": "类体检型不能为空",
+      "deviceTypeRequired": "设备类型不能为空",
+      "deviceIdRequired": "设备号不能为空",
+      "checkupDateRequired": "体检日期不能为空"
+    },
+    "unknownCheckupType": "未知的体检类型",
+    "addTitle": "添加体检记录主表",
+    "editTitle": "修改体检记录主表",
+    "deleteConfirm": "是否确认删除体检记录主表编号为{id}的数据项？"
+  },
+  "device": {
+    "deviceId": "设备编号",
+    "enterDeviceId": "请输入设备编号",
+    "selectStatus": "请选择状态",
+    "remark": "备注",
+    "createTime": "创建时间",
+    "updateTime": "更新时间",
+    "deviceIdRequired": "设备编号为必填项",
+    "deviceIdMinLength": "设备编号至少为8个字符",
+    "deviceIdMaxLength": "设备编号最多为20个字符",
+    "statusRequired": "状态为必填项",
+    "deptIdRequired": "入库机构为必填项",
+    "addDevice": "新增设备",
+    "editDevice": "编辑设备",
+    "editSuccess": "编辑成功",
+    "addSuccess": "新增成功",
+    "deleteConfirm": "确定要删除设备{id}吗？",
+    "deleteSuccess": "删除成功",
+    "wearableFlag": "可穿戴",
+    "deviceFactoryName": "厂家",
+    "deviceModelName": "型号",
+    "inputDept": "入库机构",
+    "productionTime": "出厂日期",
+    "forwardFlag": "是否转发",
+    "forwardUrl": "转发地址",
+    "selectInputDept": "请选择入库机构",
+    "dept": "所属机构"
+  }
 }

@@ -358,13 +358,6 @@ export const urineReferenceData = ref([
     description: i18n.global.t('views.urine.specificGravityDescription'),
   },
   {
-    index: i18n.global.t('views.urine.urobilinogen'),
-    low: '-',
-    normal: '-',
-    high: '-',
-    description: i18n.global.t('views.urine.urobilinogenDescription'),
-  },
-  {
     index: i18n.global.t('views.urine.vitaminC'),
     low: '-',
     normal: i18n.global.t('views.urine.negative'),

@@ -4,7 +4,7 @@
 
   <ReportElement v-else :chart-data="chartData" :descriptionItems="descriptionItems" :latestData="latestData"
     chartType="line" title="心电图检查">
-    <ReferenceRangeCard :reference-data="ecgReferenceData" :measurement-advice="measurementAdvice" :range-width="210" />
+    <ReferenceRangeCard :reference-data="ecgReferenceData" :measurement-advice="measurementAdvice" :range-width="200" />
   </ReportElement>
 </template>
 
