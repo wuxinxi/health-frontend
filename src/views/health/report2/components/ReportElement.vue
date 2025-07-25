@@ -27,7 +27,7 @@
             <!-- range -->
             <slot></slot>
             <ReportTrend :data="chartData" :default-type="chartType" v-if="showHistoryTrend" />
-            <div class="ai-suggestion" v-if="latestData.aiSuggestion">
+            <div class="ai-suggestion" v-if="latestData.aiSuggestion && enableAi">
                 <label>AI建议：</label>
                 <MarkdownViewer :content="latestData.aiSuggestion" :maxLines="-1" />
             </div>
@@ -43,6 +43,8 @@
 import '@/assets/styles/report-module.css';
 import MarkdownViewer from '@/components/MarkdownViewer';
 import ReportTrend from './ReportTrend';
+
+const enableAi = inject('enableAi', true);
 
 const props = defineProps({
     title: {
@@ -70,7 +72,7 @@ const props = defineProps({
     showHistoryTrend: {
         type: Boolean,
         default: true
-    }
+    },
 })
 
 

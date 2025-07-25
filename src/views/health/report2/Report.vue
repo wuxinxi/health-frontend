@@ -1,0 +1,174 @@
+<template>
+    <div class="app-container">
+        <el-button type="primary" class="print" :icon="Printer" @click="handlePrint">打印</el-button>
+        <button ref="printButtonRef" :style="{ display: 'none' }" v-print="print">print</button>
+        <div class="report-content" id="printMe">
+            <ReportCover :user="userInfo" />
+            <ReportIntroduction />
+
+            <component v-for="item in sortedComponents" :is="item.component" :key="item.name" :data="item.data"
+                :userDefault="false" :gender="getGenderStringLabel(userInfo.gender)" />
+        </div>
+    </div>
+
+</template>
+
+<script setup>
+import { getArchiveById } from "@/api/health/archive";
+import { getHistoryInfo } from '@/api/health/history';
+import { PRINT_ENDING, PRINT_PREPARE } from "@/constants/bus_constants";
+import { getGenderStringLabel } from '@/utils';
+import emitter from "@/utils/bus";
+import BfHistory from '@/views/health/history/components/BfHistory.vue';
+import BpHistory from '@/views/health/history/components/BpHistory.vue';
+import BsHistory from '@/views/health/history/components/BsHistory.vue';
+import ChoHistory from '@/views/health/history/components/ChoHistory.vue';
+import EcgHistory from '@/views/health/history/components/ECGHistory.vue';
+import HemoglobinHistory from '@/views/health/history/components/HemoglobinHistory.vue';
+import MediaDiagnosisHistory from '@/views/health/history/components/MediaDiagnosisHistory.vue';
+import RtcfHistory from '@/views/health/history/components/RtcfHistory.vue';
+import Scl90History from '@/views/health/history/components/Scl90History.vue';
+import Spo2History from '@/views/health/history/components/Spo2History.vue';
+import TcmHistory from '@/views/health/history/components/TcmHistory.vue';
+import TemperatureHistory from '@/views/health/history/components/TemperatureHistory.vue';
+import UaHistory from '@/views/health/history/components/UaHistory.vue';
+import UrineHistory from '@/views/health/history/components/UrineHistory.vue';
+import VisionHistory from '@/views/health/history/components/VisionHistory.vue';
+import WhrHistory from '@/views/health/history/components/WhrHistory.vue';
+import { Printer } from '@element-plus/icons-vue';
+import ReportCover from './components/ReportCover.vue';
+import ReportIntroduction from './components/ReportIntroduction.vue';
+
+const { proxy } = getCurrentInstance();
+
+const userInfo = ref({})
+const data = ref({})
+const printButtonRef = ref(null);
+
+const props = defineProps({
+    enableAi: {
+        type: Boolean,
+        default: true
+    }
+});
+
+provide('enableAi', props.enableAi);
+
+const print = {
+    id: 'printMe',
+    popTitle: '',
+    closeCallback: () => {
+        handleAfterPrint()
+    }
+};
+
+onMounted(() => {
+    console.log('mounted',props.enableAi);
+    
+    const archiveId = proxy.$route.params.id
+    const query = {
+        archiveId: archiveId
+    }
+    getArchiveInfo(archiveId)
+    getHistoryInfo(query).then((response) => {
+        data.value = response.data;
+    })
+});
+
+function getArchiveInfo(archieId) {
+    getArchiveById(archieId).then((response) => {
+        userInfo.value = response.data
+    })
+}
+
+const handlePrint = () => {
+    handleBeforePrint()
+    setTimeout(() => {
+        if (printButtonRef.value) {
+            printButtonRef.value.click();
+        }
+    }, 300);
+
+};
+
+const handleBeforePrint = () => {
+    emitter.emit(PRINT_PREPARE);
+};
+
+const handleAfterPrint = () => {
+    emitter.emit(PRINT_ENDING);
+};
+
+
+const componentDataMap = [
+    { name: 'BfHistory', listKey: 'bfCheckupList', component: BfHistory },
+    { name: 'BpHistory', listKey: 'bpCheckupList', component: BpHistory },
+    { name: 'VisionHistory', listKey: 'visionList', component: VisionHistory },
+    { name: 'Spo2History', listKey: 'boCheckupList', component: Spo2History },
+    { name: 'ChoHistory', listKey: 'cholesterolCheckupList', component: ChoHistory },
+    { name: 'HemoglobinHistory', listKey: 'hemoglobinCheckupList', component: HemoglobinHistory },
+    { name: 'TemperatureHistory', listKey: 'temperatureList', component: TemperatureHistory },
+    { name: 'UaHistory', listKey: 'uaCheckupList', component: UaHistory },
+    { name: 'UrineHistory', listKey: 'urineList', component: UrineHistory },
+    { name: 'WhrHistory', listKey: 'waistHipRateList', component: WhrHistory },
+    { name: 'BsHistory', listKey: 'bsCheckupList', component: BsHistory },
+    { name: 'EcgHistory', listKey: 'ecgCheckupList', component: EcgHistory },
+    { name: 'RtcfHistory', listKey: 'rtcfCheckupList', component: RtcfHistory },
+    { name: 'Scl90History', listKey: 'scl90CheckupList', component: Scl90History },
+    { name: 'TcmHistory', listKey: 'tcmCiCheckupList', component: TcmHistory },
+    { name: 'MediaDiagnosisHistory', listKey: 'mediaDiagnosisCheckupList', component: MediaDiagnosisHistory },
+];
+
+// 根据时间排序
+const sortedComponents = computed(() => {
+    return componentDataMap
+        .map(item => {
+            const list = data.value[item.listKey] || [];
+            const last = list.length > 0 ? list[list.length - 1] : null;
+            return {
+                ...item,
+                show: list.length > 0,
+                lastMeasureAt: last ? new Date(last.measureAt) : null,
+                data: list
+            };
+        })
+        .filter(item => item.show)
+        .sort((a, b) => {
+            // 时间升序
+            if (!a.lastMeasureAt && !b.lastMeasureAt) return 0;
+            if (!a.lastMeasureAt) return 1;
+            if (!b.lastMeasureAt) return -1;
+            return a.lastMeasureAt - b.lastMeasureAt;
+        });
+});
+
+</script>
+
+<style scoped>
+.app-container {
+    padding: 20px;
+    width: 100%;
+    min-height: 100vh;
+}
+
+.print {
+    position: fixed;
+    top: 25%;
+    right: 5%;
+}
+
+.report-content {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.bp-range {
+    margin-top: 20px;
+    margin-bottom: -20px;
+    display: flex;
+    justify-content: center;
+}
+</style>
