@@ -62,10 +62,16 @@
             <el-table-column :label="$t('views.birthday')" align="center" prop="birthday" width="110"/>
             <el-table-column :label="$t('views.idCard')" align="center" prop="idCard" width="200" />
             <el-table-column :label="$t('views.phone')" align="center" prop="selfPhone" width="140"/>
-            <el-table-column :label="$t('views.address')" align="center" prop="address" />
+            <el-table-column :label="$t('views.address')" align="center" prop="address">
+              <template #default="scope">
+                <span class="single-cell">
+                  {{ scope.row.address }}
+                </span>
+              </template>
+            </el-table-column>
             <el-table-column :label="$t('device.dept')" align="center" prop="deptId" >
               <template #default="scope">
-                <span>{{ getDeptNameById(scope.row.deptId) }}</span>
+                <span class="single-cell">{{ getDeptNameById(scope.row.deptId) }}</span>
               </template>
             </el-table-column>
             <el-table-column :label="$t('device.createTime')" align="center" prop="createTime" width="160"/>
@@ -350,5 +356,14 @@ getList();
 
 .name-link:hover {
   text-decoration: underline;
+}
+
+.single-cell {
+  display: inline-block;
+  width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  vertical-align: middle;
 }
 </style>

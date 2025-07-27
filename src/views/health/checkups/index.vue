@@ -100,7 +100,7 @@
             </el-table-column>
             <el-table-column :label="$t('device.dept')" align="center" prop="deptId">
               <template #default="scope">
-                <span>{{ getDeptNameById(scope.row.deptId) }}</span>
+                <span class="single_cell">{{ getDeptNameById(scope.row.deptId) }}</span>
               </template>
             </el-table-column>
             <el-table-column :label="$t('views.operation')" align="center" class-name="small-padding fixed-width"
@@ -443,5 +443,14 @@ getList();
   text-overflow: ellipsis;
   width: 100%;
   /* or a specific max-width if needed */
+}
+
+.single_cell {
+  display: inline-block;
+  width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  vertical-align: middle;
 }
 </style>
