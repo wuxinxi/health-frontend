@@ -72,7 +72,7 @@ onMounted(() => {
 }
 
 .ai-suggestion-block .value {
-  padding: 5px;
+  padding: 0px 10px;
   background: #f5f7fa;
   border-radius: 8px;
   max-height: v-bind(maxHeight);

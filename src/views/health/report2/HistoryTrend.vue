@@ -4,8 +4,8 @@
   <!-- 添加导航指示器 -->
   <div class="history-indicator" v-if="hasHistorys" @mouseenter="expandIndicator" @mouseleave="collapseIndicator">
     <div class="indicator-header">
-      <span class="indicator-icon">📋</span>
-      <span class="indicator-title" v-show="isExpanded">{{ $t('common.navigation') }}</span>
+      <span class="indicator-icon">{{ isExpanded ? '◀' : '▶' }}</span>
+      <span class="indicator-title" >{{ $t('common.navigation') }}</span>
     </div>
     <div class="indicator-items" v-show="isExpanded">
       <span 
@@ -428,15 +428,15 @@ function collapseIndicator() {
   display: flex;
   align-items: center;
   cursor: pointer;
-  padding-bottom: 8px;
-  border-bottom: 1px solid #e4e7ed;
   transition: all 0.3s ease;
 }
 
 .indicator-icon {
-  font-size: 20px;
+  font-size: 16px;
   margin-right: 8px;
   transition: all 0.3s ease;
+  color: #409eff;
+  font-weight: bold;
 }
 
 .indicator-title {

@@ -4,7 +4,7 @@
     :showCustomSlot="true" chart-type="line">
     <el-card class="card-box" :header="$t('views.mediaDiagnosis.aiAnalysis')">
       <AiSuggestionViewer :show-title="false" :aiSuggestion="latestData.aiAnalysis"
-        :dialog-title="$t('views.mediaDiagnosis.aiAnalysis')" maxHeight="300px" />
+        :dialog-title="$t('views.mediaDiagnosis.aiAnalysis')" maxHeight="300px" :maxLines="-1"/>
     </el-card>
   </HistoryDetailViewer>
 
