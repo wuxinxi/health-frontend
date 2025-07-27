@@ -2,11 +2,19 @@
     <el-card class="archive-card">
       <div class="header-bar">
         <el-tabs v-model="activeTab" class="header-tab" sticky>
+          <el-tab-pane label="历史趋势" name="trend" />
           <el-tab-pane label="健康报告(简版)" name="simple" />
           <el-tab-pane label="健康报告" name="report" />
         </el-tabs>
       </div>
       <div class="content-container">
+        <div v-if="activeTab === 'trend'" class="tab-content">
+          <div class="scroll-area">
+            <keep-alive>
+              <HistoryTrend key="trend" />
+            </keep-alive>
+          </div>
+        </div>
         <div v-if="activeTab === 'simple'" class="tab-content">
           <div class="scroll-area">
             <keep-alive>
@@ -26,12 +34,13 @@
   </template>
   
   <script setup name="HealthReport">
+import { getCurrentInstance, ref } from 'vue'
+import HistoryTrend from './HistoryTrend.vue'
 import Report from './Report.vue'
-import { ref, getCurrentInstance } from 'vue'
 
 const { proxy } = getCurrentInstance()
 
-const activeTab = ref('simple')
+const activeTab = ref('trend')
 
 onMounted(() => {
   
