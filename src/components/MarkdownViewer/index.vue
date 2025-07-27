@@ -86,7 +86,7 @@ const toggleExpand = async () => {
       const marginTop = parseFloat(computedStyle.marginTop)
       const marginBottom = parseFloat(computedStyle.marginBottom)
       
-      fullHeight.value = content.scrollHeight + paddingTop + paddingBottom + marginTop + marginBottom + 10
+      fullHeight.value = content.scrollHeight + paddingTop + paddingBottom + marginTop + marginBottom + 20
     }
   } else {
     window.scrollTo({ top: scrollPosition.value })
@@ -142,6 +142,35 @@ onMounted(() => {
 .markdown-content h2 {
   border-bottom: 1px solid #eee;
   padding-bottom: 0.3em;
+}
+
+/* 添加表格样式 */
+.markdown-content table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 16px 0;
+  font-size: 14px;
+}
+
+.markdown-content th,
+.markdown-content td {
+  border: 1px solid #ddd;
+  padding: 8px 12px;
+  text-align: left;
+}
+
+.markdown-content th {
+  background-color: #f6f8fa;
+  font-weight: 600;
+  border-bottom: 2px solid #ddd;
+}
+
+.markdown-content tr:nth-child(even) {
+  background-color: #f9f9f9;
+}
+
+.markdown-content tr:hover {
+  background-color: #f5f5f5;
 }
 
 .markdown-content pre {

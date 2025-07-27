@@ -8,6 +8,8 @@
 
             <component v-for="item in sortedComponents" :is="item.component" :key="item.name" :data="item.data"
                 :userDefault="false" :gender="getGenderStringLabel(userInfo.gender)" />
+
+            <ReportAi v-if="id && enableAi" :archiveId="id" />
         </div>
     </div>
 
@@ -36,10 +38,14 @@ import UrineHistory from '@/views/health/history/components/UrineHistory.vue';
 import VisionHistory from '@/views/health/history/components/VisionHistory.vue';
 import WhrHistory from '@/views/health/history/components/WhrHistory.vue';
 import { Printer } from '@element-plus/icons-vue';
+import { ref } from "vue";
+import ReportAi from './components/ReportAi.vue';
 import ReportCover from './components/ReportCover.vue';
 import ReportIntroduction from './components/ReportIntroduction.vue';
 
 const { proxy } = getCurrentInstance();
+
+const id = ref(null)
 
 const userInfo = ref({})
 const data = ref({})
@@ -64,6 +70,7 @@ const print = {
 
 onMounted(() => {
     const archiveId = proxy.$route.params.id
+    id.value = archiveId
     const query = {
         archiveId: archiveId
     }
