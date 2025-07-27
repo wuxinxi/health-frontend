@@ -89,7 +89,7 @@ const healthItems = ref([
   { name: i18n.global.t('route.scl90'), icon: scl90_icon, routePath: '/h5/me/scl90' },
   { name: i18n.global.t('route.zytzbs'), icon: tcm_icon, routePath: '/h5/me/tcm' },
   { name: i18n.global.t('route.diagnosis'), icon: diagnosis_icon, routePath: '/h5/me/diagnosis' },
-  { name: 'AI 报告', icon: ai_report_icon, routePath: '/h5/me/vision' },
+  { name: 'AI 报告', icon: ai_report_icon, routePath: '/h5/me/report' },
 ]);
 
 const recentRecords = ref([]);

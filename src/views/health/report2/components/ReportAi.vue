@@ -27,7 +27,6 @@ const props = defineProps({
 const data = ref({})
 
 onMounted(() => {
-    console.log('archiveId', props.archiveId)
     getAiReport(props.archiveId).then(res => {
         data.value = res.data
     })

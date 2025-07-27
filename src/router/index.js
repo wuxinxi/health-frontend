@@ -357,6 +357,12 @@ const h5Routes = [
           import('@/views/health/h5/detail/media_diagnosis_detail'),
         hidden: true,
       },
+      {
+        path: 'me/report',
+        component: () =>
+          import('@/views/health/h5/detail/ai_report'),
+        hidden: true,
+      },
     ],
   },
 ]
