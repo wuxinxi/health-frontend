@@ -63,8 +63,6 @@ const print = {
 };
 
 onMounted(() => {
-    console.log('mounted',props.enableAi);
-    
     const archiveId = proxy.$route.params.id
     const query = {
         archiveId: archiveId
@@ -128,17 +126,17 @@ const sortedComponents = computed(() => {
             return {
                 ...item,
                 show: list.length > 0,
-                lastMeasureAt: last ? new Date(last.measureAt) : null,
+                lastMeasureAt: last ? new Date(last.measuredAt) : null,
                 data: list
             };
         })
         .filter(item => item.show)
         .sort((a, b) => {
-            // 时间升序
             if (!a.lastMeasureAt && !b.lastMeasureAt) return 0;
             if (!a.lastMeasureAt) return 1;
             if (!b.lastMeasureAt) return -1;
-            return a.lastMeasureAt - b.lastMeasureAt;
+            // 降序排列：越晚的越靠前
+            return b.lastMeasureAt.getTime() - a.lastMeasureAt.getTime();
         });
 });
 
