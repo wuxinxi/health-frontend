@@ -121,7 +121,7 @@ export const constantRoutes = [
       {
         path: 'report/:id(\\d+)',
         component: () => import('@/views/health/report2/index'),
-        name: 'HelathReport',
+        name: 'HealthReport',
         meta: { title: getString('route.report'), showAIFloatingWindow: false },
         hidden: true,
       },
