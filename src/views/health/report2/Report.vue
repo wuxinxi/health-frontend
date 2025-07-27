@@ -19,6 +19,7 @@
 import { getArchiveById } from "@/api/health/archive";
 import { getHistoryInfo } from '@/api/health/history';
 import { PRINT_ENDING, PRINT_PREPARE } from "@/constants/bus_constants";
+import useTagsViewStore from '@/store/modules/tagsView';
 import { getGenderStringLabel } from '@/utils';
 import emitter from "@/utils/bus";
 import BfHistory from '@/views/health/history/components/BfHistory.vue';
@@ -43,6 +44,7 @@ import ReportAi from './components/ReportAi.vue';
 import ReportCover from './components/ReportCover.vue';
 import ReportIntroduction from './components/ReportIntroduction.vue';
 
+const tagsViewStore = useTagsViewStore()
 const { proxy } = getCurrentInstance();
 
 const id = ref(null)
@@ -83,7 +85,15 @@ onMounted(() => {
 function getArchiveInfo(archieId) {
     getArchiveById(archieId).then((response) => {
         userInfo.value = response.data
+        setTagTitle(userInfo.value.name)
     })
+}
+
+function setTagTitle(title){
+    tagsViewStore.updateVisitedView({
+    path: proxy.$route.path,
+    title: title
+  });
 }
 
 const handlePrint = () => {

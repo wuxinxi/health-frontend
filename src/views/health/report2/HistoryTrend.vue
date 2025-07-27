@@ -186,6 +186,7 @@ import { getArchiveById } from "@/api/health/archive";
 import { getHistoryInfo } from '@/api/health/history';
 import UserInfoCard from '@/components/UserInfoCard';
 import i18n from '@/language';
+import useTagsViewStore from '@/store/modules/tagsView';
 import BfHistory from '@/views/health/history/components/BfHistory.vue';
 import BpHistory from '@/views/health/history/components/BpHistory.vue';
 import BsHistory from '@/views/health/history/components/BsHistory.vue';
@@ -202,7 +203,10 @@ import UaHistory from '@/views/health/history/components/UaHistory.vue';
 import UrineHistory from '@/views/health/history/components/UrineHistory.vue';
 import VisionHistory from '@/views/health/history/components/VisionHistory.vue';
 import WhrHistory from '@/views/health/history/components/WhrHistory.vue';
+
 import { useRoute } from 'vue-router';
+const tagsViewStore = useTagsViewStore()
+const { proxy } = getCurrentInstance();
 const route = useRoute()
 
 const data = ref({})
@@ -320,7 +324,15 @@ function generateHistoryIndicators() {
 function getArchiveInfo(archieId) {
   getArchiveById(archieId).then((response) => {
     userInfo.value = response.data
+    setTagTitle(userInfo.value.name)
   })
+}
+
+function setTagTitle(title){
+    tagsViewStore.updateVisitedView({
+    path: proxy.$route.path,
+    title: title
+  });
 }
 
 // 添加滚动到指定历史记录的方法
