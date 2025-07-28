@@ -11,7 +11,8 @@
         <UserAvatar :src="userInfo.avatar" class="avatar" :name="userInfo.name" />
         <div class="info-details">
           <div class="user-name">{{ userInfo.name }}</div>
-          <div class="user-details">{{ getGenderLabel(userInfo.gender) }} | {{ userInfo.age }} {{ $t('user.ageSuffix') }} | {{ userInfo.idCard }}</div>
+          <div class="user-details">{{ getGenderLabel(userInfo.gender) }} | {{ userInfo.age }} {{ $t('user.ageSuffix')
+          }} | {{ userInfo.idCard }}</div>
         </div>
       </div>
     </div>
@@ -45,10 +46,10 @@
 <script setup>
 import { getRecentCheckupList } from '@/api/health/h5';
 import UserAvatar from '@/components/UserAvatar';
-import i18n, { checkTypeLabel, getCurrentLang, languageOptions } from '@/language';
+import { CHECK_TYPE } from '@/constants/check_type_constants';
+import i18n, { checkTypeLabel, getCurrentLang, languageOptions, symptomLabel } from '@/language';
 import useH5Store from '@/store/modules/h5';
 import { calculateAge, getGenderLabel } from '@/utils';
-import { onMounted, ref } from 'vue';
 const { proxy } = getCurrentInstance();
 
 import ai_report_icon from '@/assets/h5/ai_report_icon.png';
@@ -108,7 +109,7 @@ function handleSetLanguage(lang) {
 }
 
 function handleClick(item) {
-  proxy.$router.push({path:item.routePath})
+  proxy.$router.push({ path: item.routePath })
 }
 
 onMounted(() => {
@@ -121,9 +122,16 @@ onMounted(() => {
   getRecentCheckupList(h5Store.archiveId).then(res => {
     const data = res.data
     recentRecords.value = data.map(item => {
+      if (item.checkType === CHECK_TYPE.DIAGNOSIS) {
+        return {
+          date: item.checkupDate,
+          type: checkTypeLabel(item.checkType),
+          result: parseDiagnosisResult(item)
+        }
+      }
+
       return {
         date: item.checkupDate,
-        type: checkTypeLabel(item.checkType),
         type: checkTypeLabel(item.checkType),
         result: item.content
       }
@@ -143,6 +151,27 @@ function parseResult(result) {
     return [];
   }
 }
+
+function parseDiagnosisResult(item) {
+
+  try {
+    const res = JSON.parse(item.content)
+    const arr = []
+    res.map((item) => {
+      const value = item.value
+      const values = value.slice(1, -1).split(', ')
+      values.map((val) => arr.push(symptomLabel(val)))
+    })
+    const transformedArray = arr.map(item => {
+      return { key: item, value: '' };
+    });
+    return JSON.stringify(transformedArray)
+  } catch (error) {
+    console.error('Failed to parse diagnosis result:', error);
+    return '';
+  }
+}
+
 </script>
 
 <style scoped>
