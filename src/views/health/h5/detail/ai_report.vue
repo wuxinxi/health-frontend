@@ -20,7 +20,7 @@
 </template>
 
 <script setup>
-import { getAiReport } from '@/api/health/ai_report';
+import { getAiReport } from '@/api/health/h5';
 import MarkdownViewer from '@/components/MarkdownViewer';
 import useH5Store from '@/store/modules/h5';
 
