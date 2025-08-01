@@ -1,16 +1,29 @@
 <template>
-  <el-scrollbar
-    ref="scrollContainer"
-    :vertical="false"
-    class="scroll-container"
-    @wheel.prevent="handleScroll"
-  >
-    <slot />
-  </el-scrollbar>
+  <div class="scroll-pane-container">
+    <el-scrollbar
+      ref="scrollContainer"
+      :vertical="false"
+      class="scroll-container"
+      @wheel.prevent="handleScroll"
+    >
+      <slot />
+    </el-scrollbar>
+    <div class="refresh-button-container">
+      <el-button
+        type="primary"
+        :icon="Refresh"
+        circle
+        size="small"
+        @click="handleRefresh"
+        title="刷新当前页面"
+      />
+    </div>
+  </div>
 </template>
 
 <script setup>
-import useTagsViewStore from '@/store/modules/tagsView'
+import useTagsViewStore from '@/store/modules/tagsView';
+import { Refresh } from '@element-plus/icons-vue';
 
 const tagAndTagSpacing = ref(4);
 const { proxy } = getCurrentInstance();
@@ -31,9 +44,13 @@ function handleScroll(e) {
   $scrollWrapper.scrollLeft = $scrollWrapper.scrollLeft + eventDelta / 4
 }
 
-const emits = defineEmits()
+const emits = defineEmits(['scroll', 'refresh'])
 const emitScroll = () => {
   emits('scroll')
+}
+
+const handleRefresh = () => {
+  emits('refresh')
 }
 
 const tagsViewStore = useTagsViewStore()
@@ -92,16 +109,35 @@ defineExpose({
 </script>
 
 <style lang='scss' scoped>
+.scroll-pane-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
 .scroll-container {
   white-space: nowrap;
   position: relative;
   overflow: hidden;
   width: 100%;
+  height: 100%;
+  padding-right: 50px; 
   :deep(.el-scrollbar__bar) {
     bottom: 0px;
   }
   :deep(.el-scrollbar__wrap) {
     height: 39px;
   }
+}
+
+.refresh-button-container {
+  position: absolute;
+  top: 50%;
+  right: 8px;
+  transform: translateY(-50%);
+  z-index: 10;
+  background: var(--tags-bg, #fff);
+  border-radius: 50%;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
 }
 </style>

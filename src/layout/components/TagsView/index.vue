@@ -1,6 +1,6 @@
 <template>
   <div id="tags-view-container" class="tags-view-container">
-    <scroll-pane ref="scrollPaneRef" class="tags-view-wrapper" @scroll="handleScroll">
+    <scroll-pane ref="scrollPaneRef" class="tags-view-wrapper" @scroll="handleScroll" @refresh="handleRefresh">
       <router-link
         v-for="tag in visitedViews"
         :key="tag.path"
@@ -12,7 +12,7 @@
         @click.middle="!isAffix(tag) ? closeSelectedTag(tag) : ''"
         @contextmenu.prevent="openMenu(tag, $event)"
       >
-        {{ getString(tag.title) }}
+        {{ getString(tag.title) }}     
         <span v-if="!isAffix(tag)" @click.prevent.stop="closeSelectedTag(tag)">
           <close class="el-icon-close" style="width: 1em; height: 1em;vertical-align: middle;" />
         </span>
@@ -42,11 +42,11 @@
 </template>
 
 <script setup>
-import ScrollPane from './ScrollPane'
-import { getNormalPath } from '@/utils/ruoyi'
-import useTagsViewStore from '@/store/modules/tagsView'
-import useSettingsStore from '@/store/modules/settings'
 import usePermissionStore from '@/store/modules/permission'
+import useSettingsStore from '@/store/modules/settings'
+import useTagsViewStore from '@/store/modules/tagsView'
+import { getNormalPath } from '@/utils/ruoyi'
+import ScrollPane from './ScrollPane'
 
 import { getString } from '@/language'
 
@@ -256,6 +256,13 @@ function closeMenu() {
 
 function handleScroll() {
   closeMenu()
+}
+
+function handleRefresh() {
+  const currentTag = visitedViews.value.find(tag => isActive(tag))
+  if (currentTag) {
+    refreshSelectedTag(currentTag)
+  }
 }
 </script>
 
