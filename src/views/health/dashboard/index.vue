@@ -201,6 +201,10 @@ function getListCheckups(isIncrement = false) {
       // 增量拉取，追加新数据到表头
       if (Array.isArray(res.rows) && res.rows.length > 0) {
         tableData.value = res.rows.concat(tableData.value);
+        // 限制最多保留100条数据，超过则删除旧数据
+        if (tableData.value.length > 100) {
+          tableData.value = tableData.value.slice(0, 100);
+        }
       }
     } else {
       tableData.value = res.rows;
