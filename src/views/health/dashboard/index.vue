@@ -191,7 +191,7 @@ function getListCheckups(isIncrement = false) {
     pageSize: 30
   };
   if (isIncrement) {
-    query.checkupDate = lastQueryTime;
+    query.createTime = lastQueryTime;
   }
   getUserMedicalCheckupsList(query).then(res => {
     if (isIncrement) {
@@ -242,12 +242,6 @@ onMounted(() => {
   startScroll();
   document.addEventListener('fullscreenchange', handleFullscreenChange);
 
-  const tableContainer = document.querySelector('.table-container');
-  if (tableContainer) {
-    tableContainer.addEventListener('mouseenter', stopScroll);
-    tableContainer.addEventListener('mouseleave', startScroll);
-  }
-
   // initChart()
   window.addEventListener('resize', handleResize)
   incrementTimer = setInterval(() => {
@@ -260,11 +254,7 @@ onUnmounted(() => {
     clearInterval(timer);
   }
   stopScroll();
-  const tableContainer = document.querySelector('.table-container');
-  if (tableContainer) {
-    tableContainer.removeEventListener('mouseenter', stopScroll);
-    tableContainer.removeEventListener('mouseleave', startScroll);
-  }
+
   if (chartInstance) {
     chartInstance.dispose()
   }
