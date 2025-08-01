@@ -157,7 +157,10 @@ const startScroll = () => {
   if (!tableContainer) return;
 
   const step = () => {
-    if (tableContainer.scrollTop + tableContainer.clientHeight >= tableContainer.scrollHeight) {
+    // 使用更精确的条件判断，添加一个小的容差值
+    const isAtBottom = tableContainer.scrollTop + tableContainer.clientHeight >= tableContainer.scrollHeight - 1;
+    
+    if (isAtBottom) {
       // 滚动到底部，重置到顶部
       tableContainer.scrollTop = 0;
       scrollRemainder = 0;
