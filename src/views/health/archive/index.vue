@@ -60,8 +60,8 @@
               </template>
             </el-table-column>
             <el-table-column :label="$t('views.birthday')" align="center" prop="birthday" width="110"/>
-            <el-table-column :label="$t('views.idCard')" align="center" prop="idCard" width="200" />
-            <el-table-column :label="$t('views.phone')" align="center" prop="selfPhone" width="140"/>
+            <el-table-column :label="$t('views.idCard')" align="center" prop="idCard" width="180" />
+            <el-table-column :label="$t('views.phone')" align="center" prop="selfPhone" width="120"/>
             <el-table-column :label="$t('views.address')" align="center" prop="address">
               <template #default="scope">
                 <span class="single-cell">
@@ -329,9 +329,9 @@ function handleDeptChange(dept) {
 
 function getDeptNameById(deptId) {
   if (deptId == null) {
-    return '0';
+    return '';
   }
-  return splitPaneRef.value?.getDeptNameById(deptId) || deptId;
+  return splitPaneRef.value?.getDeptNameById(deptId) || '';
 }
 
 onMounted(() => {

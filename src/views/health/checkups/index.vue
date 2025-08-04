@@ -400,9 +400,9 @@ function handleDeptChange(dept) {
 
 function getDeptNameById(deptId) {
   if (deptId == null) {
-    return '0';
+    return '';
   }
-  return splitPaneRef.value?.getDeptNameById(deptId) || deptId;
+  return splitPaneRef.value?.getDeptNameById(deptId) || '';
 }
 
 getList();

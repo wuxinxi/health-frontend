@@ -176,7 +176,7 @@ const getDeptNameById = (deptId) => {
   if (node) {
     return node.label
   }
-  return deptId
+  return ''
 }
 
 /**
