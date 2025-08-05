@@ -72,9 +72,9 @@
 
 <script setup>
 import { getCodeImg } from "@/api/login";
+import useUserStore from '@/store/modules/user';
+import { decrypt, encrypt } from "@/utils/jsencrypt";
 import Cookies from "js-cookie";
-import { encrypt, decrypt } from "@/utils/jsencrypt";
-import useUserStore from '@/store/modules/user'
 
 const title = import.meta.env.VITE_APP_TITLE;
 const userStore = useUserStore();
@@ -205,6 +205,8 @@ h2 {
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     align-self: flex-start;
+    white-space: nowrap;
+    margin-left: 10px;
   }
 
 .login-form {
