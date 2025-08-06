@@ -8,9 +8,9 @@
 
             <slot name="leading-content"></slot>
 
-            <el-row :gutter="20" style="flex-wrap: wrap;">
+            <el-row :gutter="20" style="flex-wrap: wrap; justify-content: flex-start;">
                 <el-col v-for="(item, index) in descriptionItems.slice(1)" :key="index"
-                    style="flex: 1; min-width: 200px;">
+                    style="flex: 0 0 auto; min-width: 200px; max-width: 300px;">
                     <div class="result-item">
                         <div class="label-value-row">
                             <label>{{ item.label }}：</label>
@@ -110,11 +110,14 @@ function getStatusLabel(status) {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
+    text-align: left;
 }
 
 .label-value-row {
     display: flex;
     align-items: center;
+    justify-content: flex-start;
+    text-align: left;
 }
 
 .value {
