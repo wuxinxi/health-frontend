@@ -2,7 +2,7 @@
   <div class="bs-detail-container">
     <div class="header-card" :class="{ 'collapsed': isCollapsed }">
       <div class="header-title" @click="toggleCollapse">
-        <span>胆固醇的诊断标准</span>
+        <span>{{ $t('h5.view.cholCheckupStd') }}</span>
         <el-icon class="collapse-icon" :class="{ 'is-collapsed': isCollapsed }">
           <ArrowDown />
         </el-icon>

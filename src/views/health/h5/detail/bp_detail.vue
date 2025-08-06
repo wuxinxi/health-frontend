@@ -2,7 +2,7 @@
   <div class="bp-detail-container">
     <div class="header-card" :class="{ 'collapsed': isCollapsed }">
       <div class="header-title" @click="toggleCollapse">
-        <span>高血压的诊断标准</span>
+        <span>{{ $t('h5.view.bpCheckupStd') }}</span>
         <el-icon class="collapse-icon" :class="{ 'is-collapsed': isCollapsed }">
           <ArrowDown />
         </el-icon>
@@ -10,23 +10,24 @@
       <div class="header-content" v-show="!isCollapsed">
         <div class="criteria">
           <div class="criteria-item">
-            <div class="criteria-title">一级高血压</div>
+            <div class="criteria-title">{{ $t('h5.view.bpGrade1')}}</div>
             <div class="criteria-content">
-              <div class="pressure-value">收缩压：140-159 mmHg</div>
-              <div class="pressure-value">舒张压：90-99 mmHg</div>
+              <div class="pressure-value">{{ $t('views.bp.indicators.systolic') }}：140-159 mmHg</div>
+              <div class="pressure-value">{{ $t('views.bp.indicators.diastolic') }}：90-99 mmHg</div>
             </div>
           </div>
           <div class="criteria-item">
-            <div class="criteria-title">二级高血压</div>
+            <div class="criteria-title">{{ $t('h5.view.bpGrade2')}}</div>
             <div class="criteria-content">
-              <div class="pressure-value">收缩压：160-179 mmHg</div>
-              <div class="pressure-value">舒张压：100-109 mmHg</div>
+              <div class="pressure-value">{{ $t('views.bp.indicators.systolic') }}：160-179 mmHg</div>
+              <div class="pressure-value">{{ $t('views.bp.indicators.diastolic') }}：100-109 mmHg</div>
             </div>
           </div>
           <div class="criteria-item">
-            <div class="criteria-title">三级高血压</div>
+            <div class="criteria-title">{{ $t('h5.view.bpGrade3')}}</div>
             <div class="criteria-content">
-              <div class="pressure-value">收缩压：≥180 mmHg</div>
+              <div class="pressure-value">{{ $t('views.bp.indicators.systolic') }}：≥180 mmHg</div>
+              <div class="pressure-value">{{ $t('views.bp.indicators.diastolic') }}：≥110 mmHg</div>
             </div>
           </div>
         </div>
@@ -37,20 +38,9 @@
               <el-icon>
                 <Timer />
               </el-icon>
-              <span>测量时间：每天早晨（6:00-9:00）和晚上（18:00-21:00）各测一次</span>
+              <span>{{ $t('views.bp.measurementAdvice') }}</span>
             </div>
-            <div class="advice-item">
-              <el-icon>
-                <Warning />
-              </el-icon>
-              <span>测量前：安静休息10-15分钟</span>
-            </div>
-            <div class="advice-item">
-              <el-icon>
-                <Position />
-              </el-icon>
-              <span>测量姿势：血压计与心脏、肱动脉保持同一水平</span>
-            </div>
+          
           </div>
         </div>
       </div>
@@ -79,12 +69,12 @@
 
 <script setup>
 import { getRecentCheckupListByCheckType } from '@/api/health/h5';
+import H5RecordCard from '@/components/HealthDetail/H5RecordCard';
 import TrendChart from '@/components/TrendChart';
 import { CHECK_TYPE } from '@/constants/check_type_constants';
 import i18n from '@/language';
 import useH5Store from '@/store/modules/h5';
-import { ArrowDown, Position, Timer, Warning } from '@element-plus/icons-vue';
-import H5RecordCard from '@/components/HealthDetail/H5RecordCard';
+import { ArrowDown, Timer } from '@element-plus/icons-vue';
 
 const h5Store = useH5Store()
 const records = ref([]);
@@ -132,13 +122,13 @@ const getBpLevelClass = (systolicPressure, diastolicPressure) => {
 
 const getBpLevelText = (systolicPressure, diastolicPressure) => {
   if (systolicPressure >= 180 || diastolicPressure >= 110) {
-    return '三级高血压';
+    return i18n.global.t('h5.view.bpGrade3');
   } else if (systolicPressure >= 160 || diastolicPressure >= 100) {
-    return '二级高血压';
+    return i18n.global.t('h5.view.bpGrade2');
   } else if (systolicPressure >= 140 || diastolicPressure >= 90) {
-    return '一级高血压';
+    return i18n.global.t('h5.view.bpGrade1');
   } else {
-    return '正常血压';
+    return i18n.global.t('common.normal');
   }
 };
 </script>

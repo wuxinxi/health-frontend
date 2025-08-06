@@ -1,8 +1,8 @@
 <template>
-    <div v-if="data" class="container">
+    <div class="container">
         <div class="checkup-item">
             <div class="report-container-header">
-                <h3 class="checkup-title">AI智能分析报告</h3>
+                <h3 class="checkup-title">{{ $t('h5.view.aiReport') }}</h3>
             </div>
 
             <div class="suggestion" v-if="data.reportContent">

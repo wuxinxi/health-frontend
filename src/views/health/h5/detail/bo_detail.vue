@@ -2,7 +2,7 @@
   <div class="bo-detail-container">
     <div class="header-card" :class="{ 'collapsed': isCollapsed }">
       <div class="header-title" @click="toggleCollapse">
-        <span>血氧饱和度参考值</span>
+        <span>{{ $t('h5.view.boCheckupStd') }}</span>
         <el-icon class="collapse-icon" :class="{ 'is-collapsed': isCollapsed }">
           <ArrowDown />
         </el-icon>
@@ -10,20 +10,20 @@
       <div class="header-content" v-show="!isCollapsed">
         <div class="criteria">
           <div class="criteria-item">
-            <div class="criteria-title">血氧饱和度(SpO2)</div>
+            <div class="criteria-title">{{ $t('h5.view.boTitle') }}(SpO2)</div>
             <div class="criteria-content">
-              <div class="value-item">正常范围：95%-100%</div>
-              <div class="value-item">轻度缺氧：90%-94%</div>
-              <div class="value-item">中度缺氧：85%-89%</div>
-              <div class="value-item">重度缺氧：<85%</div>
+              <div class="value-item">{{ $t('views.ecg.normalRange') }}：95%-100%</div>
+              <div class="value-item">{{ $t('h5.view.boMildHypoxia') }}：90%-94%</div>
+              <div class="value-item">{{ $t('h5.view.boModerateHypoxia') }}：85%-89%</div>
+              <div class="value-item">{{ $t('h5.view.boSevereHypoxia') }}：<85%</div>
             </div>
           </div>
           <div class="criteria-item">
-            <div class="criteria-title">脉率(PR)</div>
+            <div class="criteria-title">{{ $t('h5.view.boHeartRate') }}(PR)</div>
             <div class="criteria-content">
-              <div class="value-item">正常范围：60-100次/分</div>
-              <div class="value-item">心动过缓：<60次/分</div>
-              <div class="value-item">心动过速：>100次/分</div>
+              <div class="value-item">{{ $t('views.ecg.normalRange') }}：60-100 {{ $t('views.ecg.units.bpm') }}</div>
+              <div class="value-item">{{ $t('h5.view.boHeartRateSlow') }}：<60 {{ $t('views.ecg.units.bpm') }}</div>
+              <div class="value-item">{{ $t('h5.view.boHeartRateFast') }}：>100 {{ $t('views.ecg.units.bpm') }}</div>
             </div>
           </div>
         </div>
@@ -32,15 +32,7 @@
           <div class="advice-content">
             <div class="advice-item">
               <el-icon><Timer /></el-icon>
-              <span>测量时保持安静，避免剧烈运动后立即测量</span>
-            </div>
-            <div class="advice-item">
-              <el-icon><Warning /></el-icon>
-              <span>手指需保持温暖，避免寒冷影响测量结果</span>
-            </div>
-            <div class="advice-item">
-              <el-icon><Position /></el-icon>
-              <span>测量时手指放置正确，避免按压过紧或过松</span>
+              <span>{{ $t('views.spo2.measurementAdvice') }}</span>
             </div>
           </div>
         </div>
@@ -84,14 +76,14 @@
 </template>
 
 <script setup>
-import { ref, reactive, onMounted } from 'vue';
-import { ArrowDown, Timer, Warning, Position } from '@element-plus/icons-vue';
-import i18n from '@/language';
+import { getRecentCheckupListByCheckType } from '@/api/health/h5';
+import H5RecordCard from '@/components/HealthDetail/H5RecordCard';
 import TrendChart from '@/components/TrendChart';
 import { CHECK_TYPE } from '@/constants/check_type_constants';
-import { getRecentCheckupListByCheckType } from '@/api/health/h5';
-import useH5Store from '@/store/modules/h5'
-import H5RecordCard from '@/components/HealthDetail/H5RecordCard';
+import i18n from '@/language';
+import useH5Store from '@/store/modules/h5';
+import { ArrowDown, Timer } from '@element-plus/icons-vue';
+import { onMounted, reactive, ref } from 'vue';
 
 const h5Store = useH5Store()
 const records = ref([]);

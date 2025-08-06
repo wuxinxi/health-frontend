@@ -2,7 +2,7 @@
   <div class="bp-detail-container">
     <div class="header-card" :class="{ 'collapsed': isCollapsed }">
       <div class="header-title" @click="toggleCollapse">
-        <span>血脂的诊断标准</span>
+        <span>{{ $t('h5.view.bfCheckupStd') }}</span>
         <el-icon class="collapse-icon" :class="{ 'is-collapsed': isCollapsed }">
           <ArrowDown />
         </el-icon>
@@ -39,11 +39,11 @@
         
         </div>
         <div class="measurement-advice">
-          <div class="advice-title">测量建议</div>
+          <div class="advice-title">{{ $t('common.measurementSuggestions') }}</div>
           <div class="advice-content">
             <div class="advice-item">
               <el-icon><Timer /></el-icon>
-              <span>建议空腹8-12小时后进行检测，避免剧烈运动，保持正常作息，检测前一天避免饮酒。</span>
+              <span>{{ $t('views.bf.measurementAdvice') }}</span>
             </div>
           </div>
         </div>
@@ -81,14 +81,14 @@
 </template>
 
 <script setup>
-import { ref, reactive, onMounted } from 'vue';
-import { ArrowDown, Timer, Warning, Position } from '@element-plus/icons-vue';
-import i18n from '@/language';
+import { getRecentCheckupListByCheckType } from '@/api/health/h5';
+import H5RecordTable from '@/components/HealthDetail/H5RecordTable';
 import TrendChart from '@/components/TrendChart';
 import { CHECK_TYPE } from '@/constants/check_type_constants';
-import { getRecentCheckupListByCheckType } from '@/api/health/h5';
-import useH5Store from '@/store/modules/h5'
-import H5RecordTable from '@/components/HealthDetail/H5RecordTable'
+import i18n from '@/language';
+import useH5Store from '@/store/modules/h5';
+import { ArrowDown, Timer } from '@element-plus/icons-vue';
+import { onMounted, reactive, ref } from 'vue';
 
 const h5Store = useH5Store()
 const records = ref([]);

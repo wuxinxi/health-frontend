@@ -10,7 +10,7 @@
           <div class="media-img-card" v-for="(img, idx) in [item.faceImgUrl, item.tongueImgUrl]" :key="idx"
             @click="openPreview(item, idx)">
             <img :src="img" :alt="idx === 0 ? '面诊图片' : '舌诊图片'" />
-            <div class="img-label">{{ idx === 0 ? '面诊' : '舌诊' }}</div>
+            <div class="img-label">{{ idx === 0 ?  $t('h5.view.mediaFace') : $t('h5.view.mediaTongue') }}</div>
           </div>
         </div>
         <div class="user-symptoms-card">
@@ -27,7 +27,7 @@
         <div class="ai-report-card">
           <div class="ai-report-header" @click="toggleReport(item.id)">
             <i class="el-icon-document"></i>
-            <span>AI 分析报告</span>
+            <span>{{ $t('h5.view.aiReport') }}</span>
             <i :class="['el-icon-arrow-down', { rotated: expandedReportId === item.id }]" />
           </div>
           <el-collapse-transition>

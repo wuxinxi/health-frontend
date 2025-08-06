@@ -2,7 +2,7 @@
   <div class="bs-detail-container">
     <div class="header-card" :class="{ 'collapsed': isCollapsed }">
       <div class="header-title" @click="toggleCollapse">
-        <span>尿酸的诊断标准</span>
+        <span>{{ $t('h5.view.uaCheckupStd') }}</span>
         <el-icon class="collapse-icon" :class="{ 'is-collapsed': isCollapsed }">
           <ArrowDown />
         </el-icon>
@@ -65,14 +65,14 @@
 </template>
 
 <script setup>
-import { ref, reactive, onMounted } from 'vue';
-import { ArrowDown, Position } from '@element-plus/icons-vue';
-import i18n from '@/language';
+import { getRecentCheckupListByCheckType } from '@/api/health/h5';
+import H5RecordTable from '@/components/HealthDetail/H5RecordTable';
 import TrendChart from '@/components/TrendChart';
 import { CHECK_TYPE } from '@/constants/check_type_constants';
-import { getRecentCheckupListByCheckType } from '@/api/health/h5';
-import useH5Store from '@/store/modules/h5'
-import H5RecordTable from '@/components/HealthDetail/H5RecordTable';
+import i18n from '@/language';
+import useH5Store from '@/store/modules/h5';
+import { ArrowDown, Position } from '@element-plus/icons-vue';
+import { onMounted, reactive, ref } from 'vue';
 
 const h5Store = useH5Store()
 const records = ref([]);

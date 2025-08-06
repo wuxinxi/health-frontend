@@ -2,7 +2,7 @@
   <div class="bs-detail-container">
     <div class="header-card" :class="{ 'collapsed': isCollapsed }">
       <div class="header-title" @click="toggleCollapse">
-        <span>血糖的诊断标准</span>
+        <span>{{ $t('h5.view.bsCheckupStd') }}</span>
         <el-icon class="collapse-icon" :class="{ 'is-collapsed': isCollapsed }">
           <ArrowDown />
         </el-icon>
@@ -10,19 +10,19 @@
       <div class="header-content" v-show="!isCollapsed">
         <div class="criteria">
           <div class="criteria-item">
-            <div class="criteria-title">空腹血糖</div>
+            <div class="criteria-title">{{ $t('views.bs.ranges.fasting.title') }}</div>
             <div class="criteria-content">
-              <div class="value-item">正常：3.9-6.1 mmol/L</div>
-              <div class="value-item">糖耐量受损：6.1-7.0 mmol/L</div>
-              <div class="value-item">糖尿病：≥7.0 mmol/L</div>
+              <div class="value-item">{{ $t('common.normal') }}：3.9-6.1 mmol/L</div>
+              <div class="value-item">{{ $t('h5.view.bsWarning') }}：6.1-7.0 mmol/L</div>
+              <div class="value-item">{{ $t('h5.view.bsHight') }}：≥7.0 mmol/L</div>
             </div>
           </div>
           <div class="criteria-item">
-            <div class="criteria-title">餐后2小时血糖</div>
+            <div class="criteria-title">{{ $t('views.bs.ranges.postprandial.title') }}</div>
             <div class="criteria-content">
-              <div class="value-item">正常：<7.8 mmol/L</div>
-              <div class="value-item">糖耐量受损：7.8-11.1 mmol/L</div>
-              <div class="value-item">糖尿病：≥11.1 mmol/L</div>
+              <div class="value-item">{{ $t('common.normal') }}：<7.8 mmol/L</div>
+              <div class="value-item">{{ $t('h5.view.bsWarning') }}：7.8-11.1 mmol/L</div>
+              <div class="value-item">{{ $t('h5.view.bsHight') }}：≥11.1 mmol/L</div>
             </div>
           </div>
         </div>
@@ -31,15 +31,7 @@
           <div class="advice-content">
             <div class="advice-item">
               <el-icon><Timer /></el-icon>
-              <span>空腹测量：晨起空腹8小时以上</span>
-            </div>
-            <div class="advice-item">
-              <el-icon><Warning /></el-icon>
-              <span>餐后测量：正餐后2小时</span>
-            </div>
-            <div class="advice-item">
-              <el-icon><Position /></el-icon>
-              <span>测量前：保持手部清洁干燥</span>
+              <span>{{ $t('views.bs.measurementAdvice') }}</span>
             </div>
           </div>
         </div>
@@ -72,14 +64,14 @@
 </template>
 
 <script setup>
-import { ref, reactive, onMounted } from 'vue';
-import { ArrowDown, Timer, Warning, Position } from '@element-plus/icons-vue';
-import i18n from '@/language';
+import { getRecentCheckupListByCheckType } from '@/api/health/h5';
+import H5RecordTable from '@/components/HealthDetail/H5RecordTable';
 import TrendChart from '@/components/TrendChart';
 import { CHECK_TYPE } from '@/constants/check_type_constants';
-import { getRecentCheckupListByCheckType } from '@/api/health/h5';
-import useH5Store from '@/store/modules/h5'
-import H5RecordTable from '@/components/HealthDetail/H5RecordTable';
+import i18n from '@/language';
+import useH5Store from '@/store/modules/h5';
+import { ArrowDown, Timer } from '@element-plus/icons-vue';
+import { onMounted, reactive, ref } from 'vue';
 
 const h5Store = useH5Store()
 const records = ref([]);

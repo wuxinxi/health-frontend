@@ -102,6 +102,7 @@
     "hemoglobin": "Hemoglobin",
     "scl90": "Scl90",
     "zytzbs": "Traditional Chinese Medicine",
+    "diagnosis": "OCT",
     "report": "Health report",
     "history": "History trends"
   },
@@ -951,6 +952,35 @@
     "identityAuth": "Authentication",
     "verifyIdCard": "Please enter the last 4 digits of your ID card",
     "verifyIdCardError": "Please enter the correct last 4 digits of your ID card",
-    "verifyIdCardButton": "Verify"
+    "verifyIdCardButton": "Verify",
+    "view": {
+      "report":"AI Report",
+      "aiReport": "AI Intelligent Analysis Report",
+      "bfCheckupStd": "Diagnostic criteria for blood lipids",
+      "boCheckupStd": "Reference values for blood oxygen saturation",
+      "boTitle": "Blood Oxygen Saturation",
+      "boMildHypoxia": "Mild hypoxia",
+      "boModerateHypoxia": "Moderate hypoxia",
+      "boSevereHypoxia": "Severe hypoxia",
+      "boNormalRange": "Normal range",
+      "boHeartRate": "Pulse rate",
+      "boHeartRateSlow": "Bradycardia",
+      "boHeartRateFast": "Tachycardia",
+      "bpCheckupStd": "Diagnostic criteria for hypertension",
+      "bpGrade1": "Grade 1 hypertension",
+      "bpGrade2": "Grade 2 hypertension",
+      "bpGrade3": "Grade 3 hypertension",
+      "bsCheckupStd": "Diagnostic criteria for blood glucose",
+      "bsWarning": "Impaired glucose tolerance",
+      "bsHight": "Diabetes mellitus",
+      "cholCheckupStd": "Diagnostic criteria for cholesterol",
+      "hemoglobinCheckupStd": "Diagnostic criteria for hemoglobin",
+      "mediaFace": "Facial diagnosis",
+      "mediaTongue": "Tongue diagnosis",
+      "temperatureCheckupStd": "Diagnostic criteria for body temperature",
+      "uaCheckupStd": "Diagnostic criteria for uric acid",
+      "visionCheckupStd": "Diagnostic criteria for vision",
+      "wrhCheckupStd": "Diagnostic criteria for waist-hip ratio"
+    }
   }
 }

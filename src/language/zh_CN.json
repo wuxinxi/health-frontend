@@ -1018,6 +1018,35 @@
     "identityAuth": "身份验证",
     "verifyIdCard": "请输入身份证后四位",
     "verifyIdCardError": "请输入正确的身份证后四位",
-    "verifyIdCardButton": "验证"
+    "verifyIdCardButton": "验证",
+    "view": {
+      "report":"AI 报告",
+      "aiReport": "AI智能分析报告",
+      "bfCheckupStd":"血脂的诊断标准",
+      "boCheckupStd":"血氧饱和度参考值",
+      "boTitle":"血氧饱和度",
+      "boMildHypoxia":"轻度缺氧",
+      "boModerateHypoxia":"中度缺氧",
+      "boSevereHypoxia":"重度缺氧",
+      "boNormalRange":"正常范围",
+      "boHeartRate":"脉率",
+      "boHeartRateSlow":"心动过缓",
+      "boHeartRateFast":"心动过速",
+      "bpCheckupStd":"高血压的诊断标准",
+      "bpGrade1":"一级高血压",
+      "bpGrade2":"二级高血压",
+      "bpGrade3":"三级高血压",
+      "bsCheckupStd":"血糖的的诊断标准",
+      "bsWarning":"糖耐量受损",
+      "bsHight":"糖尿病",
+      "cholCheckupStd":"胆固醇的诊断标准",
+      "hemoglobinCheckupStd":"血红蛋白的诊断标准",
+      "mediaFace":"面诊",
+      "mediaTongue":"舌诊",
+      "temperatureCheckupStd":"体温的诊断标准",
+      "uaCheckupStd":"尿酸的诊断标准",
+      "visionCheckupStd":"视力的的诊断标准",
+      "wrhCheckupStd":"腰臀比的诊断标准"
+    }
   }
 }
