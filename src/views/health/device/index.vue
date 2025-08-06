@@ -472,7 +472,10 @@ function reset() {
   proxy.resetForm("deviceRef");
   // 手动触发表单验证，确保清除所有错误提示
   nextTick(() => {
-    proxy.$refs["deviceRef"].clearValidate();
+    const deviceRef = proxy.$refs["deviceRef"]
+    if(deviceRef) {
+      deviceRef.clearValidate()
+    }
   });
 }
 
