@@ -59,7 +59,12 @@ export function menusTitle(item) {
 }
 
 export function getDictTranslation(item) {
-  return i18n.global.t('dicts.' + item);
+  const label = i18n.global.t('dicts.' + item);
+  // 如果没有翻译则使用默认
+  if (label.substring(0, 6) === 'dicts.') {
+    return item;
+  }
+  return label;
 }
 
 export function getString(name){
