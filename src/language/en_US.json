@@ -946,5 +946,11 @@
     "addSuccess": "Add successful",
     "deleteConfirm": "Are you sure you want to delete device {id}?",
     "deleteSuccess": "Delete successful"
+  },
+  "h5": {
+    "identityAuth": "Authentication",
+    "verifyIdCard": "Please enter the last 4 digits of your ID card",
+    "verifyIdCardError": "Please enter the correct last 4 digits of your ID card",
+    "verifyIdCardButton": "Verify"
   }
 }

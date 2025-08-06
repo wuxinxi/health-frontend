@@ -1,23 +1,30 @@
 <template>
   <div class="verify-container">
+    <div class="language-switch">
+      <button v-for="item of languageOptions" :key="item.value" :disabled="currentLang === item.value"
+        :class="{ active: currentLang === item.value }" @click="handleSetLanguage(item.value)">
+        {{ item.label }}
+      </button>
+    </div>
     <div class="verify-card">
-      <div class="verify-title">身份验证</div>
+      <div class="verify-title">{{ $t('h5.identityAuth') }}</div>
       <div class="verify-form">
         <div class="input-group">
-          <label>请输入身份证后四位</label>
-          <input type="text" v-model="idCardLastFour" maxlength="4" placeholder="请输入身份证后四位" />
+          <label>{{ $t('h5.verifyIdCard') }}</label>
+          <input type="text" v-model="idCardLastFour" maxlength="4" :placeholder="$t('h5.verifyIdCard')" />
         </div>
         <div class="error-message" v-if="errorMessage">{{ errorMessage }}</div>
-        <button class="verify-button" @click="handleVerify" :disabled="!isValidInput">验证</button>
+        <button class="verify-button" @click="handleVerify" :disabled="!isValidInput">{{ $t('h5.verifyIdCardButton') }}</button>
       </div>
     </div>
   </div>
 </template>
 
 <script setup>
-import { ref, computed } from 'vue';
-import { useRouter, useRoute } from 'vue-router';
-import useH5Store  from '@/store/modules/h5';
+import { getCurrentLang, languageOptions } from '@/language';
+import useH5Store from '@/store/modules/h5';
+import { computed, ref } from 'vue';
+import { useRoute, useRouter } from 'vue-router';
 
 const route = useRoute();
 const router = useRouter();
@@ -35,6 +42,13 @@ const h5Store = useH5Store();
 const isValidInput = computed(() => {
   return /^\d{4}$/.test(idCardLastFour.value);
 });
+
+const currentLang = ref(getCurrentLang())
+
+function handleSetLanguage(lang) {
+  localStorage.setItem('lang', lang)
+  location.reload()
+}
 
 async function handleVerify() {
   if (!isValidInput.value) {
@@ -128,5 +142,29 @@ async function handleVerify() {
 .verify-button:disabled {
   background: #ccc;
   cursor: not-allowed;
+}
+
+.language-switch {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  display: flex;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 20px;
+  overflow: hidden;
+  z-index: 2;
+}
+.language-switch button {
+  background: none;
+  border: none;
+  color: #CCC;
+  padding: 5px 10px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+.language-switch button.active {
+  background: #4a90e2;
+  color: #fff;
 }
 </style>
