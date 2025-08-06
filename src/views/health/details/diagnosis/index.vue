@@ -2,8 +2,22 @@
   <BaseLayout :check-time="checkTime" :user-info="userInfo">
     <el-card class="box-card" :header="$t('views.mediaDiagnosis.title')">
       <div class="image-gallery">
-        <img :src="data.faceImgUrl" alt="Image 1" class="gallery-image">
-        <img :src="data.tongueImgUrl" alt="Image 2" class="gallery-image">
+        <el-image
+          :src="data.faceImgUrl"
+          alt="Image 1"
+          class="gallery-image"
+          :preview-src-list="[data.faceImgUrl, data.tongueImgUrl]"
+          :initial-index="0"
+          preview-teleported
+        />
+        <el-image
+          :src="data.tongueImgUrl"
+          alt="Image 2"
+          class="gallery-image"
+          :preview-src-list="[data.faceImgUrl, data.tongueImgUrl]"
+          :initial-index="1"
+          preview-teleported
+        />
       </div>
     </el-card>
 
@@ -28,8 +42,8 @@ import { getArchiveById } from "@/api/health/archive";
 import { getInfoByCheckupId } from "@/api/health/diagnosis";
 import AiSuggestionCard from '@/components/HealthDetail/AiSuggestionCard.vue';
 import BaseLayout from '@/components/HealthDetail/BaseLayout.vue';
-import MarkdownViewer from '@/components/MarkdownViewer'
-import { symptomLabel } from '@/language'
+import MarkdownViewer from '@/components/MarkdownViewer';
+import { symptomLabel } from '@/language';
 
 import { useRoute } from 'vue-router';
 const route = useRoute()

@@ -4,12 +4,24 @@
     :showCustomSlot="true" chart-type="line">
     <el-card class="card-box" :header="$t('views.mediaDiagnosis.aiAnalysis')">
       <AiSuggestionViewer :show-title="false" :aiSuggestion="latestData.aiAnalysis"
-        :dialog-title="$t('views.mediaDiagnosis.aiAnalysis')" maxHeight="300px" :maxLines="-1"/>
+        :dialog-title="$t('views.mediaDiagnosis.aiAnalysis')" maxHeight="300px" :maxLines="-1" />
     </el-card>
   </HistoryDetailViewer>
 
   <ReportElement v-else :show-history-trend="false" :descriptionItems="descriptionItems" :latestData="latestData"
     chartType="line" title="望颜观舌">
+    <template #leading-content>
+      <el-card class="card-box">
+        <div class="image-gallery">
+          <el-image :src="latestData.faceImgUrl" alt="Image 1" class="gallery-image"
+            :preview-src-list="[latestData.faceImgUrl, latestData.tongueImgUrl]" :initial-index="0"
+            preview-teleported />
+          <el-image :src="latestData.tongueImgUrl" alt="Image 2" class="gallery-image"
+            :preview-src-list="[latestData.faceImgUrl, latestData.tongueImgUrl]" :initial-index="1"
+            preview-teleported />
+        </div>
+      </el-card>
+    </template>
     <div class="ai-suggestion" v-if="latestData.aiAnalysis">
       <label>AI分析：</label>
       <MarkdownViewer :content="latestData.aiAnalysis" :maxLines="-1" />
@@ -37,7 +49,15 @@ const props = defineProps({
 });
 
 const latestData = computed(() => {
-  return props.data[props.data.length - 1] || {};
+  const last = props.data[props.data.length - 1] || {};
+  const prefix = import.meta.env.VITE_APP_BASE_API
+  if (last.tongueImgUrl && !last.tongueImgUrl.startsWith(prefix)) {
+    last.tongueImgUrl = `${prefix}${last.tongueImgUrl}`;
+  }
+  if (last.faceImgUrl && !last.faceImgUrl.startsWith(prefix)) {
+    last.faceImgUrl = `${prefix}${last.faceImgUrl}`;
+  }
+  return last;
 });
 
 const list = ref([])
@@ -67,3 +87,17 @@ function getSymptoms(symptoms) {
 }
 
 </script>
+
+<style scoped>
+.image-gallery {
+  display: flex;
+  gap: 20px;
+}
+
+.gallery-image {
+  max-width: 100%;
+  height: 100px;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+</style>

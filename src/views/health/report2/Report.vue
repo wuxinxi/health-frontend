@@ -72,7 +72,7 @@ const print = {
 
 onMounted(() => {
     const archiveId = proxy.$route.params.id
-    id.value = archiveId
+    id.value = Number(archiveId)
     const query = {
         archiveId: archiveId
     }
