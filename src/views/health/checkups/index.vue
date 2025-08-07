@@ -93,7 +93,7 @@
                 <dict-tag :options="sys_data_status" :value="scope.row.isValid" />
               </template>
             </el-table-column>
-            <el-table-column :label="$t('checkups.table.checkupDate')" align="center" prop="checkupDate" width="180">
+            <el-table-column :label="$t('checkups.table.checkupDate')" align="center" prop="checkupDate" width="160">
               <template #default="scope">
                 <span>{{ parseTime(scope.row.checkupDate, '{y}-{m}-{d} {h}:{i}:{s}') }}</span>
               </template>
