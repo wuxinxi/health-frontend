@@ -67,7 +67,7 @@ const getGender = (value) => {
 
 // 生成二维码
 const generateQRCode = async () => {
-  if (!qrCanvas.value || props.userInfo.id === undefined) return
+  if (!qrCanvas.value) return
   const path = `h5/auth/${props.userInfo.id}`
   const qrData = `http://healthy.unpos.com.cn${path}`
 
