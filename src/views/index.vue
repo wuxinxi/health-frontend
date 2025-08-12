@@ -309,31 +309,47 @@ const initCharts = () => {
       barWidth: '40%', // 调整柱子宽度
       itemStyle: {
         borderRadius: [5, 5, 0, 0], // 柱子顶部圆角
-        color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [{
-          offset: 0,
-          color: '#83bff6' // 渐变色起始
-        }, {
-          offset: 0.5,
-          color: '#188df0' // 渐变色中间
-        }, {
-          offset: 1,
-          color: '#188df0' // 渐变色结束
-        }]),
-        borderColor: '#188df0',
-        borderWidth: 1
+        // 使用回调函数为每个柱子设置不同的颜色
+        color: function(params) {
+          // 为每个年龄段定义不同的颜色
+          const colorList = [
+            '#409EFF', // 蓝色 - 0-18岁
+            '#67C23A', // 绿色 - 19-30岁
+            '#E6A23C', // 橙色 - 31-45岁
+            '#F56C6C', // 红色 - 46-60岁
+            '#909399', // 灰色 - 61-75岁
+            '#9966CC'  // 紫色 - 75+岁
+          ];
+          return colorList[params.dataIndex];
+        },
+        borderWidth: 1,
+        borderColor: function(params) {
+          // 边框颜色略深于填充色
+          const borderColorList = [
+            '#3a8ee6', // 深蓝色
+            '#5daf34', // 深绿色
+            '#d48d35', // 深橙色
+            '#e05f5f', // 深红色
+            '#82848a', // 深灰色
+            '#8a5cb8'  // 深紫色
+          ];
+          return borderColorList[params.dataIndex];
+        }
       },
       emphasis: {
         itemStyle: {
-          color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [{
-            offset: 0,
-            color: '#2378f7'
-          }, {
-            offset: 0.7,
-            color: '#2378f7'
-          }, {
-            offset: 1,
-            color: '#83bff6'
-          }])
+          // 高亮时颜色更亮
+          color: function(params) {
+            const highlightColorList = [
+              '#66b1ff', // 亮蓝色
+              '#85ce61', // 亮绿色
+              '#ebb563', // 亮橙色
+              '#f78989', // 亮红色
+              '#a6a9ad', // 亮灰色
+              '#b68ce6'  // 亮紫色
+            ];
+            return highlightColorList[params.dataIndex];
+          }
         }
       },
       showBackground: true,
