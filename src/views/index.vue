@@ -197,21 +197,21 @@ const ageChartRef = ref(null)
 const itemChartRef = ref(null)
 
 const checkupPercentageDefaultData = [
-  { value: 0, name: i18n.global.t('index.bloodFatLabel') + '0%' },
-  { value: 0, name: i18n.global.t('index.bloodOxygenLabel') + '0%' },
-  { value: 0, name: i18n.global.t('index.bloodPressureLabel') + '0%' },
-  { value: 0, name: i18n.global.t('index.bodyTemperatureLabel') + '0%' },
-  { value: 0, name: i18n.global.t('index.urineRoutineLabel') + '0%' },
-  { value: 0, name: i18n.global.t('index.visionLabel') + '0%' },
-  { value: 0, name: i18n.global.t('index.waistHipRatioLabel') + '0%' },
-  { value: 0, name: i18n.global.t('index.bodyCompositionLabel') + '0%' },
-  { value: 0, name: i18n.global.t('index.hemoglobinLabel') + '0%' },
-  { value: 0, name: i18n.global.t('index.bloodSugarLabel') + '0%' },
-  { value: 0, name: i18n.global.t('index.uricAcidLabel') + '0%' },
-  { value: 0, name: i18n.global.t('index.cholesterolLabel') + '0%' },
-  { value: 0, name: i18n.global.t('index.ecgLabel') + '0%' },
-  { value: 0, name: i18n.global.t('index.scl90Label') + '0%' },
-  { value: 0, name: i18n.global.t('index.tcmConstitutionLabel') + '0%' },
+  { value: 0, name: i18n.global.t('index.bloodFatLabel')},
+  { value: 0, name: i18n.global.t('index.bloodOxygenLabel')},
+  { value: 0, name: i18n.global.t('index.bloodPressureLabel')},
+  { value: 0, name: i18n.global.t('index.bodyTemperatureLabel')},
+  { value: 0, name: i18n.global.t('index.urineRoutineLabel')},
+  { value: 0, name: i18n.global.t('index.visionLabel')},
+  { value: 0, name: i18n.global.t('index.waistHipRatioLabel')},
+  { value: 0, name: i18n.global.t('index.bodyCompositionLabel')},
+  { value: 0, name: i18n.global.t('index.hemoglobinLabel')},
+  { value: 0, name: i18n.global.t('index.bloodSugarLabel')},
+  { value: 0, name: i18n.global.t('index.uricAcidLabel')},
+  { value: 0, name: i18n.global.t('index.cholesterolLabel')},
+  { value: 0, name: i18n.global.t('index.ecgLabel')},
+  { value: 0, name: i18n.global.t('index.scl90Label')},
+  { value: 0, name: i18n.global.t('index.tcmConstitutionLabel')},
 ];
 
 import hyperglycemia_icon from '@/assets/images/hyperglycemia_icon.svg'
@@ -418,11 +418,8 @@ const initCharts = () => {
     series: [{
       name: '体检项目占比',
       type: 'pie',
-      radius: ['15%', '70%'],
+      radius: '55%',
       center: ['50%', '50%'],
-      startAngle: 0,
-      endAngle: 360,
-      roseType: 'area',
       label: {
         show: true,
         position: 'outside',
@@ -443,8 +440,8 @@ const initCharts = () => {
       },
       labelLine: {
         show: true,
-        length: 5,
-        length2: 10,
+        length: 25,
+        length2: 20,
         smooth: true,
         lineStyle: {
           width: 1,
