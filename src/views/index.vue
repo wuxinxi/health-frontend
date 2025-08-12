@@ -75,7 +75,7 @@
 
       <!-- 图表展示 -->
       <el-row :gutter="20">
-        <el-col :xs="24" :sm="24" :md="8">
+        <el-col :xs="24" :sm="124" :md="8">
           <el-card>
             <template #header>{{ $t('index.genderDistribution') }}</template>
             <div ref="genderChartRef" class="chart-container"></div>
@@ -256,7 +256,7 @@ const initCharts = () => {
       label: {
         show: true,
         position: 'outside', // 在环形图外部显示标签
-        formatter: '{b}: {d}%' // 显示名称和百分比
+        formatter: '{b}: {d}%', // 显示名称和百分比
       },
       emphasis: {
         label: {
@@ -266,11 +266,14 @@ const initCharts = () => {
         }
       },
       labelLine: {
-        show: false
+        show: true, 
+        length: 5, 
+        length2: 5,
+        smooth: true 
       },
       data: genderChartData.value,
       // 自定义颜色，更符合医疗风格
-      color: ['#409EFF', '#67C23A', '#909399'] // 蓝色、绿色、灰色
+      color: ['#409EFF', '#F56C6C', '#909399'] // 蓝色、红色、灰色
     }]
   })
 
