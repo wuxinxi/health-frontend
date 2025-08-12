@@ -163,7 +163,8 @@ const lastAddress = ref('')
 const props = defineProps({
   otherInfoInstance: {
     type: Object,
-    required: true
+    required: false,
+    default: () => ({})
   }
 })
 
@@ -201,23 +202,23 @@ onMounted(() => {
     isEdit.value = false;
     return
   }
-  form.archiveId = archiveId
+  form.value.archiveId = archiveId
   getArchiveBasicByArchiveId(archiveId).then((res) => {
     if (res.data) {
-      data.form = res.data
+      form.value = res.data
 
-      lastPhone.value = form.phone
-      lastAddress.value = form.address
+      lastPhone.value = form.value.phone
+      lastAddress.value = form.value.address
     }
   })
 })
 
 function handleUpdateClick() {
-  if (form.phone !== lastPhone.value || form.address !== lastAddress.value) {
+  if (form.value.phone !== lastPhone.value || form.value.address !== lastAddress.value) {
     const archive = {
-      id: form.archiveId,
-      selfPhone: form.phone,
-      address: form.address
+      id: form.value.archiveId,
+      selfPhone: form.value.phone,
+      address: form.value.address
     }
     updateArchive(archive).then((res) => {
       proxy.$message.success(res.msg)
@@ -243,7 +244,7 @@ function handleCreateClick(deptId) {
           deptId: deptId,
         },
         archiveBasic: form.value,
-        archiveBasicDetail: props.otherInfoInstance.form.value
+        archiveBasicDetail: props.otherInfoInstance?.form?.value || {}
       }
       addArchiveDetail(archiveVo).then((res) => {
         proxy.$message.success(res.msg)

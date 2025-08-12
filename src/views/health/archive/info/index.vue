@@ -3,7 +3,8 @@
     <div class="header-bar">
       <el-tabs v-model="activeTab" class="header-tab">
         <el-tab-pane label="基本信息" name="base">
-          <BaseInfoForm ref="baseFormRef" :otherInfoInstance="otherFormRef"/>
+          <BaseInfoForm ref="baseFormRef" :otherInfoInstance="otherFormRef" v-if="otherFormRef"/>
+          <BaseInfoForm ref="baseFormRef" v-else/>
         </el-tab-pane>
         <el-tab-pane label="其他信息" name="other">
           <OtherInfoForm ref="otherFormRef" />

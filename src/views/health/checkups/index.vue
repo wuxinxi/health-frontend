@@ -68,7 +68,7 @@
                 <dict-tag :options="sys_user_sex" :value="scope.row.gender" />
               </template>
             </el-table-column>
-            <el-table-column :label="$t('checkups.table.content')" align="center">
+            <el-table-column :label="$t('checkups.table.content')" align="center"  min-width="150">
               <template #default="scope">
                 <el-tooltip :content="getContentSummary(scope.row.content)" placement='right'>
                   <div v-if="scope.row.content" class="content-container" :class="getContentStatusClass(scope.row)"
@@ -87,7 +87,7 @@
               </template>
             </el-table-column>
             <el-table-column :label="$t('checkups.deviceTypeLabel')" align="center" prop="deviceType" v-if="false" />
-            <el-table-column :label="$t('checkups.deviceIdLabel')" align="center" prop="deviceId" />
+            <el-table-column :label="$t('checkups.deviceIdLabel')" align="center" prop="deviceId" width="180"/>
             <el-table-column :label="$t('checkups.isValidLabel')" align="center" prop="isValid" width="80">
               <template #default="scope">
                 <dict-tag :options="sys_data_status" :value="scope.row.isValid" />
@@ -98,7 +98,7 @@
                 <span>{{ parseTime(scope.row.checkupDate, '{y}-{m}-{d} {h}:{i}:{s}') }}</span>
               </template>
             </el-table-column>
-            <el-table-column :label="$t('device.dept')" align="center" prop="deptId">
+            <el-table-column :label="$t('device.dept')" align="center" prop="deptId"  min-width="150">
               <template #default="scope">
                 <span class="single_cell">{{ getDeptNameById(scope.row.deptId) }}</span>
               </template>
@@ -115,6 +115,7 @@
           </el-table>
 
           <pagination v-show="total > 0" :total="total" v-model:page="queryParams.pageNum"
+            :page-sizes="[10, 15, 20, 30, 50]"
             v-model:limit="queryParams.pageSize" @pagination="getList" />
 
         </el-col>
@@ -187,7 +188,8 @@ const data = reactive({
   form: {},
   queryParams: {
     pageNum: 1,
-    pageSize: 10,
+    pageSize: 15,
+    pageSizes:[15, 20, 30, 50],
     checkType: null,
     archiveName: null,
     deviceId: null,

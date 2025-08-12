@@ -62,14 +62,14 @@
             <el-table-column :label="$t('views.birthday')" align="center" prop="birthday" width="110"/>
             <el-table-column :label="$t('views.idCard')" align="center" prop="idCard" width="180" />
             <el-table-column :label="$t('views.phone')" align="center" prop="selfPhone" width="120"/>
-            <el-table-column :label="$t('views.address')" align="center" prop="address">
+            <el-table-column :label="$t('views.address')" align="center" prop="address" min-width="210">
               <template #default="scope">
                 <span class="single-cell">
                   {{ scope.row.address }}
                 </span>
               </template>
             </el-table-column>
-            <el-table-column :label="$t('device.dept')" align="center" prop="deptId" >
+            <el-table-column :label="$t('device.dept')" align="center" prop="deptId" min-width="150">
               <template #default="scope">
                 <span class="single-cell">{{ getDeptNameById(scope.row.deptId) }}</span>
               </template>
