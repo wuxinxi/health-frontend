@@ -409,29 +409,27 @@ const initCharts = () => {
     },
     tooltip: {
       trigger: 'item',
-      formatter: '{b}'
+        formatter: function (params) {
+          console.log(params);
+          // 显示项目名称和百分比
+          return params.name + '：' + params.data.value + '人'
+        },
     },
     series: [{
       name: '体检项目占比',
       type: 'pie',
-      radius: ['15%', '60%'],
+      radius: ['15%', '70%'],
       center: ['50%', '50%'],
       startAngle: 0,
       endAngle: 360,
-      roseType: 'radius',
-      itemStyle: {
-        borderRadius: 5,
-        borderWidth: 2,
-        borderColor: '#fff',
-        shadowBlur: 10,
-        shadowColor: 'rgba(0, 0, 0, 0.2)'
-      },
+      roseType: 'area',
       label: {
         show: true,
         position: 'outside',
         formatter: function (params) {
+          console.log(params);
           // 显示项目名称和百分比
-          return params.name.split(':')[0] + '\n' + params.name.split(':')[1];
+          return params.name+ '\n' + params.percent +'%'
         },
         color: '#333',
         fontSize: 10,
@@ -439,7 +437,7 @@ const initCharts = () => {
         lineHeight: 12,
         alignTo: 'labelLine',
         distanceToLabelLine: 3,
-        backgroundColor: 'rgba(255, 255, 255, 0.7)',
+      
         padding: [2, 4],
         borderRadius: 2
       },
@@ -570,38 +568,24 @@ function getCheckupStatistics(range) {
       })
       return
     }
-    const bfPercentage = (statistics.bfCount / totalCount * 100).toFixed(2) // 血脂
-    const boPercentage = (statistics.boCount / totalCount * 100).toFixed(2) // 血氧
-    const bpPercentage = (statistics.bpCount / totalCount * 100).toFixed(2) // 血压
-    const ahPercentage = (statistics.ahCount / totalCount * 100).toFixed(2) // 体温
-    const uePercentage = (statistics.ueCount / totalCount * 100).toFixed(2) //尿常规
-    const visionPercentage = (statistics.visionCount / totalCount * 100).toFixed(2) //视力
-    const waistPercentage = (statistics.waistCount / totalCount * 100).toFixed(2) //腰臀比
-    const rtcfPercentage = (statistics.rtcfCount / totalCount * 100).toFixed(2) //人体成分
-    const xhdbPercentage = (statistics.xhdbCount / totalCount * 100).toFixed(2) // 血红蛋白
-    const bgPercentage = (statistics.bgCount / totalCount * 100).toFixed(2) //血糖
-    const uaPercentage = (statistics.uaCount / totalCount * 100).toFixed(2) //尿酸
-    const choPercentage = (statistics.choCount / totalCount * 100).toFixed(2) // 胆固醇
-    const ecgPercentage = (statistics.ecgCount / totalCount * 100).toFixed(2) // 心电图
-    const scl90Percentage = (statistics.scl90Count / totalCount * 100).toFixed(2) // scal90
-    const zytzbsPercentage = (statistics.zytzbsCount / totalCount * 100).toFixed(2) // 中医体质辨识
 
     const newItemData = [
-      { value: bfPercentage, name: i18n.global.t('index.bloodFatLabel') + bfPercentage + '%' },
-      { value: boPercentage, name: i18n.global.t('index.bloodOxygenLabel') + boPercentage + '%' },
-      { value: bpPercentage, name: i18n.global.t('index.bloodPressureLabel') + bpPercentage + '%' },
-      { value: ahPercentage, name: i18n.global.t('index.bodyTemperatureLabel') + ahPercentage + '%' },
-      { value: uePercentage, name: i18n.global.t('index.urineRoutineLabel') + uePercentage + '%' },
-      { value: visionPercentage, name: i18n.global.t('index.visionLabel') + visionPercentage + '%' },
-      { value: waistPercentage, name: i18n.global.t('index.waistHipRatioLabel') + waistPercentage + '%' },
-      { value: rtcfPercentage, name: i18n.global.t('index.bodyCompositionLabel') + rtcfPercentage + '%' },
-      { value: xhdbPercentage, name: i18n.global.t('index.hemoglobinLabel') + xhdbPercentage + '%' },
-      { value: bgPercentage, name: i18n.global.t('index.bloodSugarLabel') + bgPercentage + '%' },
-      { value: uaPercentage, name: i18n.global.t('index.uricAcidLabel') + uaPercentage + '%' },
-      { value: choPercentage, name: i18n.global.t('index.cholesterolLabel') + choPercentage + '%' },
-      { value: ecgPercentage, name: i18n.global.t('index.ecgLabel') + ecgPercentage + '%' },
-      { value: scl90Percentage, name: i18n.global.t('index.scl90Label') + scl90Percentage + '%' },
-      { value: zytzbsPercentage, name: i18n.global.t('index.tcmConstitutionLabel') + zytzbsPercentage + '%' },
+      { value: statistics.bfCount, name: i18n.global.t('index.bloodFatLabel')}, // 血脂
+      { value: statistics.boCount, name: i18n.global.t('index.bloodOxygenLabel')},// 血氧
+      { value: statistics.bpCount, name: i18n.global.t('index.bloodPressureLabel')}, // 血压
+      { value: statistics.ahCount, name: i18n.global.t('index.bodyTemperatureLabel')}, // 体温
+      { value: statistics.ueCount, name: i18n.global.t('index.urineRoutineLabel')}, // 尿常规
+      { value: statistics.visionCount, name: i18n.global.t('index.visionLabel')}, // 视力
+      { value: statistics.waistCount, name: i18n.global.t('index.waistHipRatioLabel')}, // 腰臀比
+      { value: statistics.rtcfCount, name: i18n.global.t('index.bodyCompositionLabel')}, // 人体成分
+      { value: statistics.xhdbCount, name: i18n.global.t('index.hemoglobinLabel')}, // 血红蛋白
+      { value: statistics.bgCount, name: i18n.global.t('index.bloodSugarLabel')}, // 血糖
+      { value: statistics.uaCount, name: i18n.global.t('index.uricAcidLabel')}, // 尿酸
+      { value: statistics.choCount, name: i18n.global.t('index.cholesterolLabel')}, // 胆固醇
+      { value: statistics.ecgCount, name: i18n.global.t('index.ecgLabel')}, // 心电图
+      { value: statistics.scl90Count, name: i18n.global.t('index.scl90Label')}, // scal90
+      { value: statistics.zytzbsCount, name: i18n.global.t('index.tcmConstitutionLabel')}, // 中医体质辨识
+      { value: statistics.mediaDiagnosisCount, name: i18n.global.t('route.diagnosis')}, // 望颜观舌
     ];
     if (itemChart) {
       itemChart.setOption({
