@@ -5,7 +5,8 @@
   <ReportElement v-else :chart-data="chartData" :descriptionItems="descriptionItems" :latestData="latestData"
     chartType="bar" title="血压检测">
     <div class="bp-range">
-      <img src="@/assets/images/bp_range.svg" />
+      <!-- <img src="@/assets/images/bp_range.svg" /> -->
+      <BpRangeSvg :systolic-pressure="latestData.systolicPressure" :diastolic-pressure="latestData.diastolicPressure" />
     </div>
   </ReportElement>
 </template>
@@ -16,6 +17,7 @@ import { CHECK_TYPE } from '@/constants/check_type_constants';
 import i18n from '@/language';
 import { getIndicatorStatus } from '@/utils/checkups';
 import ReportElement from '@/views/health/report2/components/ReportElement.vue';
+import BpRangeSvg from '@/views/components/BpRangeSvg.vue';
 
 const props = defineProps({
   data: {
