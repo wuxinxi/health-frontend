@@ -7,7 +7,7 @@
           <svg-icon :icon-class="isFullscreen ? 'exit-fullscreen' : 'fullscreen'" />
         </div>
         <div class="main-title-container">
-          <h1 class="main-title">互联网+医疗大健康管理系统</h1>
+          <h1 class="main-title">{{ $t('common.systemTitle') }}</h1>
         </div>
 
         <div class="time-value">{{ currentDateTime }}</div>

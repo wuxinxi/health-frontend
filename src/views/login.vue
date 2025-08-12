@@ -1,6 +1,6 @@
 <template>
   <div class="login">
-    <h2 v-if="!isMobile">互联网+医疗大健康管理系统</h2>  
+    <h2 v-if="!isMobile">{{ $t('common.systemTitle') }}</h2>  
     <div class="login-box"> 
       <img src="../assets/images/login-img.png" class="login-img" v-if="!isMobile" />
 
@@ -65,7 +65,7 @@
    
     <!--  底部  -->
     <div class="el-login-footer">
-      <span>Copyright © 码云智能 All Rights Reserved.</span>
+      <span>Copyright © 物土智能 All Rights Reserved.</span>
     </div>
   </div>
 </template>

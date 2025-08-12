@@ -114,6 +114,7 @@
     "history": "历史趋势"
   },
   "common": {
+    "systemTitle":"AI数字大健康管理系统",
     "refreshPage": "刷新页面",
     "closeCurrent": "关闭当前",
     "closeOthers": "关闭其他",
