@@ -2,7 +2,7 @@
     <svg id="bp-plot" width="480" height="290" viewBox="0 0 480 290" xmlns="http://www.w3.org/2000/svg">
         <!-- 背景与标题 -->
         <rect x="0" y="0" width="480" height="280" fill="none" />
-        <text x="12" y="7" font-size="10">收缩压（mmHg）</text>
+        <text x="12" y="10" font-size="11">收缩压（mmHg）</text>
         <text x="400" y="235" font-size="12" text-anchor="end">舒张压（mmHg）</text>
 
         <!-- 区域矩形（与原图保持一致的坐标与颜色） -->
