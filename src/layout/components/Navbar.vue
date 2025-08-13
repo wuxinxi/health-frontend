@@ -49,6 +49,9 @@
               <el-dropdown-item command="setLayout" v-if="settingsStore.showSettings">
                 <span>布局设置</span>
               </el-dropdown-item>
+              <el-dropdown-item divided command="setMetaTitle" v-if=settingsStore.showSettings>
+                <span>标题设置</span>
+              </el-dropdown-item>
               <el-dropdown-item divided command="logout">
                 <span>{{ $t('nav.logout') }}</span>
               </el-dropdown-item>
@@ -93,6 +96,9 @@ function handleCommand(command) {
     case "logout":
       logout();
       break;
+    case "setMetaTitle":
+      setMetaTitle();
+      break;
     default:
       break;
   }
@@ -110,9 +116,13 @@ function logout() {
   }).catch(() => { });
 }
 
-const emits = defineEmits(['setLayout'])
+const emits = defineEmits(['setLayout','setMetaTitle'])
 function setLayout() {
   emits('setLayout');
+}
+
+function setMetaTitle() {
+  emits('setMetaTitle');
 }
 
 function toggleTheme() {
@@ -188,7 +198,7 @@ function toggleTheme() {
 
         svg {
           transition: transform 0.3s;
-          
+
           &:hover {
             transform: scale(1.15);
           }
