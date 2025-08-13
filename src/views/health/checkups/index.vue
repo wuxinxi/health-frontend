@@ -125,7 +125,7 @@
     <!-- 添加或修改体检记录主表对话框 -->
     <el-dialog :title="title" v-model="open" width="500px" append-to-body>
       <el-form ref="checkupsRef" :model="form" :rules="rules" min-width="80px">
-        <el-form-item :label="$t('checkups.form.contentLabel')" prop="content">
+        <el-form-item :label="$t('checkups.form.contentLabel')" prop="content" v-if="false">
           <el-input v-model="form.content" type="text" :placeholder="$t('checkups.form.contentPlaceholder')" disabled />
         </el-form-item>
         <el-form-item :label="$t('checkups.checkTypeLabel')" prop="checkType">
@@ -134,7 +134,7 @@
               :value="dict.value"></el-option>
           </el-select>
         </el-form-item>
-        <el-form-item :label="$t('checkups.deviceTypeLabel')" prop="deviceType">
+        <el-form-item :label="$t('checkups.deviceTypeLabel')" prop="deviceType" v-if="false">
           <el-input v-model="form.deviceType" :placeholder="$t('checkups.deviceTypePlaceholder')" disabled />
         </el-form-item>
         <el-form-item :label="$t('checkups.deviceIdLabel')" prop="deviceId">
