@@ -10,6 +10,16 @@
     "设备入库": "Device entry",
     "健康档案": "Archive",
     "体检记录": "Record",
+    "统计分析": "Statistics analysis",
+    "院长驾驶舱": "Dean dashboard",
+    "监控大屏": "Monitor dashboard",
+    "健康监测数据": "Health monitor data",
+    "推广人统计": "Promoter statistics",
+    "慢病管理": "Chronic disease management",
+    "高血压管理":"Hypertension management",
+    "糖尿病管理":"Diabetes management",
+    "高血压随访":"Hypertension follow-up",
+    "糖尿病随访":"Diabetes follow-up",
     "系统管理": "System",
     "系统监控": "System monitor",
     "在线用户": "Online users",
@@ -988,6 +998,9 @@
     "logout":"Logout",
     "logoutTip":"Are you sure you want to logout?",
     "confirm":"Confirm",
-    "login":"Login"
+    "login":"Login",
+    "languageSelct":"Language Select",
+    "themeMode":"Theme Mode",
+    "layoutSize":"Layout Size"
   }
 }

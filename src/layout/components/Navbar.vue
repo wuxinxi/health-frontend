@@ -20,18 +20,17 @@
         </el-tooltip>
 
         <screenfull id="screenfull" class="right-menu-item hover-effect" />
-
-        <el-tooltip content="主题模式" effect="dark" placement="bottom">
+        <el-tooltip :content="$t('nav.themeMode')" effect="dark" placement="bottom">
           <div class="right-menu-item hover-effect theme-switch-wrapper" @click="toggleTheme">
             <svg-icon v-if="settingsStore.isDark" icon-class="sunny" />
             <svg-icon v-if="!settingsStore.isDark" icon-class="moon" />
           </div>
         </el-tooltip>
 
-        <el-tooltip content="布局大小" effect="dark" placement="bottom">
+        <el-tooltip :content="$t('nav.layoutSize')" effect="dark" placement="bottom">
           <size-select id="size-select" class="right-menu-item hover-effect" />
         </el-tooltip>
-        <el-tooltip content="语言选择" effect="dark" placement="bottom">
+        <el-tooltip :content="$t('nav.languageSelct')" effect="dark" placement="bottom">
           <language-set id="language-set" class="right-menu-item hover-effect" />
         </el-tooltip>
 
