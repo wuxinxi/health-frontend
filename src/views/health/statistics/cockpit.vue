@@ -29,7 +29,7 @@
       row-key="deptId"
       :tree-props="{ children: 'children', hasChildren: 'hasChildren' }"
       class="dept-table"
-      default-expand-all="true"
+      :default-expand-all=true
       border
       size="large"
       highlight-current-row
