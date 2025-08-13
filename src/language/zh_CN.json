@@ -1065,5 +1065,9 @@
     "languageSelct":"语言选择",
     "themeMode":"主题模式",
     "layoutSize":"布局大小"
+  },
+  "info": {
+    "setInvalidData":"确定将该条监测数据设置为无效数据？",
+    "setValidData":"确定将该条监测数据设置为有效数据？"
   }
 }

@@ -433,7 +433,6 @@ const initCharts = () => {
     tooltip: {
       trigger: 'item',
         formatter: function (params) {
-          console.log(params);
           // 显示项目名称和百分比
           return params.name + '：' + params.data.value + '人'
         },
@@ -447,7 +446,6 @@ const initCharts = () => {
         show: true,
         position: 'outside',
         formatter: function (params) {
-          console.log(params);
           // 显示项目名称和百分比
           return params.name+ '\n' + params.percent +'%'
         },

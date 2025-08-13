@@ -191,6 +191,10 @@ const { queryParams, form, rules } = toRefs(data);
 
 // 跳转到档案详情页面
 function navigateToProfile(row) {
+  if (window.getSelection().toString() !== "") {
+    return
+  }
+  
   const id = row.id;
   proxy.$router.push({ path: `/archive/info/${id}` });
 }

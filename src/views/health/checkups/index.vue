@@ -90,7 +90,7 @@
             <el-table-column :label="$t('checkups.deviceIdLabel')" align="center" prop="deviceId" width="180"/>
             <el-table-column :label="$t('checkups.isValidLabel')" align="center" prop="isValid" width="80">
               <template #default="scope">
-                <dict-tag :options="sys_data_status" :value="scope.row.isValid" />
+                <dict-tag style="cursor: pointer;" :options="sys_data_status" :value="scope.row.isValid" @click.stop="setDataValidity(scope.row)"/>
               </template>
             </el-table-column>
             <el-table-column :label="$t('checkups.table.checkupDate')" align="center" prop="checkupDate" width="160">
@@ -167,6 +167,9 @@ import { addCheckups, delCheckups, getCheckups, listCheckups, updateCheckups } f
 import SplitPaneLayout from "@/components/SplitPaneLayout";
 import { getCheckupDetailPath } from '@/config/checkupRoutes';
 import i18n from '@/language';
+import { markRaw } from 'vue'
+import { InfoFilled } from '@element-plus/icons-vue'
+import { ElMessageBox } from 'element-plus'
 import { getContentStatusClass, getContentSummary } from '@/utils/checkups';
 
 const { proxy } = getCurrentInstance();
@@ -251,7 +254,37 @@ function stopMarquee(index) {
   }
 }
 
+/**
+ * 设置数据有效性
+ */
+function setDataValidity(row) {
+  const isValid = row.isValid === 0
+  let msg = i18n.global.t('info.setValidData')
+  if (isValid) {
+    msg = i18n.global.t('info.setInvalidData')
+  }
+  ElMessageBox.confirm(i18n.global.t(msg), i18n.global.t('nav.confirm'), {
+    confirmButtonText: i18n.global.t('views.confirm'),
+    cancelButtonText: i18n.global.t('views.cancel'),
+    type: 'info',
+    icon: markRaw(InfoFilled),
+  }).then(() => {
+    const item = {
+      checkupId: row.checkupId,
+      isValid: isValid ? 1 : 0,
+    }
+    updateCheckups(item).then(response => {
+          proxy.$modal.msgSuccess(i18n.global.t('views.editSuccess'));
+          getList();
+        });
+  }).catch(() => { });
+}
+
 function naviagateToDetail(row) {
+  if (window.getSelection().toString() !== "") {
+    return
+  }
+  
   const id = row.checkupId
   const archiveId = btoa(row.archiveId)
   const userId = btoa(row.userId)

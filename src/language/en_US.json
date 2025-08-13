@@ -1002,5 +1002,9 @@
     "languageSelct":"Language Select",
     "themeMode":"Theme Mode",
     "layoutSize":"Layout Size"
+  },
+   "info": {
+    "setInvalidData":"Are you sure you want to set this data as invalid?",
+    "setValidData":"Are you sure you want to set this data as valid?"
   }
 }
