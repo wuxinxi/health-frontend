@@ -982,5 +982,12 @@
       "visionCheckupStd": "Diagnostic criteria for vision",
       "wrhCheckupStd": "Diagnostic criteria for waist-hip ratio"
     }
+  },
+  "nav":{
+    "personalCenter":"Personal Center",
+    "logout":"Logout",
+    "logoutTip":"Are you sure you want to logout?",
+    "confirm":"Confirm",
+    "login":"Login"
   }
 }

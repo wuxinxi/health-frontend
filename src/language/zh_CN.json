@@ -1049,5 +1049,12 @@
       "visionCheckupStd":"视力的的诊断标准",
       "wrhCheckupStd":"腰臀比的诊断标准"
     }
+  },
+  "nav": {
+    "personalCenter":"个人中心",
+    "logout":"退出登录",
+    "logoutTip":"确定退出登录吗？",
+    "confirm":"提示",
+    "login":"登录"
   }
 }
