@@ -1,8 +1,25 @@
 <template>
-  <el-container class="app-container home">
+  <el-container class="app-container">
     <el-main>
+      <el-row :gutter="20"> 
+         <el-col :xs="24" :sm="12" :md="6">
+           <MetricCardItem :label="$t('index.totalUsers')" :value="metrics.totalUsers" :icon="countUsers"/>
+         </el-col>
+
+          <el-col :xs="24" :sm="12" :md="6">
+           <MetricCardItem :label="$t('index.newUsersToday')" :value="metrics.newUsersToday" :change="metrics.newUserChange" :icon="countUsersToday" bg-color="#00C0EF"/>
+         </el-col>
+
+          <el-col :xs="24" :sm="12" :md="6">
+           <MetricCardItem :label="$t('index.totalCheckups')" :value="metrics.totalUsers" :icon="countCheckups" bg-color="#00A65A"/>
+         </el-col>
+
+          <el-col :xs="24" :sm="12" :md="6">
+           <MetricCardItem :label="$t('index.todayCheckups')" :value="metrics.totalUsers" :change="metrics.newCheckupsChange" :icon="countCheckupsToday" bg-color="#F39C12"/>
+         </el-col>
+      </el-row>
       <!-- 关键指标 -->
-      <el-row :gutter="20" class="metric-row">
+      <el-row :gutter="20" class="metric-row" v-if="false">
         <el-col :xs="24" :sm="12" :md="6">
           <el-card class="metric-card total-users-card">
             <div class="card-content">
@@ -146,6 +163,12 @@
 <script setup name="Index">
 import * as echarts from 'echarts'
 import { onMounted, onUnmounted, ref } from 'vue'
+import countCheckups from '@/assets/images/count_checkups.svg';
+import countCheckupsToday from '@/assets/images/count_checkups_today.svg';
+import countUsers from '@/assets/images/count_users.svg';
+import countUsersToday from '@/assets/images/count_users_today.svg';
+
+import MetricCardItem from '@/components/MetricCardItem'
 
 import i18n from '@/language'
 
@@ -634,6 +657,11 @@ onUnmounted(() => {
 </script>
 
 <style scoped>
+
+.app-container {
+  padding: 0px 0px;
+}
+
 .card-header-with-filter {
   display: flex;
   justify-content: space-between;

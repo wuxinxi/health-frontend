@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="_图层_1" data-name="图层_1" xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="0 0 40 40">
+  <!-- Generator: Adobe Illustrator 29.0.0, SVG Export Plug-In . SVG Version: 2.1.0 Build 186)  -->
+  <defs>
+    <style>
+      .st0 {
+        fill: none;
+        stroke: #fff;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        stroke-width: 3.17px;
+      }
+    </style>
+  </defs>
+  <ellipse class="st0" cx="20" cy="9.12" rx="7.56" ry="7.26"/>
+  <path class="st0" d="M37.01,38.14c0-9.02-7.62-16.33-17.01-16.33S2.99,29.12,2.99,38.14"/>
+  <path class="st0" d="M15.27,33.61h9.45"/>
+  <path class="st0" d="M20,29.07v9.07"/>
+</svg>
