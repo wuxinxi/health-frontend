@@ -11,10 +11,10 @@
         </div>
        
       </div>
-       <div v-if="change !== undefined" class="metric-change" :class="change >= 0 ? 'positive' : 'negative'">
-          {{ $t('index.comparedToYesterday') }} {{ change >= 0 ? '+' : '' }}<count-up :end-val="parseFloat(change)"
-            :duration="2.5" :decimals="2" />%
-        </div>
+    </div>
+    <div v-if="change !== undefined" class="metric-change" :class="change >= 0 ? 'positive' : 'negative'">
+      {{ $t('index.comparedToYesterday') }} {{ change >= 0 ? '+' : '' }}<count-up :end-val="parseFloat(change)"
+        :duration="2.5" :decimals="2" />%
     </div>
   </div>
 </template>
@@ -58,9 +58,18 @@ const props = defineProps({
   transition: all 0.3s ease;
   position: relative;
   overflow: hidden;
-  color: #fff;
-  overflow: hidden;
   color: #333;
+}
+
+.metric-change {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  padding: 10px;
+  border-bottom-left-radius: 5px;
+  font-size: 12px;
+  color: #fff;
+  z-index: 1;
 }
 
 .card-content {
@@ -110,9 +119,6 @@ const props = defineProps({
 
 .metric-change {
   font-size: 12px;
-  align-self: flex-end;
-  margin-bottom: 10px;
-  margin-right: 10px;
 }
 
 .metric-change.positive {
