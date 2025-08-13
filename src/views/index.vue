@@ -290,8 +290,8 @@ const initCharts = () => {
       },
       labelLine: {
         show: true, 
-        length: 5, 
-        length2: 5,
+        length: 10, 
+        length2: 10,
         smooth: true 
       },
       data: genderChartData.value,
