@@ -74,6 +74,7 @@ const props = defineProps({
   display: flex;
   justify-content: center;
   align-items: center;
+  flex-shrink: 0;
 }
 
 .metric-icon {
@@ -102,6 +103,9 @@ const props = defineProps({
   font-size: 16px;
   margin-bottom: 5px;
   font-weight: normal;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }  
 
 .metric-change {
