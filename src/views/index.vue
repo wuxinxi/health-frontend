@@ -161,24 +161,24 @@
 </template>
 
 <script setup name="Index">
-import * as echarts from 'echarts'
-import { onMounted, onUnmounted, ref } from 'vue'
 import countCheckups from '@/assets/images/count_checkups.svg';
 import countCheckupsToday from '@/assets/images/count_checkups_today.svg';
 import countUsers from '@/assets/images/count_users.svg';
 import countUsersToday from '@/assets/images/count_users_today.svg';
+import * as echarts from 'echarts';
+import { onMounted, onUnmounted, ref } from 'vue';
 
-import MetricCardItem from '@/components/MetricCardItem'
+import MetricCardItem from '@/components/MetricCardItem';
 
-import i18n from '@/language'
+import i18n from '@/language';
 
 // 引入CountUp组件
-import CountUp from './components/CountUp.vue'
+import CountUp from './components/CountUp.vue';
 
 // 引入Element Plus图标
-import { Calendar, Files, User, UserFilled } from '@element-plus/icons-vue'
+import { Calendar, Files, User, UserFilled } from '@element-plus/icons-vue';
 
-import { getUserAgeStatistics, getUserCheckupCountStatistics, getUserCheckupStatistics, getUserGenderStatistics, getUserHealthsStatistics, getUserHighRiskStatistics } from '@/api/health/user_healths_statistics'
+import { getUserAgeStatistics, getUserCheckupCountStatistics, getUserCheckupStatistics, getUserGenderStatistics, getUserHealthsStatistics, getUserHighRiskStatistics } from '@/api/health/user_healths_statistics';
 
 // 体检项目图表日期范围选择
 const itemChartDateRange = ref(1)
@@ -237,9 +237,9 @@ const checkupPercentageDefaultData = [
   { value: 0, name: i18n.global.t('index.tcmConstitutionLabel')},
 ];
 
-import hyperglycemia_icon from '@/assets/images/hyperglycemia_icon.svg'
-import hyperlipidemia_icon from '@/assets/images/hyperlipidemia_icon.svg'
-import hypertension_icon from '@/assets/images/hypertension_icon.svg'
+import hyperglycemia_icon from '@/assets/images/hyperglycemia_icon.svg';
+import hyperlipidemia_icon from '@/assets/images/hyperlipidemia_icon.svg';
+import hypertension_icon from '@/assets/images/hypertension_icon.svg';
 
 const getHighRiskIcon = (name) => {
   // 根据名称返回对应的图标路径
@@ -613,7 +613,7 @@ function getCheckupStatistics(range) {
           text: ''
         },
         series: [{
-          data: newItemData
+          data: newItemData.filter((item)=>item.value > 0)
         }]
       });
     }
