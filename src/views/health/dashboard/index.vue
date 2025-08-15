@@ -253,6 +253,7 @@ onMounted(() => {
   window.addEventListener('resize', handleResize)
   incrementTimer = setInterval(() => {
     getListCheckups(true);
+    getCheckupCountStatistics();
   }, 60 * 1000);
 });
 

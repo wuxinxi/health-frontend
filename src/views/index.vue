@@ -11,11 +11,11 @@
          </el-col>
 
           <el-col :xs="24" :sm="12" :md="6">
-           <MetricCardItem :label="$t('index.totalCheckups')" :value="metrics.totalUsers" :icon="countCheckups" bg-color="#00A65A"/>
+           <MetricCardItem :label="$t('index.totalCheckups')" :value="metrics.totalCheckups" :icon="countCheckups" bg-color="#00A65A"/>
          </el-col>
 
           <el-col :xs="24" :sm="12" :md="6">
-           <MetricCardItem :label="$t('index.todayCheckups')" :value="metrics.totalUsers" :change="metrics.newCheckupsChange" :icon="countCheckupsToday" bg-color="#F39C12"/>
+           <MetricCardItem :label="$t('index.todayCheckups')" :value="metrics.todayCheckups" :change="metrics.newCheckupsChange" :icon="countCheckupsToday" bg-color="#F39C12"/>
          </el-col>
       </el-row>
       <!-- 关键指标 -->

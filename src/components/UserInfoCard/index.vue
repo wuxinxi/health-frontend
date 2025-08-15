@@ -69,7 +69,7 @@ const getGender = (value) => {
 const generateQRCode = async () => {
   if (!qrCanvas.value) return
   const path = `h5/auth/${props.userInfo.id}`
-  const qrData = `http://healthy.unpos.com.cn${path}`
+  const qrData = `http://healthy.unpos.com.cn/${path}`
 
   console.log('qrData', qrData)
   
