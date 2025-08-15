@@ -5,7 +5,7 @@
                 <h3 class="checkup-title">{{ $t('h5.view.aiReport') }}</h3>
             </div>
 
-            <div class="suggestion" v-if="data.reportContent">
+            <div class="suggestion" v-if="data && data.reportContent">
                 <MarkdownViewer :content="data.reportContent" :maxLines="-1" />
             </div>
 
@@ -45,6 +45,10 @@ onMounted(() => {
     box-shadow: 0 2px 8px 0 rgba(0,0,0,0.04);
     font-size: 16px;
     line-height: 1.7;
+    color: #333;
+}
+
+.checkup-title {
     color: #333;
 }
 
