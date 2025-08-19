@@ -40,7 +40,7 @@ watch(route, (newRoute) => {
 const h5Store = useH5Store();
 
 const isValidInput = computed(() => {
-  return /^\d{4}$/.test(idCardLastFour.value);
+  return /^[0-9X]{4}$/.test(idCardLastFour.value);
 });
 
 const currentLang = ref(getCurrentLang())
