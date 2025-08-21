@@ -62,9 +62,9 @@
                 <span>{{ scope.row.wearableFlag ? $t('common.yes') : $t('common.no') }}</span>
               </template>
             </el-table-column>
-            <el-table-column :label="$t('device.deviceFactoryName')" align="center" prop="deviceFactoryName" width="200" />
+            <el-table-column :label="$t('device.deviceFactoryName')" align="center" prop="deviceFactoryName" width="150" />
             <el-table-column :label="$t('device.deviceModelName')" align="center" prop="deviceModelName" width="100" />
-            <el-table-column :label="$t('device.inputDept')" align="center" prop="deptId" >
+            <el-table-column :label="$t('device.inputDept')" align="center" prop="deptId"  min-width="150">
               <template #default="scope">
                 <span>{{ getDeptNameById(scope.row.deptId) }}</span>
               </template>
@@ -85,7 +85,7 @@
                 <span>{{ parseTime(scope.row.updateTime, '{y}-{m}-{d} {h}:{m}:{s}') }}</span>
               </template>
             </el-table-column>
-            <el-table-column :label="$t('views.operation')" align="center" class-name="small-padding fixed-width">
+            <el-table-column :label="$t('views.operation')" align="center" class-name="small-padding fixed-width" width="150">
               <template #default="scope">
                 <el-button link type="primary" icon="Edit" @click="handleUpdate(scope.row)"
                   v-hasPermi="['health:device:edit']">{{ $t('common.edit') }}</el-button>
