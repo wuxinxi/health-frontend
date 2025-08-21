@@ -961,8 +961,8 @@
     "tcmConstitutionLabel": "中医体质辨识"
   },
   "checkups": {
-    "checkTypeLabel": "类体检型",
-    "checkTypePlaceholder": "请选择类体检型",
+    "checkTypeLabel": "体检类型",
+    "checkTypePlaceholder": "请选择体检类型",
     "deviceTypeLabel": "设备类型",
     "deviceTypePlaceholder": "请输入设备类型",
     "deviceIdLabel": "设备号",
