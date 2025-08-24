@@ -159,7 +159,10 @@
     "yes": "Yes",
     "no": "No",
     "expand": "Expand",
-    "collapse": "Collapse"
+    "collapse": "Collapse",
+    "dataStatus": "Data status",
+    "dataException": "Data exception",
+    "dataNormal": "Data normal"
   },
   "user": {
     "name": "Name",

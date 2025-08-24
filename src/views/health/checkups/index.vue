@@ -11,6 +11,12 @@
                   :value="dict.value" />
               </el-select>
             </el-form-item>
+            <el-form-item :label="$t('common.dataStatus')">
+              <el-select v-model="queryParams.status" :placeholder="$t('common.status')" style="width: 105px"  clearable >
+                 <el-option v-for="option in statusOptions" :key="option.value" :label="option.label"
+                  :value="option.value" />
+              </el-select>
+            </el-form-item>
             <el-form-item :label="$t('user.name')" prop="archiveName">
               <el-input v-model="queryParams.archiveName" :placeholder="$t('views.pleaseEnterName')" clearable
                 @keyup.enter="handleQuery" />
@@ -167,10 +173,10 @@ import { addCheckups, delCheckups, getCheckups, listCheckups, updateCheckups } f
 import SplitPaneLayout from "@/components/SplitPaneLayout";
 import { getCheckupDetailPath } from '@/config/checkupRoutes';
 import i18n from '@/language';
-import { markRaw } from 'vue'
-import { InfoFilled } from '@element-plus/icons-vue'
-import { ElMessageBox } from 'element-plus'
 import { getContentStatusClass, getContentSummary } from '@/utils/checkups';
+import { InfoFilled } from '@element-plus/icons-vue';
+import { ElMessageBox } from 'element-plus';
+import { markRaw } from 'vue';
 
 const { proxy } = getCurrentInstance();
 const { sys_health_check_type, sys_data_status, sys_user_sex } = proxy.useDict('sys_health_check_type', 'sys_data_status', 'sys_user_sex');
@@ -187,6 +193,21 @@ const title = ref("");
 
 const splitPaneRef = ref(null)
 
+const statusOptions = ref([
+  {
+    label: i18n.global.t('common.dataNormal'),
+    value: 0,
+  },
+  {
+    label: i18n.global.t('common.dataException'),
+    value: -1,
+  },
+  {
+    label: i18n.global.t('common.unknown'),
+    value: 2,
+  }
+]);
+
 const data = reactive({
   form: {},
   queryParams: {
@@ -197,6 +218,7 @@ const data = reactive({
     archiveName: null,
     deviceId: null,
     isValid: null,
+    status: null,
   },
   rules: {
     checkType: [
@@ -342,6 +364,7 @@ function reset() {
     archiveName: null,
     deviceId: null,
     isValid: null,
+    status: null,
     archiveId: null,
     deptId: null,
     userId: null,

@@ -387,6 +387,10 @@ export const ecgIndicatorRanges = {
     normal: [80, 110],
   },
 }
+export const ecgIndicatorRanges2 = {
+  [i18n.global.t('views.bp.indicators.heartRate')]: { normal: [60, 100] },
+}
+
 export const ecgReferenceData = ref([
   {
     index: i18n.global.t('views.ecg.indicators.hr'),
@@ -466,9 +470,15 @@ export const visionReferenceData = ref([
 
 export const visionIndicatorRanges = {
   [i18n.global.t('views.vision.indicators.vision')]: { normal: [4.8, 5.2] },
+  [i18n.global.t('views.vision.chart.leftEye')]: { normal: [4.8, 5.2] },
+  [i18n.global.t('views.vision.chart.rightEye')]: { normal: [4.8, 5.2] },
   [i18n.global.t('views.vision.indicators.sphere')]: { normal: [-0.5, 0.5] },
   [i18n.global.t('views.vision.indicators.cylinder')]: { normal: [-0.5, 0.5] },
   [i18n.global.t('views.vision.indicators.axis')]: { normal: [0, 180] },
+}
+
+export const rtcfIndicatorRanges = {
+  [i18n.global.t('views.rtcf.referenceData.bmi.index')]: { normal: [18.5, 24.9] },
 }
 
 // 人体成分
@@ -532,6 +542,10 @@ export const getIndicatorRange = (checkType) => {
     return urineIndicatorRanges
   } else if (checkType === CHECK_TYPE.VISION) {
     return visionIndicatorRanges
+  } else if (checkType === CHECK_TYPE.ECG) {
+    return ecgIndicatorRanges2
+  } else if (checkType === CHECK_TYPE.RTCF) {
+    return rtcfIndicatorRanges
   }
   return null
 }

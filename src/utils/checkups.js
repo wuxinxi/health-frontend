@@ -62,6 +62,16 @@ export function getContentStatus(content, checkType, gender) {
 }
 
 export function getContentStatusClass(row) {
+  const statusCode = row.status
+  if (statusCode !== null && statusCode !== undefined && statusCode !== 2) {
+    const status = statusCode === 0 ? 'normal' : 'low'
+    return {
+      'content-low': status === 'low',
+      'content-high': status === 'high',
+      'content-normal': status === 'normal',
+    }
+  }
+
   // content 可能是字符串，需要转成对象
   let contentArr = row.content
   if (typeof contentArr === 'string') {

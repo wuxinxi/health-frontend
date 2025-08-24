@@ -163,7 +163,10 @@
     "yes": "是",
     "no": "否",
     "expand": "展开",
-    "collapse": "收起"
+    "collapse": "收起",
+    "dataStatus": "数据状态",
+    "dataException": "数据异常",
+    "dataNormal": "数据正常"
   },
   "user": {
     "name": "姓名",
