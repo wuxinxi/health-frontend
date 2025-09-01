@@ -92,6 +92,7 @@
           </el-table>
 
           <pagination v-show="total > 0" :total="total" v-model:page="queryParams.pageNum"
+            :page-sizes="[10, 15, 20, 30, 50]"
             v-model:limit="queryParams.pageSize" @pagination="getList" />
 
         </el-col>
@@ -205,7 +206,8 @@ const data = reactive({
   form: {},
   queryParams: {
     pageNum: 1,
-    pageSize: 10,
+    pageSize: 15,
+    pageSizes:[15, 20, 30, 50],
     idCard: null,
     name: null,
     selfPhone: null,
