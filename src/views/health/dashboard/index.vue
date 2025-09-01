@@ -51,7 +51,7 @@
                     <th>性别</th>
                     <th>指标</th>
                     <th>类型</th>
-                    <th>医院</th>
+                    <th>机构</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -97,7 +97,7 @@
             <img src="@/assets/dashboard/horn-R-t.png" class="horn horn-rt" alt="horn">
             <img src="@/assets/dashboard/horn-L-b.png" class="horn horn-lb" alt="horn">
             <img src="@/assets/dashboard/horn-R-b.png" class="horn horn-rb" alt="horn">
-            <span class="module-title-text">医院年度监测数排名</span>
+            <span class="module-title-text">机构年度监测数排名</span>
           </div>
           <div class="module-content ranking-placeholder">
             <div class="ranking-list">
