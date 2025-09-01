@@ -206,6 +206,7 @@ onMounted(() => {
   getArchiveBasicByArchiveId(archiveId).then((res) => {
     if (res.data) {
       form.value = res.data
+      form.value.archiveId = archiveId
 
       lastPhone.value = form.value.phone
       lastAddress.value = form.value.address
