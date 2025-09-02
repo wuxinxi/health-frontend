@@ -4,7 +4,7 @@ import i18n from '@/language'
 //  血脂
 export const bfIndicatorRanges = {
   [i18n.global.t('views.bf.indicators.cholesterol')]: {
-    normal: [3.1, 5.7],
+    normal: [3.1, 5.2],
   },
   [i18n.global.t('views.bf.indicators.hdl')]: {
     normal: [1.0, 2.0],
@@ -21,8 +21,8 @@ export const bfReferenceData = ref([
   {
     index: i18n.global.t('views.bf.indicators.cholesterol'),
     low: '< 3.1',
-    normal: '3.1-5.7',
-    high: '> 5.7',
+    normal: '3.1-5.2',
+    high: '> 5.2',
     description: i18n.global.t('views.bf.descriptions.cholesterol'),
   },
   {
@@ -119,7 +119,7 @@ export const bsReferenceData = ref([
 // 胆固醇
 export const choIndicatorRanges = {
   [i18n.global.t('views.cho.indicators.cholesterol')]: {
-    normal: [3.1, 5.7],
+    normal: [3.1, 5.2],
   },
 }
 
@@ -127,7 +127,7 @@ export const choReferenceData = ref([
   {
     index: i18n.global.t('views.cho.indicators.cholesterol'),
     low: '< 3.1',
-    normal: '3.1-5.7',
+    normal: '3.1-5.2',
     high: '> 5.7',
     description: i18n.global.t('views.cho.ranges.cholesterol.description'),
   },
