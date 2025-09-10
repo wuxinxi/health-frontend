@@ -210,8 +210,8 @@ const highRiskStats = ref([
   { name: i18n.global.t('health.hyperglycemia'), count: 0, percentage: 0 },
 ]);
 
-// 趋势与异常统计数据
-const trendData = ref({ labels: [], series: [] })
+// 趋势与异常统计数据（新结构）
+const trendData = ref({ labels: [], data: [], name: '新增用户', color: '#FF9F40' })
 const trendRange = ref('7')
 const abnormalities = ref([
   { key: 'bp', label: i18n.global.t('health.hypertension'), count: 0, total: 0, color: '#F56C6C' },
@@ -224,9 +224,8 @@ let totalUserCountCache = 0
 function buildMockTrend(days = 30) {
   const labels = []
   const seriesNewUsers = []
-  const seriesCheckups = []
   const now = new Date()
-  for (let i = days - 1; i >= 0; i--) {
+  for (let i = 0; days > 0; days--) {
     const d = new Date(now)
     d.setDate(now.getDate() - i)
     const mm = String(d.getMonth() + 1).padStart(2, '0')
@@ -235,21 +234,14 @@ function buildMockTrend(days = 30) {
     const weekday = d.getDay()
     const factor = (weekday === 0 || weekday === 6) ? 0.8 : 1.2
     const base1 = 10 + Math.round(Math.random() * 20)
-    const base2 = 20 + Math.round(Math.random() * 30)
     seriesNewUsers.push(Math.round(base1 * factor))
-    seriesCheckups.push(Math.round(base2 * factor))
   }
-  trendData.value = {
-    labels,
-    series: [
-      { name: '每日新增用户', data: seriesNewUsers, color: '#FF9F40' }
-    ]
-  }
+  trendData.value = { labels, data: seriesNewUsers, name: '新增用户', color: '#FF9F40' }
 }
 
 function onTrendRangeChange(val) {
   trendRange.value = String(val)
-  const days = trendRange.value === '7' ? 7 : (trendRange.value === '30' ? 300 : 90)
+  const days = trendRange.value === '7' ? 7 : (trendRange.value === '30' ? 300 : 0)
   buildMockTrend(days)
 }
 

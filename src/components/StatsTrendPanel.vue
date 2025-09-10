@@ -8,7 +8,10 @@
                     <el-radio-button label="90">季度</el-radio-button>
                 </el-radio-group>
             </div>
-            <div ref="trendRef" class="trend-chart"></div>
+            <div class="trend-holder">
+              <div ref="trendRef" class="trend-chart" v-show="hasData"></div>
+              <EmptyBubbles v-if="!hasData" :text="'暂无数据'" />
+            </div>
         </div>
         <div class="abnormal-area">
             <div class="abnormal-title">异常统计</div>
@@ -29,11 +32,13 @@
 <script setup>
 import * as echarts from 'echarts'
 import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
+import EmptyBubbles from './EmptyBubbles.vue'
 
 const props = defineProps({
   trend: {
     type: Object,
-    default: () => ({ labels: [], series: [] })
+    // 新结构：{ labels: string[], data: number[], name?: string, color?: string }
+    default: () => ({ labels: [], data: [] })
   },
   abnormalities: {
     type: Array,
@@ -64,15 +69,16 @@ watch(() => props.selectedRange, (v) => innerRange.value = v)
 
 let hasAnimated = false
 
+const hasData = computed(() => {
+  const arr = props.trend && Array.isArray(props.trend.data) ? props.trend.data : []
+  return arr.length > 0 && arr.some(v => Number(v) > 0)
+})
+
 const buildSeries = () => {
-  if (!props.trend || !Array.isArray(props.trend.series)) return []
-  // 只展示新增用户（若存在多条则只取第一条）
-  const first = props.trend.series[0]
-  if (!first) return []
-  const realData = Array.isArray(first.data) ? first.data : []
+  const realData = Array.isArray(props.trend.data) ? props.trend.data : []
   const initialData = !hasAnimated ? realData.map(() => 0) : realData
   return [{
-    name: first.name ,
+    name: props.trend.name || '新增用户',
     type: 'line',
     data: initialData,
     smooth: false,
@@ -91,7 +97,7 @@ const buildSeries = () => {
     },
     showSymbol: false,
     lineStyle: { width: 2 },
-    itemStyle: first.color ? { color: first.color } : undefined,
+    itemStyle: props.trend.color ? { color: props.trend.color } : undefined,
     emphasis: { focus: 'series' },
     animation: true,
     animationDuration: hasAnimated ? 300 : 1000,
@@ -104,6 +110,7 @@ const initChart = () => {
   if (chartInstance) {
     chartInstance.dispose()
   }
+  if (!hasData.value) return
   chartInstance = echarts.init(trendRef.value)
   const labels = (props.trend && Array.isArray(props.trend.labels)) ? props.trend.labels : []
   const option = {
@@ -135,7 +142,7 @@ const initChart = () => {
   },
     grid: { left: '3%', right: '3%', bottom: '12%', top: '15%', containLabel: true },
     tooltip: { trigger: 'axis' },
-    legend: { type: 'scroll', data: (props.trend.series || []).map(s => s.name) },
+    legend: { type: 'scroll', data: [props.trend.name || '新增用户'] },
     xAxis: { type: 'category', data: labels, boundaryGap: false, axisLine: { lineStyle: { color: '#ddd' } }, axisLabel: { color: '#606266' } },
     yAxis: { type: 'value', axisLabel: { color: '#606266' }, splitLine: { lineStyle: { color: '#eee' } } },
     series: buildSeries(),
@@ -157,8 +164,7 @@ const initChart = () => {
   }
   chartInstance.setOption(option, true)
   if (!hasAnimated) {
-    const first = props.trend.series && props.trend.series[0]
-    const realDataNext = (first && Array.isArray(first.data)) ? first.data : []
+    const realDataNext = Array.isArray(props.trend.data) ? props.trend.data : []
     setTimeout(() => {
       if (!chartInstance) return
       chartInstance.setOption({
@@ -234,6 +240,12 @@ function handleRangeChange(val) {
 }
 
 .trend-chart {
+    width: 100%;
+    height: v-bind(chartHeight);
+}
+
+.trend-holder {
+    position: relative;
     width: 100%;
     height: v-bind(chartHeight);
 }
