@@ -359,6 +359,7 @@ const initCharts = () => {
     grid: {
       left: '2%',
       right: '2%',
+      top: '5%',
       bottom: '2%',
       containLabel: true
     },
@@ -745,11 +746,6 @@ onUnmounted(() => {
   margin-left: 15px;
 }
 
-.chart-container {
-  height: 300px;
-  width: 100%;
-}
-
 .el-card {
   margin-bottom: 20px;
 }
@@ -866,7 +862,7 @@ onUnmounted(() => {
 
 .chart-container {
   position: relative;
-  height: 300px;
+  height: 270px;
   width: 100%;
 }
 
