@@ -242,7 +242,7 @@ function buildMockTrend(days = 30) {
   trendData.value = {
     labels,
     series: [
-      { name: '新增用户', data: seriesNewUsers, color: '#FF9F40' }
+      { name: '每日新增用户', data: seriesNewUsers, color: '#FF9F40' }
     ]
   }
 }

@@ -28,7 +28,7 @@
 
 <script setup>
 import * as echarts from 'echarts'
-import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
+import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
 
 const props = defineProps({
   trend: {
@@ -55,40 +55,48 @@ const defaultColor = '#FF9F40'
 const trendRef = ref(null)
 let chartInstance = null
 let resizeObserver = null
+let rafId = null
 
 const chartHeight = computed(() => typeof props.height === 'number' ? `${props.height}px` : props.height)
 
 const innerRange = ref(props.selectedRange)
 watch(() => props.selectedRange, (v) => innerRange.value = v)
 
+let hasAnimated = false
+
 const buildSeries = () => {
   if (!props.trend || !Array.isArray(props.trend.series)) return []
   // 只展示新增用户（若存在多条则只取第一条）
   const first = props.trend.series[0]
   if (!first) return []
+  const realData = Array.isArray(first.data) ? first.data : []
+  const initialData = !hasAnimated ? realData.map(() => 0) : realData
   return [{
-    name: first.name || '新增用户',
+    name: first.name ,
     type: 'line',
-    data: first.data || [],
+    data: initialData,
     smooth: false,
     areaStyle: {
       color: {
-        // 渐变色（从顶部到底部渐变）
         type: 'linear',
         x: 0,
         y: 0,
         x2: 0,
         y2: 1,
         colorStops: [
-          { offset: 0, color: defaultColor || 'rgba(128, 189, 255, 0.8)' }, // 顶部颜色（较深）
-          { offset: 1, color: defaultColor || 'rgba(128, 189, 255, 0.1)' }  // 底部颜色（较浅/透明）
+          { offset: 0, color: 'rgba(255, 159, 64, 0.8)' }, // 顶部颜色（较深）
+          { offset: 1, color: 'rgba(255, 159, 64, 0.1)' }  // 底部颜色（较浅/透明）
         ]
       }
     },
     showSymbol: false,
     lineStyle: { width: 2 },
     itemStyle: first.color ? { color: first.color } : undefined,
-    emphasis: { focus: 'series' }
+    emphasis: { focus: 'series' },
+    animation: true,
+    animationDuration: hasAnimated ? 300 : 1000,
+    animationEasing: hasAnimated ? 'linear' : 'cubicOut',
+    animationDelay: (idx) => (hasAnimated ? 0 : idx * 20)
   }]
 }
 
@@ -99,6 +107,10 @@ const initChart = () => {
   chartInstance = echarts.init(trendRef.value)
   const labels = (props.trend && Array.isArray(props.trend.labels)) ? props.trend.labels : []
   const option = {
+    animation: true,
+    animationDuration: hasAnimated ? 300 : 800,
+    animationEasing: hasAnimated ? 'linear' : 'quadraticOut',
+    animationThreshold: 5000,
     toolbox: {
     show: true, // 显示工具栏
     feature: {
@@ -126,9 +138,50 @@ const initChart = () => {
     legend: { type: 'scroll', data: (props.trend.series || []).map(s => s.name) },
     xAxis: { type: 'category', data: labels, boundaryGap: false, axisLine: { lineStyle: { color: '#ddd' } }, axisLabel: { color: '#606266' } },
     yAxis: { type: 'value', axisLabel: { color: '#606266' }, splitLine: { lineStyle: { color: '#eee' } } },
-    series: buildSeries()
+    series: buildSeries(),
+    graphic: {
+    elements: [{
+      type: 'text',
+      left: '2%', 
+      top: '2%',
+      // 文本样式
+      style: {
+        text: '2025', // 你的标签文字
+        fontSize: 14,
+        fill: '#333', // 文字颜色（必填，默认可能透明）
+        fontWeight: 'bold'
+      },
+    
+    }]
+  }
   }
   chartInstance.setOption(option, true)
+  if (!hasAnimated) {
+    const first = props.trend.series && props.trend.series[0]
+    const realDataNext = (first && Array.isArray(first.data)) ? first.data : []
+    setTimeout(() => {
+      if (!chartInstance) return
+      chartInstance.setOption({
+        series: [{ data: realDataNext }]
+      })
+      hasAnimated = true
+    }, 60)
+  }
+}
+
+function hasNonZeroSize() {
+  const el = trendRef.value
+  if (!el) return false
+  const { clientWidth, clientHeight } = el
+  return clientWidth > 0 && clientHeight > 0
+}
+
+function initWhenReady() {
+  if (hasNonZeroSize()) {
+    initChart()
+    return
+  }
+  rafId = requestAnimationFrame(initWhenReady)
 }
 
 const calcPercent = (item) => {
@@ -139,8 +192,9 @@ const calcPercent = (item) => {
   return Math.max(0, Math.min(100, pct))
 }
 
-onMounted(() => {
-  initChart()
+onMounted(async () => {
+  await nextTick()
+  initWhenReady()
   if ('ResizeObserver' in window) {
     resizeObserver = new ResizeObserver(() => chartInstance && chartInstance.resize())
     trendRef.value && resizeObserver.observe(trendRef.value)
@@ -152,6 +206,7 @@ onMounted(() => {
 onUnmounted(() => {
   if (chartInstance) chartInstance.dispose()
   if (resizeObserver) resizeObserver.disconnect()
+  if (rafId) cancelAnimationFrame(rafId)
 })
 
 watch(() => props.trend, () => initChart(), { deep: true })
