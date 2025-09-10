@@ -71,8 +71,6 @@ const generateQRCode = async () => {
   const path = `h5/auth/${props.userInfo.id}`
   const qrData = `http://healthy.unpos.com.cn/${path}`
 
-  console.log('qrData', qrData)
-  
   try {
     await QRCode.toCanvas(qrCanvas.value, qrData, {
       width: props.qrCodeSize,
