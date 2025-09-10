@@ -1,0 +1,247 @@
+<template>
+    <div class="stats-trend-panel">
+        <div class="trend-area">
+            <div class="trend-toolbar">
+                <el-radio-group v-model="innerRange" size="small" @change="handleRangeChange">
+                    <el-radio-button label="7">7天</el-radio-button>
+                    <el-radio-button label="30">月度</el-radio-button>
+                    <el-radio-button label="90">季度</el-radio-button>
+                </el-radio-group>
+            </div>
+            <div ref="trendRef" class="trend-chart"></div>
+        </div>
+        <div class="abnormal-area">
+            <div class="abnormal-title">异常统计</div>
+            <div class="abnormal-list one-line">
+                <div v-for="item in abnormalities" :key="item.key" class="abnormal-item one-line-item">
+                    <span class="abnormal-label">{{ item.label }}</span>
+                    <div class="abnormal-progress">
+                        <el-progress :percentage="calcPercent(item)" :stroke-width="8" :show-text="false"
+                            :color="item.color || defaultColor" />
+                    </div>
+                    <span class="abnormal-count">{{ item.count }}/{{ item.total }}</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</template>
+
+<script setup>
+import * as echarts from 'echarts'
+import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
+
+const props = defineProps({
+  trend: {
+    type: Object,
+    default: () => ({ labels: [], series: [] })
+  },
+  abnormalities: {
+    type: Array,
+    default: () => []
+  },
+  height: {
+    type: [Number, String],
+    default: 300
+  },
+  selectedRange: {
+    type: String,
+    default: '7'
+  }
+})
+
+const emit = defineEmits(['range-change'])
+
+const defaultColor = '#FF9F40'
+const trendRef = ref(null)
+let chartInstance = null
+let resizeObserver = null
+
+const chartHeight = computed(() => typeof props.height === 'number' ? `${props.height}px` : props.height)
+
+const innerRange = ref(props.selectedRange)
+watch(() => props.selectedRange, (v) => innerRange.value = v)
+
+const buildSeries = () => {
+  if (!props.trend || !Array.isArray(props.trend.series)) return []
+  // 只展示新增用户（若存在多条则只取第一条）
+  const first = props.trend.series[0]
+  if (!first) return []
+  return [{
+    name: first.name || '新增用户',
+    type: 'line',
+    data: first.data || [],
+    smooth: false,
+    areaStyle: {
+      color: {
+        // 渐变色（从顶部到底部渐变）
+        type: 'linear',
+        x: 0,
+        y: 0,
+        x2: 0,
+        y2: 1,
+        colorStops: [
+          { offset: 0, color: defaultColor || 'rgba(128, 189, 255, 0.8)' }, // 顶部颜色（较深）
+          { offset: 1, color: defaultColor || 'rgba(128, 189, 255, 0.1)' }  // 底部颜色（较浅/透明）
+        ]
+      }
+    },
+    showSymbol: false,
+    lineStyle: { width: 2 },
+    itemStyle: first.color ? { color: first.color } : undefined,
+    emphasis: { focus: 'series' }
+  }]
+}
+
+const initChart = () => {
+  if (chartInstance) {
+    chartInstance.dispose()
+  }
+  chartInstance = echarts.init(trendRef.value)
+  const labels = (props.trend && Array.isArray(props.trend.labels)) ? props.trend.labels : []
+  const option = {
+    toolbox: {
+    show: true, // 显示工具栏
+    feature: {
+      // 1. 保存图片
+      saveAsImage: { 
+        show: true,
+        title: '保存图片', // 鼠标悬停提示文字
+        type: 'png', // 保存格式（png/jpeg/svg）
+        backgroundColor: '#fff' // 图片背景色
+      },
+      
+      magicType: { 
+        show: true,
+        title: {
+          line: '切换为折线图',
+          bar: '切换为柱状图',
+        },
+        type: ['line', 'bar'] 
+      },
+      restore: { show: true, title: '还原' }, 
+    }
+  },
+    grid: { left: '3%', right: '3%', bottom: '12%', top: '15%', containLabel: true },
+    tooltip: { trigger: 'axis' },
+    legend: { type: 'scroll', data: (props.trend.series || []).map(s => s.name) },
+    xAxis: { type: 'category', data: labels, boundaryGap: false, axisLine: { lineStyle: { color: '#ddd' } }, axisLabel: { color: '#606266' } },
+    yAxis: { type: 'value', axisLabel: { color: '#606266' }, splitLine: { lineStyle: { color: '#eee' } } },
+    series: buildSeries()
+  }
+  chartInstance.setOption(option, true)
+}
+
+const calcPercent = (item) => {
+  const total = Number(item.total) || 0
+  const count = Number(item.count) || 0
+  if (total <= 0) return 0
+  const pct = Math.round((count / total) * 100)
+  return Math.max(0, Math.min(100, pct))
+}
+
+onMounted(() => {
+  initChart()
+  if ('ResizeObserver' in window) {
+    resizeObserver = new ResizeObserver(() => chartInstance && chartInstance.resize())
+    trendRef.value && resizeObserver.observe(trendRef.value)
+  } else {
+    window.addEventListener('resize', () => chartInstance && chartInstance.resize())
+  }
+})
+
+onUnmounted(() => {
+  if (chartInstance) chartInstance.dispose()
+  if (resizeObserver) resizeObserver.disconnect()
+})
+
+watch(() => props.trend, () => initChart(), { deep: true })
+
+function handleRangeChange(val) {
+  emit('range-change', val)
+}
+</script>
+
+<style scoped>
+.stats-trend-panel {
+    display: flex;
+    gap: 16px;
+    width: 100%;
+}
+
+.trend-area {
+    flex: 2;
+}
+
+.trend-toolbar {
+    display: flex;
+    justify-content: flex-start;
+    margin-bottom: 8px;
+}
+
+.trend-chart {
+    width: 100%;
+    height: v-bind(chartHeight);
+}
+
+.abnormal-area {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.abnormal-title {
+    font-weight: 600;
+    color: #303133;
+}
+
+.abnormal-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.abnormal-list.one-line {
+    gap: 8px;
+}
+
+.abnormal-item {
+    background: #fff;
+    border: 1px solid #ebeef5;
+    border-radius: 8px;
+    padding: 10px 12px;
+}
+
+.one-line-item {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    column-gap: 10px;
+}
+
+.abnormal-progress {
+    width: 100%;
+}
+
+.abnormal-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.abnormal-label {
+    color: #606266;
+}
+
+.abnormal-count {
+    color: #303133;
+    font-weight: 600;
+}
+
+@media (max-width: 767px) {
+    .stats-trend-panel {
+        flex-direction: column;
+    }
+}
+</style>

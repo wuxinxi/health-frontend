@@ -18,6 +18,17 @@
            <MetricCardItem :label="$t('index.todayCheckups')" :value="metrics.todayCheckups" :change="metrics.newCheckupsChange" :icon="countCheckupsToday" bg-color="#F39C12"/>
          </el-col>
       </el-row>
+      
+      <!--统计趋势 & 异常统计分析 -->
+      <el-row :gutter="20">
+        <el-col :xs="24" :sm="24" :md="24">
+          <el-card class="stats-trend-panel-card">
+            <StatsTrendPanel :trend="trendData" :abnormalities="abnormalities" :height="250" :selected-range="trendRange" @range-change="onTrendRangeChange" />
+          </el-card>
+        </el-col>
+      </el-row>
+
+
       <!-- 关键指标 -->
       <el-row :gutter="20" class="metric-row" v-if="false">
         <el-col :xs="24" :sm="12" :md="6">
@@ -169,6 +180,7 @@ import * as echarts from 'echarts';
 import { onMounted, onUnmounted, ref } from 'vue';
 
 import MetricCardItem from '@/components/MetricCardItem';
+import StatsTrendPanel from '@/components/StatsTrendPanel.vue';
 
 import i18n from '@/language';
 
@@ -197,6 +209,49 @@ const highRiskStats = ref([
   { name: i18n.global.t('health.hyperlipidemia'), count: 0, percentage: 0 },
   { name: i18n.global.t('health.hyperglycemia'), count: 0, percentage: 0 },
 ]);
+
+// 趋势与异常统计数据
+const trendData = ref({ labels: [], series: [] })
+const trendRange = ref('7')
+const abnormalities = ref([
+  { key: 'bp', label: i18n.global.t('health.hypertension'), count: 0, total: 0, color: '#F56C6C' },
+  { key: 'bf', label: i18n.global.t('health.hyperlipidemia'), count: 0, total: 0, color: '#E6A23C' },
+  { key: 'bs', label: i18n.global.t('health.hyperglycemia'), count: 0, total: 0, color: '#409EFF' }
+])
+let totalUserCountCache = 0
+
+// 构建最近 N 天的趋势 Mock 数据
+function buildMockTrend(days = 30) {
+  const labels = []
+  const seriesNewUsers = []
+  const seriesCheckups = []
+  const now = new Date()
+  for (let i = days - 1; i >= 0; i--) {
+    const d = new Date(now)
+    d.setDate(now.getDate() - i)
+    const mm = String(d.getMonth() + 1).padStart(2, '0')
+    const dd = String(d.getDate()).padStart(2, '0')
+    labels.push(`${mm}-${dd}`)
+    const weekday = d.getDay()
+    const factor = (weekday === 0 || weekday === 6) ? 0.8 : 1.2
+    const base1 = 10 + Math.round(Math.random() * 20)
+    const base2 = 20 + Math.round(Math.random() * 30)
+    seriesNewUsers.push(Math.round(base1 * factor))
+    seriesCheckups.push(Math.round(base2 * factor))
+  }
+  trendData.value = {
+    labels,
+    series: [
+      { name: '新增用户', data: seriesNewUsers, color: '#FF9F40' }
+    ]
+  }
+}
+
+function onTrendRangeChange(val) {
+  trendRange.value = String(val)
+  const days = trendRange.value === '7' ? 7 : (trendRange.value === '30' ? 300 : 90)
+  buildMockTrend(days)
+}
 
 
 const ageChartData = ref(
@@ -629,10 +684,20 @@ function getHighRiskStatistics() {
       { name: i18n.global.t('health.hyperlipidemia'), count: statistics.hyperlipidemiaCount, percentage: hyperlipidemiaPercentage },
       { name: i18n.global.t('health.hyperglycemia'), count: statistics.hyperglycemiaCount, percentage: hyperglycemiaPercentage },
     ]
+
+    // 右侧异常统计
+    totalUserCountCache = statistics.totalUserCount || 0
+    abnormalities.value = [
+      { key: 'bp', label: i18n.global.t('health.hypertension'), count: statistics.hypertensionCount || 0, total: totalUserCountCache, color: '#F56C6C' },
+      { key: 'bf', label: i18n.global.t('health.hyperlipidemia'), count: statistics.hyperlipidemiaCount || 0, total: totalUserCountCache, color: '#E6A23C' },
+      { key: 'bs', label: i18n.global.t('health.hyperglycemia'), count: statistics.hyperglycemiaCount || 0, total: totalUserCountCache, color: '#409EFF' }
+    ]
   })
 }
 
 getHealthsStatistics()
+// 初始化趋势 Mock 数据（后续可替换为真实接口）
+buildMockTrend(30)
 getCheckupCountStatistics()
 getAgeStatistics()
 getGenderStatistics()
@@ -658,6 +723,10 @@ onUnmounted(() => {
 
 .app-container {
   padding: 0px 0px;
+}
+
+:deep(.stats-trend-panel-card .el-card__body)  {
+  padding: 15px 20px 0px 20px !important;
 }
 
 .card-header-with-filter {
