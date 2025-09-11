@@ -213,11 +213,12 @@ const highRiskStats = ref([
 const newUserTrendDays = ref("7")
 const newUserTrendData = ref({ labels: [], data: [], name: i18n.global.t('index.newUsers'), color: '#FF9F40' })
 
-const abnormalities = ref([
+const emptyAbnormalities = [
   { key: 'bp', label: i18n.global.t('health.hypertension'), count: 0, total: 0, color: '#F56C6C' },
   { key: 'bf', label: i18n.global.t('health.hyperlipidemia'), count: 0, total: 0, color: '#E6A23C' },
   { key: 'bs', label: i18n.global.t('health.hyperglycemia'), count: 0, total: 0, color: '#409EFF' }
-])
+]
+const abnormalities = ref(emptyAbnormalities)
 
 function onTrendRangeChange(days) {
   newUserTrendDays.value = days
@@ -702,6 +703,8 @@ function getExceptionCheckupStatistics(days = 7) {
 
     if (statistics.length > 0){
       abnormalities.value = statistics
+    } else {
+      abnormalities.value = emptyAbnormalities
     }
   })
 }
