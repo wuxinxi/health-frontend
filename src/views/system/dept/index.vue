@@ -77,8 +77,8 @@
       </el-table>
 
       <!-- 添加或修改部门对话框 -->
-      <el-dialog :title="title" v-model="open" :width="$i18n.locale === 'zh_CN' ? '600px' : '680px'" append-to-body>
-         <el-form ref="deptRef" :model="form" :rules="rules" :label-width="$i18n.locale === 'zh_CN' ? '80px' : '130px'">
+      <el-dialog :title="title" v-model="open" width="640px" append-to-body>
+         <el-form ref="deptRef" :model="form" :rules="rules" label-width="100px">
             <el-row>
                <el-col :span="24" v-if="form.parentId !== 0">
                   <el-form-item :label="$t('sys.parentDept')" prop="parentId">
