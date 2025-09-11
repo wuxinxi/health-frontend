@@ -992,7 +992,8 @@
       "isValidPlaceholder": "Please select if valid",
       "checkupDateLabel": "Checkup Date",
       "checkupDatePlaceholder": "Please select checkup date",
-      "confirm": "Confirm"
+      "confirm": "Confirm",
+      "cancel": "Cancel"
     },
     "rules": {
       "checkTypeRequired": "Checkup type cannot be empty",
@@ -1100,5 +1101,21 @@
     "dept": "Department",
     "annMonDataDist": "Annual Distribution of Monitoring Data",
     "annMonVolRankByInst": "Annual Monitoring Volume Ranking by Institution"
+  },
+  "sys": {
+    "deptName": "Department Name",
+    "placeholderDeptName": "Please enter Department Name",
+    "deptStatus": "Department Status",
+    "expandCollapse": "Expand/Collapse",
+    "sort": "Sort",
+    "parentDept": "Parent Department",
+    "selectParentDept": "Please select Parent Department",
+    "showSort": "Show Sort",
+    "deptManager": "Department Manager",
+    "placeholderDeptManager": "Please enter Department Manager",
+    "contactPhone": "Contact Phone",
+    "placeholderContactPhone": "Please enter Contact Phone",
+    "email": "Email",
+    "placeholderEmail": "Please enter Email"
   }
 }
