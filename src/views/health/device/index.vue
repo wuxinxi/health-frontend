@@ -57,7 +57,7 @@
               </template>
             </el-table-column>
             <el-table-column :label="$t('device.deviceId')" align="center" prop="deviceId" width="180"/>
-            <el-table-column :label="$t('device.wearableFlag')" align="center" prop="wearableFlag" width="80">
+            <el-table-column :label="$t('device.wearableFlag')" align="center" prop="wearableFlag" width="100">
               <template #default="scope">
                 <span>{{ scope.row.wearableFlag ? $t('common.yes') : $t('common.no') }}</span>
               </template>
@@ -75,7 +75,7 @@
                 <dict-tag :options="sys_normal_disable" :value="scope.row.status" />
               </template>
             </el-table-column>
-            <el-table-column :label="$t('device.productionTime')" align="center" prop="productionTime" width="110">
+            <el-table-column :label="$t('device.productionTime')" align="center" prop="productionTime" width="120">
               <template #default="scope">
                 <span>{{ parseTime(scope.row.createTime, '{y}-{m}-{d}') }}</span>
               </template>

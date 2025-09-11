@@ -1125,6 +1125,7 @@
     "deptNameRequired": "部门名称不能为空",
     "orderNumRequired": "显示排序不能为空",
     "emailFormatError": "请输入正确的邮箱地址",
-    "phoneFormatError": "请输入正确的手机号码"
+    "phoneFormatError": "请输入正确的手机号码",
+    "systemPrompt": "系统提示"
   }
 }

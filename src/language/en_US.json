@@ -1121,6 +1121,7 @@
     "deptNameRequired": "Department Name cannot be empty",
     "orderNumRequired": "Sort order cannot be empty",
     "emailFormatError": "Please enter a valid email address",
-    "phoneFormatError": "Please enter a valid phone number"
+    "phoneFormatError": "Please enter a valid phone number",
+    "systemPrompt": "System Prompt"
   }
 }
