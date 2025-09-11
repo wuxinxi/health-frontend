@@ -77,8 +77,8 @@
       </el-table>
 
       <!-- 添加或修改部门对话框 -->
-      <el-dialog :title="title" v-model="open" min-width="600px" append-to-body>
-         <el-form ref="deptRef" :model="form" :rules="rules" label-width="80px">
+      <el-dialog :title="title" v-model="open" :width="$i18n.locale === 'zh_CN' ? '600px' : '680px'" append-to-body>
+         <el-form ref="deptRef" :model="form" :rules="rules" :label-width="$i18n.locale === 'zh_CN' ? '80px' : '130px'">
             <el-row>
                <el-col :span="24" v-if="form.parentId !== 0">
                   <el-form-item :label="$t('sys.parentDept')" prop="parentId">
@@ -162,11 +162,11 @@ const data = reactive({
     status: undefined
   },
   rules: {
-    parentId: [{ required: true, message: "上级部门不能为空", trigger: "blur" }],
-    deptName: [{ required: true, message: "部门名称不能为空", trigger: "blur" }],
-    orderNum: [{ required: true, message: "显示排序不能为空", trigger: "blur" }],
-    email: [{ type: "email", message: "请输入正确的邮箱地址", trigger: ["blur", "change"] }],
-    phone: [{ pattern: /^1[3|4|5|6|7|8|9][0-9]\d{8}$/, message: "请输入正确的手机号码", trigger: "blur" }]
+    parentId: [{ required: true, message: proxy.$t('sys.parentDeptRequired'), trigger: "blur" }],
+    deptName: [{ required: true, message: proxy.$t('sys.deptNameRequired'), trigger: "blur" }],
+    orderNum: [{ required: true, message: proxy.$t('sys.orderNumRequired'), trigger: "blur" }],
+    email: [{ type: "email", message: proxy.$t('sys.emailFormatError'), trigger: ["blur", "change"] }],
+    phone: [{ pattern: /^1[3|4|5|6|7|8|9][0-9]\d{8}$/, message: proxy.$t('sys.phoneFormatError'), trigger: "blur" }]
   },
 });
 

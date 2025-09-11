@@ -1116,6 +1116,11 @@
     "contactPhone": "Contact Phone",
     "placeholderContactPhone": "Please enter Contact Phone",
     "email": "Email",
-    "placeholderEmail": "Please enter Email"
+    "placeholderEmail": "Please enter Email",
+    "parentDeptRequired": "Parent Department cannot be empty",
+    "deptNameRequired": "Department Name cannot be empty",
+    "orderNumRequired": "Sort order cannot be empty",
+    "emailFormatError": "Please enter a valid email address",
+    "phoneFormatError": "Please enter a valid phone number"
   }
 }
