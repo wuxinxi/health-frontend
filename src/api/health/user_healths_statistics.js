@@ -46,3 +46,20 @@ export function getUserHighRiskStatistics(query) {
     params: query
   })
 }
+
+
+export function getUserNewUserStatistics(data) {
+  return request({
+    url: '/health/manager/index/dashboard/getNewUserStatistics',
+    method: 'post',
+    data: data
+  })
+}
+
+export function getUserExceptionCheckupStatistics(data) {
+  return request({
+    url: '/health/manager/index/dashboard/getExceptionCheckupStatistics',
+    method: 'post',
+    data: data
+  })
+}

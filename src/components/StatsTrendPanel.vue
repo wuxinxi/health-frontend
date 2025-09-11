@@ -14,7 +14,15 @@
             </div>
         </div>
         <div class="abnormal-area">
+          <div class="abnormal-header">
             <div class="abnormal-title">异常统计</div>
+            <el-radio-group v-model="abnormalDays" size="small" @change="handleAbnormalDaysChange">
+                    <el-radio-button label="7">7天</el-radio-button>
+                    <el-radio-button label="30">月度</el-radio-button>
+                    <el-radio-button label="90">季度</el-radio-button>
+                </el-radio-group>
+          </div>
+            
             <div class="abnormal-list one-line">
                 <div v-for="item in abnormalities" :key="item.key" class="abnormal-item one-line-item">
                     <span class="abnormal-label">{{ item.label }}</span>
@@ -67,6 +75,8 @@ const chartHeight = computed(() => typeof props.height === 'number' ? `${props.h
 const innerRange = ref(props.selectedRange)
 watch(() => props.selectedRange, (v) => innerRange.value = v)
 
+const abnormalDays = ref("7")
+
 let hasAnimated = false
 
 const hasData = computed(() => {
@@ -95,7 +105,7 @@ const buildSeries = () => {
         ]
       }
     },
-    showSymbol: false,
+    showSymbol: true,
     lineStyle: { width: 2 },
     itemStyle: props.trend.color ? { color: props.trend.color } : undefined,
     emphasis: { focus: 'series' },
@@ -120,6 +130,7 @@ const initChart = () => {
     animationThreshold: 5000,
     toolbox: {
     show: true, // 显示工具栏
+    right: 30, 
     feature: {
       // 1. 保存图片
       saveAsImage: { 
@@ -140,9 +151,9 @@ const initChart = () => {
       restore: { show: true, title: '还原' }, 
     }
   },
-    grid: { left: '3%', right: '3%', bottom: '12%', top: '15%', containLabel: true },
+    grid: { left: '3%', right: '4%', bottom: '12%', top: '15%', containLabel: true },
     tooltip: { trigger: 'axis' },
-    legend: { type: 'scroll', data: [props.trend.name || '新增用户'] },
+    legend: { type: 'scroll', data: [props.trend.name] },
     xAxis: { type: 'category', data: labels, boundaryGap: false, axisLine: { lineStyle: { color: '#ddd' } }, axisLabel: { color: '#606266' } },
     yAxis: { type: 'value', axisLabel: { color: '#606266' }, splitLine: { lineStyle: { color: '#eee' } } },
     series: buildSeries(),
@@ -153,7 +164,7 @@ const initChart = () => {
       top: '2%',
       // 文本样式
       style: {
-        text: '2025', // 你的标签文字
+        text: new Date().getFullYear(), // 你的标签文字
         fontSize: 14,
         fill: '#333', // 文字颜色（必填，默认可能透明）
         fontWeight: 'bold'
@@ -220,6 +231,11 @@ watch(() => props.trend, () => initChart(), { deep: true })
 function handleRangeChange(val) {
   emit('range-change', val)
 }
+
+function handleAbnormalDaysChange(days) {
+  emit('abnormal-days-change', days)
+}
+
 </script>
 
 <style scoped>
@@ -255,6 +271,11 @@ function handleRangeChange(val) {
     display: flex;
     flex-direction: column;
     gap: 12px;
+}
+
+.abnormal-header {
+  display: flex;
+  justify-content: space-between;
 }
 
 .abnormal-title {
