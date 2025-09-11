@@ -1,6 +1,6 @@
 <template>
   <el-form :model="form" label-width="100px">
-    <h4>健康状况</h4>
+    <h4>{{ $t('index.healthStatus') }}</h4>
     <el-row :gutter="20">
       <el-col :span="24">
         <el-form-item :label="$t('user.symptoms.symptoms')">

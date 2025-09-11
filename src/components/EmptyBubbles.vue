@@ -6,10 +6,11 @@
 </template>
 
 <script setup>
-import { nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
+import i18n from '@/language';
+import { nextTick, onMounted, onUnmounted, ref, watch } from 'vue';
 
 const props = defineProps({
-  text: { type: String, default: '暂无数据' },
+  text: { type: String, default: i18n.global.t('index.noData') },
   bubbleCount: { type: Number, default: 60 },
   colors: { type: Array, default: () => ['#91cc75', '#fac858', '#ee6666', '#73c0de', '#5470c6', '#3ba272', '#fc8452', '#9a60b4', '#ea7ccc'] },
   maxRadius: { type: Number, default: 40 },

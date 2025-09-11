@@ -3,23 +3,23 @@
         <div class="trend-area">
             <div class="trend-toolbar">
                 <el-radio-group v-model="innerRange" size="small" @change="handleRangeChange">
-                    <el-radio-button label="7">7天</el-radio-button>
-                    <el-radio-button label="30">月度</el-radio-button>
-                    <el-radio-button label="90">季度</el-radio-button>
+                    <el-radio-button label="7">{{ $t('index.sevenDays') }}</el-radio-button>
+                    <el-radio-button label="30">{{ $t('index.thirtyDays') }}</el-radio-button>
+                    <el-radio-button label="90">{{ $t('index.ninetyDays') }}</el-radio-button>
                 </el-radio-group>
             </div>
             <div class="trend-holder">
               <div ref="trendRef" class="trend-chart" v-show="hasData"></div>
-              <EmptyBubbles v-if="!hasData" :text="'暂无数据'" />
+              <EmptyBubbles v-if="!hasData" />
             </div>
         </div>
         <div class="abnormal-area">
           <div class="abnormal-header">
-            <div class="abnormal-title">异常统计</div>
+            <div class="abnormal-title">{{ $t('index.abnormalStatistics') }}</div>
             <el-radio-group v-model="abnormalDays" size="small" @change="handleAbnormalDaysChange">
-                    <el-radio-button label="7">7天</el-radio-button>
-                    <el-radio-button label="30">月度</el-radio-button>
-                    <el-radio-button label="90">季度</el-radio-button>
+                    <el-radio-button label="7">{{ $t('index.sevenDays') }}</el-radio-button>
+                    <el-radio-button label="30">{{ $t('index.thirtyDays') }}</el-radio-button>
+                    <el-radio-button label="90">{{ $t('index.ninetyDays') }}</el-radio-button>
                 </el-radio-group>
           </div>
             

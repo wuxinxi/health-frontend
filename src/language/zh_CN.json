@@ -876,6 +876,7 @@
     "add": "新增",
     "edit": "修改",
     "delete": "删除",
+    "import": "导入",
     "export": "导出",
     "operation": "操作",
     "confirm": "确定",
@@ -893,6 +894,11 @@
     "pleaseEnterIdCard": "请输入身份证",
     "pleaseEnterName": "请输入姓名",
     "recentList": "近期记录",
+    "baseInfo": "基本信息",
+    "otherInfo": "其他信息",
+    "selectDate": "选择日期",
+    "bloodType": "血型",
+    "rhType": "RH血型",
     "required": {
       "address": "地址不能为空",
       "birthday": "生日不能为空",
@@ -961,7 +967,13 @@
     "cholesterolLabel": "胆固醇",
     "ecgLabel": "心电图",
     "scl90Label": "SCL-90",
-    "tcmConstitutionLabel": "中医体质辨识"
+    "tcmConstitutionLabel": "中医体质辨识",
+    "newUsers": "每日新增用户",
+    "sevenDays": "7天",
+    "thirtyDays": "月度",
+    "ninetyDays": "季度",
+    "abnormalStatistics": "异常统计",
+    "healthStatus": "健康状况"
   },
   "checkups": {
     "checkTypeLabel": "体检类型",
@@ -1018,11 +1030,14 @@
     "deviceFactoryName": "厂家",
     "deviceModelName": "型号",
     "inputDept": "入库机构",
+    "productionTimeTitle": "出厂日期",
     "productionTime": "出厂日期",
     "forwardFlag": "是否转发",
     "forwardUrl": "转发地址",
     "selectInputDept": "请选择入库机构",
-    "dept": "所属机构"
+    "dept": "所属机构",
+    "configInfo": "配置信息",
+    "remarkInfo": "备注信息"
   },
   "h5": {
     "identityAuth": "身份验证",
@@ -1072,5 +1087,22 @@
   "info": {
     "setInvalidData":"确定将该条监测数据设置为无效数据？",
     "setValidData":"确定将该条监测数据设置为有效数据？"
+  },
+  "cockpit": {
+    "deptCount": "机构总数",
+    "registerCount": "注册人数",
+    "deptName": "机构名称",
+    "proportion": "占比"
+  },
+  "dashboard": {
+    "totalCheckups": "总检测数",
+    "todayCheckups": "今日检测数",
+    "indicatorDataDisplay": "指标数据展示",
+    "time": "时间",
+    "indicator": "指标",
+    "type": "类型",
+    "dept": "机构",
+    "annMonDataDist": "监测数据年度分布",
+    "annMonVolRankByInst": "机构年度监测数排名"
   }
 }

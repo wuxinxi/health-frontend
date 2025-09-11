@@ -12,11 +12,11 @@
       <div class="header-stats-top">
         <div class="stats-left">
           <div class="stat-item">
-            <div class="stat-label">总检测数</div>
+            <div class="stat-label">{{ $t('dashboard.totalCheckups') }}</div>
             <div class="stat-value">{{ checkupStatistics.medicalCount }}</div>
           </div>
           <div class="stat-item">
-            <div class="stat-label">今日检测数</div>
+            <div class="stat-label">{{ $t('dashboard.todayCheckups') }}</div>
             <div class="stat-value">{{ checkupStatistics.todayNewMedicalCount }}</div>
           </div>
         </div>
@@ -39,19 +39,19 @@
             <img src="@/assets/dashboard/horn-R-t.png" class="horn horn-rt" alt="horn">
             <img src="@/assets/dashboard/horn-L-b.png" class="horn horn-lb" alt="horn">
             <img src="@/assets/dashboard/horn-R-b.png" class="horn horn-rb" alt="horn">
-            <span class="module-title-text">指标数据展示</span>
+            <span class="module-title-text">{{ $t('dashboard.indicatorDataDisplay') }}</span>
           </div>
           <div class="module-content">
             <div class="table-container">
               <table>
                 <thead>
                   <tr>
-                    <th>时间</th>
-                    <th>姓名</th>
-                    <th>性别</th>
-                    <th>指标</th>
-                    <th>类型</th>
-                    <th>机构</th>
+                    <th>{{ $t('dashboard.time') }}</th>
+                    <th>{{ $t('user.name') }}</th>
+                    <th>{{ $t('views.gender') }}</th>
+                    <th>{{ $t('dashboard.indicator') }}</th>
+                    <th>{{ $t('dashboard.type') }}</th>
+                    <th>{{ $t('dashboard.dept') }}</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -70,7 +70,7 @@
                 </tbody>
               </table>
               <div class="no-data" v-if="tableData.length === 0">
-                <span>暂无数据</span>
+                <span>{{ $t('index.noData') }}</span>
               </div>
             </div>
           </div>
@@ -85,7 +85,7 @@
             <img src="@/assets/dashboard/horn-R-t.png" class="horn horn-rt" alt="horn">
             <img src="@/assets/dashboard/horn-L-b.png" class="horn horn-lb" alt="horn">
             <img src="@/assets/dashboard/horn-R-b.png" class="horn horn-rb" alt="horn">
-            <span class="module-title-text">监测数据年度分布</span>
+            <span class="module-title-text">{{ $t('dashboard.annMonDataDist') }}</span>
           </div>
           <div class="module-content chart-placeholder">
             <div ref="chartRef" style="width:100%;height:100%;"></div>
@@ -97,7 +97,7 @@
             <img src="@/assets/dashboard/horn-R-t.png" class="horn horn-rt" alt="horn">
             <img src="@/assets/dashboard/horn-L-b.png" class="horn horn-lb" alt="horn">
             <img src="@/assets/dashboard/horn-R-b.png" class="horn horn-rb" alt="horn">
-            <span class="module-title-text">机构年度监测数排名</span>
+            <span class="module-title-text">{{ $t('dashboard.annMonVolRankByInst') }}</span>
           </div>
           <div class="module-content ranking-placeholder">
             <div class="ranking-list">

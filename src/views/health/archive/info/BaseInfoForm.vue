@@ -19,7 +19,7 @@
     <el-row :gutter="20">
       <el-col :span="8">
         <el-form-item :label="$t('views.birthday')" prop="birthday">
-          <el-date-picker v-model="form.birthday" type="date" placeholder="选择日期" style="width: 100%"
+          <el-date-picker v-model="form.birthday" type="date" :placeholder="$t('views.selectDate')" style="width: 100%"
             value-format="YYYY-MM-DD" :disabled="isEdit" />
         </el-form-item>
       </el-col>
@@ -46,7 +46,7 @@
         </el-form-item>
       </el-col>
       <el-col :span="8">
-        <el-form-item label="血型">
+        <el-form-item :label="$t('views.bloodType')">
           <el-select v-model="form.bloodType" :placeholder="$t('views.pleaseSelect')">
             <el-option label="A" value="A" />
             <el-option label="B" value="B" />
@@ -56,11 +56,11 @@
         </el-form-item>
       </el-col>
       <el-col :span="8">
-        <el-form-item label="RH血型">
+        <el-form-item :label="$t('views.rhType')">
           <el-select v-model="form.rhType" :placeholder="$t('views.pleaseSelect')">
-            <el-option label="阳性" value="0" />
-            <el-option label="阴性" value="1" />
-            <el-option label="未知" value="-1" />
+            <el-option :label="$t('views.urine.positive')" value="0" />
+            <el-option :label="$t('views.urine.negative')" value="1" />
+            <el-option :label="$t('views.bp.status.unknown')" value="-1" />
           </el-select>
         </el-form-item>
       </el-col>

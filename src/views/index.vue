@@ -211,7 +211,7 @@ const highRiskStats = ref([
 ]);
 
 const newUserTrendDays = ref("7")
-const newUserTrendData = ref({ labels: [], data: [], name: '每日新增用户', color: '#FF9F40' })
+const newUserTrendData = ref({ labels: [], data: [], name: i18n.global.t('index.newUsers'), color: '#FF9F40' })
 
 const abnormalities = ref([
   { key: 'bp', label: i18n.global.t('health.hypertension'), count: 0, total: 0, color: '#F56C6C' },
@@ -671,7 +671,7 @@ function getNewUserStatistics(days = 7) {
       labels.push(item.dateValue)
       seriesNewUsers.push(item.countValue)
     })
-    newUserTrendData.value = { labels, data: seriesNewUsers, name: '每日新增用户', color: '#FF9F40' }
+    newUserTrendData.value = { labels, data: seriesNewUsers, name: i18n.global.t('index.newUsers'), color: '#FF9F40' }
   })
 }
 

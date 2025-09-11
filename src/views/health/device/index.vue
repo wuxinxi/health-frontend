@@ -118,7 +118,7 @@
         <div class="form-section">
           <div class="section-title">
             <el-icon><InfoFilled /></el-icon>
-            <span>基本信息</span>
+            <span>{{ $t('views.baseInfo') }}</span>
           </div>
           <el-row :gutter="24">
             <el-col :span="12">
@@ -188,7 +188,7 @@
                 </el-input>
               </el-form-item>
               
-              <el-form-item :label="$t('device.productionTime')" prop="productionTime" class="form-item">
+              <el-form-item :label="$t('device.productionTimeTitle')" prop="productionTime" class="form-item">
                 <el-date-picker 
                   v-model="form.productionTime" 
                   type="date"  
@@ -210,7 +210,7 @@
         <div class="form-section">
           <div class="section-title">
             <el-icon><Setting /></el-icon>
-            <span>配置信息</span>
+            <span>{{ $t('device.configInfo') }}</span>
           </div>
           <el-row :gutter="24">
             <el-col :span="12">
@@ -255,7 +255,7 @@
         <div class="form-section">
           <div class="section-title">
             <el-icon><Document /></el-icon>
-            <span>备注信息</span>
+            <span>{{ $t('device.remarkInfo') }}</span>
           </div>
           <el-form-item :label="$t('device.remark')" prop="remark" class="form-item full-width">
             <el-input 

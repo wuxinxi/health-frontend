@@ -2,22 +2,23 @@
   <el-card class="archive-card">
     <div class="header-bar">
       <el-tabs v-model="activeTab" class="header-tab">
-        <el-tab-pane label="基本信息" name="base">
+        <el-tab-pane :label="$t('views.baseInfo')" name="base">
           <BaseInfoForm ref="baseFormRef" :otherInfoInstance="otherFormRef" v-if="otherFormRef"/>
           <BaseInfoForm ref="baseFormRef" v-else/>
         </el-tab-pane>
-        <el-tab-pane label="其他信息" name="other">
+        <el-tab-pane :label="$t('views.otherInfo')" name="other">
           <OtherInfoForm ref="otherFormRef" />
         </el-tab-pane>
       </el-tabs>
       <el-button type="text" class="edit-btn" @click="handleUpdateClick">
-         {{ isEdit ?'修改' : '保存' }}
+         {{ isEdit ? i18n.global.t('common.submit') : i18n.global.t('common.add') }}
       </el-button>
     </div>
   </el-card>
 </template>
 
 <script setup name="Info">
+import i18n from '@/language'
 import BaseInfoForm from './BaseInfoForm.vue'
 import OtherInfoForm from './OtherInfoForm.vue'
 const { proxy } = getCurrentInstance()

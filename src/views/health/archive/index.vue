@@ -38,7 +38,7 @@
             </el-col>
             <el-col :span="1.5">
               <el-button type="info" plain icon="Upload" @click="handleImport"
-                v-hasPermi="['system:user:import']">导入</el-button>
+                v-hasPermi="['system:user:import']">{{ $t('views.import') }}</el-button>
             </el-col>
             <el-col :span="1.5">
               <el-button type="warning" plain icon="Download" @click="handleExport"
@@ -161,11 +161,11 @@
 </template>
 
 <script setup name="Archive">
-import { getToken } from "@/utils/auth";
 import { addArchive, delArchive, getArchive, listArchive, updateArchive } from "@/api/health/archive";
 import SplitPaneLayout from "@/components/SplitPaneLayout";
 import { REFRESH_ARCHIVE_LIST } from "@/constants/bus_constants";
 import i18n from '@/language';
+import { getToken } from "@/utils/auth";
 import emitter from "@/utils/bus";
 
 const { proxy } = getCurrentInstance();

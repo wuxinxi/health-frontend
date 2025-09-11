@@ -6,7 +6,7 @@
         <div class="card-content">
           <i class="el-icon-office-building card-icon"></i>
           <div>
-            <div class="card-title">医院总数</div>
+            <div class="card-title">{{ $t('cockpit.deptCount') }}</div>
             <div class="card-value">{{ deptTotal }}</div>
           </div>
         </div>
@@ -15,7 +15,7 @@
         <div class="card-content">
           <i class="el-icon-user card-icon"></i>
           <div>
-            <div class="card-title">注册人数</div>
+            <div class="card-title">{{ $t('cockpit.registerCount') }}</div>
             <div class="card-value">{{ archiveTotal }}</div>
           </div>
         </div>
@@ -35,7 +35,7 @@
       highlight-current-row
       style="width: 100%"
     >
-      <el-table-column prop="deptName" label="医院名称" min-width="260">
+      <el-table-column prop="deptName" :label="$t('cockpit.deptName')" min-width="260">
         <template #default="scope">
           <span :class="{'highlight': scope.row.archiveCount > 0}" style="font-size: 16px;">
             <i class="el-icon-s-flag" style="margin-right:6px;color:#409EFF"></i>
@@ -43,14 +43,14 @@
           </span>
         </template>
       </el-table-column>
-      <el-table-column prop="archiveCount" label="注册人数" min-width="120" align="center">
+      <el-table-column prop="archiveCount" :label="$t('cockpit.registerCount')" min-width="120" align="center">
         <template #default="scope">
           <span :class="{'zero': scope.row.archiveCount === 0}" style="font-size: 16px;">
             {{ scope.row.archiveCount }}
           </span>
         </template>
       </el-table-column>
-      <el-table-column label="占比" align="center" min-width="180">
+      <el-table-column :label="$t('cockpit.proportion')" align="center" min-width="180">
         <template #default="scope">
           <div style="display:flex;align-items:center;gap:8px;">
             <el-progress
@@ -64,7 +64,7 @@
           </div>
         </template>
       </el-table-column>
-      <el-table-column label="创建时间" align="center" prop="createTime" min-width="150" style="font-size: 16px;">
+      <el-table-column :label="$t('device.createTime')" align="center" prop="createTime" min-width="150" style="font-size: 16px;">
         <template #default="scope">
           <span>{{ parseTime(scope.row.createTime) }}</span>
         </template>

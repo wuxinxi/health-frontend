@@ -16,10 +16,10 @@
     "健康监测数据": "Health monitor data",
     "推广人统计": "Promoter statistics",
     "慢病管理": "Chronic disease management",
-    "高血压管理":"Hypertension management",
-    "糖尿病管理":"Diabetes management",
-    "高血压随访":"Hypertension follow-up",
-    "糖尿病随访":"Diabetes follow-up",
+    "高血压管理": "Hypertension management",
+    "糖尿病管理": "Diabetes management",
+    "高血压随访": "Hypertension follow-up",
+    "糖尿病随访": "Diabetes follow-up",
     "系统管理": "System",
     "系统监控": "System monitor",
     "在线用户": "Online users",
@@ -117,6 +117,7 @@
     "history": "History trends"
   },
   "common": {
+    "systemTitle": "AI Digital Health Management System",
     "refreshPage": "refresh page",
     "closeCurrent": "close current",
     "closeOthers": "close others",
@@ -812,6 +813,55 @@
         }
       }
     },
+    "scl90": {
+      "title": "SCL-90 Indicators",
+      "totalScore": "Total Score",
+      "positiveCount": "Number of Positive Items",
+      "negativeCount": "Number of Negative Items",
+      "result": "Result",
+      "somatization": "Somatization",
+      "obsessiveCompulsive": "Obsessive-Compulsive Symptoms",
+      "interpersonalSensitivity": "Interpersonal Sensitivity",
+      "depression": "Depression",
+      "anxiety": "Anxiety",
+      "hostility": "Hostility",
+      "phobicAnxiety": "Phobic Anxiety",
+      "paranoidIdeation": "Paranoid Ideation",
+      "psychoticism": "Psychoticism",
+      "referenceValue": "Reference Value",
+      "yourScore": "Your Score",
+      "totalAvg": "Average Total Score",
+      "positiveAvg": "Average Positive Item Score",
+      "factorScore": "Factor Score",
+      "number": "No.",
+      "factor": "Factor",
+      "originalScore": "Raw Score",
+      "factorScore3": "Factor Score",
+      "resultAnalysisDiagram": "Result Analysis Chart"
+    },
+    "tcmCi": {
+      "title": "TCM Constitution Identification",
+      "score": "Constitution Score",
+      "type": "Constitution Type"
+    },
+    "mediaDiagnosis": {
+      "title": "AI Facial & Tongue Diagnosis",
+      "userSymptoms": "User's Symptoms",
+      "symptoms": "Symptoms",
+      "aiAnalysis": "AI Analysis",
+      "symptom": {
+        "symptom_fatigue": "Easily fatigued; tired after slight activity",
+        "symptom_heat_sensitive": "Heat intolerance; frequent feeling of heat/dryness in palms and soles",
+        "symptom_cold_sensitive": "Cold intolerance; always wears more clothes than others",
+        "symptom_bitter_tongue": "Bitter taste/obvious bad breath, especially in the morning",
+        "symptom_dry_mouth": "Dry mouth and tongue; prefers cold drinks but no relief",
+        "symptom_dark_lips": "Dark lips/easy bruising (purple spots) on skin",
+        "symptom_night_sweating": "Night sweats; stops after waking up",
+        "symptom_sticky_stool": "Sticky stool (sticks to toilet bowl); feeling of heaviness in body",
+        "symptom_throat_irritation": "Foreign body sensation in throat; frequent feeling of emotional repression",
+        "symptom_allergy": "Recurrent allergies/skin rashes"
+      }
+    },
     "idCard": "ID Card",
     "name": "Name",
     "phone": "Phone",
@@ -823,6 +873,7 @@
     "add": "Add",
     "edit": "Edit",
     "delete": "Delete",
+    "import": "Import",
     "export": "Export",
     "operation": "Operation",
     "confirm": "Confirm",
@@ -840,6 +891,11 @@
     "pleaseEnterIdCard": "Please enter ID Card",
     "pleaseEnterName": "Please enter Name",
     "recentList": "Recent Records",
+    "baseInfo": "Base information",
+    "otherInfo": "Other information",
+    "selectDate": "Select Date",
+    "bloodType": "Blood Type",
+    "rhType": "RH Blood Type",
     "required": {
       "address": "Address is required",
       "birthday": "Birthday is required",
@@ -908,7 +964,13 @@
     "cholesterolLabel": "Cholesterol",
     "ecgLabel": "ECG",
     "scl90Label": "SCL-90",
-    "tcmConstitutionLabel": "TCM Constitution"
+    "tcmConstitutionLabel": "TCM Constitution",
+    "newUsers": "New Users",
+    "sevenDays": "Week",
+    "thirtyDays": "Month",
+    "ninetyDays": "Quarter",
+    "abnormalStatistics": "Abnormal Statistics",
+    "healthStatus": "Health Status"
   },
   "checkups": {
     "checkTypeLabel": "Checkup Type",
@@ -959,7 +1021,19 @@
     "editSuccess": "Edit successful",
     "addSuccess": "Add successful",
     "deleteConfirm": "Are you sure you want to delete device {id}?",
-    "deleteSuccess": "Delete successful"
+    "deleteSuccess": "Delete successful",
+    "wearableFlag": "Wearable",
+    "deviceFactoryName": "Factory Name",
+    "deviceModelName": "Model Name",
+    "inputDept": "Department",
+    "productionTimeTitle": "Date",
+    "productionTime": "Manufacturing Date",
+    "forwardFlag": "Forward",
+    "forwardUrl": "Forard URL",
+    "selectInputDept": "Please select Warehousing Department",
+    "dept": "Affiliated Department",
+    "configInfo": "Configuration Information",
+    "remarkInfo": "Remark Information"
   },
   "h5": {
     "identityAuth": "Authentication",
@@ -967,7 +1041,7 @@
     "verifyIdCardError": "Please enter the correct last 4 digits of your ID card",
     "verifyIdCardButton": "Verify",
     "view": {
-      "report":"AI Report",
+      "report": "AI Report",
       "aiReport": "AI Intelligent Analysis Report",
       "bfCheckupStd": "Diagnostic criteria for blood lipids",
       "boCheckupStd": "Reference values for blood oxygen saturation",
@@ -996,18 +1070,35 @@
       "wrhCheckupStd": "Diagnostic criteria for waist-hip ratio"
     }
   },
-  "nav":{
-    "personalCenter":"Personal Center",
-    "logout":"Logout",
-    "logoutTip":"Are you sure you want to logout?",
-    "confirm":"Confirm",
-    "login":"Login",
-    "languageSelct":"Language Select",
-    "themeMode":"Theme Mode",
-    "layoutSize":"Layout Size"
+  "nav": {
+    "personalCenter": "Personal Center",
+    "logout": "Logout",
+    "logoutTip": "Are you sure you want to logout?",
+    "confirm": "Confirm",
+    "login": "Login",
+    "languageSelct": "Language Select",
+    "themeMode": "Theme Mode",
+    "layoutSize": "Layout Size"
   },
-   "info": {
-    "setInvalidData":"Are you sure you want to set this data as invalid?",
-    "setValidData":"Are you sure you want to set this data as valid?"
+  "info": {
+    "setInvalidData": "Are you sure you want to set this data as invalid?",
+    "setValidData": "Are you sure you want to set this data as valid?"
+  },
+  "cockpit": {
+    "deptCount": "Total number of institutions",
+    "registerCount": "Number of registrants",
+    "deptName": "Institution name",
+    "proportion": "Proportion"
+  },
+  "dashboard": {
+    "totalCheckups": "Total Checkups",
+    "todayCheckups": "Today's Checkups",
+    "indicatorDataDisplay": "Indicator Data Display",
+    "time": "Time",
+    "indicator": "Indicator",
+    "type": "Type",
+    "dept": "Department",
+    "annMonDataDist": "Annual Distribution of Monitoring Data",
+    "annMonVolRankByInst": "Annual Monitoring Volume Ranking by Institution"
   }
 }
