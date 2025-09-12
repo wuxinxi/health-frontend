@@ -1,7 +1,9 @@
 <template>
   <div class="login">
-    <!-- 系统标题 -->
-    <h2 v-if="!isMobile" class="system-title">{{ $t('common.systemTitle') }}</h2>  
+    <!-- 系统标题区域 -->
+    <div class="title-container" v-if="!isMobile">
+      <h2 class="system-title">{{ $t('common.systemTitle') }}</h2>
+    </div>
     
     <div class="login-container">
       <!-- 登录内容区域 -->
@@ -202,42 +204,54 @@ getCookie();
 
 <style lang='scss' scoped>
 .login {
-  min-height: 100vh;
-  background-image: url("../assets/images/login-bg.jpg");
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
+  height: 100vh;
   display: flex;
   flex-direction: column;
   position: relative;
+  box-sizing: border-box;
+  background-color: #f0f2f5;
 }
 
 .login-container {
-  flex: 1;
+  height: 76vh;
+  margin: 12vh 0;
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
   padding: 20px;
-  min-height: calc(100vh - 60px);
+  width: 100%;
+  background-image: url("../assets/images/login-bg.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.title-container {
+  position: absolute;
+  top: 0;
+  height: 12vh;
+  padding-left: 166px;
+  width: 100%;
+  display: flex;
+  justify-content: start;
+  align-items: center;
+  z-index: 10;
 }
 
 .system-title {
-  position: absolute;
-  top: 30px;
-  left: 40px;
   font-family: STKaiti;
   font-weight: 600;
   font-size: 51px;
-  color: white;
-  background-image: -webkit-gradient(linear, 0 0, 0 bottom, from(rgb(235, 240, 249)), to(rgb(198, 217, 232)));
+  color: #084a83;
+  letter-spacing: 3px;
+  text-decoration: #084a83;
+  background-image: -webkit-gradient(linear,0 0,0 100%,from(#0d4bba),to(#1e8be0));
   background-clip: text;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   margin: 0;
   white-space: nowrap;
-
-  z-index: 10;
 }
 
 .login-content {
@@ -377,15 +391,16 @@ getCookie();
 }
 
 .el-login-footer {
-  height: 60px;
-  line-height: 60px;
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  left: 0;
+  height: 50px;
+  line-height: 50px;
   text-align: center;
-  color: rgba(255, 255, 255, 0.8);
   font-family: Arial, sans-serif;
   font-size: 12px;
   letter-spacing: 1px;
-  background: rgba(0, 0, 0, 0.1);
-  backdrop-filter: blur(10px);
 }
 
 // 平板设备 (768px - 1024px)
@@ -401,10 +416,12 @@ getCookie();
     max-width: 360px;
   }
   
+  .title-container {
+    height: 12vh;
+  }
+  
   .system-title {
-    top: 25px;
-    left: 30px;
-    font-size: clamp(24px, 3vw, 36px);
+    font-size: 40px;
   }
   
   .form-title {
@@ -418,6 +435,7 @@ getCookie();
   .login-container {
     padding: 15px;
     min-height: 100vh;
+    margin: 0;
   }
   
   .login-content {
@@ -442,12 +460,6 @@ getCookie();
     max-width: 100%;
   }
   
-  .system-title {
-    top: 20px;
-    left: 20px;
-    font-size: 24px;
-  }
-  
   .form-title {
     font-size: 22px;
     margin-bottom: 25px;
@@ -467,6 +479,10 @@ getCookie();
     width: 100%;
     height: 48px;
   }
+
+  .el-login-footer {
+    color: white;
+  }
 }
 
 // 大屏幕设备 (最小 1200px)
@@ -482,13 +498,12 @@ getCookie();
     max-width: 420px;
   }
   
-  .system-title {
-    top: 40px;
-    left: 50px;
+  .title-container {
+    height: 12vh;
   }
   
   .form-title {
-    font-size: 32px;
+    font-size: 26px;
     margin-bottom: 40px;
   }
 }
@@ -506,9 +521,13 @@ getCookie();
     max-width: 460px;
   }
   
-  .system-title {
-    top: 50px;
-    left: 60px;
+  .title-container {
+    height: 12vh;
+  }
+
+  .form-title {
+    font-size: 30px;
+    margin-bottom: 40px;
   }
 }
 </style>
