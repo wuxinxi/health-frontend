@@ -141,7 +141,8 @@
 </template>
 
 <script setup name="Dept">
-import { listDept, getDept, delDept, addDept, updateDept, listDeptExcludeChild } from "@/api/system/dept";
+import { addDept, delDept, getDept, listDept, listDeptExcludeChild, updateDept } from "@/api/system/dept";
+import i18n from '@/language';
 
 const { proxy } = getCurrentInstance();
 const { sys_normal_disable } = proxy.useDict("sys_normal_disable");
@@ -223,7 +224,7 @@ function handleAdd(row) {
     form.value.parentId = row.deptId;
   }
   open.value = true;
-  title.value = "添加部门";
+  title.value = i18n.global.t('views.addDept');
 }
 
 /** 展开/折叠操作 */
@@ -244,7 +245,7 @@ function handleUpdate(row) {
   getDept(row.deptId).then(response => {
     form.value = response.data;
     open.value = true;
-    title.value = "修改部门";
+    title.value = i18n.global.t('views.editDept');
   });
 }
 
@@ -254,13 +255,13 @@ function submitForm() {
     if (valid) {
       if (form.value.deptId != undefined) {
         updateDept(form.value).then(response => {
-          proxy.$modal.msgSuccess("修改成功");
+          proxy.$modal.msgSuccess(i18n.global.t('views.editSuccess'));
           open.value = false;
           getList();
         });
       } else {
         addDept(form.value).then(response => {
-          proxy.$modal.msgSuccess("新增成功");
+          proxy.$modal.msgSuccess(i18n.global.t('views.addSuccess'));
           open.value = false;
           getList();
         });
@@ -271,11 +272,11 @@ function submitForm() {
 
 /** 删除按钮操作 */
 function handleDelete(row) {
-  proxy.$modal.confirm('是否确认删除名称为"' + row.deptName + '"的数据项?').then(function() {
+  proxy.$modal.confirm(i18n.global.t('views.deleteNameConfirm', { name: row.deptName })).then(function() {
     return delDept(row.deptId);
   }).then(() => {
     getList();
-    proxy.$modal.msgSuccess("删除成功");
+    proxy.$modal.msgSuccess(i18n.global.t('views.deleteSuccess'));
   }).catch(() => {});
 }
 

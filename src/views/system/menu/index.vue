@@ -1,17 +1,17 @@
 <template>
    <div class="app-container">
       <el-form :model="queryParams" ref="queryRef" :inline="true" v-show="showSearch">
-         <el-form-item label="菜单名称" prop="menuName">
+         <el-form-item :label="$t('sys.menuName')" prop="menuName">
             <el-input
                v-model="queryParams.menuName"
-               placeholder="请输入菜单名称"
+               :placeholder="$t('sys.placeholderMenuName')"
                clearable
                style="width: 200px"
                @keyup.enter="handleQuery"
             />
          </el-form-item>
-         <el-form-item label="状态" prop="status">
-            <el-select v-model="queryParams.status" placeholder="菜单状态" clearable style="width: 200px">
+         <el-form-item :label="$t('common.status')" prop="status">
+            <el-select v-model="queryParams.status" :placeholder="$t('sys.menuStatus')" clearable style="width: 200px">
                <el-option
                   v-for="dict in sys_normal_disable"
                   :key="dict.value"
@@ -21,8 +21,8 @@
             </el-select>
          </el-form-item>
          <el-form-item>
-            <el-button type="primary" icon="Search" @click="handleQuery">搜索</el-button>
-            <el-button icon="Refresh" @click="resetQuery">重置</el-button>
+            <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.search') }}</el-button>
+            <el-button icon="Refresh" @click="resetQuery">{{ $t('common.reset') }}</el-button>
          </el-form-item>
       </el-form>
 
@@ -34,7 +34,7 @@
                icon="Plus"
                @click="handleAdd"
                v-hasPermi="['system:menu:add']"
-            >新增</el-button>
+            >{{ $t('common.add') }}</el-button>
          </el-col>
          <el-col :span="1.5">
             <el-button 
@@ -42,7 +42,7 @@
                plain
                icon="Sort"
                @click="toggleExpandAll"
-            >展开/折叠</el-button>
+            >{{ $t('sys.expandCollapse') }}</el-button>
          </el-col>
          <right-toolbar v-model:showSearch="showSearch" @queryTable="getList"></right-toolbar>
       </el-row>
@@ -55,30 +55,30 @@
          :default-expand-all="isExpandAll"
          :tree-props="{ children: 'children', hasChildren: 'hasChildren' }"
       >
-         <el-table-column prop="menuName" label="菜单名称" :show-overflow-tooltip="true" width="160"></el-table-column>
-         <el-table-column prop="icon" label="图标" align="center" width="100">
+         <el-table-column prop="menuName" :label="$t('sys.menuName')" :show-overflow-tooltip="true" width="160"></el-table-column>
+         <el-table-column prop="icon" :label="$t('sys.icon')" align="center" width="100">
             <template #default="scope">
                <svg-icon :icon-class="scope.row.icon" />
             </template>
          </el-table-column>
-         <el-table-column prop="orderNum" label="排序" width="60"></el-table-column>
-         <el-table-column prop="perms" label="权限标识" :show-overflow-tooltip="true"></el-table-column>
-         <el-table-column prop="component" label="组件路径" :show-overflow-tooltip="true"></el-table-column>
-         <el-table-column prop="status" label="状态" width="80">
+         <el-table-column prop="orderNum" :label="$t('sys.sort')" width="60"></el-table-column>
+         <el-table-column prop="perms" :label="$t('sys.permission')" :show-overflow-tooltip="true"></el-table-column>
+         <el-table-column prop="component" :label="$t('sys.componentPath')" :show-overflow-tooltip="true"></el-table-column>
+         <el-table-column prop="status" :label="$t('common.status')" align="center" width="80">
             <template #default="scope">
                <dict-tag :options="sys_normal_disable" :value="scope.row.status" />
             </template>
          </el-table-column>
-         <el-table-column label="创建时间" align="center" width="160" prop="createTime">
+         <el-table-column :label="$t('device.createTime')" align="center" width="160" prop="createTime">
             <template #default="scope">
                <span>{{ parseTime(scope.row.createTime) }}</span>
             </template>
          </el-table-column>
-         <el-table-column label="操作" align="center" width="210" class-name="small-padding fixed-width">
+         <el-table-column :label="$t('views.operation')" align="center" width="210" class-name="small-padding fixed-width">
             <template #default="scope">
-               <el-button link type="primary" icon="Edit" @click="handleUpdate(scope.row)" v-hasPermi="['system:menu:edit']">修改</el-button>
-               <el-button link type="primary" icon="Plus" @click="handleAdd(scope.row)" v-hasPermi="['system:menu:add']">新增</el-button>
-               <el-button link type="primary" icon="Delete" @click="handleDelete(scope.row)" v-hasPermi="['system:menu:remove']">删除</el-button>
+               <el-button link type="primary" icon="Edit" @click="handleUpdate(scope.row)" v-hasPermi="['system:menu:edit']">{{ $t('common.edit') }}</el-button>
+               <el-button link type="primary" icon="Plus" @click="handleAdd(scope.row)" v-hasPermi="['system:menu:add']">{{ $t('common.add') }}</el-button>
+               <el-button link type="primary" icon="Delete" @click="handleDelete(scope.row)" v-hasPermi="['system:menu:remove']">{{ $t('common.delete') }}</el-button>
             </template>
          </el-table-column>
       </el-table>
@@ -88,35 +88,35 @@
          <el-form ref="menuRef" :model="form" :rules="rules" label-width="100px">
             <el-row>
                <el-col :span="24">
-                  <el-form-item label="上级菜单">
+                  <el-form-item :label="$t('sys.parentMenu')">
                      <el-tree-select
                         v-model="form.parentId"
                         :data="menuOptions"
                         :props="{ value: 'menuId', label: 'menuName', children: 'children' }"
                         value-key="menuId"
-                        placeholder="选择上级菜单"
+                        :placeholder="$t('sys.selectParentMenu')"
                         check-strictly
                      />
                   </el-form-item>
                </el-col>
                <el-col :span="24">
-                  <el-form-item label="菜单类型" prop="menuType">
+                  <el-form-item :label="$t('sys.menuType')" prop="menuType">
                      <el-radio-group v-model="form.menuType">
-                        <el-radio value="M">目录</el-radio>
-                        <el-radio value="C">菜单</el-radio>
-                        <el-radio value="F">按钮</el-radio>
+                        <el-radio value="M">{{ $t('sys.menuTypeDict.M') }}</el-radio>
+                        <el-radio value="C">{{ $t('sys.menuTypeDict.C') }}</el-radio>
+                        <el-radio value="F">{{ $t('sys.menuTypeDict.F') }}</el-radio>
                      </el-radio-group>
                   </el-form-item>
                </el-col>
                <el-col :span="12" v-if="form.menuType != 'F'">
-                  <el-form-item label="菜单图标" prop="icon">
+                  <el-form-item :label="$t('sys.menuIcon')" prop="icon">
                      <el-popover
                         placement="bottom-start"
                         :width="540"
                         trigger="click"
                      >
                         <template #reference>
-                           <el-input v-model="form.icon" placeholder="点击选择图标" @blur="showSelectIcon" readonly>
+                           <el-input v-model="form.icon" :placeholder="$t('sys.menuIconPlaceholder')" @blur="showSelectIcon" readonly>
                               <template #prefix>
                                  <svg-icon
                                     v-if="form.icon"
@@ -133,40 +133,41 @@
                   </el-form-item>
                </el-col>
                <el-col :span="12">
-                  <el-form-item label="显示排序" prop="orderNum">
+                  <el-form-item :label="$t('sys.showSort')" prop="orderNum">
                      <el-input-number v-model="form.orderNum" controls-position="right" :min="0" />
                   </el-form-item>
                </el-col>
                <el-col :span="12">
-                  <el-form-item label="菜单名称" prop="menuName">
-                     <el-input v-model="form.menuName" placeholder="请输入菜单名称" />
+                  <el-form-item :label="$t('sys.menuName')" prop="menuName">
+                     <el-input v-model="form.menuName" :placeholder="$t('sys.placeholderMenuName')" />
                   </el-form-item>
                </el-col>
                <el-col :span="12" v-if="form.menuType == 'C'">
                   <el-form-item prop="routeName">
                      <template #label>
                         <span>
-                           <el-tooltip content="默认不填则和路由地址相同：如地址为：`user`，则名称为`User`（注意：因为router会删除名称相同路由，为避免名字的冲突，特殊情况下请自定义，保证唯一性）" placement="top">
+                           <el-tooltip :content="$t('sys.routeNameTip')" placement="top">
                               <el-icon><question-filled /></el-icon>
                            </el-tooltip>
-                           路由名称
+                           {{ $t('sys.routeName') }}
                         </span>
                      </template>
-                     <el-input v-model="form.routeName" placeholder="请输入路由名称" />
+                     <el-input v-model="form.routeName" :placeholder="$t('sys.placeholderRouteName')" />
                   </el-form-item>
                </el-col>
                <el-col :span="12" v-if="form.menuType != 'F'">
                   <el-form-item>
                      <template #label>
                         <span>
-                           <el-tooltip content="选择是外链则路由地址需要以`http(s)://`开头" placement="top">
+                           <el-tooltip :content="$t('sys.externalTip')" placement="top">
                               <el-icon><question-filled /></el-icon>
-                           </el-tooltip>是否外链
+                           </el-tooltip>
+                           {{ $t('sys.external') }}
                         </span>
                      </template>
                      <el-radio-group v-model="form.isFrame">
-                        <el-radio value="0">是</el-radio>
-                        <el-radio value="1">否</el-radio>
+                        <el-radio value="0">{{ $t('common.yes') }}</el-radio>
+                        <el-radio value="1">{{ $t('common.no') }}</el-radio>
                      </el-radio-group>
                   </el-form-item>
                </el-col>
@@ -174,50 +175,50 @@
                   <el-form-item prop="path">
                      <template #label>
                         <span>
-                           <el-tooltip content="访问的路由地址，如：`user`，如外网地址需内链访问则以`http(s)://`开头" placement="top">
+                           <el-tooltip :content="$t('sys.pathTip')" placement="top">
                               <el-icon><question-filled /></el-icon>
                            </el-tooltip>
-                           路由地址
+                           {{ $t('sys.path') }}
                         </span>
                      </template>
-                     <el-input v-model="form.path" placeholder="请输入路由地址" />
+                     <el-input v-model="form.path" :placeholder="$t('sys.placeholderPath')" />
                   </el-form-item>
                </el-col>
                <el-col :span="12" v-if="form.menuType == 'C'">
                   <el-form-item prop="component">
                      <template #label>
                         <span>
-                           <el-tooltip content="访问的组件路径，如：`system/user/index`，默认在`views`目录下" placement="top">
+                           <el-tooltip :content="$t('sys.componentPathTip')" placement="top">
                               <el-icon><question-filled /></el-icon>
                            </el-tooltip>
-                           组件路径
+                           {{ $t('sys.componentPath') }}
                         </span>
                      </template>
-                     <el-input v-model="form.component" placeholder="请输入组件路径" />
+                     <el-input v-model="form.component" :placeholder="$t('sys.placeholderComponentPath')" />
                   </el-form-item>
                </el-col>
                <el-col :span="12" v-if="form.menuType != 'M'">
                   <el-form-item>
-                     <el-input v-model="form.perms" placeholder="请输入权限标识" maxlength="100" />
+                     <el-input v-model="form.perms" :placeholder="$t('sys.placeholderPermission')" maxlength="100" />
                      <template #label>
                         <span>
-                           <el-tooltip content="控制器中定义的权限字符，如：@PreAuthorize(`@ss.hasPermi('system:user:list')`)" placement="top">
+                           <el-tooltip :content="$t('sys.permissionCharTip')" placement="top">
                               <el-icon><question-filled /></el-icon>
                            </el-tooltip>
-                           权限字符
+                           {{ $t('sys.permissionChar') }}
                         </span>
                      </template>
                   </el-form-item>
                </el-col>
                <el-col :span="12" v-if="form.menuType == 'C'">
                   <el-form-item>
-                     <el-input v-model="form.query" placeholder="请输入路由参数" maxlength="255" />
+                     <el-input v-model="form.query" :placeholder="$t('sys.placeholderRouteParams')" maxlength="255" />
                      <template #label>
                         <span>
-                           <el-tooltip content='访问路由的默认传递参数，如：`{"id": 1, "name": "ry"}`' placement="top">
+                           <el-tooltip :content="$t('sys.routeParamsTip')" placement="top">
                               <el-icon><question-filled /></el-icon>
                            </el-tooltip>
-                           路由参数
+                           {{ $t('sys.routeParams') }}
                         </span>
                      </template>
                   </el-form-item>
@@ -226,15 +227,15 @@
                   <el-form-item>
                      <template #label>
                         <span>
-                           <el-tooltip content="选择是则会被`keep-alive`缓存，需要匹配组件的`name`和地址保持一致" placement="top">
+                           <el-tooltip :content="$t('sys.cacheTip')" placement="top">
                               <el-icon><question-filled /></el-icon>
                            </el-tooltip>
-                           是否缓存
+                           {{ $t('sys.cache') }}
                         </span>
                      </template>
                      <el-radio-group v-model="form.isCache">
-                        <el-radio value="0">缓存</el-radio>
-                        <el-radio value="1">不缓存</el-radio>
+                        <el-radio value="0">{{ $t('common.yes') }}</el-radio>
+                        <el-radio value="1">{{ $t('common.no') }}</el-radio>
                      </el-radio-group>
                   </el-form-item>
                </el-col>
@@ -242,10 +243,10 @@
                   <el-form-item>
                      <template #label>
                         <span>
-                           <el-tooltip content="选择隐藏则路由将不会出现在侧边栏，但仍然可以访问" placement="top">
+                           <el-tooltip :content="$t('sys.visibleTip')" placement="top">
                               <el-icon><question-filled /></el-icon>
                            </el-tooltip>
-                           显示状态
+                           {{ $t('sys.visible') }}
                         </span>
                      </template>
                      <el-radio-group v-model="form.visible">
@@ -261,10 +262,10 @@
                   <el-form-item>
                      <template #label>
                         <span>
-                           <el-tooltip content="选择停用则路由将不会出现在侧边栏，也不能被访问" placement="top">
+                           <el-tooltip :content="$t('sys.menuStatusTip')" placement="top">
                               <el-icon><question-filled /></el-icon>
                            </el-tooltip>
-                           菜单状态
+                           {{ $t('sys.menuStatus') }}
                         </span>
                      </template>
                      <el-radio-group v-model="form.status">
@@ -281,15 +282,15 @@
                   <el-form-item>
                      <template #label>
                         <span>
-                           <el-tooltip content="是否在新窗口打开这个页面（类似外链但是内部连接）" placement="top">
+                           <el-tooltip :content="$t('sys.newWindowTip')" placement="top">
                               <el-icon><question-filled /></el-icon>
                            </el-tooltip>
-                           是否新窗
+                           {{ $t('sys.newWindow') }}
                         </span>
                      </template>
                      <el-radio-group v-model="form.newWindow">
-                        <el-radio value="0">是</el-radio>
-                        <el-radio value="1">否</el-radio>
+                        <el-radio value="0">{{ $t('common.yes') }}</el-radio>
+                        <el-radio value="1">{{ $t('common.no') }}</el-radio>
                      </el-radio-group>
                   </el-form-item>
                </el-col>
@@ -297,8 +298,8 @@
          </el-form>
          <template #footer>
             <div class="dialog-footer">
-               <el-button type="primary" @click="submitForm">确 定</el-button>
-               <el-button @click="cancel">取 消</el-button>
+               <el-button type="primary" @click="submitForm">{{ $t('checkups.form.confirm') }}</el-button>
+               <el-button @click="cancel">{{  $t('checkups.form.cancel') }}</el-button>
             </div>
          </template>
       </el-dialog>
@@ -309,6 +310,7 @@
 import { addMenu, delMenu, getMenu, listMenu, updateMenu } from "@/api/system/menu";
 import IconSelect from "@/components/IconSelect";
 import SvgIcon from "@/components/SvgIcon";
+import i18n from '@/language'
 
 const { proxy } = getCurrentInstance();
 const { sys_show_hide, sys_normal_disable } = proxy.useDict("sys_show_hide", "sys_normal_disable");
@@ -411,7 +413,7 @@ function handleAdd(row) {
     form.value.parentId = 0;
   }
   open.value = true;
-  title.value = "添加菜单";
+  title.value = i18n.global.t('sys.addMenu');
 }
 
 /** 展开/折叠操作 */
@@ -430,7 +432,7 @@ async function handleUpdate(row) {
   getMenu(row.menuId).then(response => {
     form.value = response.data;
     open.value = true;
-    title.value = "修改菜单";
+    title.value = i18n.global.t('sys.editMenu');
   });
 }
 
@@ -440,13 +442,13 @@ function submitForm() {
     if (valid) {
       if (form.value.menuId != undefined) {
         updateMenu(form.value).then(response => {
-          proxy.$modal.msgSuccess("修改成功");
+          proxy.$modal.msgSuccess(i18n.global.t('views.editSuccess'));
           open.value = false;
           getList();
         });
       } else {
         addMenu(form.value).then(response => {
-          proxy.$modal.msgSuccess("新增成功");
+          proxy.$modal.msgSuccess(i18n.global.t('views.addSuccess'));
           open.value = false;
           getList();
         });
@@ -457,11 +459,11 @@ function submitForm() {
 
 /** 删除按钮操作 */
 function handleDelete(row) {
-  proxy.$modal.confirm('是否确认删除名称为"' + row.menuName + '"的数据项?').then(function() {
+  proxy.$modal.confirm(i18n.global.t('views.deleteNameConfirm', { name: row.menuName })).then(function() {
     return delMenu(row.menuId);
   }).then(() => {
     getList();
-    proxy.$modal.msgSuccess("删除成功");
+    proxy.$modal.msgSuccess(i18n.global.t('views.deleteSuccess'));
   }).catch(() => {});
 }
 
