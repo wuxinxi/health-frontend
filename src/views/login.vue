@@ -253,7 +253,7 @@ getCookie();
 .login-image-section {
   flex: 1;
   display: flex;
-  justify-content: center;
+  justify-content: flex-start;
   align-items: center;
   max-width: 500px;
 }
@@ -474,7 +474,7 @@ getCookie();
   .login-content {
     gap: 80px;
     max-width: 1400px;
-    padding-right: 100px;
+    padding-right: 80px;
   }
   
   .login-form {
@@ -498,7 +498,7 @@ getCookie();
   .login-content {
     gap: 100px;
     max-width: 1600px;
-    padding-right: 120px;
+    padding-right: 100px;
   }
   
   .login-form {
