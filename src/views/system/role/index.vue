@@ -144,7 +144,7 @@
       <el-dialog :title="title" v-model="open" width="500px" append-to-body>
          <el-form ref="roleRef" :model="form" :rules="rules" label-width="100px">
             <el-form-item :label="$t('sys.roleName')" prop="roleName">
-               <el-input v-model="form.roleName" placeholder="{{ $t('sys.placeholderRoleName') }}" />
+               <el-input v-model="form.roleName" :placeholder="$t('sys.placeholderRoleName')" />
             </el-form-item>
             <el-form-item prop="roleKey">
                <template #label>
@@ -155,7 +155,7 @@
                      {{ $t('sys.permissionChar') }}
                   </span>
                </template>
-               <el-input v-model="form.roleKey" placeholder="{{ $t('sys.placeholderPermissionChar') }}" />
+               <el-input v-model="form.roleKey" :placeholder="$t('sys.placeholderPermissionChar')" />
             </el-form-item>
             <el-form-item :label="$t('sys.sort')" prop="roleSort">
                <el-input-number v-model="form.roleSort" controls-position="right" :min="0" />

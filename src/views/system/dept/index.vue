@@ -77,7 +77,7 @@
       </el-table>
 
       <!-- 添加或修改部门对话框 -->
-      <el-dialog :title="title" v-model="open" width="640px" append-to-body>
+      <el-dialog :title="title" v-model="open" width="680px" append-to-body>
          <el-form ref="deptRef" :model="form" :rules="rules" label-width="100px">
             <el-row>
                <el-col :span="24" v-if="form.parentId !== 0">
@@ -272,7 +272,7 @@ function submitForm() {
 
 /** 删除按钮操作 */
 function handleDelete(row) {
-  proxy.$modal.confirm(i18n.global.t('views.deleteNameConfirm', { name: row.deptName })).then(function() {
+  proxy.$modal.confirm(i18n.global.t('views.deleteConfirm', { name: row.deptName })).then(function() {
     return delDept(row.deptId);
   }).then(() => {
     getList();
