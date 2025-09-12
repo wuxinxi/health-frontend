@@ -14,7 +14,7 @@
         <!-- 右侧登录表单区域 -->
         <div class="login-form-section">
           <el-form ref="loginRef" :model="loginForm" :rules="loginRules" class="login-form">
-            <h3 class="form-title">用户登录</h3>
+            <h3 class="form-title">{{ $t('sys.userLogin') }}</h3>
             
             <el-form-item prop="username">
               <el-input
@@ -22,7 +22,7 @@
                 type="text"
                 size="large"
                 auto-complete="off"
-                placeholder="账号"
+                :placeholder="$t('sys.account')"
               >
                 <template #prefix><svg-icon icon-class="user" class="el-input__icon input-icon" /></template>
               </el-input>
@@ -34,7 +34,7 @@
                 type="password"
                 size="large"
                 auto-complete="off"
-                placeholder="密码"
+                :placeholder="$t('sys.password')"
                 @keyup.enter="handleLogin"
               >
                 <template #prefix><svg-icon icon-class="password" class="el-input__icon input-icon" /></template>
@@ -47,7 +47,7 @@
                   v-model="loginForm.code"
                   size="large"
                   auto-complete="off"
-                  placeholder="验证码"
+                  :placeholder="$t('sys.verifyCode')"
                   class="captcha-input"
                   @keyup.enter="handleLogin"
                 >
@@ -59,7 +59,7 @@
               </div>
             </el-form-item>
             
-            <el-checkbox v-model="loginForm.rememberMe" class="remember-checkbox">记住密码</el-checkbox>
+            <el-checkbox v-model="loginForm.rememberMe" class="remember-checkbox">{{ $t('sys.rememberPassword') }}</el-checkbox>
             
             <el-form-item class="login-button-item">
               <el-button
@@ -69,8 +69,8 @@
                 class="login-button"
                 @click.prevent="handleLogin"
               >
-                <span v-if="!loading">登 录</span>
-                <span v-else>登 录 中...</span>
+                <span v-if="!loading">{{ $t('sys.login') }}</span>
+                <span v-else>{{ $t('sys.loginIng') }}</span>
               </el-button>
               <div class="register-link" v-if="register">
                 <router-link class="link-type" :to="'/register'">立即注册</router-link>
@@ -93,6 +93,7 @@ import { getCodeImg } from "@/api/login";
 import useUserStore from '@/store/modules/user';
 import { decrypt, encrypt } from "@/utils/jsencrypt";
 import Cookies from "js-cookie";
+import i18n from '@/language'
 
 const title = import.meta.env.VITE_APP_TITLE;
 const userStore = useUserStore();
@@ -121,9 +122,9 @@ const loginForm = ref({
 });
 
 const loginRules = {
-  username: [{ required: true, trigger: "blur", message: "请输入您的账号" }],
-  password: [{ required: true, trigger: "blur", message: "请输入您的密码" }],
-  code: [{ required: true, trigger: "change", message: "请输入验证码" }]
+  username: [{ required: true, trigger: "blur", message: i18n.global.t('sys.placeholderAccount') }],
+  password: [{ required: true, trigger: "blur", message: i18n.global.t('sys.placeholderPassword') }],
+  code: [{ required: true, trigger: "change", message: i18n.global.t('sys.placeholderVerifyCode') }]
 };
 
 const codeUrl = ref("");
@@ -267,8 +268,8 @@ getCookie();
 
 .login-form-section {
   flex: 0 0 auto;
-  max-width: 380px;
-  min-width: 320px;
+  max-width: 440px;
+  min-width: 380px;
 }
 
 .login-form {

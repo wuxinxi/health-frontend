@@ -1296,6 +1296,16 @@
     "confirmPassword": "Confirm Password",
     "confirmPasswordRequired": "Confirm password is required",
     "placeholderConfirmPassword": "Confirm new password",
-    "passwordNotSame": "Passwords do not match"
+    "passwordNotSame": "Passwords do not match",
+    "userLogin": "USER LOGIN",
+    "rememberPassword": "Remember Password",
+    "login": "LOGIN",
+    "account": "account",
+    "password": "password",
+    "verifyCode": "verifyCode",
+    "loginIng": "LOGIN ING",
+    "placeholderAccount": "Enter account",
+    "placeholderPassword": "Enter password",
+    "placeholderVerifyCode": "Enter verify code"
   }
 }
