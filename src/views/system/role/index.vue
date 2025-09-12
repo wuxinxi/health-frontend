@@ -328,7 +328,7 @@ function handleDelete(row) {
     return delRole(roleIds);
   }).then(() => {
     getList();
-    proxy.$modal.msgSuccess("删除成功");
+    proxy.$modal.msgSuccess(i18n.global.t('views.deleteSuccess'));
   }).catch(() => {});
 }
 
@@ -348,11 +348,11 @@ function handleSelectionChange(selection) {
 
 /** 角色状态修改 */
 function handleStatusChange(row) {
-  let text = row.status === "0" ? "启用" : "停用";
-  proxy.$modal.confirm('确认要"' + text + '""' + row.roleName + '"角色吗?').then(function () {
+  let text = row.status === "0" ? i18n.global.t('sys.enable') : i18n.global.t('sys.disable');
+  proxy.$modal.confirm(i18n.global.t('sys.roleStatusConfrim',{text: text, name: row.roleName})).then(function () {
     return changeRoleStatus(row.roleId, row.status);
   }).then(() => {
-    proxy.$modal.msgSuccess(text + "成功");
+    proxy.$modal.msgSuccess(text + i18n.global.t('sys.success'));
   }).catch(function () {
     row.status = row.status === "0" ? "1" : "0";
   });
@@ -423,7 +423,7 @@ function handleAdd() {
   reset();
   getMenuTreeselect();
   open.value = true;
-  title.value = "添加角色";
+  title.value = i18n.global.t('sys.addRole');
 }
 
 /** 修改角色 */
@@ -446,7 +446,7 @@ function handleUpdate(row) {
       });
     });
   });
-  title.value = "修改角色";
+  title.value = i18n.global.t('sys.editRole');
 }
 
 /** 根据角色ID查询菜单树结构 */
@@ -515,14 +515,14 @@ function submitForm() {
       if (form.value.roleId != undefined) {
         form.value.menuIds = getMenuAllCheckedKeys();
         updateRole(form.value).then(response => {
-          proxy.$modal.msgSuccess("修改成功");
+          proxy.$modal.msgSuccess(i18n.global.t('views.editSuccess'));
           open.value = false;
           getList();
         });
       } else {
         form.value.menuIds = getMenuAllCheckedKeys();
         addRole(form.value).then(response => {
-          proxy.$modal.msgSuccess("新增成功");
+          proxy.$modal.msgSuccess(i18n.global.t('views.addSuccess'));
           open.value = false;
           getList();
         });
@@ -561,7 +561,7 @@ function handleDataScope(row) {
       });
     });
   });
-  title.value = "分配数据权限";
+  title.value = i18n.global.t("sys.assignDataScope");
 }
 
 /** 提交按钮（数据权限） */
@@ -569,7 +569,7 @@ function submitDataScope() {
   if (form.value.roleId != undefined) {
     form.value.deptIds = getDeptAllCheckedKeys();
     dataScope(form.value).then(response => {
-      proxy.$modal.msgSuccess("修改成功");
+      proxy.$modal.msgSuccess(i18n.global.t("views.editSuccess"));
       openDataScope.value = false;
       getList();
     });
