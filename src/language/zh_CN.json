@@ -1170,6 +1170,20 @@
     "newWindow": "是否新窗",
     "newWindowTip": "是否在新窗口打开这个页面（类似外链但是内部连接）",
     "addMenu": "添加菜单",
-    "editMenu": "修改菜单"
+    "editMenu": "修改菜单",
+    "postCode": "岗位编码",
+    "placeholderPostCode": "请输入岗位编码",
+    "postName": "岗位名称",
+    "placeholderPostName": "请输入岗位名称",
+    "postStatus": "岗位状态",
+    "postStatusTip": "选择停用则岗位将不能被使用",
+    "postNum": "岗位编号",
+    "postSort": "岗位顺序",
+    "postNameRequired": "岗位名称不能为空",
+    "postCodeRequired": "岗位编码不能为空",
+    "postSortRequired": "岗位顺序不能为空",
+    "addPost": "添加岗位",
+    "editPost": "修改岗位",
+    "deletePostConfirm": "是否确认删除岗位编号为{id}的数据项?"
   }
 }

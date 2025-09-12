@@ -1164,6 +1164,22 @@
     "external": "External",
     "externalTip": "Select yes, then the route address needs to start with `http(s)://`",
     "newWindow": "New",
-    "newWindowTip": "Select yes, then the route will be opened in a new window (similar to an external link but internal connection)"
+    "newWindowTip": "Select yes, then the route will be opened in a new window (similar to an external link but internal connection)",
+    "addMenu": "Add Menu",
+    "editMenu": "Edit Menu",
+    "postCode": "Code",
+    "placeholderPostCode": "Enter post code",
+    "postName": "Name",
+    "placeholderPostName": "Enter post name",
+    "postStatus": "Post Status",
+    "postStatusTip": "Selecting disabled will make the post unavailable",
+    "postNum": "Post Number",
+    "postSort": "Sort",
+    "postNameRequired": "Post name cannot be empty",
+    "postCodeRequired": "Post code cannot be empty",
+    "postSortRequired": "Post sort cannot be empty",
+    "addPost":"Add Post",
+    "editPost":"Edit Post",
+    "deletePostConfirm":"Are you sure you want to delete the post with ID {id}?"
   }
 }
