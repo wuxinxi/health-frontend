@@ -169,21 +169,21 @@
     <el-row :gutter="20">
       <el-col :span="8">
         <el-form-item :label="$t('user.pse.sportFrequency.sportFrequency')">
-          <el-select v-model="form.sportFrequency" :placeholder="$t('views.pleaseSelect')">
+          <el-select v-model="form.sportFrequency" :placeholder="$t('user.pse.sportFrequency.placeholderSportFrequency')">
           <el-option v-for="item in sportFrequencyList()" :key="item.value" :label="item.label" :value="item.value"/>
         </el-select>
         </el-form-item>
       </el-col>
       <el-col :span="8">
         <el-form-item :label="$t('user.pse.sportTimePerSession.sportTimePerSession')">
-          <el-select v-model="form.sportTimePerSession" :placeholder="$t('views.pleaseSelect')">
+          <el-select v-model="form.sportTimePerSession" :placeholder="$t('user.pse.sportTimePerSession.placeholderSportTimePerSession')">
           <el-option v-for="item in sportTimePerSessionList()" :key="item.value" :label="item.label" :value="item.value"/>
         </el-select>
         </el-form-item>
       </el-col>
       <el-col :span="8">
         <el-form-item :label="$t('user.pse.sportType.sportType')">
-          <el-select v-model="form.sportType" :placeholder="$t('views.pleaseSelect')">
+          <el-select v-model="form.sportType" :placeholder="$t('user.pse.sportType.placeholderSportType')">
           <el-option v-for="item in sportTypeList()" :key="item.value" :label="item.label" :value="item.value"/>
         </el-select>
         </el-form-item>
@@ -194,14 +194,14 @@
     <el-row :gutter="20">
       <el-col :span="8">
         <el-form-item :label="$t('user.drinkingSituation.drinkingFrequency')">
-          <el-select v-model="form.drinkingFrequency" :placeholder="$t('views.pleaseSelect')">
+          <el-select v-model="form.drinkingFrequency" :placeholder="$t('user.drinkingSituation.placeholderDrinkingFrequency')">
           <el-option v-for="item in timesList()" :key="item.value" :label="item.label" :value="item.value"/>
         </el-select>
         </el-form-item>
       </el-col>
       <el-col :span="8">
         <el-form-item :label="$t('user.drinkingSituation.drinkingAge')">
-          <el-input v-model="form.drinkingAge" type="number" />
+          <el-input v-model="form.drinkingAge" type="number" :placeholder="$t('user.drinkingSituation.placeholderDrinkingAge')" />
         </el-form-item>
       </el-col>
     </el-row>
@@ -210,19 +210,19 @@
     <el-row :gutter="20">
       <el-col :span="8">
         <el-form-item :label="$t('user.smokingSituation.smokingFrequency')">
-          <el-select v-model="form.smokingFrequency" :placeholder="$t('views.pleaseSelect')">
+          <el-select v-model="form.smokingFrequency" :placeholder="$t('user.smokingSituation.placeholderSmokingFrequency')">
           <el-option v-for="item in timesList()" :key="item.value" :label="item.label" :value="item.value"/>
         </el-select>
         </el-form-item>
       </el-col>
       <el-col :span="8">
         <el-form-item :label="$t('user.smokingSituation.smokingAge')">
-          <el-input v-model="form.smokingAge" type="number" />
+          <el-input v-model="form.smokingAge" type="number" :placeholder="$t('user.smokingSituation.placeholderSmokingAge')" />
         </el-form-item>
       </el-col>
       <el-col :span="8">
         <el-form-item :label="$t('user.smokingSituation.passive')">
-          <el-select v-model="form.smokingPassive" :placeholder="$t('views.pleaseSelect')">
+          <el-select v-model="form.smokingPassive" :placeholder="$t('user.smokingSituation.placeholderPassive')">
           <el-option v-for="item in timesList()" :key="item.value" :label="item.label" :value="item.value"/>
         </el-select>
         </el-form-item>
@@ -232,7 +232,7 @@
     <h4>{{ $t('user.eatingHabit.eatingHabit') }}</h4>
     <el-row :gutter="0">
       <el-col :span="24">
-        <el-form-item :label="$t('user.eatingHabit.eatingHabit')">
+        <el-form-item :label="$t('user.eatingHabit.eatingHabit2')">
           <el-checkbox-group v-model="form.eatingHabit">
             <el-checkbox 
               v-for="item in eatingHabitList()" 

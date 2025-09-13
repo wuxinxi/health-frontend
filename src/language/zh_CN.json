@@ -357,12 +357,14 @@
       "pse": "体力与运动情况",
       "sportFrequency": {
         "sportFrequency": "锻炼频率",
+        "placeholderSportFrequency": "请选择锻炼频率",
         "frequency1": ">5 次/周",
         "frequency2": "3-4 次/周",
         "frequency3": "<=2 次/周"
       },
       "sportTimePerSession": {
         "sportTimePerSession": "每次锻炼时间",
+        "placeholderSportTimePerSession": "请选择每次锻炼时间",
         "time1": "<=20 分钟",
         "time2": "21-40 分钟",
         "time3": "41-60 分钟",
@@ -370,6 +372,7 @@
       },
       "sportType": {
         "sportType": "锻炼方式",
+        "placeholderSportType": "请选择锻炼方式",
         "type1": "散步",
         "type2": "跑步",
         "type3": " 自行车",
@@ -389,16 +392,22 @@
     "drinkingSituation": {
       "drinkingSituation": "饮酒情况",
       "drinkingFrequency": "饮酒频率",
-      "drinkingAge": "酒龄"
+      "placeholderDrinkingFrequency": "请选择饮酒频率",
+      "drinkingAge": "酒龄",
+      "placeholderDrinkingAge": "请输入酒龄"
     },
     "smokingSituation": {
       "smokingSituation": "吸烟情况",
       "smokingFrequency": "吸烟频率",
+      "placeholderSmokingFrequency": "请选择吸烟频率",
       "smokingAge": "烟龄",
-      "passive": "被动吸烟"
+      "placeholderSmokingAge": "请输入烟龄",
+      "passive": "被动吸烟",
+      "placeholderPassive": "请选择被动吸烟频率"
     },
     "eatingHabit": {
       "eatingHabit": "饮食习惯",
+      "eatingHabit2": "饮食习惯",
       "habit1": "常清淡",
       "habit2": "常素食",
       "habit3": "常盐重",
@@ -1310,5 +1319,8 @@
     "placeholderAccount": "请输入您的账号",
     "placeholderPassword": "请输入您的密码",
     "placeholderVerifyCode": "请输入验证码"
+    },
+    "ext": {
+      "placeholderWaistline": "请输入腰围"
     }
 }

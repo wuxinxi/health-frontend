@@ -41,7 +41,7 @@
             <el-option v-for="populationClassification in populationClassificationList()"
               :key="populationClassification.value" :label="populationClassification.label"
               :value="populationClassification.value">
-            </el-option>"
+            </el-option>
           </el-select>
         </el-form-item>
       </el-col>
@@ -78,7 +78,7 @@
       </el-col>
       <el-col :span="8">
         <el-form-item :label="$t('views.whr.indicators.waistLine')">
-          <el-input v-model="form.waist" suffix="cm" />
+          <el-input v-model="form.waist" suffix="cm" :placeholder="$t('ext.placeholderWaistline')" />
         </el-form-item>
       </el-col>
     </el-row>

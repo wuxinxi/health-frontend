@@ -183,7 +183,7 @@
       "freelancer": "Freelancers"
     },
     "edu": {
-      "edu": "Education level",
+      "edu": "Education",
       "postgraduate": "Postgraduate",
       "bachelor": "University undergraduate",
       "college": "Junior college",
@@ -236,7 +236,7 @@
       "medicalAccompaniment": "Medical accompaniment"
     },
     "populationClassification": {
-      "populationClassification": "Population classification",
+      "populationClassification": "Group",
       "generalPopulation": "General population",
       "subHealthyPopulation": "Sub - healthy population",
       "patientPopulation": "Patient population",
@@ -266,7 +266,7 @@
       "gynecologicalInflammation": "Gynecological Inflammation"
     },
     "medicationHistory": {
-      "medicationHistory": "Medication History",
+      "medicationHistory": "MH",
       "none": "None",
       "antihypertensive": "Antihypertensive Drugs",
       "hypoglycemic": "Hypoglycemic Drugs",
@@ -278,7 +278,7 @@
       "laxative": "Laxatives"
     },
     "drugAllergy": {
-      "drugAllergy": "Drug Allergy History",
+      "drugAllergy": "DAH",
       "none": "None",
       "penicillin": "Penicillin",
       "sulfonamide": "Sulfonamides",
@@ -287,7 +287,7 @@
       "other": "Other"
     },
     "itemAllergy": {
-      "itemAllergy": "Item Allergy History",
+      "itemAllergy": "AH",
       "none": "None",
       "egg": "Eggs",
       "milk": "Milk",
@@ -297,14 +297,14 @@
       "other": "Other"
     },
     "exposure": {
-      "exposure": "Exposure History",
+      "exposure": "EH",
       "none": "None",
       "chemical": "Chemicals",
       "poison": "Poisons",
       "radiation": "Radiation"
     },
     "geneticHistory": {
-      "geneticHistory": "Genetic Disease History",
+      "geneticHistory": "FH",
       "none": "None",
       "hypertension": "Hypertension",
       "diabetes": "Diabetes",
@@ -319,7 +319,7 @@
       "familyMedicalHistory": "Family Medical History",
       "father": "Father",
       "mather": "Mather",
-      "brothersAndSisters": "Brothers And Sisters",
+      "brothersAndSisters": "Sibs",
       "children": "Chidren",
       "diseases": "Diseases",
       "none": "None",
@@ -355,20 +355,23 @@
     "pse": {
       "pse": "Physical Strength and Exercise Status",
       "sportFrequency": {
-        "sportFrequency": "Exercise Frequency",
+        "sportFrequency": "EF",
+        "placeholderSportFrequency": "Exercise Frequency",
         "frequency1": ">5 times/week",
         "frequency2": "3-4 times/week",
         "frequency3": "≤2 times/week"
       },
       "sportTimePerSession": {
-        "sportTimePerSession": "Duration per Exercise Session",
+        "sportTimePerSession": "Duration",
+        "placeholderSportTimePerSession": "Duration per Exercise Session",
         "time1": "≤20 minutes",
         "time2": "21-40 minutes",
         "time3": "41-60 minutes",
         "time4": ">60 minutes"
       },
       "sportType": {
-        "sportType": "Exercise Modality",
+        "sportType": "Modality",
+        "placeholderSportType": "Exercise Modality",
         "type1": "Walking",
         "type2": "Jogging/Running",
         "type3": "Cycling",
@@ -381,23 +384,30 @@
       "times": {
         "nerver": "Never",
         "sometimes": "Occasionally",
+
         "often": "Frequently",
         "always": "Daily"
       }
     },
     "drinkingSituation": {
       "drinkingSituation": "Alcohol Consumption Status",
-      "drinkingFrequency": "Alcohol Intake Frequency",
-      "drinkingAge": "Duration of Alcohol Use (Years)"
+      "drinkingFrequency": "DF",
+      "placeholderDrinkingFrequency": "Alcohol Drinking Frequency",
+      "drinkingAge": "ADHD",
+      "placeholderDrinkingAge": "Duration of Alcohol Use (Years)"
     },
     "smokingSituation": {
       "smokingSituation": "Smoking Status",
-      "smokingFrequency": "Cigarette Smoking Frequency",
-      "smokingAge": "Smoking Duration (Years)",
-      "passive": "Passive Smoking"
+      "smokingFrequency": "SF",
+      "placeholderSmokingFrequency": "Cigarette Smoking Frequency",
+      "smokingAge": "Smk. Dur.",
+      "placeholderSmokingAge": "Smoking Duration (Years)",
+      "passive": "Exposure",
+      "placeholderPassive": "Exposure to Secondhand Smoke"
     },
     "eatingHabit": {
-      "eatingHabit": "Dietary Habits",
+      "eatingHabit": "Eating Habits",
+      "eatingHabit2": "Habits",
       "habit1": "Regular Light Diet",
       "habit2": "Regular Vegetarian Diet",
       "habit3": "High-Salt Diet",
@@ -450,7 +460,7 @@
     "whr": {
       "title": "Body Measurements",
       "indicators": {
-        "waistLine": "Waist Circumference",
+        "waistLine": "WC",
         "hipLine": "Hip Circumference",
         "ratio": "Waist-Hip Ratio"
       },
@@ -900,7 +910,7 @@
     "otherInfo": "Other information",
     "selectDate": "Select Date",
     "bloodType": "Blood Type",
-    "rhType": "RH Blood Type",
+    "rhType": "RH Blood",
     "required": {
       "address": "Address is required",
       "birthday": "Birthday is required",
@@ -1307,5 +1317,8 @@
     "placeholderAccount": "Enter account",
     "placeholderPassword": "Enter password",
     "placeholderVerifyCode": "Enter verify code"
+  },
+  "ext": {
+    "placeholderWaistline": "Enter waistline"
   }
 }
