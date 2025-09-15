@@ -253,7 +253,7 @@ export const constantRoutes = [
   },
   {
     path: '/statistics/dashboard2',
-    component: () => import('@/views/health/dashboard/index2'),
+    component: () => import('@/views/health/datascreen/index'),
     meta: { showAIFloatingWindow: false },
     hidden: true,
   },

@@ -296,6 +296,18 @@ export function createUniqueString() {
 }
 
 /**
+ * @description 生成随机数
+ * @param {Number} min 最小值
+ * @param {Number} max 最大值
+ * @returns {Number}
+ */
+export function randomNum(min, max) {
+  // 生成 [min, max] 范围内的随机整数（原逻辑不变，仅移除类型注解）
+  let num = Math.floor(Math.random() * (min - max) + max);
+  return num;
+}
+
+/**
  * Check if an element has a class
  * @param {HTMLElement} elm
  * @param {string} cls
