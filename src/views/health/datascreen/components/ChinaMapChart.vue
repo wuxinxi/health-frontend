@@ -13,81 +13,106 @@ import ECharts from "../echarts/index.vue";
 
 echarts.registerMap("china", mapJson);
 
+// ECharts 中国地图配置项
+// 核心功能：绘制深色主题的中国地图，聚焦甘肃区域，支持hover省份高亮效果
 const option = {
+  // 1. 提示框配置（鼠标交互时显示的信息框）
   tooltip: {
-    trigger: "item"
+    trigger: "item", // 触发方式：hover到"具体区域"（如单个省份）时显示提示框
+    // 注：可后续添加formatter自定义提示内容，例：显示省份名称+数值
   },
+
+  // 2. 布局网格配置（控制图表整体边距，避免内容贴边或被截断）
   grid: {
-    left: "0px",
-    right: "80px",
-    top: "10px",
-    bottom: "10px"
+    left: "0px", // 图表左边缘距离容器左侧的距离
+    right: "80px", // 图表右边缘距离容器右侧的距离（预留空间，可后续加图例）
+    top: "10px", // 图表上边缘距离容器顶部的距离
+    bottom: "10px" // 图表下边缘距离容器底部的距离
   },
+
+  // 3. 地理坐标系（核心：定义中国地图的样式、位置和交互）
   geo: {
-    map: "china",
-    zoom: 1.6,
-    center: [102.848234, 35.82333],
+    map: "china", // 地图类型：使用"中国地图"（需提前引入中国地图GeoJSON数据）
+    zoom: 1.6, // 地图初始缩放比例（1.6倍放大，使地图细节更清晰）
+    center: [102.848234, 35.82333], // 地图中心点坐标（经度, 纬度）→ 定位在甘肃省附近
     scaleLimit: {
-      min: 0.8
+      min: 0.8 // 地图最小缩放限制（防止过度缩小导致地图模糊或变形）
     },
+
+    // 3.1 地图标签（省份名称，如"甘肃""陕西"）默认样式
     label: {
-      color: "#fff",
-      show: true
+      color: "#fff", // 标签文字颜色：白色（适配深色地图背景，避免看不清）
+      show: true // 是否显示标签：是（默认显示所有省份名称）
     },
+
+    // 3.2 鼠标hover（悬浮）时的强调样式（突出当前选中的省份）
     emphasis: {
+      // hover时标签样式（保持与默认一致，避免文字消失）
       label: {
-        color: "#fff",
-        show: true
+        color: "#fff", // 标签文字仍为白色
+        show: true // hover时仍显示标签
       },
+      // hover时省份填充色（比默认色更亮，增强视觉反馈）
       itemStyle: {
         areaColor: {
-          x: 0,
-          y: 0,
-          x2: 0,
-          y2: 1,
-          colorStops: [
-            { offset: 0, color: "#073684" },
-            { offset: 1, color: "#2B91B7" }
+          x: 0, // 渐变起始x坐标（0表示左）
+          y: 0, // 渐变起始y坐标（0表示上）
+          x2: 0, // 渐变结束x坐标（0表示左，即垂直渐变）
+          y2: 1, // 渐变结束y坐标（1表示下）
+          colorStops: [ // 渐变颜色节点
+            { offset: 0, color: "#073684" }, // 起始色：深蓝色
+            { offset: 1, color: "#2B91B7" }  // 结束色：亮蓝色（hover时更醒目）
           ]
         }
       }
     },
-    roam: false,
+
+    roam: false, // 是否允许鼠标操作地图：false（禁止缩放、平移，固定视角）
+    // 3.3 地图默认样式（未hover时的基础样式）
     itemStyle: {
+      // 省份填充色（垂直渐变，营造深色主题氛围）
       areaColor: {
         x: 0,
         y: 0,
         x2: 0,
         y2: 1,
         colorStops: [
-          { offset: 0, color: "#073684" },
-          { offset: 1, color: "#061E3D" }
+          { offset: 0, color: "#073684" }, // 起始色：深蓝色
+          { offset: 1, color: "#061E3D" }  // 结束色：深黑色（增强层次感）
         ]
       },
-      // 简化线性渐变创建（移除TS类型约束，直接调用echarts.graphic.LinearGradient）
+      // 省份边界线颜色（线性渐变，避免边界单调）
       borderColor: new echarts.graphic.LinearGradient(
-        0,
-        0,
-        0,
-        1,
+        0, 0, // 渐变起始点（左上角）
+        0, 1, // 渐变结束点（左下角，垂直渐变）
         [
-          { offset: 0, color: "#00F6FF" },
-          { offset: 1, color: "#87ADCB" }
+          { offset: 0, color: "#00F6FF" }, // 起始色：亮青色
+          { offset: 1, color: "#87ADCB" }  // 结束色：浅灰色
         ],
-        false
+        false // 是否使用全局坐标：否（仅作用于边界线）
       ),
-      shadowColor: "rgba(10,76,139,1)",
-      shadowOffsetY: 0,
-      shadowBlur: 60,
-      borderWidth: 1
+      shadowColor: "rgba(10,76,139,1)", // 地图整体阴影颜色：深蓝色（增强立体感）
+      shadowOffsetY: 0, // 阴影垂直偏移量：0（无上下偏移）
+      shadowBlur: 60, // 阴影模糊程度：60（强模糊，营造发光效果）
+      borderWidth: 1 // 省份边界线宽度：1px（清晰但不突兀）
     },
+
+    // 3.4 地图专属提示框（优先级高于外层tooltip，可单独配置）
     tooltip: {
-      show: true,
-      formatter: (params) => "A"
+      show: true, // 是否显示提示框：是
+      formatter: (params) => "A" // 临时占位内容（后续需修改，例：`${params.name}：${params.value}人`）
     }
   },
+
+  // 4. 数据系列（目前为空，用于后续叠加地图层）
+  // 示例场景：可添加散点（标记景点）、热力图（客流量）、流动线（人员流动）等
   series: [
-   
+    // 后续可补充配置，例：
+    // {
+    //   type: "scatter", // 散点图类型（标记城市位置）
+    //   coordinateSystem: "geo", // 基于geo坐标系（绑定地图）
+    //   data: [/* 散点数据，含经纬度和数值 */]
+    // }
   ]
 };
 </script>
