@@ -8,8 +8,11 @@
         <div class="header-ct">
           <div class="header-ct-title">
             <span>{{ $t('common.systemTitle') }}</span>
-            <div class="header-ct-warning">平台高峰预警信息（2条）</div>
+           
+            <!-- <div class="header-ct-warning">平台高峰预警信息（2条）</div> -->
+            <StatisticsChart />
           </div>
+           
         </div>
         <div class="header-ri">
           <span class="header-download"></span>
@@ -107,6 +110,7 @@ import HotPlateChart from "./components/HotPlateChart.vue";
 import MaleFemaleRatioChart from "./components/MaleFemaleRatioChart.vue";
 import OverNext30Chart from "./components/OverNext30Chart.vue";
 import PlatformSourceChart from "./components/PlatformSourceChart.vue";
+import StatisticsChart from "./components/StatisticsChart.vue";
 
 const router = useRouter();
 const dataScreenRef = ref(null); // 页面容器引用
