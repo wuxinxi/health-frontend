@@ -7,88 +7,12 @@
 </template>
 
 <script setup>
-// 导入ECharts核心配置和组件（移除TS类型引用）
+import mapJson from "../assets/china.json";
 import echarts from "../echarts/config/index.js";
 import ECharts from "../echarts/index.vue";
-// 导入中国地图JSON数据
-import mapJson from "../assets/china.json";
 
-// 注册中国地图（移除TS类型断言，直接传递参数）
 echarts.registerMap("china", mapJson);
 
-// 飞机路径SVG路径（保留原定义）
-const planePath =
-  "path://M1705.06,1318.313v-89.254l-319.9-221.799l0.073-208.063c0.521-84.662-26.629-121.796-63.961-121.491c-37.332-0.305-64.482,36.829-63.961,121.491l0.073,208.063l-319.9,221.799v89.254l330.343-157.288l12.238,241.308l-134.449,92.931l0.531,42.034l175.125-42.917l175.125,42.917l0.531-42.034l-134.449-92.931l12.238-241.308L1705.06,1318.313z";
-
-// 地图线路数据（保留原数组结构，移除TS类型约束）
-const data = [
-  {
-    fromName: "北京",
-    toName: "上海",
-    coords: [
-      [116.4551, 40.2539],
-      [121.4648, 31.2891]
-    ]
-  },
-  {
-    fromName: "上海",
-    toName: "北京",
-    coords: [
-      [121.4648, 31.2891],
-      [116.4551, 40.2539]
-    ]
-  },
-  {
-    fromName: "北京",
-    toName: "广州",
-    coords: [
-      [116.4551, 40.2539],
-      [113.5107, 23.2196]
-    ]
-  },
-  {
-    fromName: "广州",
-    toName: "北京",
-    coords: [
-      [113.5107, 23.2196],
-      [116.4551, 40.2539]
-    ]
-  },
-  {
-    fromName: "北京",
-    toName: "成都",
-    coords: [
-      [116.4551, 40.2539],
-      [103.9526, 30.7617]
-    ]
-  },
-  {
-    fromName: "成都",
-    toName: "北京",
-    coords: [
-      [103.9526, 30.7617],
-      [116.4551, 40.2539]
-    ]
-  },
-  {
-    fromName: "成都",
-    toName: "新疆维吾尔自治区",
-    coords: [
-      [103.9526, 30.7617],
-      [85.294711, 41.371801]
-    ]
-  },
-  {
-    fromName: " 新疆维吾尔自治区",
-    toName: "成都",
-    coords: [
-      [85.294711, 41.371801],
-      [103.9526, 30.7617]
-    ]
-  }
-];
-
-// ECharts核心配置项（移除ECOption类型，简化线性渐变调用）
 const option = {
   tooltip: {
     trigger: "item"
@@ -101,8 +25,8 @@ const option = {
   },
   geo: {
     map: "china",
-    zoom: 1.5,
-    center: [102.848234, 32.82333],
+    zoom: 1.6,
+    center: [102.848234, 35.82333],
     scaleLimit: {
       min: 0.8
     },
@@ -158,51 +82,12 @@ const option = {
       borderWidth: 1
     },
     tooltip: {
-      show: false
+      show: true,
+      formatter: (params) => "A"
     }
   },
   series: [
-    {
-      name: "",
-      type: "lines",
-      coordinateSystem: "geo",
-      zlevel: 1,
-      effect: {
-        show: true,
-        period: 6,
-        trailLength: 0.7,
-        color: "red",
-        symbolSize: 3
-      },
-      lineStyle: {
-        color: "#fff",
-        width: 0,
-        curveness: 0.2
-      },
-      data // 直接传递线路数据
-    },
-    {
-      name: "",
-      type: "lines",
-      coordinateSystem: "geo",
-      zlevel: 2,
-      symbol: ["none", "arrow"],
-      symbolSize: 10,
-      effect: {
-        show: true,
-        period: 6,
-        trailLength: 0,
-        symbol: planePath, // 使用飞机路径
-        symbolSize: 15
-      },
-      lineStyle: {
-        color: "#fff",
-        width: 1,
-        opacity: 0.6,
-        curveness: 0.2
-      },
-      data // 直接传递线路数据
-    }
+   
   ]
 };
 </script>
@@ -212,6 +97,7 @@ const option = {
   width: 100%;
   height: 100%;
 }
+
 .map-ball {
   position: absolute;
   top: 50%;
@@ -219,6 +105,7 @@ const option = {
   width: 900px;
   height: 900px;
   transform: translate(-50%, -50%);
+
   img {
     width: 500px;
     height: 500px;

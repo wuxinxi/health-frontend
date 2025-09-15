@@ -3,28 +3,28 @@
     <div class="dataScreen-content" ref="dataScreenRef">
       <div class="dataScreen-header">
         <div class="header-lf">
-          <span class="header-screening" @click="router.push(HOME_URL)">首页</span>
+          <span class="header-screening" @click="router.push(HOME_URL)"></span>
         </div>
         <div class="header-ct">
           <div class="header-ct-title">
-            <span>智慧旅游可视化大数据展示平台</span>
+            <span>{{ $t('common.systemTitle') }}</span>
             <div class="header-ct-warning">平台高峰预警信息（2条）</div>
           </div>
         </div>
         <div class="header-ri">
-          <span class="header-download">统计报告</span>
-          <span class="header-time">当前时间：{{ time }}</span>
+          <span class="header-download"></span>
+          <span class="header-time">{{ time }}</span>
         </div>
       </div>
       <div class="dataScreen-main">
         <div class="dataScreen-lf">
           <div class="dataScreen-top">
             <div class="dataScreen-main-title">
-              <span>实时游客统计</span>
+              <span>设备类型分布</span>
               <img src="./images/dataScreen-title.png" alt="" />
             </div>
             <div class="dataScreen-main-chart">
-              <RealTimeAccessChart />
+              <DeviceTypeChart />
             </div>
           </div>
           <div class="dataScreen-center">
@@ -48,21 +48,7 @@
         </div>
         <div class="dataScreen-ct">
           <div class="dataScreen-map">
-            <div class="dataScreen-map-title">景区实时客流量</div>
-            <!-- <vue3-seamless-scroll
-              :list="alarmData"
-              class="dataScreen-alarm"
-              :step="0.5"
-              :hover="true"
-              :limitScrollNum="3"
-            >
-              <div class="dataScreen-alarm">
-                <div class="map-item" v-for="item in alarmData" :key="item.id">
-                  <img src="./images/dataScreen-alarm.png" alt="" />
-                  <span class="map-alarm sle">{{ item.label }} 预警：{{ item.warnMsg }}</span>
-                </div>
-              </div>
-            </vue3-seamless-scroll> -->
+            <div class="dataScreen-map-title">设备地域分布</div>
             <ChinaMapChart />
           </div>
           <div class="dataScreen-cb">
@@ -116,11 +102,11 @@ import { useRouter } from "vue-router";
 import AgeRatioChart from "./components/AgeRatioChart.vue";
 import AnnualUseChart from "./components/AnnualUseChart.vue";
 import ChinaMapChart from "./components/ChinaMapChart.vue";
+import DeviceTypeChart from "./components/DeviceTypeChart.vue";
 import HotPlateChart from "./components/HotPlateChart.vue";
 import MaleFemaleRatioChart from "./components/MaleFemaleRatioChart.vue";
 import OverNext30Chart from "./components/OverNext30Chart.vue";
 import PlatformSourceChart from "./components/PlatformSourceChart.vue";
-import RealTimeAccessChart from "./components/RealTimeAccessChart.vue";
 
 const router = useRouter();
 const dataScreenRef = ref(null); // 页面容器引用
