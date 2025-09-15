@@ -2214,7 +2214,7 @@
       "type": "Feature",
       "properties": {
         "adcode": 150000,
-        "name": "内蒙古自治区",
+        "name": "内蒙古",
         "center": [111.670801, 40.818311],
         "centroid": [114.077429, 44.331087],
         "childrenNum": 12,

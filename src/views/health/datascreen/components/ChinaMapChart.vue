@@ -42,7 +42,27 @@ const option = {
     // 3.1 地图标签（省份名称，如"甘肃""陕西"）默认样式
     label: {
       color: "#fff", // 标签文字颜色：白色（适配深色地图背景，避免看不清）
-      show: true // 是否显示标签：是（默认显示所有省份名称）
+      show: true, // 是否显示标签：是（默认显示所有省份名称）
+      fontSize : 15,
+      formatter: (params) => {
+        if (params.name === '甘肃') {
+          return `{gs|${params.name}}`;
+        }
+         if (params.name === '内蒙古') {
+          return `{nmg|${params.name}}`;
+        }
+        return params.name;
+      },
+      rich: {
+        gs: {
+          fontSize: 15, 
+          padding: [0, 100, 80, 0]
+        },
+        nmg: {
+          fontSize: 15, 
+          padding: [0, 0, 0, 100]
+        }
+      }
     },
 
     // 3.2 鼠标hover（悬浮）时的强调样式（突出当前选中的省份）
@@ -50,7 +70,27 @@ const option = {
       // hover时标签样式（保持与默认一致，避免文字消失）
       label: {
         color: "#fff", // 标签文字仍为白色
-        show: true // hover时仍显示标签
+        show: true, // hover时仍显示标签,
+        fontSize : 18,
+         formatter: (params) => {
+        if (params.name === '甘肃') {
+          return `{gs|${params.name}}`;
+        }
+         if (params.name === '内蒙古') {
+          return `{nmg|${params.name}}`;
+        }
+        return params.name;
+      },
+      rich: {
+        gs: {
+          fontSize: 18, 
+          padding: [0, 100, 80, 0]
+        },
+        nmg: {
+          fontSize: 18, 
+          padding: [0, 0, 0, 100]
+        }
+      },
       },
       // hover时省份填充色（比默认色更亮，增强视觉反馈）
       itemStyle: {
