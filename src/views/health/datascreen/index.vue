@@ -45,7 +45,7 @@
               <img src="./images/dataScreen-title.png" alt="" />
             </div>
             <div class="dataScreen-main-chart">
-              <AgeRatioChart />
+              <AgeRatioChart :ageData="ageData"/>
             </div>
           </div>
         </div>
@@ -113,7 +113,7 @@ import PlatformSourceChart from "./components/PlatformSourceChart.vue";
 import StatisticsChart from "./components/StatisticsChart.vue";
 
 import { selectDeviceCounts } from '@/api/health/device';
-import { getUserGenderStatistics } from '@/api/health/user_healths_statistics';
+import { getUserGenderStatistics, getUserAgeStatistics } from '@/api/health/user_healths_statistics';
 
 const genderStatistics = ref({
   man: 0,
@@ -122,6 +122,8 @@ const genderStatistics = ref({
 
 const deviceStatistics = ref([])
 const deviceCount = ref(0)
+
+const ageData = ref([])
 
 const router = useRouter();
 const dataScreenRef = ref(null); // 页面容器引用
@@ -177,6 +179,29 @@ function getDeviceName(type) {
     case 6: return '物联网血糖仪';
     default: return '未知设备';
   }
+}
+
+getAgeStatistics()
+function getAgeStatistics() {
+  getUserAgeStatistics().then(res => {
+    const statistics = res.data
+    const age0_18 = statistics.age0_18
+    const age19_30 = statistics.age19_30
+    const age31_45 = statistics.age31_45
+    const age46_60 = statistics.age46_60
+    const age61_75 = statistics.age61_75
+    const age75Plus = statistics.age75Plus
+
+    ageData.value = [
+    { value: age0_18, name: '0-18岁' },
+    { value: age19_30, name: '19-30岁' },
+    { value: age31_45, name: '31-45岁' },
+    { value: age46_60, name: '46-60岁' },
+    { value: age61_75, name: '61-75岁' },
+    { value: age75Plus, name: '75岁以上' },
+    ]
+
+  })
 }
 
 

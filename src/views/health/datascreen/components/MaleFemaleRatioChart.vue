@@ -93,7 +93,7 @@ const option = computed(() => ({
         offset: [0, -20],
         fontSize: 12,
         formatter: () => {
-          return `男士 ${props.data.man * 100}%`;
+          return `男士 ${(props.data.man * 100).toFixed(2)}%`;
         }
       }
     },
@@ -113,7 +113,7 @@ const option = computed(() => ({
         offset: [0, -20],
         fontSize: 12,
         formatter: () => {
-          return `女士 ${props.data.woman * 100}%`;
+          return `女士 ${(props.data.woman * 100).toFixed(2)}%`;
         }
       }
     }

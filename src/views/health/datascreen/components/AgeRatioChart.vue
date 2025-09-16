@@ -8,18 +8,18 @@
 <script setup>
 import ECharts from "../echarts/index.vue";
 
-let data = [
-  { value: 200, name: "10岁以下", percentage: "16%" },
-  { value: 110, name: "10 - 18岁", percentage: "8%" },
-  { value: 150, name: "18 - 30岁", percentage: "12%" },
-  { value: 310, name: "30 - 40岁", percentage: "24%" },
-  { value: 250, name: "40 - 60岁", percentage: "20%" },
-  { value: 260, name: "60岁以上", percentage: "20%" }
-];
+const props = defineProps({
+  ageData: {
+    type: Array,
+    default: () => []
+  }
+})
 
 const colors = ["#F6C95C", "#EF7D33", "#1F9393", "#184EA1", "#81C8EF", "#9270CA"];
 
-const option = {
+const ageData = computed(() => props.ageData.filter((item) => item.value > 0))
+
+const option = computed(()=> ({
   color: colors,
   tooltip: {
     show: true,
@@ -34,8 +34,8 @@ const option = {
     itemWidth: 14,
     formatter: function (name) {
       let text = "";
-      data.forEach((val) => {
-        if (val.name === name) text = " " + name + "　 " + val.percentage;
+      ageData.value.forEach((val) => {
+        if (val.name === name) text = " " + name + "　 " + val.value + "人";
       });
       return text;
     },
@@ -55,9 +55,6 @@ const option = {
         position: "inside",
         show: true,
         color: "#fff",
-        formatter: function (params) {
-          return params.data.percentage;
-        },
         rich: {
           b: {
             fontSize: 16,
@@ -70,11 +67,10 @@ const option = {
         shadowColor: "rgba(0, 0, 0, 0.2)",
         shadowBlur: 10
       },
-      data: data.map((val, index) => {
+      data: ageData.value.map((val, index) => {
         return {
           value: val.value,
           name: val.name,
-          percentage: val.percentage,
           itemStyle: {
             borderWidth: 10,
             shadowBlur: 20,
@@ -96,7 +92,7 @@ const option = {
           value: 1000,
           name: "",
           label: {
-            show: true,
+            show: false,
             formatter: "{a|本日总数}",
             rich: {
               a: {
@@ -111,7 +107,8 @@ const option = {
       ]
     }
   ]
-};
+}))
+
 </script>
 <style lang="scss" scoped>
 .echarts {
