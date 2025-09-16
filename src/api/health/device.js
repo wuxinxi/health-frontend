@@ -42,3 +42,11 @@ export function delDevice(id) {
     method: 'delete'
   })
 }
+
+// 查询每种设备总数
+export function selectDeviceCounts() {
+  return request({
+    url: '/health/device/selectDeviceStatistics',
+    method: 'get',
+  })
+}

@@ -1,6 +1,6 @@
 <template>
   <div class="actual-total">
-    <div class="expect-total">总设备数<i> 999999 </i>人</div>
+    <div class="expect-total">总设备数<i> {{ deviceCount }} </i>台</div>
   </div>
   <div class="echarts">
     <ECharts
@@ -18,22 +18,25 @@ const props = defineProps({
   deviceTypeData: {
     type: Array,
     default: () => [
-      { value: 90, name: '便携式健康一体机' },
-      { value: 15, name: '分体式健康一体机' },
-      { value: 10, name: '健康小站' },
-      { value: 3, name: '健康小屋' },
+      { value: 0, name: '便携式健康一体机' },
+      { value: 0, name: '分体式健康一体机' },
+      { value: 0, name: '健康小站' },
+      { value: 0, name: '健康小屋' },
       { value: 0, name: '血压计' },
       { value: 0, name: '血糖仪' },
       { value: 0, name: '云手表' },
     ],
+  },
+  deviceCount: {
+    type: Number,
+    default: 0,
   },
 })
 
 const deviceTypeData = computed(() =>
   props.deviceTypeData.filter((item) => item.value > 0)
 )
-
-const option = {
+const option = computed(() => ({
   title: {
     text: '',
     left: 'center',
@@ -79,7 +82,8 @@ const option = {
       },
     },
   ],
-}
+}));
+
 </script>
 
 <style lang="scss" scoped>
@@ -100,7 +104,7 @@ const option = {
     position: absolute;
     top: -30px;
     right: 5px;
-    font-size: 14px;
+    font-size: 16px;
     color: #ffffff;
     i {
       font-style: normal;

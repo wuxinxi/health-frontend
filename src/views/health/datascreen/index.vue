@@ -8,11 +8,11 @@
         <div class="header-ct">
           <div class="header-ct-title">
             <span>{{ $t('common.systemTitle') }}</span>
-           
+
             <!-- <div class="header-ct-warning">平台高峰预警信息（2条）</div> -->
             <StatisticsChart />
           </div>
-           
+
         </div>
         <div class="header-ri">
           <span class="header-download"></span>
@@ -27,7 +27,7 @@
               <img src="./images/dataScreen-title.png" alt="" />
             </div>
             <div class="dataScreen-main-chart">
-              <DeviceTypeChart />
+              <DeviceTypeChart :deviceTypeData="deviceStatistics" :deviceCount="deviceCount" />
             </div>
           </div>
           <div class="dataScreen-center">
@@ -36,7 +36,7 @@
               <img src="./images/dataScreen-title.png" alt="" />
             </div>
             <div class="dataScreen-main-chart">
-              <MaleFemaleRatioChart :data="genderStatistics"/>
+              <MaleFemaleRatioChart :data="genderStatistics" />
             </div>
           </div>
           <div class="dataScreen-bottom">
@@ -112,12 +112,16 @@ import OverNext30Chart from "./components/OverNext30Chart.vue";
 import PlatformSourceChart from "./components/PlatformSourceChart.vue";
 import StatisticsChart from "./components/StatisticsChart.vue";
 
+import { selectDeviceCounts } from '@/api/health/device';
 import { getUserGenderStatistics } from '@/api/health/user_healths_statistics';
 
 const genderStatistics = ref({
   man: 0,
   woman: 0
 })
+
+const deviceStatistics = ref([])
+const deviceCount = ref(0)
 
 const router = useRouter();
 const dataScreenRef = ref(null); // 页面容器引用
@@ -148,6 +152,31 @@ function getGenderStatistics() {
       woman: femaleCount/count
     }
   })
+}
+
+getDeviceCounts()
+function getDeviceCounts(){
+  selectDeviceCounts().then(res=>{
+    const data = res.data.map(item => ({
+      value: item.device_count,
+      name: getDeviceName(item.device_type)
+    }));
+    deviceStatistics.value = data
+    deviceCount.value = data.reduce((a, b) => a + b.value, 0); 
+  })
+}
+
+function getDeviceName(type) {
+  switch(type) {
+    case 0: return '便携式健康一体机';
+    case 1: return '分体式健康一体机';
+    case 2: return 'AI健康管理机器人';
+    case 3: return '双联屏健康一体机';
+    case 4: return '组合式健康一体机';
+    case 5: return '物联网血压计';
+    case 6: return '物联网血糖仪';
+    default: return '未知设备';
+  }
 }
 
 
