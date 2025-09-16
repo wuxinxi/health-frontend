@@ -1,5 +1,8 @@
 <template>
   <div class="dataScreen-container">
+    <div class="dev-overlay" v-if="isDev">
+      <div class="dev-message">开发中，敬请期待</div>
+    </div>
     <div class="dataScreen-content" ref="dataScreenRef">
       <div class="dataScreen-header">
         <div class="header-lf">
@@ -132,6 +135,7 @@ const deptRankingData = ref([]);
 const router = useRouter();
 const dataScreenRef = ref(null); // 页面容器引用
 const time = ref(''); // 当前时间
+const isDev = ref(true); // 开发中状态控制
 let timer = null; // 定时器变量
 
 // 2. 页面挂载时执行（初始化缩放、监听窗口变化、启动时间更新）
@@ -218,8 +222,6 @@ function getAnnualStatisticsByDeptId() {
       percentage: `${Math.round(item.count / maxCount * 100)}%`,
       maxValue: maxCount
     }));
-
-    console.log(maxCount, deptRankingData.value);
   })
 }
 
@@ -258,4 +260,25 @@ onBeforeUnmount(() => {
 
 <style lang="scss" scoped>
 @import "./index.scss";
+
+.dev-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(5px);
+  z-index: 9999;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.dev-message {
+  color: white;
+  font-size: 2rem;
+  font-weight: bold;
+  text-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+}
 </style>
