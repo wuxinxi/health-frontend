@@ -36,7 +36,7 @@
               <img src="./images/dataScreen-title.png" alt="" />
             </div>
             <div class="dataScreen-main-chart">
-              <MaleFemaleRatioChart />
+              <MaleFemaleRatioChart :data="genderStatistics"/>
             </div>
           </div>
           <div class="dataScreen-bottom">
@@ -112,6 +112,13 @@ import OverNext30Chart from "./components/OverNext30Chart.vue";
 import PlatformSourceChart from "./components/PlatformSourceChart.vue";
 import StatisticsChart from "./components/StatisticsChart.vue";
 
+import { getUserGenderStatistics } from '@/api/health/user_healths_statistics';
+
+const genderStatistics = ref({
+  man: 0,
+  woman: 0
+})
+
 const router = useRouter();
 const dataScreenRef = ref(null); // 页面容器引用
 const time = ref(''); // 当前时间
@@ -127,6 +134,22 @@ onMounted(() => {
   window.addEventListener("resize", resize); // 监听窗口 resize 事件
   timer = setInterval(updateDateTime, 1000); // 每秒更新时间
 });
+
+getGenderStatistics()
+
+function getGenderStatistics() {
+  getUserGenderStatistics().then(res => {
+    const statistics = res.data
+    const maleCount = statistics.maleCount
+    const femaleCount = statistics.femaleCount
+    const count = maleCount + femaleCount
+    genderStatistics.value = {
+      man: maleCount/count,
+      woman: femaleCount/count
+    }
+  })
+}
+
 
 // 3. 响应式缩放逻辑（根据窗口尺寸计算缩放比例）
 const resize = () => {

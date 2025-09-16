@@ -2,8 +2,7 @@
   <div
     id="echarts"
     ref="chartRef"
-    :style="echartsStyle"
-  />
+    :style="echartsStyle"></div>
 </template>
 
 <script setup name="ECharts">

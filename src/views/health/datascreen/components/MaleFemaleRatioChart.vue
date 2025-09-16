@@ -19,16 +19,20 @@
 </template>
 
 <script setup>
+import { computed } from 'vue';
 import ECharts from "../echarts/index.vue";
 
-// 1. 男女比例数据（移除ChartProp接口，直接定义对象）
-let data = {
-  man: 0.6,
-  woman: 0.4
-};
+const props = defineProps({
+  data: {
+    type: Object,
+    default: () => ({
+      man: 0,
+      woman: 0
+    })
+  }
+});
 
-// 2. ECharts核心配置项（移除ECOption类型，简化函数逻辑）
-const option = {
+const option = computed(() => ({
   xAxis: {
     type: "value",
     show: false
@@ -60,8 +64,7 @@ const option = {
         fontSize: 12,
         lineHeight: 60,
         color: "rgba(255, 255, 255, 0.9)",
-        // 简化百分比计算（直接使用data.woman）
-        formatter: "{value}" + data.woman * 100 + "%",
+        formatter: "{value}" + props.data.woman * 100 + "%",
         rich: {
           a: {
             color: "transparent",
@@ -77,7 +80,7 @@ const option = {
     {
       type: "bar",
       barWidth: 20,
-      data: [data.man], // 直接传递男士比例数据
+      data: [props.data.man], // 直接传递男士比例数据
       z: 20,
       itemStyle: {
         borderRadius: 10,
@@ -89,9 +92,8 @@ const option = {
         position: "insideLeft",
         offset: [0, -20],
         fontSize: 12,
-        // 简化formatter函数（直接访问data.man）
         formatter: () => {
-          return `男士 ${data.man * 100}%`;
+          return `男士 ${props.data.man * 100}%`;
         }
       }
     },
@@ -110,14 +112,16 @@ const option = {
         position: "insideRight",
         offset: [0, -20],
         fontSize: 12,
-        // 简化formatter函数（直接访问data.woman）
         formatter: () => {
-          return `女士 ${data.woman * 100}%`;
+          return `女士 ${props.data.woman * 100}%`;
         }
       }
     }
   ]
-};
+}));
+
+// 由于使用了 computed，不再需要 watch
+// ECharts 组件内部已经监听了 option 的变化
 </script>
 
 <style lang="scss" scoped>
