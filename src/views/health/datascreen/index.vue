@@ -67,11 +67,11 @@
         <div class="dataScreen-rg">
           <div class="dataScreen-top">
             <div class="dataScreen-main-title">
-              <span>热门景区排行</span>
+              <span>机构排行</span>
               <img src="./images/dataScreen-title.png" alt="" />
             </div>
             <div class="dataScreen-main-chart">
-              <HotPlateChart />
+              <HotPlateChart :chartData="deptRankingData" />
             </div>
           </div>
           <div class="dataScreen-center">
@@ -114,6 +114,8 @@ import StatisticsChart from "./components/StatisticsChart.vue";
 
 import { selectDeviceCounts } from '@/api/health/device';
 import { getUserGenderStatistics, getUserAgeStatistics } from '@/api/health/user_healths_statistics';
+import { getUserAnnualStatisticsByDeptId } from '@/api/health/dashboard';
+
 
 const genderStatistics = ref({
   man: 0,
@@ -124,6 +126,8 @@ const deviceStatistics = ref([])
 const deviceCount = ref(0)
 
 const ageData = ref([])
+
+const deptRankingData = ref([]);
 
 const router = useRouter();
 const dataScreenRef = ref(null); // 页面容器引用
@@ -204,6 +208,20 @@ function getAgeStatistics() {
   })
 }
 
+getAnnualStatisticsByDeptId()
+function getAnnualStatisticsByDeptId() {
+  getUserAnnualStatisticsByDeptId().then(res => {
+    const maxCount = res.rows.reduce((acc, item) => acc + item.count, 0); 
+    deptRankingData.value = res.rows.map(item => ({
+      value: item.count,
+      name: item.deptName,
+      percentage: `${Math.round(item.count / maxCount * 100)}%`,
+      maxValue: maxCount
+    }));
+
+    console.log(maxCount, deptRankingData.value);
+  })
+}
 
 // 3. 响应式缩放逻辑（根据窗口尺寸计算缩放比例）
 const resize = () => {

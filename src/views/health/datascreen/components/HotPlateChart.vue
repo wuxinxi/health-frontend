@@ -2,8 +2,8 @@
   <!-- 热门板块 -->
   <div class="echarts-header">
     <span>排名</span>
-    <span>景区</span>
-    <span>预约数量</span>
+    <span>机构</span>
+    <span>体检数</span>
   </div>
   <div class="echarts">
     <ECharts :option="option" :resize="false" />
@@ -15,45 +15,18 @@ import ECharts from "../echarts/index.vue";
 // 导入排名图标资源
 import { ranking1, ranking2, ranking3, ranking4 } from "../assets/ranking-icon.js";
 
-// 1. 排名数据（移除ChartProp接口，直接定义数组）
-const data = [
-  {
-    value: 79999,
-    name: "峨眉山",
-    percentage: "80%",
-    maxValue: 100000
-  },
-  {
-    value: 59999,
-    name: "稻城亚丁",
-    percentage: "60%",
-    maxValue: 100000
-  },
-  {
-    value: 49999,
-    name: "九寨沟",
-    percentage: "50%",
-    maxValue: 100000
-  },
-  {
-    value: 39999,
-    name: "万里长城",
-    percentage: "40%",
-    maxValue: 100000
-  },
-  {
-    value: 29999,
-    name: "北京故宫",
-    percentage: "30%",
-    maxValue: 100000
+const props = defineProps({
+  chartData: {
+    type: Array,
+    default: () => []
   }
-];
+});
 
 // 2. 进度条颜色配置
 const colors = ["#1089E7", "#F57474", "#56D0E3", "#F8B448", "#8B78F6"];
 
 // 3. ECharts核心配置项（移除ECOption类型，简化函数参数）
-const option = {
+const option = computed(() => ({
   grid: {
     top: "5%",
     left: "7%",
@@ -77,7 +50,7 @@ const option = {
     {
       show: true,
       // 简化数据映射（移除ChartProp类型约束）
-      data: data.map(val => val.name),
+      data: props.chartData.map(val => val.name),
       inverse: true,
       axisLine: { show: false },
       splitLine: { show: false },
@@ -88,7 +61,7 @@ const option = {
         formatter: (value) => {
           let str = value.length > 6 ? value.slice(0, 6) + "..." : value;
           // 简化索引计算（移除ChartProp类型约束）
-          let index = data.map(item => item.name).indexOf(value) + 1;
+          let index = props.chartData.map(item => item.name).indexOf(value) + 1;
           return ["{" + (index > 3 ? "lg" : "lg" + index) + "|NO." + index + "}", "{title|" + str + "}"].join(" ");
         },
         rich: {
@@ -137,7 +110,7 @@ const option = {
     {
       show: true,
       inverse: true,
-      data: data.map(val => val.value), // 直接映射数值
+      data: props.chartData.map(val => val.value), // 直接映射数值
       axisLabel: {
         fontSize: 14,
         color: "#fff",
@@ -158,7 +131,7 @@ const option = {
       name: "条",
       type: "bar",
       yAxisIndex: 0,
-      data,
+      data: props.chartData,
       barWidth: 12,
       itemStyle: {
         borderRadius: 30,
@@ -184,7 +157,7 @@ const option = {
       type: "bar",
       yAxisIndex: 1,
       // 简化数据映射（移除ChartProp类型约束）
-      data: data.map((val) => {
+      data: props.chartData.map((val) => {
         if (!val.maxValue) return 5;
         return val.maxValue;
       }),
@@ -198,7 +171,7 @@ const option = {
       silent: true
     }
   ]
-};
+}));
 </script>
 
 <style lang="scss" scoped>
