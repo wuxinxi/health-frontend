@@ -174,7 +174,15 @@ const option = computed(() => ({
 }));
 
 const chartHeight = computed(() => {
-  return props.chartData.length > 2 ? 'calc(100% - 56px)' : '40%';
+  const dataSize = props.chartData.length;
+  if(dataSize === 1) {
+    return '20%'
+  } else if (dataSize === 2) {
+    return '40%'
+  } else if (dataSize === 3) {
+    return '60%'
+  }
+  return 'calc(100% - 56px)';
 });
 </script>
 
