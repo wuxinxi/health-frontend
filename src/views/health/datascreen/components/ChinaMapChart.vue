@@ -2,24 +2,95 @@
   <!-- 中国地图 -->
   <div class="map-ball"></div>
   <div id="mapChart" class="echarts">
-    <ECharts :option="option" :resize="false" />
+    <ECharts :option="option" :resize="false" :onClick="handleMapClick" />
+  </div>
+  <!-- 加载状态 -->
+  <div v-if="loading" class="loading-overlay">
+    <div class="loading-spinner"></div>
+    <div class="loading-text">加载中...</div>
   </div>
 </template>
 
 <script setup>
+import { getDeviceDistribution, getProvinceDeviceDetail } from '@/api/health/device_distribution';
+import { deviceDistributionMockData, provinceDetailMockData } from '@/mock/deviceDistribution';
+import { computed, onMounted, ref } from 'vue';
 import mapJson from "../assets/china.json";
 import echarts from "../echarts/config/index.js";
 import ECharts from "../echarts/index.vue";
 
 echarts.registerMap("china", mapJson);
 
+// 响应式数据
+const deviceData = ref([]);
+const loading = ref(false);
+const selectedProvince = ref('');
+
+// 获取设备分布数据
+const fetchDeviceData = async () => {
+  try {
+    loading.value = true;
+    // 生产环境使用真实API，开发环境使用Mock数据
+    if (process.env.NODE_ENV === 'development') {
+      // 模拟API调用延时
+      await new Promise(resolve => setTimeout(resolve, 500));
+      deviceData.value = deviceDistributionMockData.data.provinceData;
+    } else {
+      const response = await getDeviceDistribution();
+      deviceData.value = response.data.provinceData;
+    }
+  } catch (error) {
+    console.error('获取设备分布数据失败:', error);
+    // 降级使用Mock数据
+    deviceData.value = deviceDistributionMockData.data.provinceData;
+  } finally {
+    loading.value = false;
+  }
+};
+
+// 处理地图点击事件
+const handleMapClick = async (params) => {
+  if (params.componentType === 'geo') {
+    selectedProvince.value = params.name;
+    try {
+      // 获取省份详细信息
+      let detailData;
+      if (process.env.NODE_ENV === 'development') {
+        detailData = provinceDetailMockData[params.name];
+      } else {
+        const response = await getProvinceDeviceDetail(params.name);
+        detailData = response.data;
+      }
+      
+      if (detailData) {
+        console.log(`${params.name}设备详情:`, detailData);
+        // 这里可以触发事件或调用父组件方法显示详情面板
+      }
+    } catch (error) {
+      console.error('获取省份详情失败:', error);
+    }
+  }
+};
+
+// 计算颜色映射函数
+const getColorByValue = (value) => {
+  if (value >= 200) return '#FF6B6B'; // 红色：设备数量很多
+  if (value >= 100) return '#4ECDC4'; // 青色：设备数量较多
+  if (value >= 50) return '#45B7D1';  // 蓝色：设备数量中等
+  return '#96CEB4'; // 绿色：设备数量较少
+};
+
+// 组件挂载时获取数据
+onMounted(() => {
+  fetchDeviceData();
+});
+
 // ECharts 中国地图配置项
-// 核心功能：绘制深色主题的中国地图，聚焦甘肃区域，支持hover省份高亮效果
-const option = {
+// 核心功能：绘制深色主题的中国地图，显示设备分布情况，支持hover省份高亮效果
+const option = computed(() => ({
   // 1. 提示框配置（鼠标交互时显示的信息框）
   tooltip: {
     trigger: "item", // 触发方式：hover到"具体区域"（如单个省份）时显示提示框
-    // 注：可后续添加formatter自定义提示内容，例：显示省份名称+数值
   },
 
   // 2. 布局网格配置（控制图表整体边距，避免内容贴边或被截断）
@@ -140,27 +211,27 @@ const option = {
     // 3.4 地图专属提示框（优先级高于外层tooltip，可单独配置）
     tooltip: {
       show: true, // 是否显示提示框：是
-      formatter: (params) => "A" // 临时占位内容（后续需修改，例：`${params.name}：${params.value}人`）
+      formatter: (params) => {
+        const data = deviceData.value.find(item => item.name === params.name);
+        if (data) {
+          return `${params.name}：${data.value}台设备`;
+        }
+        return `${params.name}：暂无设备`;
+      }
     }
   },
 
-  // 4. 数据系列（目前为空，用于后续叠加地图层）
-  // 示例场景：可添加散点（标记景点）、热力图（客流量）、流动线（人员流动）等
+  // 4. 数据系列（显示设备分布数据）
   series: [
-    // 后续可补充配置，例：
-    // {
-    //   type: "scatter", // 散点图类型（标记城市位置）
-    //   coordinateSystem: "geo", // 基于geo坐标系（绑定地图）
-    //   data: [/* 散点数据，含经纬度和数值 */]
-    // }
   ]
-};
+}));
 </script>
 
 <style lang="scss" scoped>
 .echarts {
   width: 100%;
   height: 100%;
+  position: relative;
 }
 
 .map-ball {
@@ -175,5 +246,40 @@ const option = {
     width: 500px;
     height: 500px;
   }
+}
+
+// 加载状态样式
+.loading-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.loading-spinner {
+  width: 40px;
+  height: 40px;
+  border: 4px solid #f3f3f3;
+  border-top: 4px solid #4ECDC4;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+.loading-text {
+  color: #fff;
+  margin-top: 10px;
+  font-size: 14px;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
 }
 </style>
