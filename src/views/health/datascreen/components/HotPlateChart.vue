@@ -172,12 +172,16 @@ const option = computed(() => ({
     }
   ]
 }));
+
+const chartHeight = computed(() => {
+  return props.chartData.length > 2 ? 'calc(100% - 56px)' : '40%';
+});
 </script>
 
 <style lang="scss" scoped>
 .echarts {
   width: 100%;
-  // height: calc(100% - 56px);
+  height: v-bind(chartHeight);
 }
 .echarts-header {
   box-sizing: border-box;
