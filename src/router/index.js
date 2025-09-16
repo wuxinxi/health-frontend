@@ -247,13 +247,13 @@ export const constantRoutes = [
   },
   {
     path: '/statistics/dashboard',
-    component: () => import('@/views/health/dashboard/index'),
+    component: () => import('@/views/health/datascreen/index'),
     meta: { showAIFloatingWindow: false },
     hidden: true,
   },
   {
     path: '/statistics/dashboard2',
-    component: () => import('@/views/health/datascreen/index'),
+     component: () => import('@/views/health/dashboard/index'),
     meta: { showAIFloatingWindow: false },
     hidden: true,
   },
