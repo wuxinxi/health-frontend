@@ -5,7 +5,7 @@
     <span>机构</span>
     <span>体检数</span>
   </div>
-  <div class="echarts">
+  <div class="echarts" :style="{ height: chartHeight }" :key="chartHeight" >
     <ECharts :option="option" :resize="false" />
   </div>
 </template>
@@ -175,7 +175,7 @@ const option = computed(() => ({
 
 const chartHeight = computed(() => {
   const dataSize = props.chartData.length;
-  if(dataSize === 1) {
+  if(dataSize === 1 || dataSize === 0) {
     return '20%'
   } else if (dataSize === 2) {
     return '40%'
@@ -189,7 +189,7 @@ const chartHeight = computed(() => {
 <style lang="scss" scoped>
 .echarts {
   width: 100%;
-  height: v-bind(chartHeight);
+  // height: v-bind(chartHeight);
 }
 .echarts-header {
   box-sizing: border-box;
