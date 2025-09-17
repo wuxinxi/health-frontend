@@ -11,9 +11,6 @@
         <div class="header-ct">
           <div class="header-ct-title">
             <span>{{ $t('common.systemTitle') }}</span>
-
-            <!-- <div class="header-ct-warning">平台高峰预警信息（2条）</div> -->
-            <StatisticsChart />
           </div>
 
         </div>
@@ -54,7 +51,7 @@
         </div>
         <div class="dataScreen-ct">
           <div class="dataScreen-map">
-            <!-- <DataStatistics/> -->
+            <DataStatistics class="dataScreen-data" :data="metrics"/>
             <!-- <div class="dataScreen-map-title">设备地域分布</div> -->
             <ChinaMapChart />
           </div>
@@ -109,17 +106,16 @@ import { useRouter } from "vue-router";
 import AgeRatioChart from "./components/AgeRatioChart.vue";
 import AnnualUseChart from "./components/AnnualUseChart.vue";
 import ChinaMapChart from "./components/ChinaMapChart.vue";
+import DataStatistics from "./components/DataStatistics.vue";
 import DeviceTypeChart from "./components/DeviceTypeChart.vue";
 import HotPlateChart from "./components/HotPlateChart.vue";
 import MaleFemaleRatioChart from "./components/MaleFemaleRatioChart.vue";
 import OverNext30Chart from "./components/OverNext30Chart.vue";
 import PlatformSourceChart from "./components/PlatformSourceChart.vue";
-import StatisticsChart from "./components/StatisticsChart.vue";
 
-import { selectDeviceCounts } from '@/api/health/device';
-import { getUserGenderStatistics, getUserAgeStatistics } from '@/api/health/user_healths_statistics';
 import { getUserAnnualStatisticsByDeptId } from '@/api/health/dashboard';
-import DataStatistics from "./components/DataStatistics.vue";
+import { selectDeviceCounts } from '@/api/health/device';
+import { getUserAgeStatistics, getUserCheckupCountStatistics, getUserGenderStatistics, getUserHealthsStatistics } from '@/api/health/user_healths_statistics';
 
 
 const genderStatistics = ref({
@@ -133,6 +129,14 @@ const deviceCount = ref(0)
 const ageData = ref([])
 
 const deptRankingData = ref([]);
+
+const metrics = ref({
+  totalUsers: 0,
+  newUsersToday: 0,
+  totalCheckups: 0,
+  todayCheckups: 0,
+  todayAbnormal: 0,
+});
 
 const router = useRouter();
 const dataScreenRef = ref(null); // 页面容器引用
@@ -152,6 +156,11 @@ onMounted(() => {
 });
 
 getGenderStatistics()
+getDeviceCounts()
+getAgeStatistics()
+getAnnualStatisticsByDeptId()
+getCheckupCountStatistics()
+getHealthsStatistics()
 
 function getGenderStatistics() {
   getUserGenderStatistics().then(res => {
@@ -166,7 +175,7 @@ function getGenderStatistics() {
   })
 }
 
-getDeviceCounts()
+
 function getDeviceCounts(){
   selectDeviceCounts().then(res=>{
     const data = res.data.map(item => ({
@@ -191,7 +200,6 @@ function getDeviceName(type) {
   }
 }
 
-getAgeStatistics()
 function getAgeStatistics() {
   getUserAgeStatistics().then(res => {
     const statistics = res.data
@@ -214,7 +222,6 @@ function getAgeStatistics() {
   })
 }
 
-getAnnualStatisticsByDeptId()
 function getAnnualStatisticsByDeptId() {
   getUserAnnualStatisticsByDeptId().then(res => {
     const maxCount = res.rows.reduce((acc, item) => acc + item.count, 0); 
@@ -226,6 +233,29 @@ function getAnnualStatisticsByDeptId() {
     }));
   })
 }
+
+function getCheckupCountStatistics() {
+  getUserCheckupCountStatistics().then(res => {
+    const statistics = res.data
+    metrics.value.totalCheckups = statistics.medicalCount
+    const todayCheckups = statistics.todayNewMedicalCount
+    metrics.value.todayCheckups = todayCheckups
+
+  })
+}
+
+function getHealthsStatistics() {
+  getUserHealthsStatistics().then(res => {
+    const statistics = res.data
+    metrics.value.totalUsers = statistics.userCount
+
+    const todayNewUserCount = statistics.todayNewUserCount
+    metrics.value.newUsersToday = todayNewUserCount
+
+  })
+}
+
+
 
 // 3. 响应式缩放逻辑（根据窗口尺寸计算缩放比例）
 const resize = () => {

@@ -5,9 +5,8 @@
         <svg-icon icon-class="monitor" />
       </div>
       <div class="stat-content">
-        <div class="stat-title">系统总数</div>
-        <div class="stat-value">1,248</div>
-        
+        <div class="stat-title">系统总用户</div>
+        <div class="stat-value">{{ data.totalUsers }}</div>
       </div>
     </div>
 
@@ -17,8 +16,7 @@
       </div>
       <div class="stat-content">
         <div class="stat-title">今日新增</div>
-        <div class="stat-value">86</div>
-        
+        <div class="stat-value">{{ data.newUsersToday }}</div>
       </div>
     </div>
 
@@ -28,8 +26,7 @@
       </div>
       <div class="stat-content">
         <div class="stat-title">今日体检</div>
-        <div class="stat-value">324</div>
-        
+        <div class="stat-value">{{ data.todayCheckups }}</div>
       </div>
     </div>
 
@@ -39,8 +36,7 @@
       </div>
       <div class="stat-content">
         <div class="stat-title">总体检</div>
-        <div class="stat-value">12,856</div>
-        
+        <div class="stat-value">{{ data.totalCheckups }}</div>
       </div>
     </div>
 
@@ -50,25 +46,33 @@
       </div>
       <div class="stat-content">
         <div class="stat-title">今日异常</div>
-        <div class="stat-value">42</div>
-        
+        <div class="stat-value">{{ data.todayAbnormal }}</div>
       </div>
     </div>
   </div>
 </template>
 
 <script setup>
-import SvgIcon from '@/components/SvgIcon'
+import SvgIcon from '@/components/SvgIcon';
+
+defineProps({
+  data: {
+    type: Object,
+    default:  {
+      totalUsers: 0,
+      newUsersToday: 0,
+      totalCheckups: 0,
+      todayCheckups: 0,
+      todayAbnormal: 0,
+    },
+  },
+})
 </script>
 
 <style scoped>
 .data-statistics-container {
   display: flex;
   justify-content: space-between;
-  margin: 10px;
-  background: rgba(0, 0, 0, 0.2);
-  border-radius: 10px;
-  box-shadow: 0 0 20px rgba(0, 150, 255, 0.3);
 }
 
 .stat-card {
@@ -79,7 +83,11 @@ import SvgIcon from '@/components/SvgIcon'
   display: flex;
   align-items: center;
   color: white;
-  background: linear-gradient(135deg, rgba(16, 57, 104, 0.8) 0%, rgba(0, 102, 204, 0.8) 100%);
+  background: linear-gradient(
+    135deg,
+    rgba(16, 57, 104, 0.8) 0%,
+    rgba(0, 102, 204, 0.8) 100%
+  );
   transition: all 0.3s;
 }
 
@@ -108,8 +116,6 @@ import SvgIcon from '@/components/SvgIcon'
   font-size: 24px;
   font-weight: bold;
 }
-
-
 
 .total-systems {
   border-left: 4px solid #1890ff;
