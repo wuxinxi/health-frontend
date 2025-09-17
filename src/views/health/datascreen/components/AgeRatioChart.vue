@@ -7,6 +7,7 @@
 
 <script setup>
 import ECharts from "../echarts/index.vue";
+import { onMounted, onUnmounted } from 'vue';
 
 const props = defineProps({
   ageData: {
@@ -18,6 +19,24 @@ const props = defineProps({
 const colors = ["#F6C95C", "#EF7D33", "#1F9393", "#184EA1", "#81C8EF", "#9270CA"];
 
 const ageData = computed(() => props.ageData.filter((item) => item.value > 0))
+
+const currentIndex = ref(0);
+let timer = null;
+
+const startAutoPlay = () => {
+  if (timer) clearInterval(timer);
+  timer = setInterval(() => {
+    currentIndex.value = (currentIndex.value + 1) % ageData.value.length;
+  }, 3000);
+};
+
+onMounted(() => {
+  startAutoPlay();
+});
+
+onUnmounted(() => {
+  if (timer) clearInterval(timer);
+});
 
 const option = computed(()=> ({
   color: colors,
@@ -76,7 +95,8 @@ const option = computed(()=> ({
             shadowBlur: 20,
             borderColor: colors[index],
             borderRadius: 10
-          }
+          },
+          selected: index === currentIndex.value // Highlight the current selected item
         };
       })
     },
@@ -88,7 +108,7 @@ const option = computed(()=> ({
       center: ["35%", "50%"],
       startAngle: 60,
       data: [
-        {
+        { 
           value: 1000,
           name: "",
           label: {
