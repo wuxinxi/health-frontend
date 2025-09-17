@@ -42,3 +42,11 @@ export function delCheckups(checkupId) {
     method: 'delete'
   })
 }
+
+// 按天数统计检查次数
+export function getUserCheckupCountsByDays(){
+  return request({
+    url: '/health/checkups/getCheckupCountsByDays',
+    method: 'get'
+  })
+}

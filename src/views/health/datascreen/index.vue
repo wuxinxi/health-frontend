@@ -57,11 +57,11 @@
           </div>
           <div class="dataScreen-cb">
             <div class="dataScreen-main-title">
-              <span>未来30天游客量趋势图</span>
+              <span>30天体检数趋势图</span>
               <img src="./images/dataScreen-title.png" alt="" />
             </div>
             <div class="dataScreen-main-chart">
-              <OverNext30Chart />
+              <OverNext30Chart :data="checkupTrend"/>
             </div>
           </div>
         </div>
@@ -113,6 +113,7 @@ import MaleFemaleRatioChart from "./components/MaleFemaleRatioChart.vue";
 import OverNext30Chart from "./components/OverNext30Chart.vue";
 import PlatformSourceChart from "./components/PlatformSourceChart.vue";
 
+import { getUserCheckupCountsByDays } from '@/api/health/checkups';
 import { getUserAnnualStatisticsByDeptId } from '@/api/health/dashboard';
 import { selectDeviceCounts } from '@/api/health/device';
 import { getUserAgeStatistics, getUserCheckupCountStatistics, getUserGenderStatistics, getUserHealthsStatistics } from '@/api/health/user_healths_statistics';
@@ -138,6 +139,8 @@ const metrics = ref({
   todayAbnormal: 0,
 });
 
+const checkupTrend = ref([])
+
 const router = useRouter();
 const dataScreenRef = ref(null); // 页面容器引用
 const time = ref(''); // 当前时间
@@ -161,6 +164,7 @@ getAgeStatistics()
 getAnnualStatisticsByDeptId()
 getCheckupCountStatistics()
 getHealthsStatistics()
+getCheckupCountsByDays()
 
 function getGenderStatistics() {
   getUserGenderStatistics().then(res => {
@@ -255,6 +259,17 @@ function getHealthsStatistics() {
   })
 }
 
+function getCheckupCountsByDays(){
+  getUserCheckupCountsByDays().then(res => {
+    // 格式转换
+    checkupTrend.value = res.data.map(item => {
+      return {
+        checkupDay: item.checkup_day,
+        dailyCheckupCount: item.daily_checkup_count
+      }
+    })
+  })
+}
 
 
 // 3. 响应式缩放逻辑（根据窗口尺寸计算缩放比例）

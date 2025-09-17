@@ -1,5 +1,5 @@
 <template>
-  <!-- 未来30天访问量趋势预测图 -->
+  <!-- 30天体检趋势图 -->
   <div class="echarts">
     <ECharts :option="option" :resize="false" />
   </div>
@@ -7,57 +7,46 @@
 
 <script setup>
 import dayjs from "dayjs";
+import { computed } from "vue";
 import ECharts from "../echarts/index.vue";
 
-import { randomNum } from "@/utils";
+const props = defineProps({
+  data: {
+    type: Array,
+    default: () => [],
+  },
+});
 
-// 1. 生成未来30天日期（简化函数，移除返回值类型注解）
-const initDate = () => {
-  const dateList = [];
-  let startDate = dayjs();
-  const endDate = startDate.add(30, "day");
-  while (startDate.isBefore(endDate)) {
-    const month = startDate.format("MM");
-    const day = startDate.format("DD");
-    dateList.push(`${month}/${day}`);
-    startDate = startDate.add(1, "day");
-  }
-  return dateList;
-};
+// X轴标签（根据传入数据，按顺序展示）
+const xLabels = computed(() =>
+  (Array.isArray(props.data) ? props.data : []).map(item =>
+    item && item.checkupDay ? dayjs(item.checkupDay).format("MM/DD") : ""
+  )
+);
+// 根据传入数据生成序列值（与x轴一一对应，不补零）
+const seriesData = computed(() =>
+  (Array.isArray(props.data) ? props.data : []).map(item =>
+    Number(item?.dailyCheckupCount) || 0
+  )
+);
 
-// 2. 生成随机访问量数据（简化数组填充，移除类型约束）
-const data = {
-  unit: ["访问量"],
-  data: new Array(31).fill("").map(val => {
-    val = randomNum(1, 200000);
-    return val;
-  })
-};
-
-// 3. ECharts核心配置项（移除ECOption类型，简化函数参数）
-const option = {
+// ECharts 配置（响应 props.data 变化）
+const option = computed(() => ({
   tooltip: {
     trigger: "axis",
     confine: true,
-    // 简化formatter参数，移除类型断言
     formatter: params => {
-      let tipData = params[0];
-      let html = `<div class="line-chart-bg">
-                        <span style="">${tipData.name} <i >${tipData.value}</i> 人次访问</span>
-                    </div>`;
-      return html;
+      const tipData = params[0];
+      return `<div class="line-chart-bg">
+                <span>${tipData.name} <i>${tipData.value}</i> 人次</span>
+              </div>`;
     },
     backgroundColor: "transparent",
     borderColor: "transparent",
     axisPointer: { lineStyle: { type: "dashed" }, snap: true },
     extraCssText: "box-shadow: none;padding:0"
   },
-  grid: {
-    top: "15%",
-    left: "5%",
-    right: "5%",
-    bottom: "15%"
-  },
+  grid: { top: "15%", left: "5%", right: "5%", bottom: "15%" },
   xAxis: [
     {
       type: "category",
@@ -76,74 +65,48 @@ const option = {
         color: "#7ec7ff",
         padding: 0,
         fontSize: 12,
-        // 简化formatter函数参数
-        formatter: function (data) {
-          return data;
-        }
+        formatter: val => val
       },
       splitLine: { show: false, lineStyle: { color: "#192a44" } },
       axisTick: { show: false },
-      data: initDate() // 直接调用日期生成函数
+      data: xLabels.value
     }
   ],
-  yAxis: data.unit.map((_val, index) => {
-    return {
-      name: "(访问量)",
-      nameTextStyle: {
-        color: "#7ec7ff",
-        fontSize: 12,
-        padding: [0, 30, -4, 0]
-      },
+  yAxis: [
+    {
+      name: "(体检数)",
+      nameTextStyle: { color: "#7ec7ff", fontSize: 12, padding: [0, 30, -4, 0] },
       minInterval: 1,
-      splitLine: {
-        show: false,
-        lineStyle: {
-          color: "#192a44"
-        }
-      },
-      axisLine: {
-        show: index === 0 ? true : false,
-        lineStyle: {
-          color: "#233653"
-        }
-      },
+      splitLine: { show: false, lineStyle: { color: "#192a44" } },
+      axisLine: { show: true, lineStyle: { color: "#233653" } },
       axisLabel: {
         show: true,
         color: "#7ec7ff",
         padding: 0,
-        // 简化formatter参数，移除value的string类型注解
-        formatter: function (value) {
+        formatter: value => {
           if (Number(value) >= 10000) {
-            value = Number(value) / 10000 + "w";
+            return Number(value) / 10000;
           }
           return value;
         }
       },
-      axisTick: {
-        show: false
-      }
-    };
-  }),
-  series: data.data.map(() => {
-    return {
-      name: "",
+      axisTick: { show: false }
+    }
+  ],
+  series: [
+    {
+      name: "体检数",
       type: "line",
       symbol: "circle",
       showSymbol: false,
       smooth: true,
-      lineStyle: {
-        width: 1,
-        color: "#707070",
-        borderColor: "#707070"
-      },
+      lineStyle: { width: 1, color: "#707070", borderColor: "#707070" },
       itemStyle: {
         color: "#F5B348",
         shadowColor: "rgba(245, 179, 72, 0.3)",
         shadowBlur: 3
       },
-      emphasis: {
-        scale: true
-      },
+      emphasis: { scale: true },
       areaStyle: {
         color: {
           type: "linear",
@@ -161,10 +124,10 @@ const option = {
         shadowColor: "rgba(255, 199, 37, 0)",
         shadowBlur: 20
       },
-      data: data.data // 直接引用随机访问量数据
-    };
-  })
-};
+      data: seriesData.value
+    }
+  ]
+}));
 </script>
 
 <style lang="scss" scoped>
