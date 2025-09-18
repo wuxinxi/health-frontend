@@ -145,7 +145,7 @@ const checkupTrend = ref([])
 const router = useRouter();
 const dataScreenRef = ref(null); // 页面容器引用
 const time = ref(''); // 当前时间
-const isDev = ref(false); // 开发中状态控制
+const isDev = ref(true); // 开发中状态控制
 let timer = null; // 定时器变量
 
 // 2. 页面挂载时执行（初始化缩放、监听窗口变化、启动时间更新）

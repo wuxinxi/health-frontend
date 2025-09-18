@@ -1259,7 +1259,7 @@
     "userNameLength": "登录账号称长度必须介于 2 和 20 之间",
     "userPasswordRequired": "用户密码不能为空",
     "userPasswordLength": "用户密码长度必须介于 5 和 20 之间",
-    "userPasswordIllegal": "不能包含非法字符：< > \" ' \\ |",
+    "userPasswordIllegal": "不能包含非法字符",
     "userNickRequired": "用户昵称不能为空",
     "emailRequired": "请输入正确的邮箱地址",
     "phoneRequired": "请输入正确的手机号码",
