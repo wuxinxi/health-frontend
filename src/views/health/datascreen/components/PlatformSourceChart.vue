@@ -8,16 +8,15 @@
 <script setup>
 import ECharts from "../echarts/index.vue";
 
-// 1. 平台来源数据（移除ChartProp接口，直接定义数组）
-const data = [
-  { value: 40, name: "智慧文旅平台", percentage: "40%" },
-  { value: 10, name: "携程", percentage: "10%" },
-  { value: 20, name: "飞猪", percentage: "20%" },
-  { value: 30, name: "其他渠道", percentage: "30%" }
-];
+const props = defineProps({
+  data: {
+    type: Array,
+    default: () => []
+  }
+});
 
 // 2. ECharts核心配置项（移除ECOption类型，简化函数参数）
-const option = {
+const option = computed(() => ({
   grid: {
     top: "0%",
     left: "2%",
@@ -30,27 +29,28 @@ const option = {
   },
   legend: {
     show: true,
-    top: "middle",
-    left: "20px",
+    top: "10px",
+    left: "5px",
     icon: "circle",
     orient: "vertical",
     align: "auto",
     itemWidth: 10,
-    textStyle: { color: "#fff" },
+    textStyle: { color: "#fff" ,fontSize: 15},
     itemGap: 20,
     // 简化formatter函数，移除参数类型注解
     formatter: function (name) {
       let text = "";
       // 简化循环，移除val的类型约束
-      data.forEach((val) => {
+      props.data.forEach((val) => {
         if (val.name === name) {
-          text = name + " --- " + val.percentage;
+          let str = name.length > 6 ? name.slice(0, 6) + "..." : name;
+          text = str + " --- " + val.percentage;
         }
       });
       return text;
     },
     // 简化数据映射，移除类型约束
-    data: data.map((val) => val.name)
+    data: props.data.map((val) => val.name)
   },
   series: [
     // 核心环形图（平台来源占比）
@@ -63,7 +63,7 @@ const option = {
         borderColor: "#031845",
         borderWidth: 10
       },
-      data: data, // 直接引用平台数据
+      data: props.data, // 直接引用平台数据
       labelLine: { show: false },
       label: { show: false }
     },
@@ -263,7 +263,7 @@ const option = {
       ]
     }
   ]
-};
+}));
 </script>
 
 <style lang="scss" scoped>

@@ -86,11 +86,11 @@
           </div>
           <div class="dataScreen-bottom">
             <div class="dataScreen-main-title">
-              <span>预约渠道数据统计</span>
+              <span>机构排行</span>
               <img src="./images/dataScreen-title.png" alt="" />
             </div>
             <div class="dataScreen-main-chart">
-              <PlatformSourceChart />
+              <PlatformSourceChart :data="orgRankingData"/>
             </div>
           </div>
         </div>
@@ -130,6 +130,7 @@ const deviceCount = ref(0)
 const ageData = ref([])
 
 const deptRankingData = ref([]);
+const orgRankingData = ref([]);
 
 const metrics = ref({
   totalUsers: 0,
@@ -229,6 +230,11 @@ function getAgeStatistics() {
 function getAnnualStatisticsByDeptId() {
   getUserAnnualStatisticsByDeptId().then(res => {
     const maxCount = res.rows.reduce((acc, item) => acc + item.count, 0); 
+    orgRankingData.value = res.rows.map(item => ({
+      value: item.count,
+      name: item.deptName,
+      percentage: `${Math.round(item.count / maxCount * 100)}%`,
+    }));
     deptRankingData.value = res.rows.map(item => ({
       value: item.count,
       name: item.deptName,
