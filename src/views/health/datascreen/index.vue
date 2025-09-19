@@ -86,11 +86,11 @@
           </div>
           <div class="dataScreen-bottom">
             <div class="dataScreen-main-title">
-              <span>机构排行</span>
+              <span>体检项目月排行</span>
               <img src="./images/dataScreen-title.png" alt="" />
             </div>
             <div class="dataScreen-main-chart">
-              <PlatformSourceChart :data="orgRankingData"/>
+              <PlatformSourceChart :data="checkTypeRankingData"/>
             </div>
           </div>
         </div>
@@ -116,7 +116,7 @@ import PlatformSourceChart from "./components/PlatformSourceChart.vue";
 import { getUserCheckupCountsByDays } from '@/api/health/checkups';
 import { getUserAnnualStatisticsByDeptId } from '@/api/health/dashboard';
 import { selectDeviceCounts } from '@/api/health/device';
-import { getUserAgeStatistics, getUserCheckupCountStatistics, getUserGenderStatistics, getUserHealthsStatistics } from '@/api/health/user_healths_statistics';
+import { getUserAgeStatistics, getUserCheckupCountStatistics, getUserGenderStatistics, getUserHealthsStatistics, getUserCheckupStatistics } from '@/api/health/user_healths_statistics';
 
 
 const genderStatistics = ref({
@@ -130,7 +130,7 @@ const deviceCount = ref(0)
 const ageData = ref([])
 
 const deptRankingData = ref([]);
-const orgRankingData = ref([]);
+const checkTypeRankingData = ref([]);
 
 const metrics = ref({
   totalUsers: 0,
@@ -145,7 +145,7 @@ const checkupTrend = ref([])
 const router = useRouter();
 const dataScreenRef = ref(null); // 页面容器引用
 const time = ref(''); // 当前时间
-const isDev = ref(true); // 开发中状态控制
+const isDev = ref(false); // 开发中状态控制
 let timer = null; // 定时器变量
 
 // 2. 页面挂载时执行（初始化缩放、监听窗口变化、启动时间更新）
@@ -166,6 +166,7 @@ getAnnualStatisticsByDeptId()
 getCheckupCountStatistics()
 getHealthsStatistics()
 getCheckupCountsByDays()
+getCheckupStatistics(1)
 
 function getGenderStatistics() {
   getUserGenderStatistics().then(res => {
@@ -230,11 +231,6 @@ function getAgeStatistics() {
 function getAnnualStatisticsByDeptId() {
   getUserAnnualStatisticsByDeptId().then(res => {
     const maxCount = res.rows.reduce((acc, item) => acc + item.count, 0); 
-    orgRankingData.value = res.rows.map(item => ({
-      value: item.count,
-      name: item.deptName,
-      percentage: `${Math.round(item.count / maxCount * 100)}%`,
-    }));
     deptRankingData.value = res.rows.map(item => ({
       value: item.count,
       name: item.deptName,
@@ -277,6 +273,16 @@ function getCheckupCountsByDays(){
   })
 }
 
+// 体检类型占比计算
+function getCheckupStatistics(range) {
+  getUserCheckupStatistics(range).then(res => {
+    const statistics = res.data
+    const totalCount = statistics.checkupCount
+    if (totalCount === 0) { return }
+
+    checkTypeRankingData.value = statistics
+  })
+}
 
 // 3. 响应式缩放逻辑（根据窗口尺寸计算缩放比例）
 const resize = () => {
