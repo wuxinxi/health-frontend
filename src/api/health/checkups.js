@@ -59,3 +59,11 @@ export function getAbnormalList(query) {
     params: query
   })
 }
+
+// 查询检查异常今日数量
+export function getAbnormalTodayCount(){
+  return request({
+    url: '/health/checkups/getAbnormalTodayCount',
+    method: 'get'
+  })
+}

@@ -21,10 +21,6 @@
           <Decoration1 style="width:567px;height:100%;" />
           <span class="header-time">{{ time }}</span>
         </div>
-        <!-- <div class="header-ri">
-          <span class="header-download"></span>
-          <span class="header-time">{{ time }}</span>
-        </div> -->
       </div>
       <div class="dataScreen-main">
         <div class="dataScreen-lf">
@@ -59,7 +55,6 @@
         <div class="dataScreen-ct">
           <div class="dataScreen-map">
             <DataStatistics class="dataScreen-data" :data="metrics" />
-            <!-- <div class="dataScreen-map-title">设备地域分布</div> -->
             <ChinaMapChart />
           </div>
           <div class="dataScreen-cb">
@@ -127,7 +122,7 @@ import { getUserAnnualStatisticsByDeptId } from '@/api/health/dashboard';
 import { selectDeviceCounts } from '@/api/health/device';
 import { getUserAgeStatistics, getUserCheckupCountStatistics, getUserCheckupStatistics, getUserGenderStatistics, getUserHealthsStatistics } from '@/api/health/user_healths_statistics';
 
-import { getAbnormalList } from '@/api/health/checkups';
+import { getAbnormalList, getAbnormalTodayCount } from '@/api/health/checkups';
 
 const genderStatistics = ref({
   man: 0,
@@ -179,6 +174,7 @@ getHealthsStatistics()
 getCheckupCountsByDays()
 getCheckupStatistics(1)
 getCheckupAbnormalList()
+getCheckupAbnormalTodayCount()
 
 function getGenderStatistics() {
   getUserGenderStatistics().then(res => {
@@ -192,7 +188,6 @@ function getGenderStatistics() {
     }
   })
 }
-
 
 function getDeviceCounts(){
   selectDeviceCounts().then(res=>{
@@ -296,17 +291,23 @@ function getCheckupStatistics(range) {
   })
 }
 
+// 获取异常数据
 function getCheckupAbnormalList() {
   getAbnormalList().then(res => {
     abnormalList.value = res.data
   })
 }
 
+// 查询检查异常今日数量
+function getCheckupAbnormalTodayCount(){
+  getAbnormalTodayCount().then(res => {
+    metrics.value.todayAbnormal = res.data
+  })
+}
+
 const isFullscreen = ref(false);
 
 const toggleFullScreen = async () => {
-  console.log("click.....");
-  
   if (!document.fullscreenElement) {
     try {
       await document.documentElement.requestFullscreen();
@@ -381,7 +382,7 @@ onBeforeUnmount(() => {
 
 .fullscreen-icon {
   position: absolute;
-  top: 10px;
+  top: 15px;
   right: 5px;
   z-index: 10;
   cursor: pointer;

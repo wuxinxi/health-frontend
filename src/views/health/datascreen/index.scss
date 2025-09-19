@@ -93,15 +93,14 @@
       }
       .header-time {
         position: absolute;
-        top: 0;
-        right: 14px;
-        width: 310px;
-        font-family: YouSheBiaoTiHei;
-        font-size: 17px;
-        font-weight: 400;
-        line-height: 38px;
-        color: #05e8fe;
-        white-space: nowrap;
+        top: 10px;
+        right: 50px;
+        font-size: 1.5em;
+        font-weight: bold;
+        letter-spacing: 2px;
+        color: #00ff9d;
+        text-shadow: 0 0 15px rgba(0, 255, 157, 0.8),
+               0 0 30px rgba(0, 255, 157, 0.4);
       }
     }
     .dataScreen-main {

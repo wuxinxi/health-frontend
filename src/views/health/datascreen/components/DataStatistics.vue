@@ -2,7 +2,7 @@
   <div class="data-statistics-container">
     <div class="stat-card total-systems">
       <div class="stat-icon">
-        <svg-icon icon-class="monitor" />
+        <img class="svg-icon" :src="countUsers" alt="系统总用户图标"/>
       </div>
       <div class="stat-content">
         <div class="stat-title">系统总用户</div>
@@ -12,7 +12,7 @@
 
     <div class="stat-card today-new">
       <div class="stat-icon">
-        <svg-icon icon-class="user" />
+        <img class="svg-icon" :src="countUsersToday" alt="今日新增用户图标"/>
       </div>
       <div class="stat-content">
         <div class="stat-title">今日新增</div>
@@ -22,7 +22,7 @@
 
     <div class="stat-card today-checkup">
       <div class="stat-icon">
-        <svg-icon icon-class="form" />
+        <img class="svg-icon" :src="countCheckupsToday" alt="今日检查图标"/>
       </div>
       <div class="stat-content">
         <div class="stat-title">今日体检</div>
@@ -32,7 +32,7 @@
 
     <div class="stat-card total-checkup">
       <div class="stat-icon">
-        <svg-icon icon-class="chart" />
+        <img class="svg-icon" :src="countCheckups" alt="总检查图标"/>
       </div>
       <div class="stat-content">
         <div class="stat-title">总体检</div>
@@ -42,7 +42,7 @@
 
     <div class="stat-card today-abnormal">
       <div class="stat-icon">
-        <svg-icon icon-class="warning" />
+        <svg-icon icon-class="chrono" />
       </div>
       <div class="stat-content">
         <div class="stat-title">今日异常</div>
@@ -54,6 +54,10 @@
 
 <script setup>
 import SvgIcon from '@/components/SvgIcon';
+import countUsers from '@/assets/images/count_users.svg';
+import countUsersToday from '@/assets/images/count_users_today.svg';
+import countCheckupsToday from '@/assets/images/count_checkups_today.svg';
+import countCheckups from '@/assets/images/count_checkups.svg';
 
 defineProps({
   data: {
@@ -99,17 +103,19 @@ defineProps({
 .stat-icon {
   font-size: 15px;
   margin-right: 15px;
+  margin-left: 10px;
   color: rgba(255, 255, 255, 0.7);
 }
 
 .stat-content {
   flex: 1;
+  letter-spacing: 2px;
 }
 
 .stat-title {
-  font-size: 12px;
-  margin-bottom: 10px;
-  color: rgba(255, 255, 255, 0.8);
+  font-size: 15px;
+  margin-bottom: 5px;
+  color: rgba(255, 255, 255, 0.9);
 }
 
 .stat-value {
@@ -135,5 +141,10 @@ defineProps({
 
 .today-abnormal {
   border-left: 4px solid #f5222d;
+}
+
+.svg-icon {
+  height: 24px;
+  width: 24px;
 }
 </style>
