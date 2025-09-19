@@ -11,8 +11,8 @@ import i18n from "@/language";
 
 const props = defineProps({
   data: {
-    type: Array,
-    default: () => []
+    type: Object,
+    default: () => {}
   }
 });
 
