@@ -60,3 +60,11 @@ export function getInfoByCheckupId(checkupId) {
     method: 'get'
   })
 }
+
+// 血脂异常列表
+export function getBsAbnormal(checkupId) {
+  return request({
+    url: `/health/bs/abnormal/list`,
+    method: 'get'
+  })
+}

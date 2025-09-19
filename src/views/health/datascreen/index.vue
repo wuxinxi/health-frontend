@@ -117,7 +117,8 @@ import { getUserCheckupCountsByDays } from '@/api/health/checkups';
 import { getUserAnnualStatisticsByDeptId } from '@/api/health/dashboard';
 import { selectDeviceCounts } from '@/api/health/device';
 import { getUserAgeStatistics, getUserCheckupCountStatistics, getUserGenderStatistics, getUserHealthsStatistics } from '@/api/health/user_healths_statistics';
-
+import { getBpAbnormal } from '@/api/health/bp';
+import { getBsAbnormal } from '@/api/health/bs';
 
 const genderStatistics = ref({
   man: 0,
@@ -166,6 +167,8 @@ getAnnualStatisticsByDeptId()
 getCheckupCountStatistics()
 getHealthsStatistics()
 getCheckupCountsByDays()
+getBpAbnormalTop()
+getBsAbnormalTop()
 
 function getGenderStatistics() {
   getUserGenderStatistics().then(res => {
@@ -274,6 +277,22 @@ function getCheckupCountsByDays(){
         dailyCheckupCount: item.daily_checkup_count
       }
     })
+  })
+}
+
+// 血压异常列表
+function getBpAbnormalTop() {
+  getBpAbnormal().then(res => {
+    console.log(res);
+    
+  })
+}
+
+// 血脂异常列表
+function getBsAbnormalTop() {
+  getBsAbnormal().then(res => {
+    console.log(res);
+    
   })
 }
 

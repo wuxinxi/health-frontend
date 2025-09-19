@@ -58,3 +58,11 @@ export function delBp(recordId) {
     method: 'delete'
   })
 }
+
+// 血压异常列表
+export function getBpAbnormal() {
+  return request({
+    url: '/health/bp/abnormal/list',
+    method: 'get'
+  })
+}
