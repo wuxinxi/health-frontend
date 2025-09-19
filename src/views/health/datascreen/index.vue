@@ -5,7 +5,7 @@
     </div>
     <div class="dataScreen-content" ref="dataScreenRef">
       <div class="dataScreen-header">
-        <div class="header-lf" w50rem h18rem flex justify-center items-center bg-dark >
+        <div class="header-lf" w50rem h18rem flex justify-center items-center bg-dark>
           <Decoration1 style="width:567px;height:100%;" />
         </div>
         <div class="header-ct">
@@ -14,7 +14,10 @@
           </div>
 
         </div>
-         <div class="header-ri" w50rem h18rem flex justify-center items-center bg-dark >
+        <div class="fullscreen-icon" @click="toggleFullScreen">
+          <svg-icon :icon-class="isFullscreen ? 'exit-fullscreen' : 'fullscreen'" />
+        </div>
+        <div class="header-ri" w50rem h18rem flex justify-center items-center bg-dark>
           <Decoration1 style="width:567px;height:100%;" />
           <span class="header-time">{{ time }}</span>
         </div>
@@ -299,6 +302,26 @@ function getCheckupAbnormalList() {
   })
 }
 
+const isFullscreen = ref(false);
+
+const toggleFullScreen = async () => {
+  console.log("click.....");
+  
+  if (!document.fullscreenElement) {
+    try {
+      await document.documentElement.requestFullscreen();
+      isFullscreen.value = true;
+    } catch (err) {
+      console.error('Error attempting to enable fullscreen:', err);
+    }
+  } else {
+    if (document.exitFullscreen) {
+      await document.exitFullscreen();
+      isFullscreen.value = false;
+    }
+  }
+};
+
 // 3. 响应式缩放逻辑（根据窗口尺寸计算缩放比例）
 const resize = () => {
   if (dataScreenRef.value) {
@@ -355,4 +378,25 @@ onBeforeUnmount(() => {
   font-weight: bold;
   text-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
 }
+
+.fullscreen-icon {
+  position: absolute;
+  top: 10px;
+  right: 5px;
+  z-index: 10;
+  cursor: pointer;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #7ec6ff;
+  transition: all 0.3s;
+}
+
+.fullscreen-icon:hover {
+  color: #ffffff;
+  transform: scale(1.1);
+}
+
 </style>
