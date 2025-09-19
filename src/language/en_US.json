@@ -1257,7 +1257,7 @@
     "userNameLength": "Login account length: 2-20 chars",
     "userPasswordRequired": "Password required",
     "userPasswordLength": "Password length: 5-20 chars",
-    "userPasswordIllegal": "Illegal chars: < > \" ' \\ |",
+    "userPasswordIllegal": "Illegal chars",
     "userNickRequired": "Nickname required",
     "emailRequired": "Enter valid email",
     "phoneRequired": "Enter valid phone",

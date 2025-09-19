@@ -7,12 +7,17 @@
 
 <script setup>
 import ECharts from "../echarts/index.vue";
+import i18n from "@/language";
 
 const props = defineProps({
   data: {
-    type: Array,
-    default: () => []
+    type: Object,
+    default: () => {}
   }
+});
+
+const data = computed(() => {
+ return getStatsWithCheckupAsTotal(props.data)
 });
 
 // 2. ECharts核心配置项（移除ECOption类型，简化函数参数）
@@ -41,7 +46,7 @@ const option = computed(() => ({
     formatter: function (name) {
       let text = "";
       // 简化循环，移除val的类型约束
-      props.data.forEach((val) => {
+      data.value.forEach((val) => {
         if (val.name === name) {
           let str = name.length > 6 ? name.slice(0, 6) + "..." : name;
           text = str + " --- " + val.percentage;
@@ -50,7 +55,7 @@ const option = computed(() => ({
       return text;
     },
     // 简化数据映射，移除类型约束
-    data: props.data.map((val) => val.name)
+    data: data.value.map((val) => val.name)
   },
   series: [
     // 核心环形图（平台来源占比）
@@ -63,7 +68,7 @@ const option = computed(() => ({
         borderColor: "#031845",
         borderWidth: 10
       },
-      data: props.data, // 直接引用平台数据
+      data: data.value, // 直接引用平台数据
       labelLine: { show: false },
       label: { show: false }
     },
@@ -264,6 +269,71 @@ const option = computed(() => ({
     }
   ]
 }));
+
+const getStatsWithCheckupAsTotal = (data) => {
+  // 1. 提取体检总数（作为计算百分比的基准）
+  const checkupCount = data.checkupCount || 0;
+  
+  // 2. 处理其他数据（排除体检总数）
+  const statsArray = Object.entries(data)
+    .filter(([key]) => key !== 'checkupCount') // 排除体检总数本身
+    .map(([key, value]) => {
+      const nameMap = {
+        bfCount: i18n.global.t('route.bf'),
+        boCount: i18n.global.t('route.spo'),
+        bpCount: i18n.global.t('route.bp'),
+        ahCount: i18n.global.t('route.temperature'),
+        ueCount: i18n.global.t('route.urine'),
+        visionCount: i18n.global.t('route.vision'),
+        waistCount: i18n.global.t('route.whr'),
+        rtcfCount: i18n.global.t('route.rtcf'),
+        xhdbCount: i18n.global.t('route.hemoglobin'),
+        bgCount: i18n.global.t('route.bs'),
+        uaCount: i18n.global.t('route.ua'),
+        choCount: i18n.global.t('route.cho'),
+        ecgCount: i18n.global.t('route.ecg'),
+        scl90Count: i18n.global.t('route.scl90'),
+        zytzbsCount: i18n.global.t('route.zytzbs'),
+        mediaDiagnosisCount: i18n.global.t('route.diagnosis')
+      };
+      return {
+        name: nameMap[key] || key,
+        value: value
+      };
+    });
+
+  // 3. 过滤0值并排序
+  const filteredAndSorted = statsArray
+    .filter(item => item.value > 0)
+    .sort((a, b) => b.value - a.value);
+
+  // 4. 获取前5名
+  const top5 = filteredAndSorted.slice(0, 5);
+  
+  // 5. 计算剩余项的总和（第6名及以后）
+  const otherSum = filteredAndSorted.slice(5).reduce((sum, item) => sum + item.value, 0);
+
+  // 6. 计算各项百分比（以体检总数为基准）并构建结果
+  const result = top5.map(item => ({
+    ...item,
+    // 体检总数为0时避免除法错误，直接显示0%
+    percentage: checkupCount > 0 
+      ? `${Math.round((item.value / checkupCount) * 100)}%` 
+      : '0%'
+  }));
+
+  // 7. 添加other项（如果有剩余数据）
+  if (otherSum > 0) {
+    result.push({
+      name: i18n.global.t('common.other'),
+      value: otherSum,
+      percentage: checkupCount > 0
+        ? `${Math.round((otherSum / checkupCount) * 100)}%`
+        : '0%'
+    });
+  }
+  return result;
+};
 </script>
 
 <style lang="scss" scoped>

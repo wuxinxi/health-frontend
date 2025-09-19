@@ -86,11 +86,11 @@
           </div>
           <div class="dataScreen-bottom">
             <div class="dataScreen-main-title">
-              <span>机构排行</span>
+              <span>体检项目月排行</span>
               <img src="./images/dataScreen-title.png" alt="" />
             </div>
             <div class="dataScreen-main-chart">
-              <PlatformSourceChart :data="orgRankingData"/>
+              <PlatformSourceChart :data="checkTypeRankingData"/>
             </div>
           </div>
         </div>
@@ -116,7 +116,8 @@ import PlatformSourceChart from "./components/PlatformSourceChart.vue";
 import { getUserCheckupCountsByDays } from '@/api/health/checkups';
 import { getUserAnnualStatisticsByDeptId } from '@/api/health/dashboard';
 import { selectDeviceCounts } from '@/api/health/device';
-import { getUserAgeStatistics, getUserCheckupCountStatistics, getUserGenderStatistics, getUserHealthsStatistics } from '@/api/health/user_healths_statistics';
+import { getUserAgeStatistics, getUserCheckupCountStatistics, getUserCheckupStatistics, getUserGenderStatistics, getUserHealthsStatistics } from '@/api/health/user_healths_statistics';
+
 import { getBpAbnormal } from '@/api/health/bp';
 import { getBsAbnormal } from '@/api/health/bs';
 
@@ -131,7 +132,7 @@ const deviceCount = ref(0)
 const ageData = ref([])
 
 const deptRankingData = ref([]);
-const orgRankingData = ref([]);
+const checkTypeRankingData = ref([]);
 
 const metrics = ref({
   totalUsers: 0,
@@ -167,6 +168,7 @@ getAnnualStatisticsByDeptId()
 getCheckupCountStatistics()
 getHealthsStatistics()
 getCheckupCountsByDays()
+getCheckupStatistics(1)
 getBpAbnormalTop()
 getBsAbnormalTop()
 
@@ -233,11 +235,6 @@ function getAgeStatistics() {
 function getAnnualStatisticsByDeptId() {
   getUserAnnualStatisticsByDeptId().then(res => {
     const maxCount = res.rows.reduce((acc, item) => acc + item.count, 0); 
-    orgRankingData.value = res.rows.map(item => ({
-      value: item.count,
-      name: item.deptName,
-      percentage: `${Math.round(item.count / maxCount * 100)}%`,
-    }));
     deptRankingData.value = res.rows.map(item => ({
       value: item.count,
       name: item.deptName,
@@ -296,6 +293,16 @@ function getBsAbnormalTop() {
   })
 }
 
+// 体检类型占比计算
+function getCheckupStatistics(range) {
+  getUserCheckupStatistics(range).then(res => {
+    const statistics = res.data
+    const totalCount = statistics.checkupCount
+    if (totalCount === 0) { return }
+
+    checkTypeRankingData.value = statistics
+  })
+}
 
 // 3. 响应式缩放逻辑（根据窗口尺寸计算缩放比例）
 const resize = () => {
