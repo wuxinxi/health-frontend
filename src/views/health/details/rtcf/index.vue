@@ -77,7 +77,7 @@ function getRtcfListByLatest(query) {
     // 更新图表数据，选择几个重要指标展示
     chartData.datasets[0].data = rtcfList.map(item => item.weight)
     chartData.datasets[1].data = rtcfList.map(item => item.bodyFat)
-    chartData.datasets[2].data = rtcfList.map(item => item.muscle)
+    chartData.datasets[2].data = rtcfList.map(item => item.muscleRate)
     chartData.datasets[3].data = rtcfList.map(item => item.bmi)
   })
 }
@@ -107,7 +107,7 @@ const chartData = reactive({
       borderColor: '#36A2EB'
     },
     {
-      label: i18n.global.t('views.rtcf.chartData.muscle.label'),
+      label: i18n.global.t('views.rtcf.bodyDetail.muscleRate'),
       data: [],
       borderColor: '#4BC0C0'
     },
