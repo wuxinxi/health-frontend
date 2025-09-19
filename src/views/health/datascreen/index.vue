@@ -77,11 +77,11 @@
           </div>
           <div class="dataScreen-center">
             <div class="dataScreen-main-title">
-              <span>年度游客量对比</span>
+              <span>体检异常 Top10</span>
               <img src="./images/dataScreen-title.png" alt="" />
             </div>
             <div class="dataScreen-main-chart">
-              <AnnualUseChart />
+              <CheckupAbnormalChart :data="abnormalList"/>
             </div>
           </div>
           <div class="dataScreen-bottom">
@@ -104,7 +104,7 @@ import { onBeforeUnmount, onMounted, ref } from "vue";
 import { useRouter } from "vue-router";
 // 导入所有子图表组件
 import AgeRatioChart from "./components/AgeRatioChart.vue";
-import AnnualUseChart from "./components/AnnualUseChart.vue";
+import CheckupAbnormalChart from "./components/CheckupAbnormalChart.vue";
 import ChinaMapChart from "./components/ChinaMapChart.vue";
 import DataStatistics from "./components/DataStatistics.vue";
 import DeviceTypeChart from "./components/DeviceTypeChart.vue";
@@ -118,8 +118,7 @@ import { getUserAnnualStatisticsByDeptId } from '@/api/health/dashboard';
 import { selectDeviceCounts } from '@/api/health/device';
 import { getUserAgeStatistics, getUserCheckupCountStatistics, getUserCheckupStatistics, getUserGenderStatistics, getUserHealthsStatistics } from '@/api/health/user_healths_statistics';
 
-import { getBpAbnormal } from '@/api/health/bp';
-import { getBsAbnormal } from '@/api/health/bs';
+import { getAbnormalList } from '@/api/health/checkups';
 
 const genderStatistics = ref({
   man: 0,
@@ -133,6 +132,7 @@ const ageData = ref([])
 
 const deptRankingData = ref([]);
 const checkTypeRankingData = ref([]);
+const abnormalList = ref([])
 
 const metrics = ref({
   totalUsers: 0,
@@ -169,8 +169,7 @@ getCheckupCountStatistics()
 getHealthsStatistics()
 getCheckupCountsByDays()
 getCheckupStatistics(1)
-getBpAbnormalTop()
-getBsAbnormalTop()
+getCheckupAbnormalList()
 
 function getGenderStatistics() {
   getUserGenderStatistics().then(res => {
@@ -277,22 +276,6 @@ function getCheckupCountsByDays(){
   })
 }
 
-// 血压异常列表
-function getBpAbnormalTop() {
-  getBpAbnormal().then(res => {
-    console.log(res);
-    
-  })
-}
-
-// 血脂异常列表
-function getBsAbnormalTop() {
-  getBsAbnormal().then(res => {
-    console.log(res);
-    
-  })
-}
-
 // 体检类型占比计算
 function getCheckupStatistics(range) {
   getUserCheckupStatistics(range).then(res => {
@@ -301,6 +284,12 @@ function getCheckupStatistics(range) {
     if (totalCount === 0) { return }
 
     checkTypeRankingData.value = statistics
+  })
+}
+
+function getCheckupAbnormalList() {
+  getAbnormalList().then(res => {
+    abnormalList.value = res.data
   })
 }
 

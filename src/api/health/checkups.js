@@ -50,3 +50,12 @@ export function getUserCheckupCountsByDays(){
     method: 'get'
   })
 }
+
+// 查询检查异常列表
+export function getAbnormalList(query) {
+  return request({
+    url: '/health/checkups/getAbnormalList',
+    method: 'get',
+    params: query
+  })
+}
