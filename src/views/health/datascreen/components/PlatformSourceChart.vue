@@ -34,14 +34,15 @@ const option = computed(() => ({
   },
   legend: {
     show: true,
-    top: "10px",
+    top: "2px",
     left: "5px",
     icon: "circle",
     orient: "vertical",
     align: "auto",
-    itemWidth: 10,
+    zlevel: -1, // 层级容器（默认 0）
+    itemWidth: 8,
     textStyle: { color: "#fff" ,fontSize: 15},
-    itemGap: 20,
+    itemGap: 5,
     // 简化formatter函数，移除参数类型注解
     formatter: function (name) {
       let text = "";
@@ -49,7 +50,8 @@ const option = computed(() => ({
       data.value.forEach((val) => {
         if (val.name === name) {
           let str = name.length > 6 ? name.slice(0, 6) + "..." : name;
-          text = str + " --- " + val.percentage;
+          text = `${str} (${val.percentage})`
+          // text = str + " --- " + val.percentage;
         }
       });
       return text;
@@ -63,7 +65,7 @@ const option = computed(() => ({
       type: "pie",
       radius: ["60%", "85%"],
       center: ["68%", "45%"],
-      color: ["#0E7CE2", "#FF8352", "#E271DE", "#F8456B", "#00FFFF", "#4AEAB0"],
+      color: ["#0E7CE2", "#FF8352", "#E271DE", "#F8456B", "#00FFFF", "#4AEAB0", "#FFC725", "#C0C0C0","#57C88C", "#F5A623", "#FFC0CB"],
       itemStyle: {
         borderColor: "#031845",
         borderWidth: 10
@@ -270,6 +272,7 @@ const option = computed(() => ({
   ]
 }));
 
+const itemCount = 10;
 const getStatsWithCheckupAsTotal = (data) => {
   // 1. 提取体检总数（作为计算百分比的基准）
   const checkupCount = data.checkupCount || 0;
@@ -308,10 +311,10 @@ const getStatsWithCheckupAsTotal = (data) => {
     .sort((a, b) => b.value - a.value);
 
   // 4. 获取前5名
-  const top5 = filteredAndSorted.slice(0, 5);
+  const top5 = filteredAndSorted.slice(0, itemCount);
   
   // 5. 计算剩余项的总和（第6名及以后）
-  const otherSum = filteredAndSorted.slice(5).reduce((sum, item) => sum + item.value, 0);
+  const otherSum = filteredAndSorted.slice(itemCount).reduce((sum, item) => sum + item.value, 0);
 
   // 6. 计算各项百分比（以体检总数为基准）并构建结果
   const result = top5.map(item => ({

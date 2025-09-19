@@ -5,8 +5,8 @@
     </div>
     <div class="dataScreen-content" ref="dataScreenRef">
       <div class="dataScreen-header">
-        <div class="header-lf">
-          <span class="header-screening" @click="router.push(HOME_URL)"></span>
+        <div class="header-lf" w50rem h18rem flex justify-center items-center bg-dark >
+          <Decoration1 style="width:567px;height:100%;" />
         </div>
         <div class="header-ct">
           <div class="header-ct-title">
@@ -14,10 +14,14 @@
           </div>
 
         </div>
-        <div class="header-ri">
-          <span class="header-download"></span>
+         <div class="header-ri" w50rem h18rem flex justify-center items-center bg-dark >
+          <Decoration1 style="width:567px;height:100%;" />
           <span class="header-time">{{ time }}</span>
         </div>
+        <!-- <div class="header-ri">
+          <span class="header-download"></span>
+          <span class="header-time">{{ time }}</span>
+        </div> -->
       </div>
       <div class="dataScreen-main">
         <div class="dataScreen-lf">
@@ -45,13 +49,13 @@
               <img src="./images/dataScreen-title.png" alt="" />
             </div>
             <div class="dataScreen-main-chart">
-              <AgeRatioChart :ageData="ageData"/>
+              <AgeRatioChart :ageData="ageData" />
             </div>
           </div>
         </div>
         <div class="dataScreen-ct">
           <div class="dataScreen-map">
-            <DataStatistics class="dataScreen-data" :data="metrics"/>
+            <DataStatistics class="dataScreen-data" :data="metrics" />
             <!-- <div class="dataScreen-map-title">设备地域分布</div> -->
             <ChinaMapChart />
           </div>
@@ -61,7 +65,7 @@
               <img src="./images/dataScreen-title.png" alt="" />
             </div>
             <div class="dataScreen-main-chart">
-              <OverNext30Chart :data="checkupTrend"/>
+              <OverNext30Chart :data="checkupTrend" />
             </div>
           </div>
         </div>
@@ -77,20 +81,20 @@
           </div>
           <div class="dataScreen-center">
             <div class="dataScreen-main-title">
-              <span>体检异常 Top10</span>
+              <span>体检异常</span>
               <img src="./images/dataScreen-title.png" alt="" />
             </div>
             <div class="dataScreen-main-chart">
-              <CheckupAbnormalChart :data="abnormalList"/>
+              <CheckupAbnormalChart :data="abnormalList" />
             </div>
           </div>
           <div class="dataScreen-bottom">
             <div class="dataScreen-main-title">
-              <span>体检项目月排行</span>
+              <span>体检项目月排行Top10</span>
               <img src="./images/dataScreen-title.png" alt="" />
             </div>
             <div class="dataScreen-main-chart">
-              <PlatformSourceChart :data="checkTypeRankingData"/>
+              <PlatformSourceChart :data="checkTypeRankingData" />
             </div>
           </div>
         </div>
@@ -112,6 +116,8 @@ import HotPlateChart from "./components/HotPlateChart.vue";
 import MaleFemaleRatioChart from "./components/MaleFemaleRatioChart.vue";
 import OverNext30Chart from "./components/OverNext30Chart.vue";
 import PlatformSourceChart from "./components/PlatformSourceChart.vue";
+
+import { Decoration1 } from '@kjgl77/datav-vue3'
 
 import { getUserCheckupCountsByDays } from '@/api/health/checkups';
 import { getUserAnnualStatisticsByDeptId } from '@/api/health/dashboard';

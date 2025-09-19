@@ -7,6 +7,7 @@
 <script setup>
 import { ScrollBoard } from '@kjgl77/datav-vue3'
 import { getContentSummary } from '@/utils/checkups';
+import { maskHospitalName } from '@/utils/index';
 
 const props = defineProps({
     data: {
@@ -19,10 +20,10 @@ const props = defineProps({
 const config = computed(() => ({
     header: ['姓名', '体检信息'],
     data: props.data?.map(item => {
-        return [item.userName, '<span style="color: #F56C6C;">' + getContentSummary(item.content) + '</span>']
+        return [maskHospitalName(item.userName), '<span style="color: #F56C6C;">' + getContentSummary(item.content) + '</span>']
     }),
     index: true, // 显示索引列
-    columnWidth: [50, 100],
+    columnWidth: [40, 90],
     oddRowBGC: '#00000000',
     evenRowBGC: '#00000000',
     align: ['left'], // 对齐方式

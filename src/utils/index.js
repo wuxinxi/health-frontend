@@ -465,3 +465,55 @@ export function isMobileDevice() {
   const isSmallScreen = window.innerWidth < 768
   return isMobileUA || isSmallScreen
 }
+
+/**
+ * 医院场景姓名脱敏工具函数
+ * 规则：保留姓氏和名字最后一个字，中间用*替换
+ * @param {string} fullName - 完整姓名
+ * @returns {string} 脱敏后的姓名
+ */
+export function maskHospitalName(fullName) {
+    // 空值处理
+    if (!fullName || typeof fullName !== 'string' || fullName.trim() === '') {
+        return '匿名';
+    }
+
+    const name = fullName.trim();
+    const compoundSurnames = ['欧阳', '司马', '上官', '东方', '皇甫', '尉迟', '公羊', '诸葛', '闻人', '夏侯'];
+    let surname = '';
+    let restName = '';
+
+    // 处理少数民族姓名（含·）
+    if (name.includes('·')) {
+        const parts = name.split('·');
+        if (parts.length >= 2) {
+            const first = parts[0].charAt(0);
+            const last = parts[parts.length - 1].charAt(parts[parts.length - 1].length - 1);
+            return `${first}·*${last}`;
+        }
+    }
+
+    // 判断复姓
+    if (name.length >= 2 && compoundSurnames.includes(name.substring(0, 2))) {
+        surname = name.substring(0, 2);
+        restName = name.substring(2);
+    } else {
+        // 单姓
+        surname = name.substring(0, 1);
+        restName = name.substring(1);
+    }
+
+    const totalLength = surname.length + restName.length;
+
+    // 处理不同长度的姓名
+    if (totalLength === 1) {
+        return surname; // 单字姓名（仅姓氏）
+    } else if (totalLength === 2) {
+        return `${surname}*`; // 2字姓名（姓氏+1字名）
+    } else {
+        // 3字及以上：保留最后一个字，中间用*填充
+        const lastChar = name.charAt(name.length - 1);
+        const starCount = totalLength - surname.length - 1; // 中间*的数量
+        return `${surname}${'*'.repeat(starCount)}${lastChar}`;
+    }
+}
