@@ -1,19 +1,12 @@
 <template>
-  <!-- 热门板块 -->
-  <div class="echarts-header">
-    <span>排名</span>
-    <span>机构</span>
-    <span>体检数</span>
-  </div>
-  <div class="echarts" :style="{ height: chartHeight }" :key="chartHeight" >
-    <ECharts :option="option" :resize="false" />
+  <div class="ranking-board-container">
+    <scroll-ranking-board class="ranking-board" :config="config" />
   </div>
 </template>
 
 <script setup>
-import ECharts from "../echarts/index.vue";
-// 导入排名图标资源
-import { ranking1, ranking2, ranking3, ranking4 } from "../assets/ranking-icon.js";
+import { ScrollRankingBoard } from '@kjgl77/datav-vue3'
+import { computed } from "vue";
 
 const props = defineProps({
   chartData: {
@@ -22,175 +15,30 @@ const props = defineProps({
   }
 });
 
-// 2. 进度条颜色配置
-const colors = ["#1089E7", "#F57474", "#56D0E3", "#F8B448", "#8B78F6"];
-
-// 3. ECharts核心配置项（移除ECOption类型，简化函数参数）
-const option = computed(() => ({
-  grid: {
-    top: "5%",
-    left: "7%",
-    right: "4%",
-    bottom: "1%",
-    containLabel: true
-  },
-  xAxis: {
-    type: "value",
-    axisLine: {
-      show: false,
-      lineStyle: { color: "white" }
-    },
-    nameGap: 1,
-    splitLine: { show: false },
-    axisTick: { show: false },
-    axisLabel: { show: false, fontSize: 16 },
-    triggerEvent: false
-  },
-  yAxis: [
-    {
-      show: true,
-      // 简化数据映射（移除ChartProp类型约束）
-      data: props.chartData.map(val => val.name),
-      inverse: true,
-      axisLine: { show: false },
-      splitLine: { show: false },
-      axisTick: { show: false },
-      axisLabel: {
-        color: "#fff",
-        // 简化formatter参数（移除value的string类型注解）
-        formatter: (value) => {
-          let str = value.length > 6 ? value.slice(0, 6) + "..." : value;
-          // 简化索引计算（移除ChartProp类型约束）
-          let index = props.chartData.map(item => item.name).indexOf(value) + 1;
-          return ["{" + (index > 3 ? "lg" : "lg" + index) + "|NO." + index + "}", "{title|" + str + "}"].join(" ");
-        },
-        rich: {
-          lg1: {
-            width: 60,
-            backgroundColor: { image: ranking1 },
-            color: "#fff",
-            align: "center",
-            height: 20,
-            fontSize: 13
-          },
-          lg2: {
-            width: 60,
-            backgroundColor: { image: ranking2 },
-            color: "#fff",
-            align: "center",
-            height: 20,
-            fontSize: 13
-          },
-          lg3: {
-            width: 60,
-            backgroundColor: { image: ranking3 },
-            color: "#fff",
-            align: "center",
-            height: 20,
-            fontSize: 13
-          },
-          lg: {
-            width: 60,
-            backgroundColor: { image: ranking4 },
-            color: "#fff",
-            align: "center",
-            height: 20,
-            fontSize: 13
-          },
-          title: {
-            width: 60,
-            fontSize: 13,
-            align: "center",
-            padding: [0, 10, 0, 15]
-          }
-        }
-      },
-      triggerEvent: false
-    },
-    {
-      show: true,
-      inverse: true,
-      data: props.chartData.map(val => val.value), // 直接映射数值
-      axisLabel: {
-        fontSize: 14,
-        color: "#fff",
-        margin: 20,
-        // 简化formatter参数（移除value的number类型注解）
-        formatter: (value) => {
-          return value >= 10000 ? (value / 10000).toFixed(2) + "w" : value + "";
-        }
-      },
-      axisLine: { show: false },
-      splitLine: { show: false },
-      axisTick: { show: false },
-      triggerEvent: false
-    }
-  ],
-  series: [
-    {
-      name: "条",
-      type: "bar",
-      yAxisIndex: 0,
-      data: props.chartData,
-      barWidth: 12,
-      itemStyle: {
-        borderRadius: 30,
-        // 简化颜色函数（移除params的类型约束）
-        color: function (params) {
-          let num = colors.length;
-          return colors[params.dataIndex % num];
-        }
-      },
-      label: {
-        show: true,
-        position: [12, 0],
-        lineHeight: 14,
-        color: "#fff",
-        // 简化formatter（移除params.data的类型断言）
-        formatter: params => {
-          return params.data.percentage;
-        }
-      }
-    },
-    {
-      name: "框",
-      type: "bar",
-      yAxisIndex: 1,
-      // 简化数据映射（移除ChartProp类型约束）
-      data: props.chartData.map((val) => {
-        if (!val.maxValue) return 5;
-        return val.maxValue;
-      }),
-      barWidth: 18,
-      itemStyle: {
-        color: "none",
-        borderColor: "#00c1de",
-        borderWidth: 1,
-        borderRadius: 15
-      },
-      silent: true
-    }
-  ]
-}));
-
-const chartHeight = computed(() => {
-  const dataSize = props.chartData.length;
-  if(dataSize === 1 || dataSize === 0) {
-    return '20%'
-  } else if (dataSize === 2) {
-    return '40%'
-  } else if (dataSize === 3) {
-    return '60%'
+const config = computed(() => (
+  {
+    data: props.chartData
   }
-  return 'calc(100% - 56px)';
-});
+))
+
 </script>
 
 <style lang="scss" scoped>
+.ranking-board-container {
+  display: flex;
+  justify-content: center;
+}
+
+.ranking-board {
+  width: 90%;
+  height: 300px;
+}
+
 .echarts {
   width: 100%;
   // height: v-bind(chartHeight);
 }
+
 .echarts-header {
   box-sizing: border-box;
   display: flex;
@@ -199,6 +47,7 @@ const chartHeight = computed(() => {
   line-height: 36px;
   background: url("../images/rankingChart-bg.png") no-repeat;
   background-size: 100% 100%;
+
   span {
     width: 18%;
     margin-left: 4px;
@@ -206,9 +55,11 @@ const chartHeight = computed(() => {
     font-weight: bold;
     color: #fdbc52;
     text-align: center;
+
     &:nth-child(2) {
       margin-left: 4px;
     }
+
     &:last-child {
       width: 20%;
       margin-left: 60px;

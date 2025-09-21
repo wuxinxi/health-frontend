@@ -103,7 +103,6 @@
 
 <script setup>
 import { onBeforeUnmount, onMounted, ref } from "vue";
-import { useRouter } from "vue-router";
 // 导入所有子图表组件
 import AgeRatioChart from "./components/AgeRatioChart.vue";
 import CheckupAbnormalChart from "./components/CheckupAbnormalChart.vue";

@@ -1,6 +1,6 @@
 <template>
     <div>
-        <scroll-board :config="config" style="width:100%;height:220px" @mouseover="mouseoverHandler"
+        <scroll-board :config="config" style="width:100%;height:240px" @mouseover="mouseoverHandler"
             @click="clickHandler" />
     </div>
 </template>
@@ -23,7 +23,7 @@ const config = computed(() => ({
         return [maskHospitalName(item.userName), '<span style="color: #F56C6C;">' + getContentSummary(item.content) + '</span>']
     }),
     index: true, // 显示索引列
-    columnWidth: [40, 90],
+    columnWidth: [50, 90],
     oddRowBGC: '#00000000',
     evenRowBGC: '#00000000',
     align: ['left'], // 对齐方式
