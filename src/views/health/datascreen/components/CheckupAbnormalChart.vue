@@ -31,12 +31,10 @@ const config = computed(() => ({
 
 // 鼠标悬停事件处理函数
 const mouseoverHandler = (e) => {
-    console.log(e);
 };
 
 // 点击事件处理函数
 const clickHandler = (e) => {
-    console.log(e);
 };
 </script>
 

@@ -13,11 +13,15 @@
         <div class="stats-left">
           <div class="stat-item">
             <div class="stat-label">{{ $t('dashboard.totalCheckups') }}</div>
-            <div class="stat-value">{{ checkupStatistics.medicalCount }}</div>
+            <div class="stat-value">
+              <count-up :end-val="checkupStatistics.medicalCount" :duration="2.5" :decimals="0" />
+            </div>
           </div>
           <div class="stat-item">
             <div class="stat-label">{{ $t('dashboard.todayCheckups') }}</div>
-            <div class="stat-value">{{ checkupStatistics.todayNewMedicalCount }}</div>
+            <div class="stat-value">
+              <count-up :end-val="checkupStatistics.todayNewMedicalCount" :duration="2.5" :decimals="0" />
+            </div>
           </div>
         </div>
         <div class="stats-right">
@@ -123,6 +127,7 @@ import { getGenderLabel } from '@/utils';
 import { getContentStatusClass, getContentSummary } from '@/utils/checkups';
 import dayjs from 'dayjs';
 import * as echarts from 'echarts';
+import CountUp from '@/views/components/CountUp.vue'
 
 import { getUserAnnualStatistics, getUserAnnualStatisticsByDeptId, getUserCheckupCountStatistics, getUserMedicalCheckupsList } from '@/api/health/dashboard';
 

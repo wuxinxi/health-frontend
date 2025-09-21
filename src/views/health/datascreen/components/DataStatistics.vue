@@ -6,7 +6,9 @@
       </div>
       <div class="stat-content">
         <div class="stat-title">系统总用户</div>
-        <div class="stat-value">{{ data.totalUsers }}</div>
+        <div class="stat-value">
+          <count-up :end-val="data.totalUsers" :duration="2.5" :decimals="0" />
+        </div>
       </div>
     </div>
 
@@ -16,7 +18,9 @@
       </div>
       <div class="stat-content">
         <div class="stat-title">今日新增</div>
-        <div class="stat-value">{{ data.newUsersToday }}</div>
+        <div class="stat-value">
+          <count-up :end-val="data.newUsersToday" :duration="2.5" :decimals="0" />
+        </div>
       </div>
     </div>
 
@@ -26,7 +30,9 @@
       </div>
       <div class="stat-content">
         <div class="stat-title">今日体检</div>
-        <div class="stat-value">{{ data.todayCheckups }}</div>
+        <div class="stat-value"> 
+          <count-up :end-val="data.todayCheckups" :duration="2.5" :decimals="0" />
+        </div>
       </div>
     </div>
 
@@ -36,7 +42,9 @@
       </div>
       <div class="stat-content">
         <div class="stat-title">总体检</div>
-        <div class="stat-value">{{ data.totalCheckups }}</div>
+        <div class="stat-value">
+          <count-up :end-val="data.totalCheckups" :duration="2.5" :decimals="0" />
+        </div>
       </div>
     </div>
 
@@ -46,7 +54,9 @@
       </div>
       <div class="stat-content">
         <div class="stat-title">今日异常</div>
-        <div class="stat-value">{{ data.todayAbnormal }}</div>
+        <div class="stat-value">
+          <count-up :end-val="data.todayAbnormal" :duration="2.5" :decimals="0" />
+        </div>
       </div>
     </div>
   </div>
@@ -58,6 +68,7 @@ import countUsers from '@/assets/images/count_users.svg';
 import countUsersToday from '@/assets/images/count_users_today.svg';
 import countCheckupsToday from '@/assets/images/count_checkups_today.svg';
 import countCheckups from '@/assets/images/count_checkups.svg';
+import CountUp from '@/views/components/CountUp.vue'
 
 defineProps({
   data: {

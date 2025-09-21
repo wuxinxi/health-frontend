@@ -50,3 +50,11 @@ export function selectDeviceCounts() {
     method: 'get',
   })
 }
+
+// 查询每种设备总数
+export function selectDeviceCountsByProvince() {
+  return request({
+    url: '/health/device/selectDeviceCountsByProvince',
+    method: 'get',
+  })
+}
