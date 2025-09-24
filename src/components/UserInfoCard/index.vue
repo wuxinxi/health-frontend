@@ -2,7 +2,7 @@
   <el-card>
     <div class="user-info-container">
       <div class="avatar-section">
-        <UserAvatar :src="userInfo.avatar" class="avatar" :name="userInfo.name" />
+        <UserAvatar :src="userInfo.avatar" class="avatar" :name="userInfo.name" @click="navigateToProfile(userInfo.id)"/>
       </div>
       <div class="content-section">
         <el-descriptions :column="3" border size="large">
@@ -86,6 +86,10 @@ const generateQRCode = async () => {
   }
 }
 
+function navigateToProfile(id) {
+  proxy.$router.push({ path: `/archive/info/${id}` });
+}
+
 // 监听二维码数据变化
 watch(() => props.userInfo, () => {
   generateQRCode()
@@ -137,5 +141,10 @@ onMounted(() => {
   height: 70px;
   border-radius: 50%;
   border: 2px solid white;
+}
+
+.avatar:hover {
+  cursor: pointer;
+  border: 2px solid #f0f0f0;
 }
 </style>
