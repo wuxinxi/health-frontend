@@ -1050,7 +1050,12 @@
     "selectInputDept": "请选择入库机构",
     "dept": "所属机构",
     "configInfo": "配置信息",
-    "remarkInfo": "备注信息"
+    "remarkInfo": "备注信息",
+    "pleaseSelectDept": "请选择所属机构",
+    "forwardUrlRequired": "缺少转发地址",
+    "testSuccess": "测试成功",
+    "testFailed": "测试失败",
+    "testFailedError": "测试失败：{error}"
   },
   "h5": {
     "identityAuth": "身份验证",

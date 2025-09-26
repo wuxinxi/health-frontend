@@ -243,7 +243,19 @@
                   class="full-width"
                 >
                   <template #prefix>
-                    <el-icon><Link /></el-icon>
+                    <el-icon :class="{'text-success': testStatus}"><Link /></el-icon>
+                  </template>
+                  <template #append>
+                    <el-button 
+                      v-if="form.forwardFlag === 1" 
+                      @click="testForwardUrl" 
+                      :loading="testing" 
+                      type="primary" 
+                      size="small"
+                      :disabled="!form.forwardUrl"
+                    >
+                      test
+                    </el-button>
                   </template>
                 </el-input>
               </el-form-item>
@@ -341,6 +353,7 @@ import { addDevice, delDevice, getDevice, listDevice, updateDevice } from "@/api
 import SplitPaneLayout from "@/components/SplitPaneLayout";
 import i18n from "@/language";
 import { booleanDicts } from "@/utils/dict";
+import { checkJsonApi } from "@/api/health/proxy";
 import {
   Box,
   Calendar,
@@ -415,6 +428,10 @@ const data = reactive({
 
 const { queryParams, form, rules } = toRefs(data);
 
+// 测试状态
+const testing = ref(false);
+const testStatus = ref(false);
+
 function getDeptNameById(deptId) {
   if (deptId == null) {
     return '0';
@@ -452,6 +469,8 @@ function cancel() {
 
 // 表单重置
 function reset() {
+  testing.value = false;
+  testStatus.value = false;
   form.value = {
     id: null,
     deviceId: null,
@@ -532,6 +551,10 @@ function handleUpdate(row) {
 function submitForm() {
   proxy.$refs["deviceRef"].validate(valid => {
     if (valid) {
+      if(form.value.forwardFlag === 1 && (form.value.forwardUrl === null || form.value.forwardUrl === undefined)) {
+          proxy.$modal.msgError(i18n.global.t('device.forwardUrlRequired'));
+          return;
+      }
       if (form.value.id != null) {
         updateDevice(form.value).then(response => {
           proxy.$modal.msgSuccess(i18n.global.t('device.editSuccess'));
@@ -604,6 +627,30 @@ watch(selectedDeptId, (newVal) => {
     });
   }
 });
+
+/** 测试转发URL */
+function testForwardUrl() {
+  if (!form.value.forwardUrl) {
+    proxy.$modal.msgError(i18n.global.t('device.forwardUrlRequired'));
+    return;
+  }
+  
+  testing.value = true;
+  checkJsonApi(form.value.forwardUrl).then(result => {
+    testing.value = false;
+    if (result.ok) {
+      testStatus.value = true;
+      proxy.$modal.msgSuccess(i18n.global.t('device.testSuccess'));
+    } else {
+      testStatus.value = false;
+      proxy.$modal.msgError(i18n.global.t('device.testFailedError', { error: result.error }));
+    }
+  }).catch(() => {
+    testing.value = false;
+    testStatus.value = false;
+    proxy.$modal.msgError(i18n.global.t('device.testFailed'));
+  });
+}
 
 getList();
 </script>
