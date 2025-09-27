@@ -151,6 +151,7 @@ const dataScreenRef = ref(null); // 页面容器引用
 const time = ref(''); // 当前时间
 const isDev = ref(false); // 开发中状态控制
 let timer = null; // 定时器变量
+let autoRefreshTimer = null;
 
 // 2. 页面挂载时执行（初始化缩放、监听窗口变化、启动时间更新）
 onMounted(() => {
@@ -162,6 +163,13 @@ onMounted(() => {
   }
   window.addEventListener("resize", resize); // 监听窗口 resize 事件
   timer = setInterval(updateDateTime, 1000); // 每秒更新时间
+
+  autoRefreshTimer = setInterval(() => {
+    getHealthsStatistics()
+    getCheckupCountStatistics()
+    getCheckupAbnormalList()
+    getCheckupAbnormalTodayCount()
+  }, 60 * 1000);
 });
 
 getGenderStatistics()
@@ -293,6 +301,8 @@ function getCheckupStatistics(range) {
 // 获取异常数据
 function getCheckupAbnormalList() {
   getAbnormalList().then(res => {
+    const isSame = JSON.stringify(res.data) === JSON.stringify(abnormalList.value)
+    if (isSame) { return }    
     abnormalList.value = res.data
   })
 }
@@ -351,7 +361,9 @@ const updateDateTime = () => {
 // 6. 页面卸载前清理（移除事件监听、清除定时器）
 onBeforeUnmount(() => {
   window.removeEventListener("resize", resize);
-  if (timer) clearInterval(timer); // 防止内存泄漏
+  if (timer) clearInterval(timer); 
+
+  if (autoRefreshTimer) clearInterval(autoRefreshTimer); 
 });
 </script>
 
