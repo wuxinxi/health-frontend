@@ -265,9 +265,10 @@ getDeptTree()
       }
       
       .dept-tree-container {
-        flex: 1;
+        // flex: 1;
         overflow: auto;
         padding: 16px;
+        height: 80vh;
         
         .dept-tree {
           :deep(.el-tree-node) {
