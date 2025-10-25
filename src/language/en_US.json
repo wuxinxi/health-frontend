@@ -1117,6 +1117,21 @@
     "annMonDataDist": "Annual Distribution of Monitoring Data",
     "annMonVolRankByInst": "Annual Monitoring Volume Ranking by Institution"
   },
+ "forward": {
+    "forwardStatus": "Forward Status",
+    "forward": "Forward",
+    "log": "Log",
+    "forwardUrl": "Forard URL",
+    "updateForwardUrl": "Update Forard URL",
+    "forwardSuccess": "Forward successfully",
+    "forwarding": "Forwarding",
+    "forwardFailed": "Forward failed",
+    "deviceTypeError": "Unknown device type",
+    "unknownStatus": "Unknown status",
+    "batchUpdate": "Batch update",
+    "forwardTaskCompleted": "Forward task completed",
+    "forwardTaskFailed": "Forward task failed"
+  },
   "sys": {
     "deptName": "Name",
     "placeholderDeptName": "Please enter Department Name",

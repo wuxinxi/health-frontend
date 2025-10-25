@@ -4,7 +4,7 @@
       <template #right="{ selectedDept }">
         <el-col>
           <el-form :model="queryParams" ref="queryRef" :inline="true" v-show="showSearch" min-width="68px">
-            <el-form-item label="转发状态">
+            <el-form-item :label="$t('forward.forwardStatus')">
               <el-select v-model="queryParams.status" :placeholder="$t('common.status')" style="width: 105px"  clearable >
                  <el-option v-for="option in statusOptions" :key="option.value" :label="option.label" 
                   :value="option.value" />
@@ -19,7 +19,7 @@
           <el-row :gutter="10" class="mb8">
             <el-col :span="1.5">
               <el-button type="primary" plain icon="Promotion" :disabled="multiple" @click="handleFoward"
-                v-hasPermi="['health:forward:list']">转发</el-button>
+                v-hasPermi="['health:forward:list']">{{ $t('forward.forward') }}</el-button>
             </el-col>
             <el-col :span="1.5">
               <el-button type="danger" plain icon="Edit" :disabled="multiple" @click="handleEdit"
@@ -48,7 +48,7 @@
                 </el-tag>
               </template>
             </el-table-column>
-            <el-table-column label="日志" align="center" width="150" >
+            <el-table-column :label="$t('forward.log')" align="center" width="150" >
                 <template #default="scope">
                     <el-tooltip :content="scope.row.errorMessage" placement='top'>
                         <sapn class="single_cell">{{ scope.row.errorMessage }}</sapn>
@@ -56,12 +56,12 @@
                 </template>
             </el-table-column>
             <el-table-column :label="$t('checkups.deviceIdLabel')" align="center" prop="deviceId" width="180"/>
-            <el-table-column label="更新时间" align="center" prop="updateTime" width="160">
+            <el-table-column :label="$t('device.updateTime')" align="center" prop="updateTime" width="160">
               <template #default="scope">
                 <span>{{ parseTime(scope.row.updateTime, '{y}-{m}-{d} {h}:{i}:{s}') }}</span>
               </template>
             </el-table-column>
-               <el-table-column label="创建时间" align="center" prop="createTime" width="160">
+               <el-table-column :label="$t('device.createTime')" align="center" prop="createTime" width="160">
               <template #default="scope">
                 <span>{{ parseTime(scope.row.createTime, '{y}-{m}-{d} {h}:{i}:{s}') }}</span>
               </template>
@@ -93,8 +93,8 @@
     <!-- 添加或修改体检记录主表对话框 -->
     <el-dialog :title="title" v-model="open" width="500px" append-to-body>
       <el-form ref="forwardsRef" :model="form" :rules="rules" min-width="80px">
-          <el-form-item label="转发地址" prop="forwardUrl">
-          <el-input v-model="form.forwardUrl" placeholder="修改转发地址" >
+          <el-form-item :label="$t('forward.forwardUrl')" prop="forwardUrl">
+          <el-input v-model="form.forwardUrl" :placeholder="$t('forward.updateForwardUrl')" >
             <template #prefix>
                 <el-icon :class="{'text-success': testStatus}"><Link /></el-icon>
             </template>
@@ -151,22 +151,22 @@ const splitPaneRef = ref(null)
 
 const statusOptions = ref([
   {
-    label: '转发成功',
+    label: i18n.global.t('forward.forwardSuccess'),
     value: 0,
     color: 'success',
   },
   {
-    label: "正在转发",
+    label: i18n.global.t('forward.forwarding'),
     value: -1,
     color: 'warning',
   },
   {
-    label: "转发失败",
+    label: i18n.global.t('forward.forwardFailed'),
     value: 1,
     color: 'danger',
   },
   {
-    label: "未知设备类型",
+    label: i18n.global.t('forward.deviceTypeError'),
     value: 2,
     color: 'info',
   }
@@ -175,7 +175,7 @@ const statusOptions = ref([
 // 根据 status 获取标签文字
 const getStatusLabel = (status) => {
   const match = statusOptions.value.find(item => item.value === status);
-  return match ? match.label : '未知状态';
+  return match ? match.label : i18n.global.t('forward.unknownStatus');
 };
 
 // 根据 status 获取标签颜色
@@ -197,7 +197,7 @@ const data = reactive({
   },
   rules: {
     forwardUrl: [
-      { required: true, message: '转发地址不能为空', trigger: "change" }
+      { required: true, message: i18n.global.t('device.forwardUrlRequired'), trigger: "change" }
     ],
   }
 });
@@ -265,7 +265,7 @@ function handleUpdate(row) {
   getForward(_id).then(response => {
     form.value = response.data;
     open.value = true;
-    title.value = "修改";
+    title.value = i18n.global.t('views.edit');
   });
 }
 
@@ -297,7 +297,7 @@ function submitBatchForm(newUrl) {
         getList();
       })
     } else {
-        proxy.$modal.msgError('转发地址不能为空')
+        proxy.$modal.msgError(i18n.global.t('device.forwardUrlRequired'))
     }
   });
 
@@ -307,7 +307,7 @@ function handleEdit() {
     reset()
     isBatch.value = true
     open.value = true;
-    title.value = "批量修改";
+    title.value = i18n.global.t('forward.batchUpdate');
 }
 
 /** 删除按钮操作 */
@@ -327,10 +327,10 @@ function handleFoward() {
  batchForward(_ids).then((res) => {
      loading.value = false
      getList();
-     proxy.$modal.msgSuccess('转发成功')
+     proxy.$modal.msgSuccess(i18n.global.t('forward.forwardTaskCompleted'))
  }).catch((e) => {
      loading.value = false
-     proxy.$modal.msgError('转发失败')
+     proxy.$modal.msgError(i18n.global.t('forward.forwardTaskFailed'))
  })
 }
 

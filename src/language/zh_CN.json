@@ -1123,6 +1123,21 @@
     "annMonDataDist": "监测数据年度分布",
     "annMonVolRankByInst": "机构年度监测数排名"
   },
+  "forward": {
+    "forwardStatus": "转发状态",
+    "forward": "转发",
+    "log": "日志",
+    "forwardUrl": "转发地址",
+    "updateForwardUrl": "修改转发地址",
+    "forwardSuccess": "转发成功",
+    "forwarding": "正在转发",
+    "forwardFailed": "转发失败",
+    "deviceTypeError": "未知设备类型",
+    "unknownStatus": "未知状态",
+    "batchUpdate": "批量修改",
+    "forwardTaskCompleted": "转发任务完成",
+    "forwardTaskFailed": "转发失败"
+  },
   "sys": {
     "deptName": "部门名称",
     "placeholderDeptName": "请输入部门名称",
