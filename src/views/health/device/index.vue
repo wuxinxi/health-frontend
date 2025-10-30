@@ -82,7 +82,7 @@
             </el-table-column>
             <el-table-column :label="$t('device.updateTime')" align="center" prop="updateTime" width="160">
               <template #default="scope">
-                <span>{{ parseTime(scope.row.updateTime, '{y}-{m}-{d} {h}:{m}:{s}') }}</span>
+                <span>{{ parseTime(scope.row.updateTime, '{y}-{m}-{d} {h}:{i}:{s}') }}</span>
               </template>
             </el-table-column>
             <el-table-column :label="$t('views.operation')" align="center" class-name="small-padding fixed-width" width="150">

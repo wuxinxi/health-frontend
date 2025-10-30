@@ -41,15 +41,16 @@ const settingsStore = useSettingsStore()
 const permissionStore = usePermissionStore()
 
 const sidebarRouters = computed(() => {
+  const filterList = ['System', 'Monitor', 'Tool', 'Version']
   if (modeStore.healthMode) {
     // 慢病管理：不显示 System、Monitor、Tool
     return permissionStore.sidebarRouters.filter(item =>
-      !['System', 'Monitor', 'Tool'].includes(item.name)
+      !filterList.includes(item.name)
     )
   } else {
     // 系统管理：只显示 System、Monitor、Tool
     return permissionStore.sidebarRouters.filter(item =>
-      ['System', 'Monitor', 'Tool'].includes(item.name)
+      filterList.includes(item.name)
     )
   }
 });

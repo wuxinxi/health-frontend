@@ -106,12 +106,6 @@ export const constantRoutes = [
         name: 'Detail',
         meta: { title: getString('route.archive'), icon: 'user' },
       },
-       {
-        path: 'version',
-        component: () => import('@/views/health/version-manager/index'),
-        name: 'VersionManager',
-        meta: { title: getString('route.archive'), icon: 'user' },
-      },
       {
         path: 'info/:id(\\d+)',
         component: () => import('@/views/health/archive/info/index'),
