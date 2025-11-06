@@ -115,6 +115,7 @@ import OverNext30Chart from "./components/OverNext30Chart.vue";
 import PlatformSourceChart from "./components/PlatformSourceChart.vue";
 
 import { Decoration1 } from '@kjgl77/datav-vue3'
+import SmartInterval from '@/utils/smartInterval'
 
 import { getUserCheckupCountsByDays } from '@/api/health/checkups';
 import { getUserAnnualStatisticsByDeptId } from '@/api/health/dashboard';
@@ -151,7 +152,7 @@ const dataScreenRef = ref(null); // 页面容器引用
 const time = ref(''); // 当前时间
 const isDev = ref(false); // 开发中状态控制
 let timer = null; // 定时器变量
-let autoRefreshTimer = null;
+let smartInterval = null;
 
 // 2. 页面挂载时执行（初始化缩放、监听窗口变化、启动时间更新）
 onMounted(() => {
@@ -164,12 +165,18 @@ onMounted(() => {
   window.addEventListener("resize", resize); // 监听窗口 resize 事件
   timer = setInterval(updateDateTime, 1000); // 每秒更新时间
 
-  autoRefreshTimer = setInterval(() => {
-    getHealthsStatistics()
-    getCheckupCountStatistics()
-    getCheckupAbnormalList()
-    getCheckupAbnormalTodayCount()
-  }, 60 * 1000);
+  smartInterval = new SmartInterval({
+    businessHours: ['08:00', '22:00'],
+    peakHours: ['09:00-12:00', '14:00-16:00'],
+    offHours: ['22:00', '08:00'],
+    onTick: () => {
+      getHealthsStatistics()
+      getCheckupCountStatistics()
+      getCheckupAbnormalList()
+      getCheckupAbnormalTodayCount()
+    },
+    immediate: false,
+  });
 });
 
 getGenderStatistics()
@@ -363,7 +370,10 @@ onBeforeUnmount(() => {
   window.removeEventListener("resize", resize);
   if (timer) clearInterval(timer); 
 
-  if (autoRefreshTimer) clearInterval(autoRefreshTimer); 
+  if (smartInterval) {
+    smartInterval.dispose();
+    smartInterval = null;
+  }
 });
 </script>
 
@@ -410,5 +420,4 @@ onBeforeUnmount(() => {
   color: #ffffff;
   transform: scale(1.1);
 }
-
 </style>

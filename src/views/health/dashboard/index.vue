@@ -128,6 +128,7 @@ import { getContentStatusClass, getContentSummary } from '@/utils/checkups';
 import dayjs from 'dayjs';
 import * as echarts from 'echarts';
 import CountUp from '@/views/components/CountUp.vue'
+import SmartInterval from '@/utils/smartInterval'
 
 import { getUserAnnualStatistics, getUserAnnualStatisticsByDeptId, getUserCheckupCountStatistics, getUserMedicalCheckupsList } from '@/api/health/dashboard';
 
@@ -239,7 +240,7 @@ function getAnnualStatisticsByDeptId() {
 }
 
 let lastQueryTime = dayjs().format('YYYY-MM-DD HH:mm:ss');
-let incrementTimer = null;
+let smartInterval = null;
 
 // 首次进入页面
 getListCheckups();
@@ -256,10 +257,17 @@ onMounted(() => {
 
   // initChart()
   window.addEventListener('resize', handleResize)
-  incrementTimer = setInterval(() => {
-    getListCheckups(true);
-    getCheckupCountStatistics();
-  }, 60 * 1000);
+  
+  smartInterval = new SmartInterval({
+    businessHours: ['08:00', '22:00'],
+    peakHours: ['09:00-12:00', '14:00-16:00'],
+    offHours: ['22:00', '08:00'],
+    onTick: () => {
+      getListCheckups(true);
+      getCheckupCountStatistics();
+    }
+  });
+
 });
 
 onUnmounted(() => {
@@ -273,10 +281,11 @@ onUnmounted(() => {
   }
   window.removeEventListener('resize', handleResize)
   document.removeEventListener('fullscreenchange', handleFullscreenChange);
-  if (incrementTimer) {
-    clearInterval(incrementTimer);
-    incrementTimer = null;
-  }
+   
+  if (smartInterval) {
+    smartInterval.dispose();
+    smartInterval = null;
+  } 
 });
 
 const handleResize = () => {
