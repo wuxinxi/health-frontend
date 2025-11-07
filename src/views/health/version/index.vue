@@ -134,7 +134,7 @@
           </el-upload>
         </el-form-item>
         <el-form-item label="版本描述" prop="updateLog">
-          <el-input v-model="uploadForm.updateLog" type="textarea" placeholder="请输入版本描述" />
+          <el-input v-model="uploadForm.updateLog" type="textarea" placeholder="请输入版本描述" rows="5" />
         </el-form-item>
         <el-form-item prop="isForce">
           <el-checkbox v-model="uploadForm.isForce">强制更新</el-checkbox>
