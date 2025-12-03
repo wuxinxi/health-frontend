@@ -1,21 +1,8 @@
 <template>
   <div class="app-container">
-    <el-row :gutter="20">
-      <splitpanes :horizontal="appStore.device === 'mobile'" class="default-theme">
-        <!--部门数据-->
-        <pane size="16">
-          <el-col>
-            <div class="head-container">
-              <el-input v-model="deptName" :placeholder="$t('sys.placeholderDeptName')" clearable prefix-icon="Search" style="margin-bottom: 20px" />
-            </div>
-            <div class="head-container">
-              <el-tree :data="deptOptions" :props="{ label: 'label', children: 'children' }" :expand-on-click-node="false" :filter-node-method="filterNode" ref="deptTreeRef" node-key="id" highlight-current default-expand-all @node-click="handleNodeClick" />
-            </div>
-          </el-col>
-        </pane>
-        <!--用户数据-->
-        <pane size="84">
-          <el-col>
+    <split-pane-layout @dept-change="handleNodeClick" ref="splitPaneRef"> >
+      <template #right="{ selectedDept }"> 
+         <el-col>
             <el-form :model="queryParams" ref="queryRef" :inline="true" v-show="showSearch" label-width="68px">
               <el-form-item :label="$t('sys.userName2')" prop="userName">
                 <el-input v-model="queryParams.userName" :placeholder="$t('sys.placeholderUserName')" clearable style="width: 240px" @keyup.enter="handleQuery" />
@@ -97,9 +84,8 @@
             </el-table>
             <pagination v-show="total > 0" :total="total" v-model:page="queryParams.pageNum" v-model:limit="queryParams.pageSize" @pagination="getList" />
           </el-col>
-        </pane>
-      </splitpanes>
-    </el-row>
+      </template>
+    </split-pane-layout>
 
     <!-- 添加或修改用户配置对话框 -->
     <el-dialog :title="title" v-model="open" width="650px" append-to-body>
@@ -220,11 +206,13 @@ import { changeUserStatus, listUser, resetUserPwd, delUser, getUser, updateUser,
 import { Splitpanes, Pane } from "splitpanes"
 import "splitpanes/dist/splitpanes.css"
 import i18n from "@/language";
+import SplitPaneLayout from "@/components/SplitPaneLayout";
 
 const router = useRouter();
 const appStore = useAppStore()
 const { proxy } = getCurrentInstance();
 const { sys_normal_disable, sys_user_sex } = proxy.useDict("sys_normal_disable", "sys_user_sex");
+const splitPaneRef = ref(null)
 
 const userList = ref([]);
 const open = ref(false);
@@ -336,6 +324,13 @@ function handleNodeClick(data) {
   queryParams.value.deptId = data.id;
   handleQuery();
 };
+
+function getDeptNameById(deptId) {
+  if (deptId == null) {
+    return '';
+  }
+  return splitPaneRef.value?.getDeptNameById(deptId) || '';
+}
 
 /** 搜索按钮操作 */
 function handleQuery() {

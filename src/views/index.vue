@@ -550,7 +550,7 @@ function getCheckupCountStatistics() {
       metrics.value.newCheckupsChange = 0
     } else {
       const change = (todayCheckups - yesterdayCheckups) / yesterdayCheckups * 100
-      metrics.value.newCheckupsChange = change.toFixed(2)
+      metrics.value.newCheckupsChange = change ? parseFloat(change.toFixed(2)) : 0;
     }
 
   })
