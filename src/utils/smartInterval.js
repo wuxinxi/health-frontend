@@ -117,11 +117,10 @@ class SmartInterval {
       return 1 * 6 * 1000; // 1 分钟
     }
     if (SmartInterval.#isInRange(nowMin, this.offRange)) {
-      return 60 * 60 * 1000; // 60 分钟
+      return 20 * 60 * 1000; // 20 分钟
     }
     if (SmartInterval.#isInRange(nowMin, this.businessRange)) {
-      return 5 * 1 * 1000; // 5 分钟
-      return 5 * 60 * 1000; // 5 分钟
+      return 3 * 60 * 1000; // 3 分钟
     }
     // 理论上不会到这里（offHours 通常覆盖非业务时段），保底按低频处理
     return 60 * 60 * 1000;
