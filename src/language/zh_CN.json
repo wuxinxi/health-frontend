@@ -189,7 +189,9 @@
       "bachelor": "大学本科",
       "college": "大学专科",
       "vocational": "中等职业院校",
-      "highSchool": "高中"
+      "highSchool": "高中",
+      "middleSchool": "初中",
+      "primaryEducation": "小学及以下"
     },
     "diseaseType": {
       "diseaseType": "疾病类型",

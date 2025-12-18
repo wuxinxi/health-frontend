@@ -48,19 +48,19 @@
       <el-col :span="8">
         <el-form-item :label="$t('views.bloodType')">
           <el-select v-model="form.bloodType" :placeholder="$t('views.pleaseSelect')">
-            <el-option label="A" value="A" />
-            <el-option label="B" value="B" />
-            <el-option label="AB" value="AB" />
-            <el-option label="O" value="O" />
+            <el-option label="A" value="1" />
+            <el-option label="B" value="2" />
+            <el-option label="AB" value="3" />
+            <el-option label="O" value="4" />
           </el-select>
         </el-form-item>
       </el-col>
       <el-col :span="8">
         <el-form-item :label="$t('views.rhType')">
           <el-select v-model="form.rhType" :placeholder="$t('views.pleaseSelect')">
-            <el-option :label="$t('views.urine.positive')" value="0" />
-            <el-option :label="$t('views.urine.negative')" value="1" />
-            <el-option :label="$t('views.bp.status.unknown')" value="-1" />
+            <el-option :label="$t('views.urine.positive')" value="1" />
+            <el-option :label="$t('views.urine.negative')" value="2" />
+            <el-option :label="$t('views.bp.status.unknown')" value="3" />
           </el-select>
         </el-form-item>
       </el-col>

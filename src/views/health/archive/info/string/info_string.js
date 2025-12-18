@@ -23,10 +23,12 @@ export function jobList() {
       label: i18n.global.t('user.jobs.military'),
     },
     {
-      value: i18n.global.t('user.jobs.medical'),
+      value: '5',
+      label: i18n.global.t('user.jobs.medical'),
     },
     {
-      value: i18n.global.t('user.jobs.freelancer'),
+      value: '6',
+      label: i18n.global.t('user.jobs.freelancer'),
     },
   ]
 }
@@ -59,6 +61,14 @@ export function eduList() {
     },
     {
       value: '6',
+      label: i18n.global.t('user.edu.middleSchool'),
+    },
+    {
+      value: '7',
+      label: i18n.global.t('user.edu.primaryEducation'),
+    },
+    {
+      value: '8',
       label: i18n.global.t('common.notQuiteClear'),
     },
   ]
@@ -153,11 +163,11 @@ export function diseaseTypeList() {
       label: i18n.global.t('user.diseaseType.coronaryArteryBypass'),
     },
     {
-      value: '10',
+      value: '11',
       label: i18n.global.t('user.diseaseType.tumor'),
     },
     {
-      value: '11',
+      value: '12',
       label: i18n.global.t('common.other'),
     },
   ]
