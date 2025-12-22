@@ -6,7 +6,7 @@
       </div>
     </template>
     <MarkdownViewer :content="evaluation" />
-    <div style="margin-top: 20px;">
+    <div style="margin-top: 20px;" v-if="suggestions.length > 0">
       <h6>{{ $t('common.suggestionDetail') }}：</h6>
       <el-card shadow="never" v-for="(item, index) in suggestions" :key="index">
         <el-icon><Check /></el-icon>

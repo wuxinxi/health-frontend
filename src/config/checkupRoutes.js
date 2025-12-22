@@ -15,6 +15,8 @@ export const checkupTypeRoutes = {
   "SCL90": "/medical/scl90",  //SCL90
   "ZYTZBS": "/medical/tcm",  //中医体质辨识
   "DIAGNOSIS": "/medical/diagnosis",  //AI 望颜观舌
+  "AD8_SCREENING": "/medical/ad8",  //AD8初筛
+  "MMSE_SCREENING": "/medical/mmse",  //MMSE复筛
   // 后续可以继续添加其他设备类型的路由
 }
 

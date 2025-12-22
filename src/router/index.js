@@ -243,6 +243,19 @@ export const constantRoutes = [
         name: 'MediaDiagnosisDetail',
         meta: { title: getString('route.diagnosis'), icon: 'user' },
       },
+      {
+        path: 'ad8/:id(\\d+)', // AD8初筛
+        component: () => import('@/views/health/details/screening/ad8/index'),
+        name: 'MedicalAd8Detail',
+        meta: { title: getString('route.ad8'), icon: 'user' },
+      },
+      {
+        path: 'mmse/:id(\\d+)', // MMSE复筛
+        component: () => import('@/views/health/details/screening/mmse/index'),
+        name: 'MedicalMmseDetail',
+        meta: { title: getString('route.mmse'), icon: 'user' },
+      },
+      
     ],
   },
   {
