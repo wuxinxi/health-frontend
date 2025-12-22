@@ -1,7 +1,40 @@
 <template>
   <BaseLayout :check-time="checkTime" :user-info="userInfo">
-    <IndicatorCard :title="$t('views.ad8.score')" :indicators="indicators" :ranges="indicatorRanges"
-      :labels="indicatorLabels" :col-span="8" />
+    <el-card class="box-card">
+      <template #header>
+        <div class="card-header">
+          <span>{{ $t('views.mmse.correctedScore') }}</span>
+        </div>
+      </template>
+      <el-row :gutter="20" class="text-center">
+        <el-col :span="8">
+          <el-statistic :value="mmseData.rawScore" :title="$t('views.mmse.rawScore')">
+             <template #title>
+              <div style="display: inline-flex; align-items: center">
+                {{ $t('views.mmse.rawScore') }}
+              </div>
+            </template>
+          </el-statistic>
+        </el-col>
+        <el-col :span="8">
+           <el-statistic :value="mmseData.correctedScore" :title="$t('views.mmse.correctedScore')">
+             <template #title>
+              <div style="display: inline-flex; align-items: center">
+                {{ $t('views.mmse.correctedScore') }}
+              </div>
+            </template>
+           </el-statistic>
+        </el-col>
+        <el-col :span="8">
+          <div class="statistic-item">
+            <div class="el-statistic__head">{{ $t('views.scl90.result') }}</div>
+            <div class="el-statistic__content" :style="{ color: resultColor, fontSize: '20px', fontWeight: 'bold', marginTop: '4px' }">
+              {{ resultText }}
+            </div>
+          </div>
+        </el-col>
+      </el-row>
+    </el-card>
   
     <TrendCard :chart-data="chartData" />
     
@@ -13,7 +46,6 @@
 import TrendCard from '@/components/HealthDetail/TrendCard.vue'
 import AiSuggestionCard from '@/components/HealthDetail/AiSuggestionCard.vue'
 import BaseLayout from '@/components/HealthDetail/BaseLayout.vue'
-import IndicatorCard from '@/components/HealthDetail/IndicatorCard.vue'
 
 import { getArchiveById } from "@/api/health/archive"
 import { getInfoByCheckupId, getListByLatest } from "@/api/health/mmse"
@@ -34,41 +66,56 @@ const userInfo = ref({
 
 const checkTime = ref('')
 
-// 主要指标数据
-const indicators = ref([
-  { name: i18n.global.t('views.mmse.correctedScore'), value: '', unit: '', status: i18n.global.t('views.bp.status.unknown') },
-])
+// MMSE数据
+const mmseData = ref({
+  rawScore: 0,
+  correctedScore: 0,
+  resultValue: 0
+})
+
+const resultText = computed(() => {
+  switch (mmseData.value.resultValue) {
+    case '1':
+      return '正常'
+    case '2':
+      return '轻度异常'
+    case '3':
+      return '中度及以上异常'
+    default:
+      return i18n.global.t('views.bp.status.unknown')
+  }
+})
+
+const resultColor = computed(() => {
+  switch (mmseData.value.resultValue) {
+    case '1':
+      return '#67C23A' // Success/Green
+    case '2':
+      return '#E6A23C' // Warning/Orange
+    case '3':
+      return '#F56C6C' // Danger/Red
+    default:
+      return '#909399' // Info/Grey
+  }
+})
 
 const chartData = reactive({
   labels: [],
   datasets: [{
-    label: i18n.global.t('views.ad8.score'),
+    label: i18n.global.t('views.mmse.correctedScore'),
     data: [],
     borderColor: '#FF6384'
   }]
 });
-
-const indicatorLabels = {
-  normal: "正常",
-  low: "轻度异常",
-  high: "中度及以上",
-}
-
-// 指标范围配置
-const indicatorRanges = {
-  [i18n.global.t('views.mmse.correctedScore')]: {
-    normal: [0, 1]
-  }
-}
 
 onMounted(() => {
   const stateMeta = route.query
   const checkupId = route.params.id
   const archiveId = atob(stateMeta.ARCHIVE)
   getArchiveInfo(archiveId)
-  getAd8Info(checkupId)
+  getMmseInfo(checkupId)
   const query = {archiveId: archiveId}
-  getAd8ListByLatest(query)
+  getMmseListByLatest(query)
 })
 
 function getArchiveInfo(archiveId) {
@@ -77,20 +124,21 @@ function getArchiveInfo(archiveId) {
   })
 }
 
-function getAd8Info(checkupId) {
+function getMmseInfo(checkupId) {
   getInfoByCheckupId(checkupId).then((response) => {
     const mmseInfo = response.data
     checkTime.value = mmseInfo.measuredAt
     aiEvaluation.value = mmseInfo.aiSuggestion
-    // 复筛结果
-     const result = mmseInfo.resultValue
-     
-    indicators.value[0].value = mmseInfo.correctedScore
-
+    
+    mmseData.value = {
+      rawScore: mmseInfo.rawScore,
+      correctedScore: mmseInfo.correctedScore,
+      resultValue: mmseInfo.resultValue
+    }
   })
 }
 
-function getAd8ListByLatest(query) {
+function getMmseListByLatest(query) {
   getListByLatest(query).then((response) => {
      chartData.labels = response.rows.map(item => item.measuredAt)
      chartData.datasets[0].data = response.rows.map(item => item.correctedScore)
