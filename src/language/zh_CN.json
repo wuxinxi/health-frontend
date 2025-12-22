@@ -116,6 +116,8 @@
     "scl90": "Scl90",
     "zytzbs": "中医体质辨识",
     "diagnosis": "望颜观舌",
+    "ad8": "AD8初筛",
+    "mmse": "MMSE复筛",
     "report": "健康报告",
     "history": "历史趋势"
   },
@@ -191,7 +193,8 @@
       "vocational": "中等职业院校",
       "highSchool": "高中",
       "middleSchool": "初中",
-      "primaryEducation": "小学及以下"
+      "primarySchool": "小学",
+      "illiterate": "文盲"
     },
     "diseaseType": {
       "diseaseType": "疾病类型",
@@ -875,6 +878,13 @@
         "symptom_throat_irritation": "咽喉异物感/常感情绪压抑",
         "symptom_allergy": "反复过敏/起疹"
       }
+    },
+    "ad8": {
+      "score": "得分"
+    },
+    "mmse": {
+      "rawScore": "原始得分",
+      "correctedScore": "矫正得分"
     },
     "idCard": "身份证",
     "name": "姓名",

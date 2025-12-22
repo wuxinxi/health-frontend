@@ -16,4 +16,6 @@ export const CHECK_TYPE = {
   ECG: 'ECG',         // 心电图
   ZYTZBS: 'ZYTZBS',    // 中医体质辨识
   DIAGNOSIS: 'DIAGNOSIS',   // 望颜观舌
+  AD8_SCREENING: 'AD8_SCREENING',   // AD8初筛
+  MMSE_SCREENING: 'MMSE_SCREENING',   // MMSE 复筛
 }

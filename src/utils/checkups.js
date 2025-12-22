@@ -61,6 +61,7 @@ export function getContentStatus(content, checkType, gender) {
   return 'normal'
 }
 
+// 先根据后端的 status 判断，再根据 content 判断
 export function getContentStatusClass(row) {
   const statusCode = row.status
   if (statusCode !== null && statusCode !== undefined && statusCode !== 2) {
@@ -90,6 +91,7 @@ export function getContentStatusClass(row) {
   }
 }
 
+// @deprecated
 export function getContentSummaryCssStyle(content, checkType) {
   if (!content) return ''
   try {

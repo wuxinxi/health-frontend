@@ -115,6 +115,8 @@
     "scl90": "Scl90",
     "zytzbs": "Traditional Chinese Medicine",
     "diagnosis": "OCT",
+    "ad8": "AD8 Screening",
+    "mmse": "MMSE Screening",
     "report": "Health report",
     "history": "History trends"
   },
@@ -874,6 +876,13 @@
         "symptom_allergy": "Recurrent allergies/skin rashes"
       }
     },
+     "ad8": {
+      "score": "Score"
+    },
+    "mmse": {
+      "rawScore": "Raw Score",
+      "correctedScore": "Corrected Score"
+    },
     "idCard": "ID Card",
     "name": "Name",
     "phone": "Phone",
@@ -1249,9 +1258,9 @@
     "cancelAuthorizationSuccess": "Authorization cancelled successfully",
     "cancelAuthorizationConfirmTitle": "Cancel authorized items for selected users?",
     "selectUserTip": "Please select the user to assign",
-     "userStatus": "User Status",
+    "userStatus": "User Status",
     "userName2": "Name",
-     "resetPassword": "Reset Password",
+    "resetPassword": "Reset Password",
     "assignRole": "Assign Role",
     "userNum": "User Number",
     "dept": "Department",

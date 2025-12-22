@@ -519,6 +519,11 @@ export const rtcfReferenceData = ref([
   },
 ])
 
+// AD8
+export const ad8IndicatorRanges = {
+  [i18n.global.t('views.ad8.score')]: { normal: [0, 1] },
+}
+
 export const getIndicatorRange = (checkType) => {
   if (checkType === CHECK_TYPE.BF) {
     return bfIndicatorRanges
@@ -546,6 +551,8 @@ export const getIndicatorRange = (checkType) => {
     return ecgIndicatorRanges2
   } else if (checkType === CHECK_TYPE.RTCF) {
     return rtcfIndicatorRanges
+  } else if (checkType === CHECK_TYPE.AD8_SCREENING) {
+    return ad8IndicatorRanges
   }
   return null
 }

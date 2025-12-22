@@ -65,12 +65,12 @@ export function eduList() {
     },
     {
       value: '7',
-      label: i18n.global.t('user.edu.primaryEducation'),
+      label: i18n.global.t('user.edu.primarySchool'),
     },
     {
       value: '8',
-      label: i18n.global.t('common.notQuiteClear'),
-    },
+      label: i18n.global.t('user.edu.illiterate'),
+    }
   ]
 }
 
