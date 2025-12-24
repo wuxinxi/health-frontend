@@ -524,6 +524,40 @@ export const ad8IndicatorRanges = {
   [i18n.global.t('views.ad8.score')]: { normal: [0, 1] },
 }
 
+export const ad8ReferenceData = ref([
+  {
+    index: i18n.global.t('views.ad8.score'),
+    low: '>= 2',
+    normal: '0-1',
+    high: '>= 2',
+    description: '>= 2 分表示阳性（需关注），0-1 分表示阴性（正常）',
+  },
+])
+
+export const mmseReferenceData = ref([
+  {
+    index: '文盲',
+    low: '<=9 ',
+    normal: '>= 17',
+    high: '10-16',
+    description: '≥17分为正常，10-16分为轻度异常，≤9分为中度及以上异常',
+  },
+  {
+    index: '小学',
+    low: '<=12 ',
+    normal: '>= 20',
+    high: '14-19',
+    description: '≥20分为正常，14-19分为轻度异常，≤12分为中度及以上异常',
+  },
+  {
+    index: '初中及以上',
+    low: '<=17 ',
+    normal: '>= 24',
+    high: '17-23',
+    description: '≥24分为正常，17-23分为轻度异常，≤17分为中度及以上异常',
+  },
+])
+
 export const getIndicatorRange = (checkType) => {
   if (checkType === CHECK_TYPE.BF) {
     return bfIndicatorRanges

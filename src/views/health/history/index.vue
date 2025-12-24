@@ -1,3 +1,8 @@
+ <!-- 
+  ⚠️ DEPRECATED (废弃) - 2025-12-24
+  【废弃原因】：统一维护
+  【替代方案】：请使用 report2/HistoryTrend
+-->
 <template>
   <div class="history-detail-container" v-loading="loading">
     <!-- 报告指示器 -->

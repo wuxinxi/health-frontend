@@ -178,6 +178,26 @@
       </template>
       <MediaDiagnosisHistory :data="data.mediaDiagnosisCheckupList" />
     </el-card>
+
+    <el-card id="ad8-history" class="history-card" shadow="hover"
+      v-if="data.ad8CheckupList && data.ad8CheckupList.length > 0">
+      <template #header>
+        <div class="card-header">
+          <span>{{ $t('route.ad8') }}</span>
+        </div>
+      </template>
+      <Ad8History :data="data.ad8CheckupList" />
+    </el-card>
+
+    <el-card id="mmse-history" class="history-card" shadow="hover"
+      v-if="data.mmseCheckupList && data.mmseCheckupList.length > 0">
+      <template #header>
+        <div class="card-header">
+          <span>{{ $t('route.mmse') }}</span>
+        </div>
+      </template>
+      <MmseHistory :data="data.mmseCheckupList" />
+    </el-card>
   </div>
 </template>
 
@@ -203,6 +223,8 @@ import UaHistory from '@/views/health/history/components/UaHistory.vue';
 import UrineHistory from '@/views/health/history/components/UrineHistory.vue';
 import VisionHistory from '@/views/health/history/components/VisionHistory.vue';
 import WhrHistory from '@/views/health/history/components/WhrHistory.vue';
+import Ad8History from '@/views/health/history/components/Ad8History.vue';
+import MmseHistory from '@/views/health/history/components/MmseHistory.vue';
 
 import { useRoute } from 'vue-router';
 const tagsViewStore = useTagsViewStore()
@@ -314,6 +336,14 @@ function generateHistoryIndicators() {
 
   if (data.value.mediaDiagnosisCheckupList && data.value.mediaDiagnosisCheckupList.length > 0) {
     indicators.push({ id: 'diagnosis-history', name: i18n.global.t('route.diagnosis') });
+  }
+
+  if (data.value.ad8CheckupList && data.value.ad8CheckupList.length > 0) {
+    indicators.push({ id: 'ad8-history', name: i18n.global.t('route.ad8') });
+  }
+
+  if (data.value.mmseCheckupList && data.value.mmseCheckupList.length > 0) {
+    indicators.push({ id: 'mmse-history', name: i18n.global.t('route.mmse') });
   }
 
   historyIndicators.value = indicators;

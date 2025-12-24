@@ -38,6 +38,8 @@ import UaHistory from '@/views/health/history/components/UaHistory.vue';
 import UrineHistory from '@/views/health/history/components/UrineHistory.vue';
 import VisionHistory from '@/views/health/history/components/VisionHistory.vue';
 import WhrHistory from '@/views/health/history/components/WhrHistory.vue';
+import Ad8History from '@/views/health/history/components/Ad8History.vue';
+import MmseHistory from '@/views/health/history/components/MmseHistory.vue';
 import { Printer } from '@element-plus/icons-vue';
 import { ref } from "vue";
 import ReportAi from './components/ReportAi.vue';
@@ -132,6 +134,8 @@ const componentDataMap = [
     { name: 'Scl90History', listKey: 'scl90CheckupList', component: Scl90History },
     { name: 'TcmHistory', listKey: 'tcmCiCheckupList', component: TcmHistory },
     { name: 'MediaDiagnosisHistory', listKey: 'mediaDiagnosisCheckupList', component: MediaDiagnosisHistory },
+    { name: 'Ad8History', listKey: 'ad8CheckupList', component: Ad8History },
+    { name: 'MmseHistory', listKey: 'mmseCheckupList', component: MmseHistory },
 ];
 
 // 根据时间排序
