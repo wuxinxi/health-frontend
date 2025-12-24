@@ -12,18 +12,12 @@
           <div class="criteria-item">
             <div class="criteria-title">{{ $t('common.referenceRange') }}</div>
             <div class="criteria-content">
-              <div class="value-item">{{ $t('common.normal') }}：36.3-37.2 ℃</div>
-              <div class="value-item">{{ $t('common.low') }}: < 36.3 ℃</div>
-              <div class="value-item">{{ $t('common.high') }}：> 37.2 ℃</div>
-            </div>
-          </div>
-        </div>
-        <div class="measurement-advice">
-          <div class="advice-title">{{ $t('common.measurementSuggestions') }}</div>
-          <div class="advice-content">
-            <div class="advice-item">
-              <el-icon><Position /></el-icon>
-              <span>{{ $t('views.temperature.measurementAdvice') }}</span>
+              <!-- 文盲：≥17分为正常，≤9分为中度及以上异常
+            // 小学：≥20分为正常，≤12分为中度及以上异常
+            // 中学及以上：≥24分为正常，≤16分为中度及以上异常 -->
+              <div class="value-item">文盲：≥17分为正常，≤9分为中度及以上异常</div>
+              <div class="value-item">小学：≥20分为正常，≤12分为中度及以上异常</div>
+              <div class="value-item">中学及以上：≥24分为正常，≤16分为中度及以上异常 </div>
             </div>
           </div>
         </div>
@@ -160,7 +154,7 @@ const toggleCollapse = () => {
 }
 
 .header-content {
-  padding: 0 16px 16px;
+  padding: 0 16px 0;
 }
 
 .criteria {
