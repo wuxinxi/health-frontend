@@ -880,7 +880,8 @@
       }
     },
     "ad8": {
-      "score": "得分"
+      "score": "得分",
+      "attention": "需关注"
     },
     "mmse": {
       "rawScore": "原始得分",
@@ -1099,6 +1100,7 @@
       "mediaFace":"面诊",
       "mediaTongue":"舌诊",
       "temperatureCheckupStd":"体温的诊断标准",
+      "ad8CheckupStd":"AD8初筛的诊断标准",
       "uaCheckupStd":"尿酸的诊断标准",
       "visionCheckupStd":"视力的的诊断标准",
       "wrhCheckupStd":"腰臀比的诊断标准"

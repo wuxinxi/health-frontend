@@ -877,7 +877,8 @@
       }
     },
      "ad8": {
-      "score": "Score"
+      "score": "Score",
+      "attention": "Attention"
     },
     "mmse": {
       "rawScore": "Raw Score",

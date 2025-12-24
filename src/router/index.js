@@ -371,6 +371,18 @@ const h5Routes = [
         hidden: true,
       },
       {
+        path: 'me/ad8_screening',
+        component: () =>
+          import('@/views/health/h5/detail/ad8_detail'),
+        hidden: true,
+      },
+      {
+        path: 'me/mmse_screening',
+        component: () =>
+          import('@/views/health/h5/detail/mmse_detail'),
+        hidden: true,
+      },
+      {
         path: 'me/report',
         component: () =>
           import('@/views/health/h5/detail/ai_report'),

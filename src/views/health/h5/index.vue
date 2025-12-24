@@ -69,6 +69,7 @@ import ua_icon from '@/assets/h5/ua_icon.png';
 import urine_icon from '@/assets/h5/urine_icon.png';
 import vision_icon from '@/assets/h5/vision_icon.png';
 import whr_icon from '@/assets/h5/whr_icon.png';
+import screening_icon from '@/assets/h5/screening_icon.png';
 
 const currentLang = ref(getCurrentLang())
 const h5Store = useH5Store()
@@ -90,6 +91,8 @@ const healthItems = ref([
   { name: i18n.global.t('route.scl90'), icon: scl90_icon, routePath: '/h5/me/scl90' },
   { name: i18n.global.t('route.zytzbs'), icon: tcm_icon, routePath: '/h5/me/tcm' },
   { name: i18n.global.t('route.diagnosis'), icon: diagnosis_icon, routePath: '/h5/me/diagnosis' },
+  { name: i18n.global.t('route.ad8'), icon: screening_icon, routePath: '/h5/me/ad8_screening' },
+  { name: i18n.global.t('route.mmse'), icon: screening_icon, routePath: '/h5/me/mmse_screening' },
   { name: 'AI 报告', icon: ai_report_icon, routePath: '/h5/me/report' },
 ]);
 
