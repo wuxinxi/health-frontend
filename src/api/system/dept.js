@@ -58,3 +58,14 @@ export function getDeptListInfo() {
     method: 'get'
   })
 }
+
+/**
+ * 查询部门筛查统计信息
+ * @returns 
+ */
+export function getDeptListScreening() {
+  return request({
+    url: '/health/analysis/dept/screeningStats',
+    method: 'get'
+  })
+}

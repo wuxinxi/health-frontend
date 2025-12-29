@@ -15,6 +15,7 @@
     "监控大屏": "监控大屏",
     "健康监测数据": "健康监测数据",
     "推广人统计": "推广人统计",
+    "筛查数据统计": "筛查数据统计",
     "慢病管理": "慢病管理",
     "系统管理": "系统管理",
     "系统监控": "系统监控",
@@ -168,7 +169,8 @@
     "collapse": "收起",
     "dataStatus": "数据状态",
     "dataException": "数据异常",
-    "dataNormal": "数据正常"
+    "dataNormal": "数据正常",
+    "name": "名称"
   },
   "user": {
     "name": "姓名",
@@ -1135,7 +1137,15 @@
     "type": "类型",
     "dept": "机构",
     "annMonDataDist": "监测数据年度分布",
-    "annMonVolRankByInst": "机构年度监测数排名"
+    "annMonVolRankByInst": "机构年度监测数排名",
+    "screeningStats": "筛查数据统计",
+    "targetPopulation": "应筛查人数",
+    "screenedPopulation": "已筛查人数",
+    "screeningCoverage": "筛查覆盖率",
+    "ad8PositiveCount": "AD8初筛阳性人数",
+    "ad8PositiveRate": "初筛阳性率",
+    "mmseCount": "MMSE复筛人数",
+    "mmseCompletionRate": "复筛完成率"
   },
   "forward": {
     "forwardStatus": "转发状态",

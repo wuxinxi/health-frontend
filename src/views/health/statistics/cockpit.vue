@@ -94,7 +94,7 @@ function getDeptList() {
 
 function getPercent(count) {
   if (!archiveTotal.value) return 0;
-  return ((count / archiveTotal.value) * 100).toFixed(1);
+  return parseFloat(((count / archiveTotal.value) * 100).toFixed(1));
 }
 
 getDeptList();

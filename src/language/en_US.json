@@ -15,6 +15,8 @@
     "监控大屏": "Monitor dashboard",
     "健康监测数据": "Health monitor data",
     "推广人统计": "Promoter statistics",
+    "筛查数据统计": "Screening data statistics",
+    "慢病随访": "Disease follow-up",
     "慢病管理": "Chronic disease management",
     "高血压管理": "Hypertension management",
     "糖尿病管理": "Diabetes management",
@@ -1125,7 +1127,15 @@
     "type": "Type",
     "dept": "Department",
     "annMonDataDist": "Annual Distribution of Monitoring Data",
-    "annMonVolRankByInst": "Annual Monitoring Volume Ranking by Institution"
+    "annMonVolRankByInst": "Annual Monitoring Volume Ranking by Institution",
+    "screeningStats": "Screening Data Statistics",
+    "targetPopulation": "Target Population",
+    "screenedPopulation": "Screened Population",
+    "screeningCoverage": "Screening Coverage",
+    "ad8PositiveCount": "AD8 Initial Screening Positive Count",
+    "ad8PositiveRate": "Initial Screening Positive Rate",
+    "mmseCount": "MMSE Re-screening Count",
+    "mmseCompletionRate": "Re-screening Completion Rate"
   },
  "forward": {
     "forwardStatus": "Forward Status",
