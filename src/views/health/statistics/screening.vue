@@ -4,7 +4,7 @@
       <template #header>
         <div class="card-header">
           <span>{{ $t('dashboard.screeningStats') }}</span>
-          <div class="header-operations" v-if="false">
+          <div class="header-operations">
             <el-button type="primary" @click="handleExport">{{ $t('common.export') }}</el-button>
           </div>
         </div>
@@ -43,7 +43,7 @@
 
         <el-table-column :label="$t('dashboard.ad8PositiveRate')" min-width="140" align="center">
           <template #default="scope">
-            <span>{{ calculateRate(scope.row.ad8PositiveCount, scope.row.screenedCount) }}%</span>
+            <span>{{ calculateRate(scope.row.ad8PositiveCount, scope.row.ad8Count) }}%</span>
           </template>
         </el-table-column>
 
@@ -65,60 +65,12 @@
 </template>
 
 <script setup name="ScreeningDashboard">
-import { ref, onMounted } from 'vue'
 import { getDeptListScreening } from "@/api/system/dept";
 const { proxy } = getCurrentInstance();
 
-const loading = ref(false)
-const tableData = ref([])
+const loading = ref(true)
 const deptList = ref([]);
 const deptTotal = ref(0);
-
-// 模拟数据
-const mockData = [
-  {
-    id: 1,
-    deptName: '全区合计',
-    targetCount: 15000,
-    screenedCount: 8500,
-    ad8PositiveCount: 1200,
-    mmseCount: 1080,
-    children: [
-      {
-        id: 11,
-        name: '幸福街道',
-        targetCount: 5000,
-        screenedCount: 3000,
-        ad8PositiveCount: 450,
-        mmseCount: 400
-      },
-      {
-        id: 12,
-        name: '和平街道',
-        targetCount: 4000,
-        screenedCount: 2500,
-        ad8PositiveCount: 300,
-        mmseCount: 280
-      },
-      {
-        id: 13,
-        name: '建设街道',
-        targetCount: 3000,
-        screenedCount: 1800,
-        ad8PositiveCount: 250,
-        mmseCount: 240
-      },
-      {
-        id: 14,
-        name: '花园社区',
-        targetCount: 3000,
-        screenedCount: 1200,
-        ad8PositiveCount: 200,
-        mmseCount: 160
-      }
-    ]
-  }
-]
 
 const customColors = [
   { color: '#f56c6c', percentage: 20 },
@@ -127,15 +79,6 @@ const customColors = [
   { color: '#1989fa', percentage: 80 },
   { color: '#6f7ad3', percentage: 100 },
 ]
-
-onMounted(() => {
-  loading.value = true
-  // 模拟API请求延迟
-  setTimeout(() => {
-    tableData.value = mockData
-    loading.value = false
-  }, 500)
-})
 
 function calculateRate(numerator, denominator) {
   if (!denominator || denominator === 0) return 0
@@ -149,8 +92,11 @@ function getCoverageStatus(rate) {
 }
 
 function handleExport() {
-  console.log('Exporting data...')
+    proxy.download('health/analysis/screening/export', {
+  }, `AD8&MMSE_统计${new Date().getTime()}.xlsx`)
+
 }
+
 getDeptScreening()
 function getDeptScreening() {
   getDeptListScreening().then((response) => {
