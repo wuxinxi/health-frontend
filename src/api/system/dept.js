@@ -69,3 +69,14 @@ export function getDeptListScreening() {
     method: 'get'
   })
 }
+
+/**
+ * 查询最大orderNum
+ * @returns 
+ */
+export function getMaxOrderNum(deptId) {
+  return request({
+    url: '/system/dept/maxOrderNum/' + deptId,
+    method: 'get'
+  })
+}

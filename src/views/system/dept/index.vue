@@ -89,6 +89,7 @@
                         value-key="deptId"
                         :placeholder="$t('sys.selectParentDept')"
                         check-strictly
+                        @change="handleDeptCheckChange"
                      />
                   </el-form-item>
                </el-col>
@@ -141,7 +142,7 @@
 </template>
 
 <script setup name="Dept">
-import { addDept, delDept, getDept, listDept, listDeptExcludeChild, updateDept } from "@/api/system/dept";
+import { addDept, delDept, getDept, listDept, listDeptExcludeChild, updateDept, getMaxOrderNum } from "@/api/system/dept";
 import i18n from '@/language';
 
 const { proxy } = getCurrentInstance();
@@ -278,6 +279,16 @@ function handleDelete(row) {
     getList();
     proxy.$modal.msgSuccess(i18n.global.t('views.deleteSuccess'));
   }).catch(() => {});
+}
+
+function handleDeptCheckChange(deptId) {
+   fetchMaxOrderNum(deptId);
+}
+/** 查询最大orderNum */
+function fetchMaxOrderNum(deptId) {
+  getMaxOrderNum(deptId).then(response => {
+    form.value.orderNum = response.data +1;
+  });
 }
 
 getList();
