@@ -1053,6 +1053,7 @@
     "wearableFlag": "Wearable",
     "deviceFactoryName": "Factory Name",
     "deviceModelName": "Model Name",
+    "appVersion": "Version",
     "inputDept": "Department",
     "productionTimeTitle": "Date",
     "productionTime": "Manufacturing Date",

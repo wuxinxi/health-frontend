@@ -1057,6 +1057,7 @@
     "wearableFlag": "可穿戴",
     "deviceFactoryName": "厂家",
     "deviceModelName": "型号",
+    "appVersion": "版本",
     "inputDept": "入库机构",
     "productionTimeTitle": "出厂日期",
     "productionTime": "出厂日期",
