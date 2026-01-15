@@ -9,28 +9,35 @@
       <div class="category-container">
         <!-- 结果等级展示 -->
         <div class="category-section" v-if="resultLevel">
-          <div class="category-title">{{ $t('common.status') }}</div>
+          <div class="category-title">{{ $t('common.status') }} (FEV1/{{ $t('views.lung.preValue') }})</div>
           <div class="result-level-container">
              <div class="result-bar-wrapper">
                 <!-- Indicator -->
-                 <div class="indicator-wrapper" :style="{ left: getIndicatorPosition(resultLevel) }">
-                    <div class="indicator-triangle" :style="{ borderTopColor: getResultColor(resultLevel) }"></div>
+                 <div class="indicator-wrapper" :style="{ left: getIndicatorPosition(fev1Ratio) }">
+                    <div class="indicator-value" :style="{ color: getResultColorByRatio(fev1Ratio) }">{{ fev1Ratio }}%</div>
+                    <div class="indicator-triangle" :style="{ borderTopColor: getResultColorByRatio(fev1Ratio) }"></div>
                  </div>
                  <!-- Bars -->
                 <div class="result-bars">
-                  <div class="bar-segment severe"></div>
-                  <div class="bar-segment moderate"></div>
-                  <div class="bar-segment mild"></div>
-                  <div class="bar-segment normal"></div>
+                  <div class="bar-segment severe" style="flex: 30"></div>
+                  <div class="bar-segment moderate" style="flex: 20"></div>
+                  <div class="bar-segment mild" style="flex: 30"></div>
+                  <div class="bar-segment normal" style="flex: 20"></div>
                 </div>
                 <!-- Labels -->
                 <div class="result-labels">
-                  <span>{{ $t('views.lung.severe') }}</span>
-                  <span>{{ $t('views.lung.moderate') }}</span>
-                  <span>{{ $t('views.lung.lightly') }}</span>
-                  <span>{{ $t('common.normal') }}</span>
+                  <span style="flex: 30">{{ $t('views.lung.severe') }} (&lt;30%)</span>
+                  <span style="flex: 20">{{ $t('views.lung.moderate') }} (30-49%)</span>
+                  <span style="flex: 30">{{ $t('views.lung.lightly') }} (50-79%)</span>
+                  <span style="flex: 20">{{ $t('common.normal') }} (≥80%)</span>
                 </div>
               </div>
+             <div class="result-text-status">
+               <span class="label">{{ $t('views.scl90.result') }}：</span>
+               <el-tag :type="getResultType(resultLevel)" effect="dark">
+                 {{ getResultLabel(resultLevel) }}
+               </el-tag>
+             </div>
              <span class="result-message" v-if="resultMessage">{{ resultMessage }}</span>
           </div>
         </div>
@@ -63,7 +70,7 @@
     </el-card>
 
     <!-- 趋势图 -->
-    <TrendCard :chart-data="chartData" default-type="line" title="FEV1 趋势" />
+    <TrendCard :chart-data="chartData" default-type="line" />
 
     <!-- AI 建议 -->
     <AiSuggestionCard :evaluation="aiEvaluation" :suggestions="suggestions" />
@@ -86,6 +93,7 @@ const userInfo = ref({})
 const checkTime = ref('')
 const resultLevel = ref(null)
 const resultMessage = ref('')
+const fev1Ratio = ref(0)
 
 const aiEvaluation = ref('')
 const suggestions = ref([]) 
@@ -139,6 +147,13 @@ function getLungInfo(checkupId) {
     aiEvaluation.value = data.aiSuggestion
     resultLevel.value = data.resultLevel
     resultMessage.value = data.resultMessage
+    
+    // 计算 FEV1/预计值 比例
+    if (data.fev1 && data.fev1PreVal) {
+      fev1Ratio.value = Number(((data.fev1 / data.fev1PreVal) * 100).toFixed(2))
+    } else {
+      fev1Ratio.value = 0
+    }
 
     // 更新指标数据
     lungIndicators.value = lungIndicators.value.map(indicator => {
@@ -201,14 +216,32 @@ const getTrendIcon = (val, preVal) => {
   return '';
 }
 
-const getIndicatorPosition = (level) => {
-  switch (level) {
-    case 4: return '12.5%';
-    case 3: return '37.5%';
-    case 2: return '62.5%';
-    case 1: return '87.5%';
-    default: return '87.5%';
-  }
+const getIndicatorPosition = (ratio) => {
+  // 范围映射：
+  // 0-30% (Severe) -> 0-30% width
+  // 30-50% (Moderate) -> 30-50% width
+  // 50-80% (Mild) -> 50-80% width
+  // 80-100%+ (Normal) -> 80-100% width
+  
+  // 实际上为了显示效果，我们假设总条长度代表 0-120% (或者 0-100%，如果超过100就顶格)
+  // 按照 flex 比例：30:20:30:20 -> 总份数 100
+  // 0-30: Severe (30份) -> 对应 0-30% 真实值
+  // 30-50: Moderate (20份) -> 对应 30-49% 真实值
+  // 50-80: Mild (30份) -> 对应 50-79% 真实值
+  // 80-100: Normal (20份) -> 对应 >=80% 真实值
+  
+  // 简化逻辑：直接用 ratio 作为百分比位置，最大限制在 100%
+  let pos = ratio;
+  if (pos < 0) pos = 0;
+  if (pos > 100) pos = 100;
+  return pos + '%';
+};
+
+const getResultColorByRatio = (ratio) => {
+  if (ratio < 30) return '#F56C6C'; // Severe
+  if (ratio < 50) return '#E6A23C'; // Moderate
+  if (ratio < 80) return '#FAC858'; // Mild
+  return '#67C23A'; // Normal (>= 80)
 };
 
 const getResultColor = (level) => {
@@ -401,9 +434,12 @@ const getResultColor = (level) => {
 
 .indicator-wrapper {
   position: absolute;
-  top: 0; /* Position above the bar */
+  top: -24px; /* Position above the bar */
   transform: translateX(-50%);
   z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
 .indicator-triangle {
@@ -412,5 +448,12 @@ const getResultColor = (level) => {
   border-left: 6px solid transparent;
   border-right: 6px solid transparent;
   border-top: 8px solid #F56C6C; /* Dynamic color */
+}
+
+.indicator-value {
+  font-size: 12px;
+  font-weight: bold;
+  white-space: nowrap;
+  margin-bottom: 2px;
 }
 </style>

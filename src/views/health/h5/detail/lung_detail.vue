@@ -21,22 +21,22 @@
                   <div class="result-label">{{ $t('views.scl90.result') }}:</div>
                   <div class="result-bar-wrapper">
                     <!-- Indicator -->
-                     <div class="indicator-wrapper" :style="{ left: getIndicatorPosition(record.resultLevel) }">
-                        <div class="indicator-triangle" :style="{ borderTopColor: getResultColor(record.resultLevel) }"></div>
+                     <div class="indicator-wrapper" :style="{ left: getIndicatorPosition(getRatioValue(record.fev1, record.fev1PreVal)) }">
+                        <div class="indicator-triangle" :style="{ borderTopColor: getResultColorByRatio(getRatioValue(record.fev1, record.fev1PreVal)) }"></div>
                      </div>
                      <!-- Bars -->
                     <div class="result-bars">
-                      <div class="bar-segment severe"></div>
-                      <div class="bar-segment moderate"></div>
-                      <div class="bar-segment mild"></div>
-                      <div class="bar-segment normal"></div>
+                      <div class="bar-segment severe" style="flex: 30"></div>
+                      <div class="bar-segment moderate" style="flex: 20"></div>
+                      <div class="bar-segment mild" style="flex: 30"></div>
+                      <div class="bar-segment normal" style="flex: 20"></div>
                     </div>
                     <!-- Labels -->
                     <div class="result-labels">
-                      <span>{{ $t('views.lung.severe') }}</span>
-                      <span>{{ $t('views.lung.moderate') }}</span>
-                      <span>{{ $t('views.lung.lightly') }}</span>
-                      <span>{{ $t('common.normal') }}</span>
+                      <span style="flex: 30">{{ $t('views.lung.severe') }}</span>
+                      <span style="flex: 20">{{ $t('views.lung.moderate') }}</span>
+                      <span style="flex: 30">{{ $t('views.lung.lightly') }}</span>
+                      <span style="flex: 20">{{ $t('common.normal') }}</span>
                     </div>
                   </div>
                 </div>
@@ -159,35 +159,23 @@ const formatPercentage = (val) => {
   return Number(val).toFixed(0) + '%'; // Screenshot shows FEV1% as 100%, 83%
 };
 
-// result_level: 1 正常；2 轻度；3 中度；4 严重
-// Bar layout: [Severe (4)] [Moderate (3)] [Mild (2)] [Normal (1)]
-// We want to position the indicator. 
-// Severe is left-most? Screenshot shows Red on left, Green on right.
-// Usually Severe is bad, Normal is good.
-// Let's assume:
-// 0-25%: Severe (Red)
-// 25-50%: Moderate (Orange)
-// 50-75%: Mild (Yellow)
-// 75-100%: Normal (Green)
-// Position centers: 12.5%, 37.5%, 62.5%, 87.5%
-const getIndicatorPosition = (level) => {
-  switch (level) {
-    case 4: return '12.5%';
-    case 3: return '37.5%';
-    case 2: return '62.5%';
-    case 1: return '87.5%';
-    default: return '87.5%'; // Default to normal or handle unknown
-  }
+const getRatioValue = (val, pre) => {
+  if (!val || !pre) return 0;
+  return Number(((val / pre) * 100).toFixed(2));
 };
 
-const getResultColor = (level) => {
-  switch (level) {
-    case 4: return '#F56C6C';
-    case 3: return '#E6A23C';
-    case 2: return '#FAC858';
-    case 1: return '#67C23A';
-    default: return '#67C23A';
-  }
+const getIndicatorPosition = (ratio) => {
+  let pos = ratio;
+  if (pos < 0) pos = 0;
+  if (pos > 100) pos = 100;
+  return pos + '%';
+};
+
+const getResultColorByRatio = (ratio) => {
+  if (ratio < 30) return '#F56C6C'; // Severe
+  if (ratio < 50) return '#E6A23C'; // Moderate
+  if (ratio < 80) return '#FAC858'; // Mild
+  return '#67C23A'; // Normal (>= 80)
 };
 </script>
 
@@ -315,10 +303,19 @@ const getResultColor = (level) => {
 
 .indicator-wrapper {
   position: absolute;
-  top: 2px; /* Position above the bar */
+  top: -2px; 
   transform: translateX(-50%);
-  /* width: 0; 
-  height: 0; */
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.indicator-value {
+  font-size: 12px;
+  font-weight: bold;
+  white-space: nowrap;
+  margin-bottom: 2px;
 }
 
 .indicator-triangle {
