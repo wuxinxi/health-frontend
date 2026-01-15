@@ -119,6 +119,7 @@
     "diagnosis": "望颜观舌",
     "ad8": "AD8初筛",
     "mmse": "MMSE复筛",
+    "lung": "肺功能",
     "report": "健康报告",
     "history": "历史趋势"
   },
@@ -888,6 +889,12 @@
     "mmse": {
       "rawScore": "原始得分",
       "correctedScore": "矫正得分"
+    },
+    "lung": {
+      "preValue": "预计值",
+      "severe": "重度",
+      "moderate": "中度",
+      "lightly": "轻度"
     },
     "idCard": "身份证",
     "name": "姓名",

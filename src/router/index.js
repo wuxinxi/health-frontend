@@ -383,6 +383,12 @@ const h5Routes = [
         hidden: true,
       },
       {
+        path: 'me/lung',
+        component: () =>
+          import('@/views/health/h5/detail/lung_detail'),
+        hidden: true,
+      },
+      {
         path: 'me/report',
         component: () =>
           import('@/views/health/h5/detail/ai_report'),

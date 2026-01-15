@@ -119,6 +119,7 @@
     "diagnosis": "OCT",
     "ad8": "AD8 Screening",
     "mmse": "MMSE Screening",
+    "lung": "Lung",
     "report": "Health report",
     "history": "History trends"
   },
@@ -885,6 +886,12 @@
     "mmse": {
       "rawScore": "Raw Score",
       "correctedScore": "Corrected Score"
+    },
+     "lung": {
+      "preValue": "Pre Value",
+      "severe": "Severe",
+      "moderate": "Moderate",
+      "lightly": "Lightly"
     },
     "idCard": "ID Card",
     "name": "Name",

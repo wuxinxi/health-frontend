@@ -18,4 +18,5 @@ export const CHECK_TYPE = {
   DIAGNOSIS: 'DIAGNOSIS',   // 望颜观舌
   AD8_SCREENING: 'AD8_SCREENING',   // AD8初筛
   MMSE_SCREENING: 'MMSE_SCREENING',   // MMSE 复筛
+  LUNG: 'LUNG',   // 肺功能
 }

@@ -149,6 +149,8 @@ export function checkTypeLabel(item) {
       return i18n.global.t('route.ad8')
     case CHECK_TYPE.MMSE_SCREENING:
       return i18n.global.t('route.mmse')
+    case CHECK_TYPE.LUNG:
+      return i18n.global.t('route.lung')
   }
   return item;
 }
