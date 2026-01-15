@@ -892,6 +892,7 @@
     },
     "lung": {
       "preValue": "预计值",
+      "checkValue": "检测值",
       "severe": "重度",
       "moderate": "中度",
       "lightly": "轻度"

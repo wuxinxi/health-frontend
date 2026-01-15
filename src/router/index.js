@@ -255,6 +255,12 @@ export const constantRoutes = [
         name: 'MedicalMmseDetail',
         meta: { title: getString('route.mmse'), icon: 'user' },
       },
+      {
+        path: 'lung/:id(\\d+)', // 肺功能
+        component: () => import('@/views/health/details/lung/index'),
+        name: 'MedicalLungDetail',
+        meta: { title: getString('route.lung'), icon: 'user' },
+      },
       
     ],
   },

@@ -17,6 +17,7 @@ export const checkupTypeRoutes = {
   "DIAGNOSIS": "/medical/diagnosis",  //AI 望颜观舌
   "AD8_SCREENING": "/medical/ad8",  //AD8初筛
   "MMSE_SCREENING": "/medical/mmse",  //MMSE复筛
+  "LUNG": "/medical/lung",  //肺功能
   // 后续可以继续添加其他设备类型的路由
 }
 

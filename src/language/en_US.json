@@ -889,6 +889,7 @@
     },
      "lung": {
       "preValue": "Pre Value",
+      "checkValue": "Check Value",
       "severe": "Severe",
       "moderate": "Moderate",
       "lightly": "Lightly"
