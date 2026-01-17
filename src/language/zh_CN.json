@@ -895,7 +895,8 @@
       "checkValue": "检测值",
       "severe": "重度",
       "moderate": "中度",
-      "lightly": "轻度"
+      "lightly": "轻度",
+      "measurementAdvice": "建议在正常范围内测量，避免异常值。"
     },
     "idCard": "身份证",
     "name": "姓名",

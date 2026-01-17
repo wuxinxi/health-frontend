@@ -198,6 +198,16 @@
       </template>
       <MmseHistory :data="data.mmseCheckupList" />
     </el-card>
+
+     <el-card id="lung-history" class="history-card" shadow="hover"
+      v-if="data.lungCheckupList && data.lungCheckupList.length > 0">
+      <template #header>
+        <div class="card-header">
+          <span>{{ $t('route.lung') }}</span>
+        </div>
+      </template>
+      <LungHistory :data="data.lungCheckupList" />
+    </el-card>
   </div>
 </template>
 
@@ -225,6 +235,7 @@ import VisionHistory from '@/views/health/history/components/VisionHistory.vue';
 import WhrHistory from '@/views/health/history/components/WhrHistory.vue';
 import Ad8History from '@/views/health/history/components/Ad8History.vue';
 import MmseHistory from '@/views/health/history/components/MmseHistory.vue';
+import LungHistory from '@/views/health/history/components/LungHistory.vue';
 
 import { useRoute } from 'vue-router';
 const tagsViewStore = useTagsViewStore()
@@ -344,6 +355,10 @@ function generateHistoryIndicators() {
 
   if (data.value.mmseCheckupList && data.value.mmseCheckupList.length > 0) {
     indicators.push({ id: 'mmse-history', name: i18n.global.t('route.mmse') });
+  }
+
+  if (data.value.lungCheckupList && data.value.lungCheckupList.length > 0) {
+    indicators.push({ id: 'lung-history', name: i18n.global.t('route.lung') });
   }
 
   historyIndicators.value = indicators;

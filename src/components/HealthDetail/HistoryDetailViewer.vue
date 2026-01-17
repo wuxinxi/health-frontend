@@ -7,7 +7,7 @@
         <el-button type="primary" size="small" @click="handleDetail">{{ $t('common.viewDetail') }}</el-button>
       </div>
     
-      <el-descriptions :column="1" border class="details-descriptions">
+      <el-descriptions :column="itemColumns" border class="details-descriptions">
         <el-descriptions-item
           v-for="item in descriptionItems"
           :key="item.label"
@@ -39,6 +39,10 @@ import TrendCard from './TrendCard.vue';
 const { proxy } = getCurrentInstance();
 
 const props = defineProps({
+  itemColumns: {
+    type: Number,
+    default: 1,
+  },
   descriptionItems: {
     type: Array,
     default: () => [],

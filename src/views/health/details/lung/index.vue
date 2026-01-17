@@ -400,7 +400,7 @@ const getResultColor = (level) => {
   width: 100%;
   max-width: 500px;
   position: relative;
-  padding-top: 10px; /* Space for indicator */
+  padding-top: 15px; /* Space for indicator */
 }
 
 .result-bars {
@@ -434,7 +434,7 @@ const getResultColor = (level) => {
 
 .indicator-wrapper {
   position: absolute;
-  top: -24px; /* Position above the bar */
+  top: -15px; /* Position above the bar */
   transform: translateX(-50%);
   z-index: 1;
   display: flex;
