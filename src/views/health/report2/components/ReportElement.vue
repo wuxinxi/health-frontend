@@ -120,7 +120,12 @@ function getStatusLabel(status) {
     text-align: left;
 }
 
+.label-value-row label {
+    min-width: auto;
+    margin-right: 4px;
+}
+
 .value {
-    margin-left: 8px;
+    margin-left: 0;
 }
 </style>
