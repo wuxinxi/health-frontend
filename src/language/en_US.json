@@ -170,7 +170,11 @@
     "collapse": "Collapse",
     "dataStatus": "Data status",
     "dataException": "Data exception",
-    "dataNormal": "Data normal"
+    "dataNormal": "Data normal",
+    "name": "Name",
+    "share": "Share",
+    "copyLinkTip": "Copy link",
+    "copySuccess": "Link copied successfully"
   },
   "user": {
     "name": "Name",

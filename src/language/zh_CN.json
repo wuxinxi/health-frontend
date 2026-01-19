@@ -171,7 +171,10 @@
     "dataStatus": "数据状态",
     "dataException": "数据异常",
     "dataNormal": "数据正常",
-    "name": "名称"
+    "name": "名称",
+    "share": "分享",
+    "copyLinkTip": "长按复制下方链接",
+    "copySuccess": "链接已复制"
   },
   "user": {
     "name": "姓名",

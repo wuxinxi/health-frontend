@@ -40,16 +40,32 @@
       </div>
       <!-- More records can be added here -->
     </div>
+
+    <!-- Share Float View -->
+    <div class="share-float-view" @click="handleShare">
+      <el-icon :size="24" color="#fff"><Share /></el-icon>
+    </div>
+
+    <!-- Share Dialog for Fallback -->
+    <el-dialog v-model="shareDialogVisible" :title="$t('common.share')" width="90%" append-to-body center>
+      <div class="share-dialog-content">
+        <p class="share-tip">{{ $t('common.copyLinkTip') }}</p>
+        <div class="share-link-box">{{ shareUrl }}</div>
+      </div>
+    </el-dialog>
   </div>
 </template>
 
 <script setup>
+import { Share } from '@element-plus/icons-vue'
 import { getRecentCheckupList } from '@/api/health/h5';
 import UserAvatar from '@/components/UserAvatar';
 import { CHECK_TYPE } from '@/constants/check_type_constants';
 import i18n, { checkTypeLabel, getCurrentLang, languageOptions, symptomLabel } from '@/language';
 import useH5Store from '@/store/modules/h5';
 import { calculateAge, getGenderLabel } from '@/utils';
+import { useClipboard } from '@vueuse/core'
+import { ElMessage } from 'element-plus'
 const { proxy } = getCurrentInstance();
 
 import ai_report_icon from '@/assets/h5/ai_report_icon.png';
@@ -115,6 +131,36 @@ function handleSetLanguage(lang) {
 
 function handleClick(item) {
   proxy.$router.push({ path: item.routePath })
+}
+
+const { copy: copyToClipboard, isSupported: isClipboardSupported } = useClipboard()
+
+const shareDialogVisible = ref(false)
+const shareUrl = ref('')
+
+function handleShare() {
+  const href = `http://healthy.unpos.com.cn/h5/auth/${h5Store.archiveId}`
+  shareUrl.value = href
+
+  if (navigator.share) {
+    navigator.share({
+      title: document.title,
+      url: href
+    }).catch(() => {
+      shareDialogVisible.value = true
+    });
+  } else {
+    // Fallback: Copy link
+    if (isClipboardSupported.value) {
+      copyToClipboard(href).then(() => {
+        ElMessage.success(i18n.global.t('common.copySuccess'))
+      }).catch(() => {
+        shareDialogVisible.value = true
+      })
+    } else {
+      shareDialogVisible.value = true
+    }
+  }
 }
 
 onMounted(() => {
@@ -369,5 +415,49 @@ function parseDiagnosisResult(item) {
   color: #333;
   font-weight: 500;
   font-size: 14px;
+}
+
+.share-float-view {
+  position: fixed;
+  bottom: 120px;
+  right: 20px;
+  width: 48px;
+  height: 48px;
+  background-color: #4a90e2;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(74, 144, 226, 0.4);
+  z-index: 1000;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.share-float-view:active {
+  transform: scale(0.9);
+}
+
+.share-dialog-content {
+  text-align: center;
+  padding: 10px 0;
+}
+
+.share-tip {
+  color: #666;
+  font-size: 14px;
+  margin-bottom: 10px;
+}
+
+.share-link-box {
+  background: #f5f7fa;
+  padding: 10px;
+  border-radius: 4px;
+  word-break: break-all;
+  font-size: 13px;
+  color: #333;
+  border: 1px dashed #dcdfe6;
+  user-select: text;
+  -webkit-user-select: text;
 }
 </style>
