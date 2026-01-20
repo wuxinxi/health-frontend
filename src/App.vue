@@ -23,6 +23,6 @@ onMounted(() => {
 
   setTimeout(() => {
     showAIFloatingWindow.value = proxy.$route.meta.showAIFloatingWindow === undefined
-  }, 1000)
+  }, 5000)
 })
 </script>
