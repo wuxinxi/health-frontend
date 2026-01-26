@@ -260,6 +260,17 @@
                   </template>
                 </el-input>
               </el-form-item>
+
+              <el-form-item :label="$t('checkups.enableModulesLabel')" prop="enableModules" class="form-item">
+                <el-select v-model="form.enabledModules" :placeholder="$t('views.pleaseSelect')" class="full-width" multiple collapse-tags collapse-tags-tooltip :max-collapse-tags="3">
+                  <template #prefix>
+                    <el-icon><Coin /></el-icon>
+                  </template>
+                  <el-option v-for="item in sys_modules" :key="item.value" :label="item.label"
+                    :value="item.value"></el-option>
+                </el-select>
+              </el-form-item>
+
             </el-col>
           </el-row>
         </div>
@@ -362,6 +373,7 @@ import {
   CircleCheck,
   Close,
   Cpu,
+  Coin,
   Document,
   HomeFilled,
   InfoFilled,
@@ -377,6 +389,7 @@ const splitPaneRef = ref(null)
 const { proxy } = getCurrentInstance();
 const { sys_normal_disable } = proxy.useDict('sys_normal_disable');
 const { sys_device_type } = proxy.useDict('sys_device_type');
+const { sys_modules } = proxy.useDict('sys_modules');
 
 const deviceList = ref([]);
 const open = ref(false);
@@ -484,6 +497,7 @@ function reset() {
     deviceModelName: null,
     forwardFlag: 0,
     forwardUrl: null,
+    enabledModules: [],
     createTime: null,
     updateTime: null
   };

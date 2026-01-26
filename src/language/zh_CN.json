@@ -1018,6 +1018,7 @@
     "checkTypeLabel": "体检类型",
     "checkTypePlaceholder": "请选择体检类型",
     "deviceTypeLabel": "设备类型",
+    "enableModulesLabel": "启用模块",
     "deviceTypePlaceholder": "请输入设备类型",
     "deviceIdLabel": "设备号",
     "deviceIdPlaceholder": "请输入设备号",

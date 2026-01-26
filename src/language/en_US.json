@@ -1015,6 +1015,7 @@
     "checkTypeLabel": "Checkup Type",
     "checkTypePlaceholder": "Please select checkup type",
     "deviceTypeLabel": "Device Type",
+    "enableModulesLabel": "Enable Modules",
     "deviceTypePlaceholder": "Please enter device type",
     "deviceIdLabel": "Device ID",
     "deviceIdPlaceholder": "Please enter device ID",
