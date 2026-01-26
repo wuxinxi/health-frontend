@@ -230,6 +230,9 @@ function parseDiagnosisResult(item) {
   padding: 10px;
   background-color: #f0f2f5;
   min-height: 100vh;
+  width: 100vw;
+  box-sizing: border-box;
+  overflow-x: hidden;
 }
 
 .header {
