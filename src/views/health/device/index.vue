@@ -96,7 +96,9 @@
             </el-table-column>
           </el-table>
 
-          <pagination v-show="total > 0" :total="total" v-model:page="queryParams.pageNum" v-model:limit="queryParams.pageSize"
+          <pagination v-show="total > 0" :total="total" v-model:page="queryParams.pageNum" 
+            :page-sizes="[10, 15, 20, 30, 50]"
+            v-model:limit="queryParams.pageSize"
             @pagination="getList" />
         </el-col>
       </template>
@@ -366,6 +368,7 @@ import SplitPaneLayout from "@/components/SplitPaneLayout";
 import i18n from "@/language";
 import { booleanDicts } from "@/utils/dict";
 import { checkJsonApi } from "@/api/health/proxy";
+import { useRoute } from 'vue-router';
 import {
   Box,
   Calendar,
@@ -411,7 +414,7 @@ const data = reactive({
   form: {},
   queryParams: {
     pageNum: 1,
-    pageSize: 10,
+    pageSize: 15,
     deviceId: null,
     status: null,
   },
@@ -667,7 +670,30 @@ function testForwardUrl() {
   });
 }
 
-getList();
+const route = useRoute();
+
+const handleRouteQuery = () => {
+  if (route.query.deviceId) {
+    queryParams.value.deviceId = route.query.deviceId;
+    queryParams.value.status = null;
+    queryParams.value.deptId = null; 
+    getList();
+  } else {
+    getList();
+  }
+};
+
+onMounted(() => {
+  handleRouteQuery();
+});
+
+// Watch for route changes to handle navigation between different device IDs
+watch(() => route.query.deviceId, () => {
+  if (route.path === '/devices/device') {
+    handleRouteQuery();
+  }
+});
+
 </script>
 
 <style lang="scss" scoped>

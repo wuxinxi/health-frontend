@@ -93,7 +93,14 @@
               </template>
             </el-table-column>
             <el-table-column :label="$t('checkups.deviceTypeLabel')" align="center" prop="deviceType" v-if="false" />
-            <el-table-column :label="$t('checkups.deviceIdLabel')" align="center" prop="deviceId" width="180"/>
+            <el-table-column :label="$t('checkups.deviceIdLabel')" align="center" prop="deviceId" width="180">
+              <template #default="scope">
+                <span class="device-link" @click.stop="navigateToDevice(scope.row)">
+                  {{ scope.row.deviceId }}
+                </span>
+              </template>
+            </el-table-column>
+
             <el-table-column :label="$t('checkups.isValidLabel')" align="center" prop="isValid" width="80">
               <template #default="scope">
                 <dict-tag style="cursor: pointer;" :options="sys_data_status" :value="scope.row.isValid" @click.stop="setDataValidity(scope.row)"/>
@@ -339,6 +346,14 @@ function navigateToReport(row) {
   })
 }
 
+function navigateToDevice(row) {
+  const deviceId = row.deviceId
+  proxy.$router.push({
+    path: `/devices/device`,
+    query: { deviceId: deviceId }
+  })
+}
+
 /** 查询体检记录主表列表 */
 function getList() {
   loading.value = true;
@@ -468,13 +483,13 @@ getList();
 </script>
 
 <style scoped>
-.name-link {
+.name-link, .device-link {
   cursor: pointer;
   color: #409EFF;
   text-decoration: none;
 }
 
-.name-link:hover {
+.name-link:hover, .device-link:hover {
   text-decoration: underline;
 }
 
