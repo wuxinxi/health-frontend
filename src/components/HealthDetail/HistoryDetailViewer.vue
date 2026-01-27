@@ -117,10 +117,30 @@ function handleDetail() {
 }
 
 h4 {
-  margin: 0 0 20px 0;
-  color: #303133;
-  font-size: 16px;
+  margin: 0 0 24px 0;
+  color: #1a1a1a;
+  font-size: 18px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  letter-spacing: 0.5px;
 }
+
+h4::before, h4::after {
+  content: '';
+  width: 24px;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, #409eff);
+  border-radius: 2px;
+}
+
+h4::after {
+  background: linear-gradient(90deg, #409eff, transparent);
+}
+
+
 
 .details-descriptions {
   margin-bottom: 20px;

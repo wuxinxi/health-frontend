@@ -1,6 +1,6 @@
 <template>
   <HistoryDetailViewer v-if="userDefault" :descriptionItems="descriptionItems" :latestData="latestData"
-    :aiSuggestion="latestData.aiSuggestion" aiSuggestionMaxHeight="100px" :chartData="chartData" chart-type="line" />
+    :aiSuggestion="latestData.aiSuggestion" :aiSuggestionMaxHeight="dynamicAiHeight" :chartData="chartData" chart-type="line" />
 
   <ReportElement v-else :chart-data="chartData" :descriptionItems="descriptionItems" :latestData="latestData"
     chartType="line" title="心电图检查">
@@ -92,4 +92,7 @@ onMounted(() => {
   chartData.datasets[0].data = ecgList.map(item => item.hr);
 });
 
+const dynamicAiHeight = computed(() => {
+  return descriptionItems.value.length <= 2 ? '240px' : '100px';
+});
 </script>

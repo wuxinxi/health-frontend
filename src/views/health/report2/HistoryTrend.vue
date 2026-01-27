@@ -456,11 +456,28 @@ function collapseIndicator() {
 
 .card-header {
   display: flex;
-  justify-content: center;
   align-items: center;
-  font-weight: bold;
-  font-size: 1.1em;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 20px;
+  color: #1890ff;
+  letter-spacing: 1px;
+  gap: 16px;
+  width: 100%;
 }
+
+.card-header::before, .card-header::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #1890ff);
+}
+
+.card-header::after {
+  background: linear-gradient(90deg, #1890ff, transparent);
+}
+
+
 
 /* 报告指示器样式 */
 .history-indicator {
