@@ -22,8 +22,9 @@
     left: 0;
     z-index: 1001;
     overflow: hidden;
-    -webkit-box-shadow: 2px 0 6px rgba(0,21,41,.35);
-    box-shadow: 2px 0 6px rgba(0,21,41,.35);
+    -webkit-box-shadow: 2px 0 10px rgba(0, 0, 0, 0.15);
+    box-shadow: 2px 0 10px rgba(0, 0, 0, 0.15);
+    border-right: 1px solid rgba(255, 255, 255, 0.05);
 
     // reset element-ui css
     .horizontal-collapse-transition {
@@ -60,6 +61,7 @@
 
     .svg-icon {
       margin-right: 16px;
+      transition: color 0.3s;
     }
 
     .el-menu {
@@ -94,21 +96,31 @@
     & .el-sub-menu .el-menu-item {
       min-width: $base-sidebar-width !important;
       position: relative;
+      transition: background-color 0.2s;
 
-      &.is-active::before {
-        content: "";
-        position: absolute;
-        left: 0;
-        top: 50%;
-        transform: translateY(-50%);
-        height: 24px;
-        width: 3px;
-        background-color: var(--el-color-primary);
-        border-radius: 0 4px 4px 0;
+      &.is-active {
+        background-color: rgba(64, 158, 255, 0.05) !important;
+
+        &::before {
+          content: "";
+          position: absolute;
+          left: 0;
+          top: 50%;
+          transform: translateY(-50%);
+          height: 18px;
+          width: 2px;
+          background-color: var(--el-color-primary);
+          border-radius: 0 4px 4px 0;
+          box-shadow: 0 0 6px var(--el-color-primary);
+        }
+
+        .svg-icon {
+          color: var(--el-color-primary) !important;
+        }
       }
 
       &:hover {
-        background-color: rgba(0, 0, 0, 0.06) !important;
+        background-color: rgba(255, 255, 255, 0.04) !important;
       }
     }
 
