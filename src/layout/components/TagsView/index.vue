@@ -12,9 +12,9 @@
         @click.middle="!isAffix(tag) ? closeSelectedTag(tag) : ''"
         @contextmenu.prevent="openMenu(tag, $event)"
       >
-        {{ getString(tag.title) }}     
-        <span v-if="!isAffix(tag)" @click.prevent.stop="closeSelectedTag(tag)">
-          <close class="el-icon-close" style="width: 1em; height: 1em;vertical-align: middle;" />
+        <span class="tag-title">{{ getString(tag.title) }}</span>
+        <span v-if="!isAffix(tag)" class="close-wrapper" @click.prevent.stop="closeSelectedTag(tag)">
+          <close class="el-icon-close" />
         </span>
       </router-link>
     </scroll-pane>
@@ -276,18 +276,21 @@ function handleRefresh() {
 
   .tags-view-wrapper {
     .tags-view-item {
-      display: inline-block;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       position: relative;
       cursor: pointer;
       height: 26px;
-      line-height: 26px;
-      border: 1px solid var(--tags-item-border, #d8dce5);
-      color: var(--tags-item-text, #495060);
-      background: var(--tags-item-bg, #fff);
-      padding: 0 8px;
+      padding: 0 12px;
       font-size: 12px;
       margin-left: 5px;
       margin-top: 4px;
+      border: 1px solid var(--tags-item-border, #d8dce5);
+      color: var(--tags-item-text, #495060);
+      background: var(--tags-item-bg, #fff);
+      border-radius: 15px; /* Added 15px border-radius as requested */
+      text-decoration: none;
 
       &:first-of-type {
         margin-left: 15px;
@@ -311,6 +314,27 @@ function handleRefresh() {
           border-radius: 50%;
           position: relative;
           margin-right: 5px;
+        }
+      }
+
+      .close-wrapper {
+        margin-left: 5px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+
+        .el-icon-close {
+          width: 14px;
+          height: 14px;
+          border-radius: 50%;
+          text-align: center;
+          transition: all 0.3s cubic-bezier(.645, .045, .355, 1);
+          transform-origin: 100% 50%;
+
+          &:hover {
+            background-color: var(--tags-close-hover, #b4bccc);
+            color: #fff;
+          }
         }
       }
     }
@@ -344,31 +368,5 @@ function handleRefresh() {
 </style>
 
 <style lang="scss">
-//reset element css of el-icon-close
-.tags-view-wrapper {
-  .tags-view-item {
-    .el-icon-close {
-      width: 16px;
-      height: 16px;
-      vertical-align: 2px;
-      border-radius: 50%;
-      text-align: center;
-      transition: all .3s cubic-bezier(.645, .045, .355, 1);
-      transform-origin: 100% 50%;
-
-      &:before {
-        transform: scale(.6);
-        display: inline-block;
-        vertical-align: -3px;
-      }
-
-      &:hover {
-        background-color: var(--tags-close-hover, #b4bccc);
-        color: #fff;
-        width: 12px !important;
-        height: 12px !important;
-      }
-    }
-  }
-}
+/* Global overrides removed/simplified */
 </style>
