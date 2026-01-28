@@ -101,8 +101,9 @@ function handleDetail() {
 
 <style scoped>
 .report-container {
-  padding: 20px;
+  padding: 1px;
   display: flex;
+  border: none;
   gap: 20px;
   max-width: 100% !important;
   width: 100% !important;

@@ -436,7 +436,7 @@ function collapseIndicator() {
 }
 </script>
 
-<style scoped>
+<style scoped lang="scss">
 
 .guide-container {
     position: fixed;
@@ -452,6 +452,13 @@ function collapseIndicator() {
 
 .history-card {
   margin-bottom: 20px;
+  border:1px solid #f1f5f9;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+  :deep(.el-card__header) {
+    border: none;
+  }
 }
 
 .card-header {
