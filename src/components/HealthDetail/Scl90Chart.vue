@@ -1,5 +1,10 @@
 <template>
-  <el-card class="scl90-chart" :header="$t('views.scl90.resultAnalysisDiagram')">
+  <el-card class="scl90-chart" >
+     <template #header>
+      <div class="card-header">
+        <span class="header-title">{{ $t('views.scl90.resultAnalysisDiagram') }}</span>
+      </div>
+    </template>
     <div ref="chartRef" style="width: 100%; height: 350px;"></div>
   </el-card>
 </template>
@@ -100,8 +105,35 @@ watch(() => props.data.factorScores, () => {
 }, { deep: true })
 </script>
 
-<style scoped>
+<style scoped lang="scss">
 .scl90-chart {
-  margin-bottom: 24px;
+  margin-bottom: 20px;
+  border: 1px solid #f1f5f9;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+    :deep(.el-card__header) {
+      padding: 16px 20px;
+      border-bottom: 1px solid #f1f5f9;
+    
+      .header-title {
+        font-size: 16px; 
+        font-weight: 700;
+        color: #1e293b;
+        display: flex;
+        align-items: center;
+
+        &::before {
+          content: '';
+          width: 3px;
+          height: 16px;
+          background: #2b7de9;
+          border-radius: 2px;
+          margin-right: 10px;
+          -webkit-print-color-adjust: exact !important;
+          print-color-adjust: exact !important;
+        }
+    }
+  }
 }
 </style>

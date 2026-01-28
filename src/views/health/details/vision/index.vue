@@ -1,7 +1,7 @@
 <template>
   <BaseLayout :check-time="checkTime" :user-info="userInfo">
     <!-- 左眼视力指标仪表盘 -->
-    <el-card style="margin-bottom: 20px;">
+    <el-card class="box-card">
       <template #header>
         <div class="card-header">
           <span>{{ $t('views.vision.leftEye.title') }}</span>
@@ -14,7 +14,7 @@
     </el-card>
     
     <!-- 右眼视力指标仪表盘 -->
-    <el-card style="margin-bottom: 20px;">
+    <el-card class="box-card">
       <template #header>
         <div class="card-header">
           <span>{{ $t('views.vision.rightEye.title') }}</span>
@@ -237,6 +237,14 @@ function getVisionListByLatest(query) {
 </script>
 
 <style scoped>
+.box-card {
+  margin-bottom: 20px;
+  border: 1px solid #f1f5f9;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+}
+
 .vision-dashboard {
   display: flex;
   flex-wrap: wrap;

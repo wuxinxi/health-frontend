@@ -58,3 +58,23 @@ const label = computed(() => {
   return props.labels.normal
 })
 </script>
+
+<style scoped lang="scss">
+:deep(.el-tag) {
+  -webkit-print-color-adjust: exact !important;
+  print-color-adjust: exact !important;
+
+  @media print {
+    &.el-tag--success {
+      background-color: #f0f9eb !important;
+      color: #67c23a !important;
+      border-color: #e1f3d8 !important;
+    }
+    &.el-tag--danger {
+      background-color: #fef0f0 !important;
+      color: #f56c6c !important;
+      border-color: #fde2e2 !important;
+    }
+  }
+}
+</style>

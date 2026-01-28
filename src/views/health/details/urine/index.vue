@@ -3,7 +3,7 @@
     <el-card class="box-card" shadow="hover">
       <template #header>
         <div class="card-header">
-          <span class="card-title">{{ $t('views.urine.title') }}</span>
+          <span class="header-title">{{ $t('views.urine.title') }}</span>
         </div>
       </template>
       <div class="category-container">
@@ -210,7 +210,38 @@ const getPhIcon = (phValue) => {
 };
 </script>
 
-<style scoped>
+<style scoped lang="scss">
+.box-card {
+  margin-bottom: 20px;
+  border: 1px solid #f1f5f9;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+    :deep(.el-card__header) {
+      padding: 16px 20px;
+      border-bottom: 1px solid #f1f5f9;
+    
+      .header-title {
+        font-size: 16px; 
+        font-weight: 700;
+        color: #1e293b;
+        display: flex;
+        align-items: center;
+
+        &::before {
+          content: '';
+          width: 3px;
+          height: 16px;
+          background: #2b7de9;
+          border-radius: 2px;
+          margin-right: 10px;
+          -webkit-print-color-adjust: exact !important;
+          print-color-adjust: exact !important;
+        }
+    }
+  }
+}
+
 .text-center {
   text-align: center;
 }
@@ -239,7 +270,6 @@ const getPhIcon = (phValue) => {
 
 .category-section {
   border-bottom: 1px solid #ebeef5;
-  padding-bottom: 20px;
 }
 
 .category-section:last-child {
