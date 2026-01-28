@@ -1,32 +1,40 @@
 <template>
-    <BaseLayout :check-time="checkTime" :user-info="userInfo">
-        <el-card class="scl90-summary" :header="$t('views.scl90.title')">
-            <el-descriptions :column="3" border>
-                <el-descriptions-item :label="$t('views.scl90.totalScore')">{{ data.totalScore }}</el-descriptions-item>
-                <el-descriptions-item :label="$t('views.scl90.totalAvg')">{{ data.totalAvg }}</el-descriptions-item>
-                <el-descriptions-item :label="$t('views.scl90.positiveCount')">{{ data.positiveCount }}</el-descriptions-item>
-                <el-descriptions-item :label="$t('views.scl90.positiveAvg')">{{ data.positiveAvg }}</el-descriptions-item>
-                <el-descriptions-item :label="$t('views.scl90.negativeCount')">{{ data.negativeCount }}</el-descriptions-item>
-                <el-descriptions-item :label="$t('views.scl90.result')">{{ data.result }}</el-descriptions-item>
-            </el-descriptions>
-        </el-card>
+  <BaseLayout :check-time="checkTime" :user-info="userInfo">
+    <el-card class="box-card">
+      <template #header>
+        <div class="card-header">
+          <span class="header-title">{{ $t('views.scl90.title') }}</span>
+        </div>
+      </template>
+      <el-descriptions :column="3" border>
+        <el-descriptions-item :label="$t('views.scl90.totalScore')">{{ data.totalScore }}</el-descriptions-item>
+        <el-descriptions-item :label="$t('views.scl90.totalAvg')">{{ data.totalAvg }}</el-descriptions-item>
+        <el-descriptions-item :label="$t('views.scl90.positiveCount')">{{ data.positiveCount }}</el-descriptions-item>
+        <el-descriptions-item :label="$t('views.scl90.positiveAvg')">{{ data.positiveAvg }}</el-descriptions-item>
+        <el-descriptions-item :label="$t('views.scl90.negativeCount')">{{ data.negativeCount }}</el-descriptions-item>
+        <el-descriptions-item :label="$t('views.scl90.result')">{{ data.result }}</el-descriptions-item>
+      </el-descriptions>
+    </el-card>
 
-        <el-card class="scl90-table" :header="$t('views.scl90.factorScore')">
-            <el-table :data="factorTable" style="width: 100%">
-                <el-table-column prop="index" :label="$t('views.scl90.number')" width="60" />
-                <el-table-column prop="factor" :label="$t('views.scl90.factor')" />
-                <el-table-column prop="originalScore" :label="$t('views.scl90.originalScore')" />
-                <el-table-column prop="referenceValue" :label="$t('views.scl90.referenceValue')" />
-                <el-table-column prop="factorScore" :label="$t('views.scl90.factorScore3')" />
-            </el-table>
-        </el-card>
+    <el-card class="box-card">
+      <template #header>
+        <div class="card-header">
+          <span class="header-title">{{ $t('views.scl90.factorScore') }}</span>
+        </div>
+      </template>
+      <el-table :data="factorTable" style="width: 100%">
+        <el-table-column prop="index" :label="$t('views.scl90.number')" width="60" />
+        <el-table-column prop="factor" :label="$t('views.scl90.factor')" />
+        <el-table-column prop="originalScore" :label="$t('views.scl90.originalScore')" />
+        <el-table-column prop="referenceValue" :label="$t('views.scl90.referenceValue')" />
+        <el-table-column prop="factorScore" :label="$t('views.scl90.factorScore3')" />
+      </el-table>
+    </el-card>
 
-        <Scl90Chart :data="chartData" />
+    <Scl90Chart :data="chartData" />
 
-        <AiSuggestionCard
-          :evaluation="aiEvaluation"
-          :suggestions="suggestions" />
-    </BaseLayout>
+    <AiSuggestionCard :evaluation="aiEvaluation" :suggestions="suggestions" />
+  </BaseLayout>
 </template>
 
 <script setup name="MedicalScal90Detail">
@@ -118,10 +126,42 @@ function getScl90ListByLatest(query) {
 }
 </script>
 
-<style scoped>
+<style scoped lang="scss">
+.box-card {
+  margin-bottom: 20px;
+  border: 1px solid #f1f5f9;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+
+  :deep(.el-card__header) {
+    padding: 16px 20px;
+    border-bottom: 1px solid #f1f5f9;
+
+    .header-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: #1e293b;
+      display: flex;
+      align-items: center;
+
+      &::before {
+        content: '';
+        width: 3px;
+        height: 16px;
+        background: #2b7de9;
+        border-radius: 2px;
+        margin-right: 10px;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+    }
+  }
+}
+
 .scl90-summary,
 .scl90-table,
 .scl90-chart {
-    margin-bottom: 24px;
+  margin-bottom: 24px;
 }
 </style>

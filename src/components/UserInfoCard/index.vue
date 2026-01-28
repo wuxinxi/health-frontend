@@ -1,24 +1,48 @@
 <template>
-  <el-card>
+  <el-card class="user-card-refined" shadow="never">
     <div class="user-info-container">
-      <div class="avatar-section">
-        <UserAvatar :src="userInfo.avatar" class="avatar" :name="userInfo.name" @click="navigateToProfile(userInfo.id)"/>
-      </div>
-      <div class="content-section">
-        <el-descriptions :column="3" border size="large">
-          <el-descriptions-item :label="$t('user.name')">
-            {{ userInfo.name }} 
-            <el-tag size="small" type="info" style="margin-left: 8px">{{ getGender(userInfo.gender) }}</el-tag>
-          </el-descriptions-item>
-          <el-descriptions-item :label="$t('user.age')">{{ calculateAge(userInfo.birthday) }} {{ $t('user.ageSuffix') }}</el-descriptions-item>
-          <el-descriptions-item :label="$t('user.phone')">{{ desensitizePhoneNumber(userInfo.selfPhone) }}</el-descriptions-item>
-          <el-descriptions-item :label="$t('user.address')" :span="3">{{ userInfo.address }}</el-descriptions-item>
-        </el-descriptions>
-      </div>
-      <div class="qr-section">
-        <div class="qr-code-container">
-          <canvas ref="qrCanvas" class="qr-code"></canvas>
+      <div class="left-section">
+        <div class="avatar-box">
+          <UserAvatar 
+            :src="userInfo.avatar" 
+            :name="userInfo.name" 
+            :size="64"
+            class="user-avatar"
+            @click="navigateToProfile(userInfo.id)"
+          />
         </div>
+        <div class="info-content">
+          <div class="name-row">
+            <span class="user-name">{{ userInfo.name }}</span>
+            <el-tag 
+              size="small" 
+              :type="userInfo.gender === 1 ? 'primary' : 'danger'" 
+              effect="light"
+              class="gender-tag"
+            >
+              {{ getGender(userInfo.gender) }}
+            </el-tag>
+            <span class="user-age">{{ calculateAge(userInfo.birthday) }} {{ $t('user.ageSuffix') }}</span>
+          </div>
+          <div class="detail-row">
+            <div class="detail-item">
+              <el-icon><Iphone /></el-icon>
+              <span>{{ desensitizePhoneNumber(userInfo.selfPhone) }}</span>
+            </div>
+            <div class="detail-item address">
+              <el-icon><Location /></el-icon>
+              <span :title="userInfo.address">{{ userInfo.address }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="right-section">
+        <el-tooltip content="扫码在手机端查看" placement="top">
+          <div class="qr-wrapper">
+            <canvas ref="qrCanvas" class="qr-canvas"></canvas>
+          </div>
+        </el-tooltip>
       </div>
     </div>
   </el-card>
@@ -28,7 +52,7 @@
 import UserAvatar from '@/components/UserAvatar';
 import { calculateAge, desensitizePhoneNumber } from '@/utils';
 import QRCode from 'qrcode';
-import { computed, onMounted, ref, watch } from 'vue';
+import { computed, onMounted, ref, watch, getCurrentInstance, nextTick } from 'vue';
 
 const { proxy } = getCurrentInstance();
 const { sys_user_sex } = proxy.useDict('sys_user_sex');
@@ -48,18 +72,11 @@ const props = defineProps({
   },
   qrCodeSize: {
     type: Number,    
-    default: 80
+    default: 72
   }
 })
 
 const qrCanvas = ref(null)
-
-const userInitials = computed(() => {
-  if (props.userInfo.name) {
-    return props.userInfo.name.charAt(0).toUpperCase();
-  }
-  return '';
-});
 
 const getGender = (value) => {
   return sys_user_sex.value.find(item => item.value === value+"")?.label || '';
@@ -77,7 +94,7 @@ const generateQRCode = async () => {
       height: props.qrCodeSize,
       margin: 1,
       color: {
-        dark: '#000000',
+        dark: '#2d3748',
         light: '#FFFFFF'
       }
     })
@@ -90,61 +107,152 @@ function navigateToProfile(id) {
   proxy.$router.push({ path: `/archive/info/${id}` });
 }
 
-// 监听二维码数据变化
+// 监听数据变化
 watch(() => props.userInfo, () => {
-  generateQRCode()
-}, { immediate: true })
+  nextTick(() => {
+    generateQRCode()
+  })
+}, { deep: true, immediate: true })
 
-// 组件挂载时生成二维码
 onMounted(() => {
   generateQRCode()
 })
 </script>
 
-<style scoped>
+<style scoped lang="scss">
+.user-card-refined {
+  border: 1px solid #f1f5f9;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02);
+
+  :deep(.el-card__body) {
+    padding: 16px 20px;
+  }
+}
+
 .user-info-container {
   display: flex;
+  justify-content: space-between;
   align-items: center;
-  width: 100%;
+  gap: 20px;
 }
 
-.avatar-section {
-  padding:0px 15px;
-  flex-shrink: 0;
-}
-
-.content-section {
-  flex: 1;
-  padding: 0 15px;
-}
-
-.qr-section {
-  margin: 0px 15px;
-  flex-shrink: 0;
-}
-
-.qr-code-container {
+.left-section {
   display: flex;
-  justify-content: flex-end;
   align-items: center;
+  gap: 20px;
+  flex: 1;
+  min-width: 0;
 }
 
-.qr-code {
-  border-radius: 8px;
-  border: 2px solid #f0f0f0;
-  padding: 5px;
-  background: white;
+.avatar-box {
+  flex-shrink: 0;
+  
+  .user-avatar {
+    border: 2px solid #fff;
+    box-shadow: 0 4px 10px rgba(43, 125, 233, 0.1);
+    transition: transform 0.3s;
+    cursor: pointer;
+
+    &:hover {
+      transform: scale(1.05);
+    }
+  }
 }
 
-.avatar {
-  width: 70px;
-  height: 70px;
-  border-radius: 50%;
-  border: 2px solid white;
+.info-content {
+  flex: 1;
+  min-width: 0;
+  
+  .name-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 8px;
+
+    .user-name {
+      font-size: 18px;
+      font-weight: 700;
+      color: #1e293b;
+    }
+    
+    .gender-tag {
+      border-radius: 4px;
+      font-weight: 600;
+    }
+
+    .user-age {
+      font-size: 14px;
+      color: #64748b;
+    }
+  }
+
+  .detail-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    
+    .detail-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      color: #475569;
+
+      .el-icon {
+        color: #94a3b8;
+      }
+      
+      &.address {
+        flex: 1;
+        min-width: 200px;
+        
+        span {
+          white-space: nowrap;
+          overflow: hidden;
+          text-overflow: ellipsis;
+        }
+      }
+    }
+  }
 }
 
-.avatar:hover {
-  cursor: pointer;
-  border: 2px solid #f0f0f0;
+.right-section {
+  flex-shrink: 0;
+  
+  .qr-wrapper {
+    background: #f8fafc;
+    padding: 6px;
+    border-radius: 8px;
+    border: 1px solid #e2e8f0;
+    cursor: pointer;
+    transition: all 0.2s;
+
+    &:hover {
+      border-color: #2b7de9;
+      background: #fbfcfe;
+    }
+
+    .qr-canvas {
+      display: block;
+      border-radius: 4px;
+    }
+  }
+}
+
+@media (max-width: 640px) {
+  .user-info-container {
+    flex-direction: column;
+    text-align: center;
+    
+    .left-section {
+      flex-direction: column;
+    }
+    
+    .detail-row {
+      justify-content: center;
+    }
+  }
 }
 </style>

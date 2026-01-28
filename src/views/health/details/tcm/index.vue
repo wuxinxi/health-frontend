@@ -5,7 +5,7 @@
     <el-card class="box-card">
       <template #header>
         <div class="card-header">
-          <span>体质介绍</span>
+          <span class="header-title">体质介绍</span>
         </div>
       </template>
       <el-table :data="tcmDescriptions" style="width: 100%">
@@ -13,7 +13,12 @@
         <el-table-column prop="description" label="体质描述"></el-table-column>
       </el-table>
     </el-card>
-    <el-card class="card-box" :header="$t('common.historyTrends')">
+    <el-card class="box-card">
+      <template #header>
+      <div class="card-header">
+        <span class="header-title">{{ $t('common.historyTrends') }}</span>
+      </div>
+    </template>
       <el-table :data="tcmList" style="width: 100%">
         <el-table-column prop="result" :label="$t('views.tcmCi.type')"></el-table-column>
         <el-table-column prop="score" :label="$t('views.tcmCi.score')"></el-table-column>
@@ -123,7 +128,37 @@ const tcmDescriptions = ref([
 
 </script>
 
-<style scoped>
+<style scoped lang="scss">
+.box-card {
+  margin-bottom: 20px;
+  border: 1px solid #f1f5f9;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+    :deep(.el-card__header) {
+      padding: 16px 20px;
+      border-bottom: 1px solid #f1f5f9;
+    
+      .header-title {
+        font-size: 16px; 
+        font-weight: 700;
+        color: #1e293b;
+        display: flex;
+        align-items: center;
+
+        &::before {
+          content: '';
+          width: 3px;
+          height: 16px;
+          background: #2b7de9;
+          border-radius: 2px;
+          margin-right: 10px;
+          -webkit-print-color-adjust: exact !important;
+          print-color-adjust: exact !important;
+        }
+    }
+  }
+}
 .text-center {
   text-align: center;
 }

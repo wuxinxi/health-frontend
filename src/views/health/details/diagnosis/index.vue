@@ -1,6 +1,11 @@
 <template>
   <BaseLayout :check-time="checkTime" :user-info="userInfo">
-    <el-card class="box-card" :header="$t('views.mediaDiagnosis.title')">
+    <el-card class="box-card">
+      <template #header>
+        <div class="card-header">
+          <span class="header-title">{{ $t('views.mediaDiagnosis.title') }}</span>
+        </div>
+      </template>
       <div class="image-gallery">
         <el-image
           :src="data.faceImgUrl"
@@ -21,7 +26,12 @@
       </div>
     </el-card>
 
-    <el-card class="box-card" :header="$t('views.mediaDiagnosis.userSymptoms')">
+    <el-card class="box-card">
+      <template #header>
+        <div class="card-header">
+          <span class="header-title">{{ $t('views.mediaDiagnosis.userSymptoms') }}</span>
+        </div>
+      </template>
       <ul class="user-symptoms-list">
         <li v-for="(symptom, idx) in data.symptomSurvey" :key="idx">
           <i class="el-icon-circle-check"></i> {{ symptomLabel(symptom) }}
@@ -29,7 +39,12 @@
       </ul>
     </el-card>
 
-    <el-card class="box-card" :header="$t('views.mediaDiagnosis.aiAnalysis')">
+    <el-card class="box-card">
+      <template #header>
+        <div class="card-header">
+          <span class="header-title">{{ $t('views.mediaDiagnosis.aiAnalysis') }}</span>
+        </div>
+      </template>
       <MarkdownViewer :content="data.aiAnalysis" />
     </el-card>
 
@@ -82,7 +97,38 @@ function getDiagnosisInfo(checkupId) {
 
 </script>
 
-<style scoped>
+<style scoped lang="scss">
+.box-card {
+  margin-bottom: 20px;
+  border: 1px solid #f1f5f9;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+    :deep(.el-card__header) {
+      padding: 16px 20px;
+      border-bottom: 1px solid #f1f5f9;
+    
+      .header-title {
+        font-size: 16px; 
+        font-weight: 700;
+        color: #1e293b;
+        display: flex;
+        align-items: center;
+
+        &::before {
+          content: '';
+          width: 3px;
+          height: 16px;
+          background: #2b7de9;
+          border-radius: 2px;
+          margin-right: 10px;
+          -webkit-print-color-adjust: exact !important;
+          print-color-adjust: exact !important;
+        }
+    }
+  }
+}
+
 .user-symptoms-list {
   list-style: none;
   padding: 0;
