@@ -500,7 +500,7 @@ function reset() {
     deviceModelName: null,
     forwardFlag: 0,
     forwardUrl: null,
-    enabledModules: [],
+    enabledModules: ["1", "2", "3"],
     createTime: null,
     updateTime: null
   };
