@@ -374,7 +374,7 @@ function getArchiveInfo(archieId) {
 }
 
 function setTagTitle(title){
-    tagsViewStore.updateVisitedView({
+  tagsViewStore.updateVisitedView({
     path: proxy.$route.path,
     title: title
   });

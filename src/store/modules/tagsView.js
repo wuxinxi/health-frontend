@@ -63,8 +63,15 @@ const useTagsViewStore = defineStore(
       },
       delCachedView(view) {
         return new Promise(resolve => {
-          const index = this.cachedViews.indexOf(view.name)
-          index > -1 && this.cachedViews.splice(index, 1)
+          // 检查是否还有其他标签页使用相同的组件名
+          const sameComponentCount = this.visitedViews.filter(
+            v => v.name === view.name
+          ).length
+          // 只有当没有任何标签页使用该组件时才删除缓存
+          if (sameComponentCount === 0) {
+            const index = this.cachedViews.indexOf(view.name)
+            index > -1 && this.cachedViews.splice(index, 1)
+          }
           resolve([...this.cachedViews])
         })
       },
@@ -125,7 +132,8 @@ const useTagsViewStore = defineStore(
       updateVisitedView(view) {
         for (let v of this.visitedViews) {
           if (v.path === view.path) {
-            v = Object.assign(v, view)
+            // 直接修改对象属性，而不是重新赋值变量
+            Object.assign(v, view)
             break
           }
         }
@@ -140,9 +148,15 @@ const useTagsViewStore = defineStore(
             if (idx <= index || (item.meta && item.meta.affix)) {
               return true
             }
-            const i = this.cachedViews.indexOf(item.name)
-            if (i > -1) {
-              this.cachedViews.splice(i, 1)
+            // 检查是否还有其他标签使用相同组件
+            const sameComponentCount = this.visitedViews.filter(
+              v => v.name === item.name && (v.path === view.path || this.visitedViews.indexOf(v) <= index || v.meta?.affix)
+            ).length
+            if (sameComponentCount === 0) {
+              const i = this.cachedViews.indexOf(item.name)
+              if (i > -1) {
+                this.cachedViews.splice(i, 1)
+              }
             }
             if(item.meta.link) {
               const fi = this.iframeViews.findIndex(v => v.path === item.path)
@@ -163,9 +177,15 @@ const useTagsViewStore = defineStore(
             if (idx >= index || (item.meta && item.meta.affix)) {
               return true
             }
-            const i = this.cachedViews.indexOf(item.name)
-            if (i > -1) {
-              this.cachedViews.splice(i, 1)
+            // 检查是否还有其他标签使用相同组件
+            const sameComponentCount = this.visitedViews.filter(
+              v => v.name === item.name && (v.path === view.path || this.visitedViews.indexOf(v) >= index || v.meta?.affix)
+            ).length
+            if (sameComponentCount === 0) {
+              const i = this.cachedViews.indexOf(item.name)
+              if (i > -1) {
+                this.cachedViews.splice(i, 1)
+              }
             }
             if(item.meta.link) {
               const fi = this.iframeViews.findIndex(v => v.path === item.path)
