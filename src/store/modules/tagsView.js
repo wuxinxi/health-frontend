@@ -195,6 +195,10 @@ const useTagsViewStore = defineStore(
           })
           resolve([...this.visitedViews])
         })
+      },
+      // 更新标签页顺序（用于拖拽排序）
+      updateVisitedViewOrder(newOrder) {
+        this.visitedViews = newOrder
       }
     }
   })

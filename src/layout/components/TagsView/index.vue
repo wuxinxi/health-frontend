@@ -42,6 +42,7 @@
 </template>
 
 <script setup>
+import Sortable from 'sortablejs'
 import usePermissionStore from '@/store/modules/permission'
 import useSettingsStore from '@/store/modules/settings'
 import useTagsViewStore from '@/store/modules/tagsView'
@@ -56,12 +57,15 @@ const left = ref(0);
 const selectedTag = ref({});
 const affixTags = ref([]);
 const scrollPaneRef = ref(null);
+let sortableInstance = null;
+let isDragging = false;
 
 const { proxy } = getCurrentInstance();
 const route = useRoute();
 const router = useRouter();
 
-const visitedViews = computed(() => useTagsViewStore().visitedViews);
+const tagsViewStore = useTagsViewStore();
+const visitedViews = computed(() => tagsViewStore.visitedViews);
 const routes = computed(() => usePermissionStore().routes);
 const theme = computed(() => useSettingsStore().theme);
 
@@ -78,10 +82,97 @@ watch(visible, (value) => {
   }
 })
 
+// 监听 visitedViews 变化，重新初始化 Sortable
+watch(visitedViews, () => {
+  if (!isDragging) {
+    nextTick(() => {
+      if (sortableInstance) {
+        sortableInstance.destroy()
+        sortableInstance = null
+      }
+      initSortable()
+    })
+  }
+}, { deep: true })
+
 onMounted(() => {
   initTags()
   addTags()
+  nextTick(() => {
+    initSortable()
+  })
 })
+
+onBeforeUnmount(() => {
+  if (sortableInstance) {
+    sortableInstance.destroy()
+  }
+})
+
+// 初始化拖拽排序
+function initSortable() {
+  const scrollPane = scrollPaneRef.value?.$el
+  const el = scrollPane?.querySelector('.el-scrollbar__view')
+  if (!el) return
+  
+  sortableInstance = Sortable.create(el, {
+    animation: 150,
+    ghostClass: 'sortable-ghost',
+    chosenClass: 'sortable-chosen',
+    dragClass: 'sortable-drag',
+    draggable: '.tags-view-item',
+    filter: (evt, el) => {
+      const path = el.getAttribute('data-path')
+      const tag = visitedViews.value.find(v => v.path === path)
+      return tag?.meta?.affix
+    },
+    onStart: () => {
+      isDragging = true
+    },
+    onMove: (evt) => {
+      const relatedPath = evt.related?.getAttribute('data-path')
+      const relatedTag = visitedViews.value.find(v => v.path === relatedPath)
+      if (relatedTag?.meta?.affix) {
+        const relatedIndex = visitedViews.value.findIndex(v => v.path === relatedPath)
+        const draggedPath = evt.dragged?.getAttribute('data-path')
+        const draggedIndex = visitedViews.value.findIndex(v => v.path === draggedPath)
+        if (draggedIndex > relatedIndex) {
+          return false
+        }
+      }
+      return true
+    },
+    onEnd: (evt) => {
+      const { oldIndex, newIndex, item } = evt
+      const affixCount = visitedViews.value.filter(v => v.meta?.affix).length
+      
+      const restoreDOM = () => {
+        const parent = item.parentNode
+        const children = parent.children
+        if (oldIndex < newIndex) {
+          parent.insertBefore(item, children[oldIndex])
+        } else if (oldIndex > newIndex) {
+          parent.insertBefore(item, children[oldIndex + 1])
+        }
+      }
+      
+      if (oldIndex === newIndex || newIndex < affixCount) {
+        restoreDOM()
+        isDragging = false
+        return
+      }
+      
+      restoreDOM()
+      
+      const list = [...visitedViews.value]
+      const movedItem = list.splice(oldIndex, 1)[0]
+      list.splice(newIndex, 0, movedItem)
+      
+      isDragging = false
+      tagsViewStore.updateVisitedViewOrder(list)
+    }
+  })
+}
 
 function isActive(r) {
   return r.path === route.path
@@ -362,6 +453,41 @@ function handleRefresh() {
       &:hover {
         background: var(--tags-item-hover, #eee);
       }
+    }
+  }
+
+  // 拖拽排序样式
+  .sortable-ghost {
+    opacity: 0.4;
+    background: var(--el-color-primary-light-9, #ecf5ff) !important;
+    
+    // 选中标签的占位符保持主题色
+    &.active {
+      background: var(--el-color-primary-light-5, #a0cfff) !important;
+    }
+  }
+
+  .sortable-chosen {
+    background: var(--el-color-primary-light-8, #d9ecff) !important;
+    
+    // 选中标签被选中拖拽时，保持主题色但加边框区分
+    &.active {
+      background: var(--el-color-primary, #409eff) !important;
+      color: #fff !important;
+      box-shadow: 0 0 0 2px var(--el-color-primary-light-3, #79bbff);
+    }
+  }
+
+  .sortable-drag {
+    opacity: 1;
+    background: var(--el-bg-color, #fff) !important;
+    box-shadow: 0 2px 12px 0 rgba(0, 0, 0, 0.1);
+    
+    // 选中标签在拖拽时保持主题色背景和白色文字
+    &.active {
+      background: var(--el-color-primary, #409eff) !important;
+      color: #fff !important;
+      box-shadow: 0 4px 16px 0 rgba(0, 0, 0, 0.2);
     }
   }
 }
