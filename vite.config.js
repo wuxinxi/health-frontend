@@ -1,6 +1,7 @@
 import path from 'path'
 import { defineConfig, loadEnv } from 'vite'
 import createVitePlugins from './vite/plugins'
+import pkg from './package.json'
 
 // https://vitejs.dev/config/
 export default defineConfig(({ mode, command }) => {
@@ -23,10 +24,10 @@ export default defineConfig(({ mode, command }) => {
       // https://cn.vitejs.dev/config/#resolve-extensions
       extensions: ['.mjs', '.js', '.ts', '.jsx', '.tsx', '.json', '.vue']
     },
-    // 配置混淆信息
-    // build: { 
-    //   sourcemap: true,
-    // },
+    // 打包输出目录配置
+    build: {
+      outDir: `dist-${pkg.version}`,
+    },
     // vite 相关配置
     server: {
       port: 80,
