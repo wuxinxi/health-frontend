@@ -262,19 +262,21 @@
                   </template>
                 </el-input>
               </el-form-item>
-
-              <el-form-item :label="$t('checkups.enableModulesLabel')" prop="enableModules" class="form-item">
-                <el-select v-model="form.enabledModules" :placeholder="$t('views.pleaseSelect')" class="full-width" multiple collapse-tags collapse-tags-tooltip :max-collapse-tags="3">
-                  <template #prefix>
-                    <el-icon><Coin /></el-icon>
-                  </template>
-                  <el-option v-for="item in sys_modules" :key="item.value" :label="item.label"
-                    :value="item.value"></el-option>
-                </el-select>
-              </el-form-item>
-
             </el-col>
           </el-row>
+          
+          <!-- 启用模块独立行 -->
+          <el-form-item :label="$t('checkups.enableModulesLabel')" prop="enableModules" class="form-item modules-form-item">
+            <el-checkbox-group v-model="form.enabledModules" class="modules-button-group">
+              <el-checkbox-button 
+                v-for="item in sys_modules" 
+                :key="item.value" 
+                :value="item.value"
+              >
+                {{ item.label }}
+              </el-checkbox-button>
+            </el-checkbox-group>
+          </el-form-item>
         </div>
         
         <!-- 备注信息卡片 -->
@@ -694,6 +696,28 @@ watch(() => route.query.deviceId, () => {
   }
 });
 
+// 模块全选相关
+const allModulesSelected = computed({
+  get() {
+    if (!sys_modules.value || sys_modules.value.length === 0) return false;
+    return form.value.enabledModules?.length === sys_modules.value.length;
+  },
+  set() {}
+});
+
+const isIndeterminate = computed(() => {
+  const len = form.value.enabledModules?.length || 0;
+  return len > 0 && len < (sys_modules.value?.length || 0);
+});
+
+function handleSelectAllModules(val) {
+  if (val) {
+    form.value.enabledModules = sys_modules.value.map(item => item.value);
+  } else {
+    form.value.enabledModules = [];
+  }
+}
+
 </script>
 
 <style lang="scss" scoped>
@@ -881,6 +905,28 @@ watch(() => route.query.deviceId, () => {
   .full-width {
     .el-form-item__content {
       width: 100%;
+    }
+  }
+  
+  // 模块选择器 - 简洁按钮组样式
+  :deep(.modules-button-group) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    
+    .el-checkbox-button {
+      margin-left: 0;
+      
+      .el-checkbox-button__inner {
+        border-radius: 4px;
+        border: 1px solid #dcdfe6;
+        padding: 8px 15px;
+      }
+      
+      &.is-checked .el-checkbox-button__inner {
+        background-color: var(--el-color-primary);
+        border-color: var(--el-color-primary);
+      }
     }
   }
 }
