@@ -1,6 +1,6 @@
 <template>
   <BaseLayout :check-time="checkTime" :user-info="userInfo">
-    <BodyCompositionVisual :data="rtcfData" />
+    <BodyCompositionVisual :data="rtcfData" :device-type="deviceType" />
     
     <ReferenceRangeCard
       :reference-data="rtcfReferenceData"
@@ -43,11 +43,13 @@ const checkTime = ref('')
 
 // 原始数据
 const rtcfData = ref({})
+const deviceType = ref('RTCF_MyScale')
 
 onMounted(() => {
   const stateMeta = route.query
   const checkupId = route.params.id
   const archiveId = atob(stateMeta.ARCHIVE)
+  deviceType.value = atob(stateMeta.DEVICE_TYPE)
   getArchiveInfo(archiveId)
   getRtcfInfo(checkupId)
   const query = {archiveId: archiveId}

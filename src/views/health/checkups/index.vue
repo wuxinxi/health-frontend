@@ -317,6 +317,7 @@ function naviagateToDetail(row) {
   const id = row.checkupId
   const archiveId = btoa(row.archiveId)
   const userId = btoa(row.userId)
+  const deviceType = btoa(row.deviceType)
   const checkType = row.checkType
 
   const routePath = getCheckupDetailPath(checkType, id)
@@ -327,7 +328,7 @@ function naviagateToDetail(row) {
 
   proxy.$router.push({
     path: routePath,
-    query: { USER: userId, ARCHIVE: archiveId }
+    query: { USER: userId, ARCHIVE: archiveId, DEVICE_TYPE: deviceType }
   })
 }
 

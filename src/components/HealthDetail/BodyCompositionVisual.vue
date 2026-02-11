@@ -138,7 +138,7 @@
               <div class="legend-assessment" :class="getBodyFatClass(data.bodyFat)">{{ getBodyFatAssessment(data.bodyFat) }}</div>
             </div>
           </div>
-          <div class="legend-item" v-if="data.muscle">
+          <div class="legend-item" v-if="showMuscle()">
             <div class="legend-color muscle-color"></div>
             <div class="legend-text">
               <div class="legend-label">{{ $t('views.rtcf.bodyDetail.muscleMass') }}</div>
@@ -196,7 +196,7 @@
                 <span class="metric-label">{{ $t('views.rtcf.bodyDetail.bodyFatRate') }}</span>
                 <span class="metric-value" :class="getBodyFatClass(data.bodyFat)">{{ data.bodyFat }}<span class="metric-unit">%</span></span>
               </div>
-              <div class="metric-item" v-if="data.muscle">
+              <div class="metric-item" v-if="showMuscle()">
                 <span class="metric-label">{{ $t('views.rtcf.bodyDetail.muscleMass') }}</span>
                 <span class="metric-value">{{ data.muscle }}<span class="metric-unit">kg</span></span>
               </div>
@@ -249,6 +249,11 @@ const props = defineProps({
   data: {
     type: Object,
     required: true
+  },
+  deviceType: {
+    type: String,
+    required: false,
+    default: 'RTCF_MyScale'
   }
 })
 
@@ -284,6 +289,11 @@ function showTooltip(part) {
 
 function hideTooltip() {
   activeTooltip.value = null
+}
+
+// 是否展示肌肉量：RTCF_MyScale类型不存在肌肉量
+function showMuscle() {
+  return props.deviceType !== 'RTCF_MyScale' && props.data.muscle
 }
 
 // 根据BMI值获取对应的CSS类
@@ -456,11 +466,18 @@ function updatePieChart() {
   const data = []
   
   if (bodyFat) data.push({ name: i18n.global.t('views.rtcf.bodyDetail.fatRate'), value: bodyFat })
-  if (muscle) data.push({ name: i18n.global.t('views.rtcf.bodyDetail.muscleMass'), value: muscle })
+  if (showMuscle()) data.push({ name: i18n.global.t('views.rtcf.bodyDetail.muscleMass'), value: muscle })
   if (bone) data.push({ name: i18n.global.t('views.rtcf.bodyDetail.boneMass'), value: bone })
   if (water) data.push({ name: i18n.global.t('views.rtcf.bodyDetail.waterContent'), value: water })
+
+  const colors = []
+  if (bodyFat) colors.push('#4285F4')
+  if (showMuscle()) colors.push('#67c23a')
+  if (bone) colors.push('#FAC858')
+  if (water) colors.push('#f56c6c')
   
   const option = {
+    color: colors, 
     tooltip: {
       trigger: 'item',
       formatter: '{a} <br/>{b}: {c} ({d}%)'
@@ -850,19 +867,19 @@ onMounted(() => {
 }
 
 .fat-color {
-  background-color: #f56c6c;
+  background-color: #4285F4;
 }
 
 .muscle-color {
-  background-color: #409EFF;
-}
-
-.bone-color {
   background-color: #67c23a;
 }
 
+.bone-color {
+  background-color: #FAC858;
+}
+
 .water-color {
-  background-color: #909399;
+  background-color: #f56c6c;
 }
 
 .legend-text {
