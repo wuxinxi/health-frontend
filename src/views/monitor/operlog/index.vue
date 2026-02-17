@@ -165,18 +165,14 @@
                <el-col :span="24">
                   <el-form-item label="操作方法：">{{ form.method }}</el-form-item>
                </el-col>
-               <el-col :span="24">
+               <el-col :span="24" v-if="form.operParam">
                   <el-form-item label="请求参数：">
-                     <div class="json-viewer" v-if="form.operParam">
-                        <pre><code v-html="formatJson(form.operParam)"></code></pre>
-                     </div>
+                     <json-tree-viewer :data="form.operParam" />
                   </el-form-item>
                </el-col>
-               <el-col :span="24">
+               <el-col :span="24" v-if="form.jsonResult">
                   <el-form-item label="返回参数：">
-                     <div class="json-viewer" v-if="form.jsonResult">
-                        <pre><code v-html="formatJson(form.jsonResult)"></code></pre>
-                     </div>
+                     <json-tree-viewer :data="form.jsonResult" />
                   </el-form-item>
                </el-col>
                <el-col :span="8">
@@ -207,6 +203,7 @@
 
 <script setup name="Operlog">
 import { list, delOperlog, cleanOperlog } from "@/api/monitor/operlog";
+import JsonTreeViewer from "@/components/JsonTreeViewer/index.vue";
 
 const { proxy } = getCurrentInstance();
 const { sys_oper_type, sys_common_status } = proxy.useDict("sys_oper_type","sys_common_status");
@@ -282,8 +279,8 @@ function handleSortChange(column, prop, order) {
 
 /** 详细按钮操作 */
 function handleView(row) {
-  open.value = true;
-  form.value = row;
+   open.value = true;
+   form.value = row;
 }
 
 /** 删除按钮操作 */
@@ -314,70 +311,5 @@ function handleExport() {
   }, `config_${new Date().getTime()}.xlsx`);
 }
 
-/** 格式化 JSON 字符串并添加语法高亮 */
-function formatJson(jsonStr) {
-  if (!jsonStr) return '';
-  try {
-    const obj = typeof jsonStr === 'string' ? JSON.parse(jsonStr) : jsonStr;
-    const formatted = JSON.stringify(obj, null, 2);
-    // 语法高亮
-    return formatted.replace(
-      /("(\\u[a-zA-Z0-9]{4}|\\[^u]|[^\\"])*"(\s*:)?|\b(true|false|null)\b|-?\d+(?:\.\d*)?(?:[eE][+\-]?\d+)?)/g,
-      (match) => {
-        let cls = 'json-number';
-        if (/^"/.test(match)) {
-          if (/:$/.test(match)) {
-            cls = 'json-key';
-          } else {
-            cls = 'json-string';
-          }
-        } else if (/true|false/.test(match)) {
-          cls = 'json-boolean';
-        } else if (/null/.test(match)) {
-          cls = 'json-null';
-        }
-        return `<span class="${cls}">${match}</span>`;
-      }
-    );
-  } catch (e) {
-    return jsonStr;
-  }
-}
-
 getList();
 </script>
-
-<style scoped>
-.json-viewer {
-  width: 100%;
-  max-height: 400px;
-  overflow: auto;
-  border-radius: 6px;
-  background: #1e1e2e;
-  padding: 0;
-}
-.json-viewer pre {
-  margin: 0;
-  padding: 12px 16px;
-  font-size: 13px;
-  line-height: 1.6;
-  font-family: 'Menlo', 'Monaco', 'Consolas', 'Courier New', monospace;
-  white-space: pre;
-  color: #cdd6f4;
-}
-.json-viewer :deep(.json-key) {
-  color: #89b4fa;
-}
-.json-viewer :deep(.json-string) {
-  color: #a6e3a1;
-}
-.json-viewer :deep(.json-number) {
-  color: #fab387;
-}
-.json-viewer :deep(.json-boolean) {
-  color: #cba6f7;
-}
-.json-viewer :deep(.json-null) {
-  color: #f38ba8;
-}
-</style>
