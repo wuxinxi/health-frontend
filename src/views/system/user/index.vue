@@ -98,7 +98,14 @@
           </el-col>
           <el-col :span="12">
             <el-form-item :label="$t('sys.affDept')" prop="deptId">
-              <el-tree-select v-model="form.deptId" :data="enabledDeptOptions" :props="{ value: 'id', label: 'label', children: 'children' }" value-key="id" :placeholder="$t('sys.placeholderAffDept')" check-strictly />
+              <el-tree-select v-model="form.deptId" :data="enabledDeptOptions" :props="{ value: 'id', label: 'label', children: 'children' }" value-key="id" :placeholder="$t('sys.placeholderAffDept')" check-strictly @change="handleDeptSelect">
+                <template #prefix>
+                  <el-icon style="cursor: pointer; color: var(--el-color-primary);" @click.stop="handleAddDept"><Plus /></el-icon>
+                </template>
+                <template #footer>
+                  <el-button link type="primary" icon="Plus" style="width: 100%; justify-content: center; padding: 8px 0;" @click="handleAddDept">{{ $t('common.add') }}</el-button>
+                </template>
+              </el-tree-select>
             </el-form-item>
           </el-col>
         </el-row>
@@ -196,6 +203,65 @@
         </div>
       </template>
     </el-dialog>
+
+    <!-- 新增部门对话框 -->
+    <el-dialog :title="deptTitle" v-model="deptDialogOpen" width="680px" append-to-body>
+      <el-form ref="deptFormRef" :model="deptForm" :rules="deptRules" label-width="100px">
+        <el-row>
+          <el-col :span="24">
+            <el-form-item :label="$t('sys.parentDept')" prop="parentId">
+              <el-tree-select
+                v-model="deptForm.parentId"
+                :data="deptDialogDeptOptions"
+                :props="{ value: 'deptId', label: 'deptName', children: 'children' }"
+                value-key="deptId"
+                :placeholder="$t('sys.selectParentDept')"
+                check-strictly
+                @change="handleDeptParentChange"
+              />
+            </el-form-item>
+          </el-col>
+          <el-col :span="12">
+            <el-form-item :label="$t('sys.deptName')" prop="deptName">
+              <el-input v-model="deptForm.deptName" :placeholder="$t('sys.placeholderDeptName')" />
+            </el-form-item>
+          </el-col>
+          <el-col :span="12">
+            <el-form-item :label="$t('sys.sort')" prop="orderNum">
+              <el-input-number v-model="deptForm.orderNum" controls-position="right" :min="0" />
+            </el-form-item>
+          </el-col>
+          <el-col :span="12">
+            <el-form-item :label="$t('sys.deptManager')" prop="leader">
+              <el-input v-model="deptForm.leader" :placeholder="$t('sys.placeholderDeptManager')" maxlength="20" />
+            </el-form-item>
+          </el-col>
+          <el-col :span="12">
+            <el-form-item :label="$t('sys.contactPhone')" prop="phone">
+              <el-input v-model="deptForm.phone" :placeholder="$t('sys.placeholderContactPhone')" maxlength="11" />
+            </el-form-item>
+          </el-col>
+          <el-col :span="12">
+            <el-form-item :label="$t('sys.email')" prop="email">
+              <el-input v-model="deptForm.email" :placeholder="$t('sys.placeholderEmail')" maxlength="50" />
+            </el-form-item>
+          </el-col>
+          <el-col :span="12">
+            <el-form-item :label="$t('sys.deptStatus')">
+              <el-radio-group v-model="deptForm.status">
+                <el-radio v-for="dict in sys_normal_disable" :key="dict.value" :value="dict.value">{{ dict.label }}</el-radio>
+              </el-radio-group>
+            </el-form-item>
+          </el-col>
+        </el-row>
+      </el-form>
+      <template #footer>
+        <div class="dialog-footer">
+          <el-button type="primary" @click="submitDeptForm">{{ $t('checkups.form.confirm') }}</el-button>
+          <el-button @click="deptDialogOpen = false">{{ $t('checkups.form.cancel') }}</el-button>
+        </div>
+      </template>
+    </el-dialog>
   </div>
 </template>
 
@@ -203,6 +269,8 @@
 import { getToken } from "@/utils/auth";
 import useAppStore from '@/store/modules/app'
 import { changeUserStatus, listUser, resetUserPwd, delUser, getUser, updateUser, addUser, deptTreeSelect } from "@/api/system/user";
+import { addDept, listDept, getMaxOrderNum } from "@/api/system/dept";
+import { ElMessageBox } from "element-plus";
 import { Splitpanes, Pane } from "splitpanes"
 import "splitpanes/dist/splitpanes.css"
 import i18n from "@/language";
@@ -230,6 +298,19 @@ const enabledDeptOptions = ref(undefined);
 const initPassword = ref(undefined);
 const postOptions = ref([]);
 const roleOptions = ref([]);
+/*** 新增部门相关 */
+const deptDialogOpen = ref(false);
+const deptTitle = ref("");
+const deptDialogDeptOptions = ref([]);
+const deptForm = ref({});
+const deptRules = {
+  parentId: [{ required: true, message: i18n.global.t('sys.parentDeptRequired'), trigger: "blur" }],
+  deptName: [{ required: true, message: i18n.global.t('sys.deptNameRequired'), trigger: "blur" }],
+  orderNum: [{ required: true, message: i18n.global.t('sys.orderNumRequired'), trigger: "blur" }],
+  email: [{ type: "email", message: i18n.global.t('sys.emailFormatError'), trigger: ["blur", "change"] }],
+  phone: [{ pattern: /^1[3|4|5|6|7|8|9][0-9]\d{8}$/, message: i18n.global.t('sys.phoneFormatError'), trigger: "blur" }]
+};
+
 /*** 用户导入参数 */
 const upload = reactive({
   // 是否显示弹出层（用户导入）
@@ -269,6 +350,7 @@ const data = reactive({
   rules: {
     userName: [{ required: true, message: i18n.global.t('sys.userNameRequired'), trigger: "blur" }, { min: 2, max: 20, message: i18n.global.t('sys.userNameLength'), trigger: "blur" }],
     nickName: [{ required: true, message: i18n.global.t('sys.userNickRequired'), trigger: "blur" }],
+    deptId: [{ required: true, message: i18n.global.t('sys.parentDeptRequired'), trigger: "change" }],
     password: [{ required: true, message: i18n.global.t('sys.userPasswordRequired'), trigger: "blur" }, { min: 5, max: 20, message: i18n.global.t('sys.userPasswordLength'), trigger: "blur" }, { pattern: /^[^<>"'|\\]+$/, message: i18n.global.t('sys.userPasswordIllegal'), trigger: "blur" }],
     email: [{ type: "email", message: i18n.global.t('sys.emailRequired'), trigger: ["blur", "change"] }],
     phonenumber: [{ pattern: /^1[3|4|5|6|7|8|9][0-9]\d{8}$/, message: i18n.global.t('sys.phoneRequired'), trigger: "blur" }]
@@ -528,6 +610,113 @@ function submitForm() {
     }
   });
 };
+
+/** 新增部门 - 打开对话框 */
+function handleAddDept() {
+  deptForm.value = {
+    deptId: undefined,
+    parentId: undefined,
+    deptName: undefined,
+    orderNum: 0,
+    leader: undefined,
+    phone: undefined,
+    email: undefined,
+    status: "0"
+  };
+  proxy.resetForm("deptFormRef");
+  listDept().then(response => {
+    deptDialogDeptOptions.value = proxy.handleTree(response.data, "deptId");
+  });
+  deptDialogOpen.value = true;
+  deptTitle.value = i18n.global.t('views.addDept');
+}
+
+/** 部门选择变更 - deptId 100 警告 */
+function handleDeptSelect(val) {
+  if (val === 100) {
+    let countdown = 5;
+    const msgContent = () => `当前选择的归属部门是物土智能，会导致管理员数据共享请谨慎选择!`;
+    const instance = ElMessageBox.confirm(msgContent(), '警告', {
+      confirmButtonText: `确认（${countdown}s）`,
+      cancelButtonText: '取消',
+      type: 'warning',
+      distinguishCancelAndClose: true,
+      confirmButtonClass: 'dept-warn-confirm-btn',
+      beforeClose: (action, ins, done) => {
+        if (action === 'confirm' && countdown > 0) return;
+        done();
+      }
+    }).then(() => {
+      // 用户确认，保持选择
+    }).catch(() => {
+      // 用户取消或关闭，撤回选择
+      form.value.deptId = undefined;
+    });
+    // 倒计时逻辑
+    const timer = setInterval(() => {
+      countdown--;
+      const btn = document.querySelector('.dept-warn-confirm-btn');
+      const msgEl = document.querySelector('.el-message-box__message p');
+      if (btn) btn.textContent = countdown > 0 ? `确认（${countdown}s）` : '确认';
+      if (msgEl) msgEl.textContent = `当前选择的归属部门是物土智能，会导致管理员数据共享请谨慎选择!`;
+      if (countdown <= 0) {
+        clearInterval(timer);
+        if (btn) btn.removeAttribute('disabled');
+        if (btn) btn.classList.remove('is-disabled');
+      }
+    }, 1000);
+    // 初始禁用确认按钮
+    nextTick(() => {
+      const btn = document.querySelector('.dept-warn-confirm-btn');
+      if (btn) {
+        btn.setAttribute('disabled', 'disabled');
+        btn.classList.add('is-disabled');
+      }
+    });
+  }
+}
+
+/** 新增部门 - 父部门变更时获取排序号 */
+function handleDeptParentChange(deptId) {
+  getMaxOrderNum(deptId).then(response => {
+    deptForm.value.orderNum = response.data + 1;
+  });
+}
+
+/** 新增部门 - 提交 */
+function submitDeptForm() {
+  proxy.$refs["deptFormRef"].validate(valid => {
+    if (valid) {
+      const newDeptName = deptForm.value.deptName;
+      addDept(deptForm.value).then(response => {
+        proxy.$modal.msgSuccess(i18n.global.t('views.addSuccess'));
+        deptDialogOpen.value = false;
+        // 刷新部门树并自动选中新部门
+        getDeptTree();
+        deptTreeSelect().then(res => {
+          enabledDeptOptions.value = filterDisabledDept(JSON.parse(JSON.stringify(res.data)));
+          // 在刷新后的树中找到新建的部门并自动选中
+          const newDeptId = findDeptIdByName(res.data, newDeptName);
+          if (newDeptId) {
+            form.value.deptId = newDeptId;
+          }
+        });
+      });
+    }
+  });
+}
+
+/** 在部门树中按名称查找部门ID */
+function findDeptIdByName(tree, name) {
+  for (const node of tree) {
+    if (node.label === name) return node.id;
+    if (node.children && node.children.length) {
+      const found = findDeptIdByName(node.children, name);
+      if (found) return found;
+    }
+  }
+  return null;
+}
 
 getDeptTree();
 getList();
