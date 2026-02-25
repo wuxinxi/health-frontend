@@ -60,7 +60,7 @@ import useAppStore from '@/store/modules/app'
 import { DArrowLeft, DArrowRight } from '@element-plus/icons-vue'
 import { Pane, Splitpanes } from "splitpanes"
 import "splitpanes/dist/splitpanes.css"
-import { computed, ref, watch } from 'vue'
+import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
 
 // 定义组件属性
 const props = defineProps({
@@ -133,6 +133,26 @@ const deptSearchName = ref('')
 const selectedDept = ref(null)
 const deptTreeRef = ref(null)
 const collapsed = ref(false)
+const windowWidth = ref(window.innerWidth)
+
+// 监听窗口大小变化
+const onResize = () => {
+  windowWidth.value = window.innerWidth
+}
+onMounted(() => window.addEventListener('resize', onResize))
+onUnmounted(() => window.removeEventListener('resize', onResize))
+
+// 根据屏幕宽度自适应面板比例
+const adaptiveLeftSize = computed(() => {
+  const w = windowWidth.value
+  if (w <= 1366) return 20
+  if (w <= 1600) return 15
+  return props.leftSize  // 默认 12
+})
+
+const adaptiveRightSize = computed(() => {
+  return 100 - adaptiveLeftSize.value
+})
 
 // 计算属性
 const isMobile = computed(() => {
@@ -142,12 +162,12 @@ const isMobile = computed(() => {
 
 const currentLeftSize = computed(() => {
   if (collapsed.value) return 0
-  return isMobile.value ? 100 : props.leftSize
+  return isMobile.value ? 100 : adaptiveLeftSize.value
 })
 
 const currentRightSize = computed(() => {
   if (collapsed.value) return 100
-  return isMobile.value ? 100 : props.rightSize
+  return isMobile.value ? 100 : adaptiveRightSize.value
 })
 
 /** 折叠/展开切换 */
@@ -287,6 +307,9 @@ getDeptTree()
         height: 80vh;
         
         .dept-tree {
+          display: inline-block;
+          min-width: 100%;
+
           :deep(.el-tree-node) {
             .el-tree-node__content {
               border-radius: 6px;
@@ -405,5 +428,10 @@ getDeptTree()
 // 面板样式
 :deep(.splitpanes__pane) {
   background: transparent;
+
+  // 左侧部门面板允许滚动（覆盖 splitpanes 默认的 overflow: hidden）
+  &:first-of-type {
+    overflow: auto;
+  }
 }
 </style> 
