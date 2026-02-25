@@ -4,7 +4,7 @@
       <template #right="{ selectedDept }">
         <el-col>
           <el-form :model="queryParams" ref="queryRef" :inline="true" v-show="showSearch" min-width="68px">
-            <el-form-item :label="$t('forward.forwardStatus')">
+            <el-form-item :label="$t('forward.forwardStatus')" label-width="88px">
               <el-select v-model="queryParams.status" :placeholder="$t('common.status')" style="width: 105px"  clearable >
                  <el-option v-for="option in statusOptions" :key="option.value" :label="option.label" 
                   :value="option.value" />

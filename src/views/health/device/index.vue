@@ -11,11 +11,11 @@
         <!-- <p>当前部门：{{ selectedDept.lable }}</p> -->
         <el-col>
           <el-form :model="queryParams" ref="queryRef" :inline="true" v-show="showSearch" min-width="68px">
-            <el-form-item :label="$t('device.deviceId')" prop="deviceId">
+            <el-form-item :label="$t('device.deviceId')" prop="deviceId" label-width="88px">
               <el-input v-model="queryParams.deviceId" :placeholder="$t('device.enterDeviceId')" clearable
                 @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item :label="$t('common.status')" prop="status">
+            <el-form-item :label="$t('common.status')" prop="status" label-width="88px">
               <el-select v-model="queryParams.status" :placeholder="$t('device.selectStatus')" clearable
                 style="width: 100px;">
                 <el-option v-for="dict in sys_normal_disable" :key="dict.value" :label="dict.label"

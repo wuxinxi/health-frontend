@@ -3,8 +3,8 @@
     <el-row :gutter="gutter">
       <splitpanes :horizontal="isMobile" class="default-theme">
         <!-- 左侧部门面板 -->
-        <pane :size="leftPaneSize" :min-size="leftMinSize" :max-size="leftMaxSize">
-          <div class="left-pane">
+        <pane :size="currentLeftSize" :min-size="collapsed ? 0 : leftMinSize" :max-size="collapsed ? 0 : leftMaxSize">
+          <div class="left-pane" v-show="!collapsed">
             <div class="dept-panel">
               <!-- 部门搜索 -->
               <div class="dept-search" v-if="showDeptSearch">
@@ -37,8 +37,15 @@
         </pane>
 
         <!-- 右侧内容面板 -->
-        <pane :size="rightPaneSize" :min-size="rightMinSize" :max-size="rightMaxSize">
+        <pane :size="currentRightSize" :min-size="rightMinSize" :max-size="collapsed ? 100 : rightMaxSize">
           <div class="right-pane">
+            <!-- 折叠/展开按钮 -->
+            <div class="collapse-toggle" @click="toggleCollapse" :title="collapsed ? '展开部门' : '收起部门'">
+              <el-icon :size="14">
+                <DArrowLeft v-if="!collapsed" />
+                <DArrowRight v-else />
+              </el-icon>
+            </div>
             <slot name="right" :selected-dept="selectedDept" />
           </div>
         </pane>
@@ -50,6 +57,7 @@
 <script setup>
 import { deptTreeSelect } from "@/api/system/user"
 import useAppStore from '@/store/modules/app'
+import { DArrowLeft, DArrowRight } from '@element-plus/icons-vue'
 import { Pane, Splitpanes } from "splitpanes"
 import "splitpanes/dist/splitpanes.css"
 import { computed, ref, watch } from 'vue'
@@ -124,6 +132,7 @@ const deptOptions = ref([])
 const deptSearchName = ref('')
 const selectedDept = ref(null)
 const deptTreeRef = ref(null)
+const collapsed = ref(false)
 
 // 计算属性
 const isMobile = computed(() => {
@@ -131,13 +140,20 @@ const isMobile = computed(() => {
   return appStore.device === 'mobile'
 })
 
-const leftPaneSize = computed(() => {
+const currentLeftSize = computed(() => {
+  if (collapsed.value) return 0
   return isMobile.value ? 100 : props.leftSize
 })
 
-const rightPaneSize = computed(() => {
+const currentRightSize = computed(() => {
+  if (collapsed.value) return 100
   return isMobile.value ? 100 : props.rightSize
 })
+
+/** 折叠/展开切换 */
+const toggleCollapse = () => {
+  collapsed.value = !collapsed.value
+}
 
 // 方法
 /** 通过条件过滤节点 */
@@ -319,6 +335,29 @@ getDeptTree()
   .right-pane {
     height: 100%;
     overflow: auto;
+    position: relative;
+
+    .collapse-toggle {
+      position: absolute;
+      top: 12px;
+      left: 0;
+      width: 16px;
+      height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #f0f2f5;
+      border-radius: 0 6px 6px 0;
+      cursor: pointer;
+      z-index: 10;
+      transition: all 0.3s ease;
+      color: #909399;
+
+      &:hover {
+        background: #e0e3e8;
+        color: #667eea;
+      }
+    }
   }
 }
 

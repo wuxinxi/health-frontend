@@ -4,7 +4,7 @@
       <template #right="{ selectedDept }">
         <el-col>
           <el-form :model="queryParams" ref="queryRef" :inline="true" v-show="showSearch" min-width="68px">
-            <el-form-item :label="$t('checkups.checkTypeLabel')" prop="checkType">
+            <el-form-item :label="$t('checkups.checkTypeLabel')" prop="checkType" label-width="88px">
               <el-select v-model="queryParams.checkType" :placeholder="$t('checkups.checkTypePlaceholder')"
                 style="width: 120px" clearable>
                 <el-option v-for="dict in sys_health_check_type" :key="dict.value" :label="dict.label"
