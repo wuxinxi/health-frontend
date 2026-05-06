@@ -16,7 +16,7 @@
             <span class="user-name">{{ userInfo.name }}</span>
             <el-tag 
               size="small" 
-              :type="userInfo.gender === 1 ? 'primary' : 'danger'" 
+              :type="userInfo.gender === 1 ? 'danger' : 'primary'" 
               effect="light"
               class="gender-tag"
             >

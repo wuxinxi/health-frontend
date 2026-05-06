@@ -74,7 +74,7 @@ import spo2_icon from '@/assets/h5/bo_icon.png';
 import bp_icon from '@/assets/h5/bp_icon.png';
 import bs_icon from '@/assets/h5/bs_icon.png';
 import cho_icon from '@/assets/h5/cho_icon.png';
-import diagnosis_icon from '@/assets/h5/diagnosis_icon.png';
+import diagnosis_icon from '@/assets/h5/icon_camera.png';
 import ecg_icon from '@/assets/h5/ecg_icon.png';
 import hemoglobin_icon from '@/assets/h5/hemoglobin_icon.png';
 import rtcf_icon from '@/assets/h5/rtcf_icon.png';
@@ -85,7 +85,7 @@ import ua_icon from '@/assets/h5/ua_icon.png';
 import urine_icon from '@/assets/h5/urine_icon.png';
 import vision_icon from '@/assets/h5/vision_icon.png';
 import whr_icon from '@/assets/h5/whr_icon.png';
-import screening_icon from '@/assets/h5/screening_icon.png';
+import screening_icon from '@/assets/h5/icon_elderly_screening.png';
 import lung_icon from '@/assets/h5/lung_icon.png';
 
 const currentLang = ref(getCurrentLang())
