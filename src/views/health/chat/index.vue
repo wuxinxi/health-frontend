@@ -1,6 +1,6 @@
 <template>
   <div class="health-chat-page">
-    <button type="button" class="settings-fab" @click="showConfigPanel = true">
+    <button type="button" class="settings-fab" @click="openConfig">
       <el-icon><Setting /></el-icon>
       <span>{{ $t('chat.showConfig') }}</span>
     </button>
@@ -9,150 +9,93 @@
       <section class="config-panel">
         <header class="config-panel__header">
           <div class="config-panel__heading">
-            <p class="config-hero__eyebrow">{{ $t('chat.configDrawerTitle') }}</p>
             <h3>{{ $t('chat.configTitle') }}</h3>
-            <span>{{ $t('chat.configHint') }}</span>
-          </div>
-
-          <div class="config-panel__header-side">
-            <div class="config-session-card">
-              <span class="config-session-card__label">{{ $t('chat.sessionStatus') }}</span>
-              <strong>{{ multiTurnEnabled ? (sessionId || $t('chat.notStarted')) : $t('chat.singleTurnMode') }}</strong>
-              <p>{{ streamEnabled ? $t('chat.streamMode') : $t('chat.normalMode') }}</p>
+            <div class="config-panel__status">
+              <span class="status-dot" :class="multiTurnEnabled && sessionId ? 'status-dot--active' : 'status-dot--idle'" />
+              <span class="status-label">{{ multiTurnEnabled && sessionId ? $t('chat.multiTurn') : $t('chat.notStarted') }}</span>
             </div>
-
-            <button type="button" class="config-close" @click="showConfigPanel = false">
-              <el-icon><Close /></el-icon>
-            </button>
           </div>
+          <button type="button" class="config-close" @click="showConfigPanel = false">
+            <el-icon><Close /></el-icon>
+          </button>
         </header>
 
         <div class="config-panel__body">
-          <div class="config-grid">
-            <section class="config-card config-card--soft">
-              <div class="config-title">
-                <h3>{{ $t('chat.configTitle') }}</h3>
-                <span>{{ $t('chat.configHint') }}</span>
+          <section class="config-section">
+            <h4 class="config-section__title">{{ $t('chat.modelTitle') }}</h4>
+            <el-select
+              v-model="configDraft.modelId"
+              filterable
+              allow-create
+              clearable
+              default-first-option
+              :placeholder="$t('chat.modelPlaceholder')"
+              class="model-select"
+            >
+              <el-option
+                v-for="item in modelOptions"
+                :key="item"
+                :label="item"
+                :value="item"
+              />
+            </el-select>
+          </section>
+
+          <section class="config-section">
+            <h4 class="config-section__title">{{ $t('chat.configTitle') }}</h4>
+            <div class="toggle-grid">
+              <div class="toggle-card">
+                <div class="toggle-card__info">
+                  <strong>{{ $t('chat.streamOutput') }}</strong>
+                  <p>{{ $t('chat.streamOutputDesc') }}</p>
+                </div>
+                <el-switch v-model="configDraft.streamEnabled" />
               </div>
-
-              <div class="toggle-group">
-                <div class="toggle-row">
-                  <div>
-                    <strong>{{ $t('chat.streamOutput') }}</strong>
-                    <p>{{ $t('chat.streamOutputDesc') }}</p>
-                  </div>
-                  <el-switch v-model="streamEnabled" />
+              <div class="toggle-card">
+                <div class="toggle-card__info">
+                  <strong>{{ $t('chat.multiTurn') }}</strong>
+                  <p>{{ $t('chat.multiTurnDesc') }}</p>
                 </div>
-
-                <div class="toggle-row">
-                  <div>
-                    <strong>{{ $t('chat.multiTurn') }}</strong>
-                    <p>{{ $t('chat.multiTurnDesc') }}</p>
-                  </div>
-                  <el-switch v-model="multiTurnEnabled" />
-                </div>
-
-                <div class="toggle-row">
-                  <div>
-                    <strong>{{ $t('chat.incrementalOutput') }}</strong>
-                    <p>{{ $t('chat.incrementalOutputDesc') }}</p>
-                  </div>
-                  <el-switch v-model="incrementalOutput" :disabled="!streamEnabled" />
-                </div>
-
-                <div class="toggle-row">
-                  <div>
-                    <strong>{{ $t('chat.enableThinking') }}</strong>
-                    <p>{{ $t('chat.enableThinkingDesc') }}</p>
-                  </div>
-                  <el-switch v-model="enableThinking" />
-                </div>
-
-                <div class="toggle-row">
-                  <div>
-                    <strong>{{ $t('chat.hasThoughts') }}</strong>
-                    <p>{{ $t('chat.hasThoughtsDesc') }}</p>
-                  </div>
-                  <el-switch v-model="hasThoughts" />
-                </div>
+                <el-switch v-model="configDraft.multiTurnEnabled" />
               </div>
-            </section>
-
-            <section class="config-card">
-              <div class="config-title">
-                <h3>{{ $t('chat.modelTitle') }}</h3>
-                <span>{{ $t('chat.modelHint') }}</span>
-              </div>
-
-              <el-form label-position="top" class="compact-form">
-                <el-form-item :label="$t('chat.modelId')">
-                  <el-select
-                    v-model="modelId"
-                    filterable
-                    allow-create
-                    clearable
-                    default-first-option
-                    :placeholder="$t('chat.modelPlaceholder')"
-                  >
-                    <el-option
-                      v-for="item in modelOptions"
-                      :key="item"
-                      :label="item"
-                      :value="item"
-                    />
-                  </el-select>
-                </el-form-item>
-
-                <div class="config-inline-fields">
-                  <el-form-item :label="$t('chat.appId')">
-                    <el-input v-model.trim="appId" :placeholder="$t('chat.appIdPlaceholder')" clearable />
-                  </el-form-item>
-
-                  <el-form-item :label="$t('chat.apiKey')">
-                    <el-input
-                      v-model.trim="apiKey"
-                      type="password"
-                      show-password
-                      :placeholder="$t('chat.apiKeyPlaceholder')"
-                      clearable
-                    />
-                  </el-form-item>
+              <div class="toggle-card">
+                <div class="toggle-card__info">
+                  <strong>{{ $t('chat.incrementalOutput') }}</strong>
+                  <p>{{ $t('chat.incrementalOutputDesc') }}</p>
                 </div>
-              </el-form>
-            </section>
-
-            <section class="config-card config-card--wide">
-              <div class="config-title">
-                <h3>{{ $t('chat.bizParamsTitle') }}</h3>
-                <span>{{ $t('chat.bizParamsHint') }}</span>
+                <el-switch v-model="configDraft.incrementalOutput" :disabled="!configDraft.streamEnabled" />
               </div>
-
-              <el-form label-position="top" class="compact-form">
-                <div class="config-inline-fields">
-                  <el-form-item :label="$t('chat.language')">
-                    <el-input v-model.trim="promptParams.language" :placeholder="$t('chat.languagePlaceholder')" clearable />
-                  </el-form-item>
-                  <el-form-item :label="$t('chat.factoryName')">
-                    <el-input v-model.trim="promptParams.factory_name" :placeholder="$t('chat.factoryNamePlaceholder')" clearable />
-                  </el-form-item>
-                  <el-form-item :label="$t('chat.assistantName')">
-                    <el-input v-model.trim="promptParams.assistant_name" :placeholder="$t('chat.assistantNamePlaceholder')" clearable />
-                  </el-form-item>
+              <div class="toggle-card">
+                <div class="toggle-card__info">
+                  <strong>{{ $t('chat.enableThinking') }}</strong>
+                  <p>{{ $t('chat.enableThinkingDesc') }}</p>
                 </div>
-              </el-form>
-            </section>
-          </div>
+                <el-switch v-model="configDraft.enableThinking" />
+              </div>
+              <div class="toggle-card">
+                <div class="toggle-card__info">
+                  <strong>{{ $t('chat.hasThoughts') }}</strong>
+                  <p>{{ $t('chat.hasThoughtsDesc') }}</p>
+                </div>
+                <el-switch v-model="configDraft.hasThoughts" />
+              </div>
+            </div>
+          </section>
+
+          <section class="config-section">
+            <h4 class="config-section__title">{{ $t('chat.bizParamsTitle') }}</h4>
+            <div class="param-row">
+              <el-input v-model.trim="configDraft.factory_name" :placeholder="$t('chat.factoryNamePlaceholder')" clearable />
+              <el-input v-model.trim="configDraft.assistant_name" :placeholder="$t('chat.assistantNamePlaceholder')" clearable />
+            </div>
+          </section>
         </div>
 
         <footer class="config-panel__footer">
-          <div class="config-actions">
-            <el-button plain @click="resetSession">{{ $t('chat.resetSession') }}</el-button>
-            <el-button plain @click="clearMessages">{{ $t('chat.clearConversation') }}</el-button>
-          </div>
-          <div class="config-footer__primary">
-            <el-button @click="showConfigPanel = false">{{ $t('common.cancel') }}</el-button>
-            <el-button type="primary" @click="showConfigPanel = false">{{ $t('common.submit') }}</el-button>
-          </div>
+          <el-button plain @click="resetSession">{{ $t('chat.resetSession') }}</el-button>
+          <el-button plain @click="clearMessages">{{ $t('chat.clearConversation') }}</el-button>
+          <div class="footer-spacer" ></div>
+          <el-button type="primary" @click="applyConfig">{{ $t('common.submit') }}</el-button>
         </footer>
       </section>
     </div>
@@ -212,7 +155,8 @@
                   <div class="thinking-content">
                     <MarkdownViewer
                       :content="message.thoughts"
-                      :max-lines="0"
+                      :max-lines="message.thoughtsCollapsed ? 3 : 0"
+                      :show-toggle="false"
                       mask-color="#eef7f5"
                     />
                   </div>
@@ -227,6 +171,13 @@
                 </div>
 
                 <div v-if="message.content && !message.loading" class="message-actions">
+                  <span v-if="message.usage" class="usage-info">
+                    {{ $t('chat.tokenUsage', {
+                      input: message.usage.input_tokens ?? message.usage.prompt_tokens ?? '-',
+                      output: message.usage.output_tokens ?? message.usage.completion_tokens ?? '-',
+                      total: message.usage.total_tokens ?? '-'
+                    }) }}
+                  </span>
                   <button type="button" class="action-copy" :title="$t('chat.copyAnswer')" @click="copyAnswer(message)">
                     <el-icon><CopyDocument /></el-icon>
                   </button>
@@ -356,8 +307,6 @@ const incrementalOutput = ref(true)
 const enableThinking = ref(true)
 const hasThoughts = ref(true)
 const modelId = ref('qwen3.6-plus')
-const appId = ref('')
-const apiKey = ref('')
 const sessionId = ref('')
 const sending = ref(false)
 const showConfigPanel = ref(false)
@@ -367,7 +316,17 @@ const imageFiles = ref([])
 const docFiles = ref([])
 
 const promptParams = ref({
-  language: '中文',
+  factory_name: '物土智能',
+  assistant_name: '小乐助'
+})
+
+const configDraft = reactive({
+  streamEnabled: true,
+  multiTurnEnabled: true,
+  incrementalOutput: true,
+  enableThinking: true,
+  hasThoughts: true,
+  modelId: 'qwen3.6-plus',
   factory_name: '物土智能',
   assistant_name: '小乐助'
 })
@@ -399,6 +358,30 @@ function handlePromptKeydown(event) {
 
 function applyPrompt(text) {
   prompt.value = text
+}
+
+function openConfig() {
+  configDraft.streamEnabled = streamEnabled.value
+  configDraft.multiTurnEnabled = multiTurnEnabled.value
+  configDraft.incrementalOutput = incrementalOutput.value
+  configDraft.enableThinking = enableThinking.value
+  configDraft.hasThoughts = hasThoughts.value
+  configDraft.modelId = modelId.value
+  configDraft.factory_name = promptParams.value.factory_name
+  configDraft.assistant_name = promptParams.value.assistant_name
+  showConfigPanel.value = true
+}
+
+function applyConfig() {
+  streamEnabled.value = configDraft.streamEnabled
+  multiTurnEnabled.value = configDraft.multiTurnEnabled
+  incrementalOutput.value = configDraft.incrementalOutput
+  enableThinking.value = configDraft.enableThinking
+  hasThoughts.value = configDraft.hasThoughts
+  modelId.value = configDraft.modelId
+  promptParams.value.factory_name = configDraft.factory_name
+  promptParams.value.assistant_name = configDraft.assistant_name
+  showConfigPanel.value = false
 }
 
 function toggleThoughts(message) {
@@ -538,6 +521,22 @@ async function sendMessage() {
   }
 }
 
+function normalizeUsage(raw) {
+  if (!raw || typeof raw !== 'object') return null
+  // DashScope 格式: usage.models[].input_tokens / output_tokens
+  if (Array.isArray(raw.models) && raw.models.length > 0) {
+    const m = raw.models[0]
+    const input = m.input_tokens ?? 0
+    const output = m.output_tokens ?? 0
+    return { input_tokens: input, output_tokens: output, total_tokens: input + output }
+  }
+  // 已经是扁平格式
+  if (raw.input_tokens != null || raw.output_tokens != null || raw.total_tokens != null) {
+    return raw
+  }
+  return null
+}
+
 async function sendNormalMessage(requestBody) {
   const assistantMessage = reactive(createAssistantMessage())
   messages.value.push(assistantMessage)
@@ -553,6 +552,10 @@ async function sendNormalMessage(requestBody) {
   assistantMessage.content = extractAnswerText(output, workflowMessage) || t('chat.emptyReply')
   assistantMessage.thoughts = extractThoughtsText(output, workflowMessage)
   assistantMessage.loading = false
+  const normalized = normalizeUsage(response?.usage || response?.data?.usage)
+  if (normalized) {
+    assistantMessage.usage = normalized
+  }
   if (multiTurnEnabled.value && output.session_id) {
     sessionId.value = output.session_id
   }
@@ -583,6 +586,7 @@ async function sendStreamMessage(requestBody) {
 
       if (nextThoughts) {
         assistantMessage.thoughts = mergeStreamText(assistantMessage.thoughts, nextThoughts)
+        scrollThinkingToBottom()
       }
 
       if (multiTurnEnabled.value && output.session_id) {
@@ -591,6 +595,11 @@ async function sendStreamMessage(requestBody) {
 
       if (output.finish_reason) {
         assistantMessage.loading = false
+      }
+
+      const normalized = normalizeUsage(payload?.usage)
+      if (normalized) {
+        assistantMessage.usage = normalized
       }
 
       scrollToBottom()
@@ -798,19 +807,10 @@ function buildRequestBody(currentPrompt, uploaded) {
     parameters.model_id = modelId.value
   }
 
-  const body = {
+  return {
     input,
     parameters
   }
-
-  if (appId.value) {
-    body.appId = appId.value
-  }
-  if (apiKey.value) {
-    body.apiKey = apiKey.value
-  }
-
-  return body
 }
 
 function pushUserMessage(content, attachments = []) {
@@ -833,10 +833,11 @@ function createAssistantMessage() {
     role: 'assistant',
     content: '',
     thoughts: '',
-    thoughtsCollapsed: false,
+    thoughtsCollapsed: true,
     loading: true,
     error: false,
     attachments: [],
+    usage: null,
     createdAt: formatTime()
   }
 }
@@ -873,6 +874,15 @@ function scrollToBottom() {
     const target = messageScroller.value
     if (target) {
       target.scrollTop = target.scrollHeight
+    }
+  })
+}
+
+function scrollThinkingToBottom() {
+  nextTick(() => {
+    const el = document.querySelector('.thinking-panel--collapsed .thinking-content')
+    if (el) {
+      el.scrollTop = el.scrollHeight
     }
   })
 }
@@ -956,225 +966,155 @@ onBeforeUnmount(() => {
   z-index: 20;
   display: grid;
   place-items: center;
-  padding: 32px 20px 20px;
+  padding: 24px 16px;
   background: rgba(238, 246, 243, 0.56);
   backdrop-filter: blur(10px);
 }
 
 .config-panel {
-  width: min(760px, 100%);
-  height: min(80vh, 760px);
-  max-height: 80vh;
+  width: min(560px, 100%);
+  max-height: min(85vh, 680px);
   display: grid;
   grid-template-rows: auto minmax(0, 1fr) auto;
   overflow: hidden;
-  border-radius: 24px;
+  border-radius: 22px;
   background: linear-gradient(180deg, #f6fcfa, #eef5f3 52%, #f8fbfb);
   box-shadow: 0 28px 70px rgba(36, 79, 73, 0.18);
   border: 1px solid rgba(214, 232, 225, 0.92);
 }
 
-.config-panel__header,
-.config-panel__footer {
-  flex: none;
-  padding: 18px 20px;
-}
-
 .config-panel__header {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: 12px;
+  padding: 16px 20px;
   border-bottom: 1px solid rgba(215, 230, 225, 0.95);
   background: linear-gradient(180deg, rgba(246, 252, 250, 0.96), rgba(246, 252, 250, 0.82));
+}
+
+.config-panel__heading {
+  display: flex;
+  align-items: center;
+  gap: 14px;
 }
 
 .config-panel__heading h3 {
   margin: 0;
   color: #163b39;
-  font-size: 22px;
+  font-size: 18px;
 }
 
-.config-panel__heading span {
-  display: block;
-  margin-top: 8px;
-  max-width: 420px;
-  color: #68807c;
-  line-height: 1.7;
-  font-size: 13px;
-}
-
-.config-panel__header-side {
+.config-panel__status {
   display: flex;
-  align-items: flex-start;
-  gap: 12px;
+  align-items: center;
+  gap: 6px;
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.status-dot--active {
+  background: #28a37c;
+  box-shadow: 0 0 6px rgba(40, 163, 124, 0.4);
+}
+
+.status-dot--idle {
+  background: #b0c4c0;
+}
+
+.status-label {
+  color: #6d8681;
+  font-size: 12px;
 }
 
 .config-close {
-  width: 40px;
-  height: 40px;
+  width: 36px;
+  height: 36px;
   border: 0;
-  border-radius: 14px;
+  border-radius: 10px;
   background: rgba(255, 255, 255, 0.9);
   color: #486965;
   cursor: pointer;
-  box-shadow: 0 8px 18px rgba(52, 90, 84, 0.08);
+  box-shadow: 0 6px 14px rgba(52, 90, 84, 0.08);
+  flex-shrink: 0;
 }
 
 .config-panel__body {
   min-height: 0;
   overflow: auto;
-  padding: 16px 20px 8px;
+  padding: 16px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.config-section__title {
+  margin: 0 0 10px;
+  color: #173a39;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.model-select {
+  width: 100%;
+}
+
+.toggle-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+.toggle-card {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: #f8fbfa;
+  border: 1px solid #edf5f2;
+}
+
+.toggle-card__info {
+  min-width: 0;
+}
+
+.toggle-card__info strong {
+  display: block;
+  color: #204241;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.toggle-card__info p {
+  margin: 3px 0 0;
+  color: #7a9490;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.param-row {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
 }
 
 .config-panel__footer {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 12px;
+  gap: 8px;
+  padding: 14px 20px;
   border-top: 1px solid rgba(215, 230, 225, 0.95);
   background: linear-gradient(180deg, rgba(246, 252, 250, 0.18), rgba(246, 252, 250, 0.98));
 }
 
-.config-card {
-  padding: 14px;
-  border-radius: 18px;
-  background: #ffffff;
-  border: 1px solid #e0ece8;
-}
-
-.config-card--soft {
-  background: linear-gradient(180deg, #f2fbf8, #ffffff);
-}
-
-.config-title {
-  margin-bottom: 12px;
-}
-
-.config-title h3 {
-  margin: 0 0 4px;
-  color: #173a39;
-  font-size: 15px;
-}
-
-.config-title span {
-  color: #6d8380;
-  font-size: 12px;
-}
-
-.toggle-group {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.toggle-row {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 12px;
-  border-radius: 14px;
-  background: #f8fbfa;
-}
-
-.toggle-row strong {
-  color: #204241;
-  font-size: 13px;
-}
-
-.toggle-row p {
-  margin: 5px 0 0;
-  color: #6f8682;
-  line-height: 1.55;
-  font-size: 12px;
-}
-
-.compact-form :deep(.el-form-item) {
-  margin-bottom: 12px;
-}
-
-.config-shell {
-  display: block;
-}
-
-.config-hero__eyebrow {
-  margin: 0 0 8px;
-  color: #2a8a72;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-.config-hero h3 {
-  margin: 0;
-  color: #163b39;
-  font-size: 22px;
-}
-
-.config-hero span {
-  display: block;
-  margin-top: 8px;
-  max-width: 420px;
-  color: #68807c;
-  line-height: 1.7;
-  font-size: 13px;
-}
-
-.config-session-card {
-  min-width: 220px;
-  padding: 14px 16px;
-  border-radius: 18px;
-  background: rgba(255, 255, 255, 0.9);
-  border: 1px solid #dcece7;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55);
-}
-
-.config-session-card__label {
-  display: inline-block;
-  margin-bottom: 8px;
-  color: #72908a;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-.config-session-card strong {
-  display: block;
-  color: #1f4843;
-  font-size: 15px;
-}
-
-.config-session-card p {
-  margin: 10px 0 0;
-  color: #6d8681;
-  font-size: 12px;
-}
-
-.config-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
-  gap: 14px;
-  min-height: 0;
-  overflow: auto;
-  padding: 0 2px 8px 0;
-  align-content: start;
-}
-
-.config-card--wide {
-  grid-column: 1 / -1;
-}
-
-.config-inline-fields {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0 12px;
-}
-
-.config-card--wide .config-inline-fields {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+.footer-spacer {
+  flex: 1;
 }
 
 .config-actions {
@@ -1366,20 +1306,8 @@ onBeforeUnmount(() => {
 }
 
 .thinking-panel--collapsed .thinking-content {
-  max-height: 72px;
   overflow: hidden;
   position: relative;
-}
-
-.thinking-panel--collapsed .thinking-content::after {
-  content: '';
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  height: 28px;
-  background: linear-gradient(transparent, #eef7f5);
-  pointer-events: none;
 }
 
 .thinking-title {
@@ -1427,9 +1355,17 @@ onBeforeUnmount(() => {
 
 .message-actions {
   display: flex;
+  align-items: center;
   justify-content: flex-end;
   gap: 4px;
   margin-top: 8px;
+}
+
+.usage-info {
+  flex: 1;
+  color: #a0b5b1;
+  font-size: 11px;
+  white-space: nowrap;
 }
 
 .action-copy {
@@ -1675,35 +1611,23 @@ onBeforeUnmount(() => {
     align-items: stretch;
   }
 
-  :deep(.config-dialog .el-dialog) {
-    width: calc(100vw - 20px) !important;
-    margin: 0 auto;
-  }
-
   .config-modal {
     padding: 10px;
   }
 
   .config-panel {
     width: 100%;
-    height: 80vh;
+    max-height: 90vh;
   }
 
-  .config-panel__header,
-  .config-panel__footer {
+  .config-panel__heading {
     flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
   }
 
-  .config-panel__header-side {
-    width: 100%;
-    justify-content: space-between;
-  }
-
-  .config-session-card,
-  .config-grid,
-  .config-inline-fields,
-  .config-card--wide .config-inline-fields {
-    min-width: 0;
+  .toggle-grid,
+  .param-row {
     grid-template-columns: 1fr;
   }
 
@@ -1711,14 +1635,11 @@ onBeforeUnmount(() => {
     width: 100%;
   }
 
-  .config-footer__primary,
-  .config-actions {
-    width: 100%;
+  .config-panel__footer {
+    flex-wrap: wrap;
   }
 
-  .config-footer__primary :deep(.el-button),
-  .config-actions :deep(.el-button),
-  .composer-buttons :deep(.el-button) {
+  .config-panel__footer :deep(.el-button) {
     flex: 1;
   }
 

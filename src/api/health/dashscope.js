@@ -7,7 +7,8 @@ export function dashScopeCompletion(data) {
   return request({
     url: '/tool/ai/dashscope/completion',
     method: 'post',
-    data
+    data,
+    timeout: 120000
   })
 }
 

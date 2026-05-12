@@ -250,6 +250,7 @@
     "copyPlainAnswer": "Copy plain text",
     "copied": "Copied to clipboard",
     "copyFailed": "Copy failed",
+    "tokenUsage": "Input {input} / Output {output} / Total {total} tokens",
     "stats": {
       "mode": "Response mode",
       "session": "Current session",

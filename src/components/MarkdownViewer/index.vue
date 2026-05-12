@@ -18,8 +18,8 @@
         class="markdown-content"
       />
     </div>
-    <div 
-      v-if="maxLines > 0 && content && content.length > (isMobile ? 15 : 100)" 
+    <div
+      v-if="showToggle && maxLines > 0 && content && content.length > (isMobile ? 15 : 100)"
       class="markdown-toggle"
       @click="toggleExpand"
     >
@@ -47,6 +47,10 @@ const props = defineProps({
   maskColor: {
     type: String,
     default: 'white'
+  },
+  showToggle: {
+    type: Boolean,
+    default: true
   }
 })
 const isMobile = ref(false);

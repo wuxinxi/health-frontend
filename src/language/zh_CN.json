@@ -250,6 +250,7 @@
     "copyPlainAnswer": "复制纯文本",
     "copied": "已复制到剪贴板",
     "copyFailed": "复制失败",
+    "tokenUsage": "输入 {input} / 输出 {output} / 合计 {total} tokens",
     "stats": {
       "mode": "响应模式",
       "session": "当前会话",
