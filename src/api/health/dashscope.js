@@ -1,0 +1,110 @@
+import request from '@/utils/request'
+import { getToken } from '@/utils/auth'
+
+// 非流式调用 DashScope 应用代理接口。
+// data 结构建议与 DashScope HTTP body 保持一致，便于前后端和官方文档一一对应。
+export function dashScopeCompletion(data) {
+  return request({
+    url: '/tool/ai/dashscope/completion',
+    method: 'post',
+    data
+  })
+}
+
+// 上传本地文件并返回可直接传给 image_list / file_list 的 URL。
+// 默认走 OSS，如需本地存储可传 { useOss: false }。
+export function dashScopeUpload(files, options = {}) {
+  const formData = new FormData()
+  files.forEach(file => {
+    formData.append('files', file)
+  })
+  if (options.useOss !== undefined) {
+    formData.append('useOss', options.useOss)
+  }
+  if (options.expirationMs !== undefined) {
+    formData.append('expirationMs', options.expirationMs)
+  }
+  return request({
+    url: '/tool/ai/dashscope/upload',
+    method: 'post',
+    data: formData,
+    headers: {
+      'Content-Type': 'multipart/form-data'
+    }
+  })
+}
+
+// 流式调用 DashScope 应用代理接口。
+// handlers.onMessage 用于消费普通 SSE 消息；
+// handlers.onError 用于消费服务端主动发出的 error 事件；
+// handlers.onDone 会在流结束时触发。
+export async function dashScopeCompletionStream(data, handlers = {}) {
+  const response = await fetch(`${import.meta.env.VITE_APP_BASE_API}/tool/ai/dashscope/completion/stream`, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${getToken()}`
+    },
+    body: JSON.stringify(data)
+  })
+
+  if (!response.ok || !response.body) {
+    const errorText = await response.text()
+    throw new Error(errorText || '流式请求失败')
+  }
+
+  const reader = response.body.getReader()
+  const decoder = new TextDecoder('utf-8')
+  let buffer = ''
+  let lastYield = Date.now()
+
+  while (true) {
+    const { value, done } = await reader.read()
+    if (done) {
+      handlers.onDone && handlers.onDone()
+      break
+    }
+
+    buffer += decoder.decode(value, { stream: true })
+    const chunks = buffer.split('\n\n')
+    buffer = chunks.pop() || ''
+
+    chunks.forEach(chunk => {
+      const lines = chunk.split('\n')
+      let eventName = 'message'
+      const dataLines = []
+
+      lines.forEach(line => {
+        if (line.startsWith('event:')) {
+          eventName = line.slice(6).trim()
+        } else if (line.startsWith('data:')) {
+          dataLines.push(line.slice(5).trim())
+        }
+      })
+
+      const payloadText = dataLines.join('\n')
+      if (!payloadText) {
+        return
+      }
+
+      let payload = payloadText
+      try {
+        payload = JSON.parse(payloadText)
+      } catch (e) {
+      }
+
+      if (eventName === 'error') {
+        handlers.onError && handlers.onError(payload)
+      } else {
+        handlers.onMessage && handlers.onMessage(payload, eventName)
+      }
+    })
+
+    // 每 50ms 让出一次执行权给浏览器渲染，避免 Vue DOM 更新被连续微任务阻塞。
+    const now = Date.now()
+    if (now - lastYield >= 50) {
+      await new Promise(resolve => requestAnimationFrame(resolve))
+      lastYield = Date.now()
+    }
+  }
+}
