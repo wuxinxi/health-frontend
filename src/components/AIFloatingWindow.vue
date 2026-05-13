@@ -328,8 +328,8 @@ defineExpose({ setResident, visible })
 /* ==================== 触发按钮 ==================== */
 .ai-float__trigger {
   position: fixed;
-  right: 24px;
-  bottom: 24px;
+  right: 14px;
+  bottom: 14px;
   width: 52px;
   height: 52px;
   border: none;
@@ -350,8 +350,8 @@ defineExpose({ setResident, visible })
 /* ==================== 窗口壳 ==================== */
 .ai-float__window {
   position: fixed;
-  right: 24px;
-  bottom: 24px;
+  right: 14px;
+  bottom: 14px;
   width: 400px;
   height: 600px;
   display: flex;
@@ -363,8 +363,8 @@ defineExpose({ setResident, visible })
   transition: right 0.3s ease, bottom 0.3s ease, width 0.3s ease, height 0.3s ease, border-radius 0.3s ease;
 }
 .ai-float__window--maximized {
-  right: 24px;
-  bottom: 24px;
+  right: 14px;
+  bottom: 14px;
   width: 80vw;
   height: 90vh;
 }

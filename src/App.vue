@@ -1,7 +1,7 @@
 <template>
   <el-config-provider :locale="language">
     <router-view/>
-    <AIFloatingWindow v-if="showAIFloatingWindow"/>
+    <AIFloatingWindow v-if="showAIFloatingWindow && hasAiChatPermission"/>
   </el-config-provider>
 </template>
 
@@ -10,9 +10,11 @@ import useSettingsStore from '@/store/modules/settings'
 import { handleThemeStyle } from '@/utils/theme'
 import { getCurrentLang, getElementLang } from '@/language'
 import AIFloatingWindow from '@/components/AIFloatingWindow.vue'
+import auth from '@/plugins/auth'
 
 const { proxy } = getCurrentInstance()
 const showAIFloatingWindow = ref(false)
+const hasAiChatPermission = computed(() => auth.hasPermi('health:ai:chat'))
 
 const language = ref(getElementLang(getCurrentLang()))
 

@@ -6,6 +6,7 @@ import {
 import { ElMessage } from "element-plus";
 import { nextTick, reactive, ref } from "vue";
 import { useI18n } from "vue-i18n";
+import auth from "@/plugins/auth";
 
 export function useChat() {
   const { t } = useI18n();
@@ -110,6 +111,11 @@ export function useChat() {
 
   // ==================== 发送消息 ====================
   async function sendMessage(text, attachments = [], extraBody = {}) {
+    if (!auth.hasPermi("health:ai:chat")) {
+      ElMessage.warning("暂无 AI 聊天权限");
+      return;
+    }
+
     if (!text) {
       ElMessage.warning(t("chat.promptRequired"));
       return;

@@ -94,18 +94,6 @@ export const constantRoutes = [
       },
     ],
   },
-  // {
-  //   path: '/health',
-  //   component: Layout,
-  //   children: [
-  //     {
-  //       path: 'chat',
-  //       component: () => import('@/views/health/chat/index.vue'),
-  //       name: 'HealthChat',
-  //       meta: { title: getString('route.healthChat'), icon: 'health-chat' },
-  //     },
-  //   ],
-  // },
   {
     path: '/archive',
     component: Layout,
