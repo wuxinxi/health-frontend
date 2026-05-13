@@ -11,6 +11,7 @@
       <settings ref="settingRef" />
       <Title ref="titleRef" />
     </div>
+    <AIFloatingWindow v-if="userStore.id" />
   </div>
 </template>
 
@@ -19,10 +20,13 @@ import { useWindowSize } from '@vueuse/core'
 import { AppMain, Navbar, Settings, TagsView } from './components'
 import Sidebar from './components/Sidebar/index.vue'
 import Title from './components/Title/index'
+import AIFloatingWindow from '@/components/AIFloatingWindow.vue'
 
 import useAppStore from '@/store/modules/app'
 import useSettingsStore from '@/store/modules/settings'
+import useUserStore from '@/store/modules/user'
 
+const userStore = useUserStore()
 const settingsStore = useSettingsStore()
 const theme = computed(() => settingsStore.theme);
 const sideTheme = computed(() => settingsStore.sideTheme);
