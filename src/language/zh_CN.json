@@ -243,6 +243,7 @@
     "thoughtsTitle": "模型思考",
     "generating": "正在生成回复...",
     "emptyReply": "思考中...",
+    "stopped": "已停止生成。",
     "requestFailed": "请求失败，请稍后重试。",
     "promptRequired": "请输入问题后再发送。",
     "sessionResetTip": "会话 ID 已清空，下一次提问将重新开启对话。",

@@ -15,6 +15,7 @@ export function useChat() {
   const messages = ref([]);
   const sending = ref(false);
   const sessionId = ref("");
+  let abortController = null;
   const messageScroller = ref(null);
   const imageFiles = ref([]);
   const docFiles = ref([]);
@@ -122,10 +123,11 @@ export function useChat() {
     }
 
     sending.value = true;
-    pushUserMessage(text, attachments);
+    abortController = new AbortController();
+    pushUserMessage(text, attachments, extraBody.resident || null);
 
     try {
-      const uploaded = await uploadPendingAssets();
+      const uploaded = await uploadPendingAssets(abortController.signal);
       const requestBody = buildRequestBody(text, uploaded, extraBody);
 
       if (streamEnabled.value) {
@@ -136,17 +138,24 @@ export function useChat() {
 
       clearLocalAssets();
     } catch (error) {
+      if (error.name === "AbortError") {
+        markLatestAssistantStopped();
+        return;
+      }
       console.error(error);
       ElMessage.error(error?.message || t("chat.requestFailed"));
       markLatestAssistantError(error?.message || t("chat.requestFailed"));
     } finally {
+      abortController = null;
       sending.value = false;
       scrollToBottom();
     }
   }
 
   function buildRequestBody(currentPrompt, uploaded, extraBody = {}) {
-    const input = { prompt: currentPrompt, ...extraBody };
+    const prompt = extraBody.aiPrompt || currentPrompt;
+    const { aiPrompt, ...rest } = extraBody;
+    const input = { prompt, ...rest };
 
     if (multiTurnEnabled.value && sessionId.value) {
       input.session_id = sessionId.value;
@@ -204,7 +213,7 @@ export function useChat() {
     messages.value.push(assistantMessage);
     scrollToBottom();
 
-    const response = await dashScopeCompletion(requestBody);
+    const response = await dashScopeCompletion(requestBody, { signal: abortController?.signal });
     if (response?.code && response.code !== 200) {
       throw new Error(response.msg || t("chat.requestFailed"));
     }
@@ -229,6 +238,7 @@ export function useChat() {
     scrollToBottom();
 
     await dashScopeCompletionStream(requestBody, {
+      signal: abortController?.signal,
       onMessage(payload) {
         if (payload === "[DONE]") {
           assistantMessage.loading = false;
@@ -277,6 +287,12 @@ export function useChat() {
           payload?.msg || payload?.message || t("chat.requestFailed");
         assistantMessage.error = true;
       },
+      onAbort() {
+        assistantMessage.loading = false;
+        if (!assistantMessage.content) {
+          assistantMessage.content = t("chat.stopped");
+        }
+      },
       onDone() {
         assistantMessage.loading = false;
         if (!assistantMessage.content) {
@@ -287,7 +303,7 @@ export function useChat() {
   }
 
   // ==================== 工具函数 ====================
-  function pushUserMessage(content, attachments = []) {
+  function pushUserMessage(content, attachments = [], resident = null) {
     messages.value.push({
       id: createUid(),
       role: "user",
@@ -296,6 +312,7 @@ export function useChat() {
       loading: false,
       error: false,
       attachments,
+      resident,
       createdAt: formatTime(),
     });
     scrollToBottom();
@@ -334,6 +351,18 @@ export function useChat() {
     });
   }
 
+  function markLatestAssistantStopped() {
+    const latest = [...messages.value]
+      .reverse()
+      .find((item) => item.role === "assistant" && item.loading);
+    if (latest) {
+      latest.loading = false;
+      if (!latest.content) {
+        latest.content = t("chat.stopped");
+      }
+    }
+  }
+
   function toggleThoughts(message) {
     message.thoughtsCollapsed = !message.thoughtsCollapsed;
     if (message.thoughtsCollapsed) {
@@ -344,6 +373,14 @@ export function useChat() {
         if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
       });
     }
+  }
+
+  function stopChat() {
+    if (abortController) {
+      abortController.abort();
+      abortController = null;
+    }
+    markLatestAssistantStopped();
   }
 
   function copyAnswer(message) {
@@ -447,13 +484,15 @@ export function useChat() {
     });
   }
 
-  async function uploadPendingAssets() {
+  async function uploadPendingAssets(signal) {
     const images = imageFiles.value.map((item) => item.file);
     const docs = docFiles.value.map((item) => item.file);
     const imageUrls = images.length
-      ? await dashScopeUpload(images)
+      ? await dashScopeUpload(images, { signal })
       : { data: [] };
-    const docUrls = docs.length ? await dashScopeUpload(docs) : { data: [] };
+    const docUrls = docs.length
+      ? await dashScopeUpload(docs, { signal })
+      : { data: [] };
     return {
       imageList: normalizeUploadResponse(imageUrls),
       fileList: normalizeUploadResponse(docUrls),
@@ -632,7 +671,9 @@ export function useChat() {
     pushUserMessage,
     createAssistantMessage,
     markLatestAssistantError,
+    markLatestAssistantStopped,
     toggleThoughts,
+    stopChat,
     copyAnswer,
     copyPlainAnswer,
     stripMarkdown,

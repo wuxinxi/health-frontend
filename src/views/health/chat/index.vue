@@ -17,6 +17,7 @@
       :model-options="chat.modelOptions"
       :status-dot="chat.multiTurnEnabled.value && chat.sessionId.value ? 'active' : 'idle'"
       @send="handleSend"
+      @stop="chat.stopChat"
       @apply-prompt="applyPrompt"
       @copy="handleCopy"
       @toggle-thoughts="chat.toggleThoughts"

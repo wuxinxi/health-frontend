@@ -101,7 +101,7 @@
 
           <!-- user -->
           <div v-else class="msg-user">
-            <p>{{ message.content }}</p>
+            <p><span v-if="message.resident" class="resident-chip">@{{ message.resident.name }}</span>{{ message.content }}</p>
           </div>
 
           <div v-if="message.attachments?.length" class="msg-assets">
@@ -118,14 +118,15 @@
     <div v-if="showResident && residentChip" class="chat-panel__scope">
       <el-checkbox :model-value="scopeLatest" @update:model-value="$emit('update:scopeLatest', $event)" size="small">{{ $t('chat.scopeLatest') || '最近体检摘要' }}</el-checkbox>
       <el-checkbox :model-value="scopeTrend" @update:model-value="$emit('update:scopeTrend', $event)" size="small">{{ $t('chat.scopeTrend') || '历史趋势' }}</el-checkbox>
-      <el-popover trigger="click" :width="220">
-        <template #reference>
-          <el-button size="small" text>{{ $t('chat.scopeTypes') || '体检类型' }}{{ scopeTypes.length ? `(${scopeTypes.length})` : '' }}</el-button>
-        </template>
-        <el-checkbox-group :model-value="scopeTypes" @update:model-value="$emit('update:scopeTypes', $event)" size="small">
-          <el-checkbox v-for="item in checkupTypeOptions" :key="item.value" :label="item.value" :value="item.value">{{ item.label }}</el-checkbox>
-        </el-checkbox-group>
-      </el-popover>
+      <span class="scope-types-btn" :class="{ 'is-active': scopeTypesVisible }" @click="scopeTypesVisible = !scopeTypesVisible">
+        体检类型{{ scopeTypes.length ? `(${scopeTypes.length})` : '' }}
+        <el-icon><ArrowDown /></el-icon>
+      </span>
+    </div>
+    <div v-if="showResident && residentChip && scopeTypesVisible" class="chat-panel__scope-types">
+      <el-checkbox-group :model-value="scopeTypes" @update:model-value="$emit('update:scopeTypes', $event)" size="small">
+        <el-checkbox v-for="item in checkupTypeOptions" :key="item.value" :label="item.value" :value="item.value">{{ item.label }}</el-checkbox>
+      </el-checkbox-group>
     </div>
 
     <!-- 附件预览 -->
@@ -181,8 +182,11 @@
         </label>
         <div class="toolbar-spacer"></div>
         <el-button size="small" :disabled="sending" @click="$emit('clear-input')">{{ $t('chat.clearInput') }}</el-button>
-        <el-button size="small" type="primary" :loading="sending" @click="$emit('send')">
-          {{ sending ? $t('chat.sending') : $t('chat.send') }}
+        <el-button v-if="sending" size="small" type="danger" @click="$emit('stop')">
+          <el-icon class="stop-icon"><VideoPause /></el-icon>停止
+        </el-button>
+        <el-button v-else size="small" type="primary" @click="$emit('send')">
+          {{ $t('chat.send') }}
         </el-button>
       </div>
     </div>
@@ -257,8 +261,8 @@
 import MarkdownViewer from '@/components/MarkdownViewer/index.vue'
 import ThinkingContent from '@/components/ThinkingContent.vue'
 import {
-  ChatDotRound, Close, CopyDocument, DocumentCopy,
-  FolderOpened, Paperclip, PictureRounded, User
+  ArrowDown, ChatDotRound, Close, CopyDocument, DocumentCopy,
+  FolderOpened, Paperclip, PictureRounded, User, VideoPause
 } from '@element-plus/icons-vue'
 import { ref } from 'vue'
 
@@ -286,7 +290,7 @@ defineProps({
 })
 
 defineEmits([
-  'send', 'apply-prompt', 'copy', 'toggle-thoughts',
+  'send', 'stop', 'apply-prompt', 'copy', 'toggle-thoughts',
   'config-open', 'config-close', 'config-apply',
   'config-reset-session', 'config-clear-messages',
   'search-resident', 'select-resident', 'clear-resident',
@@ -299,6 +303,8 @@ defineEmits([
 
 const messageScrollerRef = ref(null)
 const editableRef = ref(null)
+
+const scopeTypesVisible = ref(false)
 
 defineExpose({ messageScrollerRef, editableRef })
 </script>
@@ -713,6 +719,27 @@ defineExpose({ messageScrollerRef, editableRef })
   background: #fafafa;
   font-size: 12px;
 }
+.scope-types-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  cursor: pointer;
+  color: #606266;
+  font-size: 12px;
+  user-select: none;
+}
+.scope-types-btn:hover { color: #7c3aed; }
+.scope-types-btn.is-active { color: #7c3aed; }
+.scope-types-btn.is-active .el-icon { transform: rotate(180deg); }
+.scope-types-btn .el-icon { transition: transform .2s; }
+.chat-panel__scope-types {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  padding: 4px 16px 8px;
+  background: #fafafa;
+  font-size: 12px;
+}
 
 /* ==================== 附件预览 ==================== */
 .chat-panel__assets {
@@ -794,17 +821,6 @@ defineExpose({ messageScrollerRef, editableRef })
 }
 .chat-panel__editable:focus {
   border-color: #7c3aed;
-}
-.chat-panel__editable :deep(.resident-chip) {
-  display: inline-block;
-  background: #f3f0ff;
-  color: #7c3aed;
-  border-radius: 4px;
-  padding: 0 4px;
-  margin: 0 2px;
-  font-size: 12px;
-  user-select: all;
-  pointer-events: none;
 }
 .chat-panel__toolbar {
   display: flex;
@@ -976,5 +992,21 @@ defineExpose({ messageScrollerRef, editableRef })
 }
 .chat-model-select-popper {
   z-index: 10050 !important;
+}
+</style>
+
+<!-- 非 scoped：动态创建的 DOM 元素没有 scoped 属性 -->
+<style>
+.resident-chip {
+  display: inline-block;
+  background: #f3f0ff;
+  color: #7c3aed;
+  border-radius: 4px;
+  padding: 1px 6px;
+  margin: 0 2px;
+  font-size: 12px;
+  line-height: 1.4;
+  vertical-align: baseline;
+  user-select: all;
 }
 </style>

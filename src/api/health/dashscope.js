@@ -7,12 +7,13 @@ let isRelogin = { show: false }
 
 // 非流式调用 DashScope 应用代理接口。
 // data 结构建议与 DashScope HTTP body 保持一致，便于前后端和官方文档一一对应。
-export function dashScopeCompletion(data) {
+export function dashScopeCompletion(data, options = {}) {
   return request({
     url: '/tool/ai/dashscope/completion',
     method: 'post',
     data,
-    timeout: 120000
+    timeout: 120000,
+    signal: options.signal
   })
 }
 
@@ -33,6 +34,7 @@ export function dashScopeUpload(files, options = {}) {
     url: '/tool/ai/dashscope/upload',
     method: 'post',
     data: formData,
+    signal: options.signal,
     headers: {
       'Content-Type': 'multipart/form-data'
     }
@@ -43,15 +45,19 @@ export function dashScopeUpload(files, options = {}) {
 // handlers.onMessage 用于消费普通 SSE 消息；
 // handlers.onError 用于消费服务端主动发出的 error 事件；
 // handlers.onDone 会在流结束时触发。
+// handlers.onAbort 会在用户主动停止生成时触发。
 export async function dashScopeCompletionStream(data, handlers = {}) {
-  const response = await fetch(`${import.meta.env.VITE_APP_BASE_API}/tool/ai/dashscope/completion/stream`, {
+  const fetchOptions = {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
       Authorization: `Bearer ${getToken()}`
     },
     body: JSON.stringify(data)
-  })
+  }
+  if (handlers.signal) fetchOptions.signal = handlers.signal
+
+  const response = await fetch(`${import.meta.env.VITE_APP_BASE_API}/tool/ai/dashscope/completion/stream`, fetchOptions)
 
   if (response.status === 401) {
     if (!isRelogin.show) {
@@ -78,53 +84,61 @@ export async function dashScopeCompletionStream(data, handlers = {}) {
   let buffer = ''
   let lastYield = Date.now()
 
-  while (true) {
-    const { value, done } = await reader.read()
-    if (done) {
-      handlers.onDone && handlers.onDone()
-      break
-    }
+  try {
+    while (true) {
+      const { value, done } = await reader.read()
+      if (done) {
+        handlers.onDone && handlers.onDone()
+        break
+      }
 
-    buffer += decoder.decode(value, { stream: true })
-    const chunks = buffer.split('\n\n')
-    buffer = chunks.pop() || ''
+      buffer += decoder.decode(value, { stream: true })
+      const chunks = buffer.split('\n\n')
+      buffer = chunks.pop() || ''
 
-    chunks.forEach(chunk => {
-      const lines = chunk.split('\n')
-      let eventName = 'message'
-      const dataLines = []
+      chunks.forEach(chunk => {
+        const lines = chunk.split('\n')
+        let eventName = 'message'
+        const dataLines = []
 
-      lines.forEach(line => {
-        if (line.startsWith('event:')) {
-          eventName = line.slice(6).trim()
-        } else if (line.startsWith('data:')) {
-          dataLines.push(line.slice(5).trim())
+        lines.forEach(line => {
+          if (line.startsWith('event:')) {
+            eventName = line.slice(6).trim()
+          } else if (line.startsWith('data:')) {
+            dataLines.push(line.slice(5).trim())
+          }
+        })
+
+        const payloadText = dataLines.join('\n')
+        if (!payloadText) {
+          return
+        }
+
+        let payload = payloadText
+        try {
+          payload = JSON.parse(payloadText)
+        } catch (e) {
+        }
+
+        if (eventName === 'error') {
+          handlers.onError && handlers.onError(payload)
+        } else {
+          handlers.onMessage && handlers.onMessage(payload, eventName)
         }
       })
 
-      const payloadText = dataLines.join('\n')
-      if (!payloadText) {
-        return
+      // 每 50ms 让出一次执行权给浏览器渲染，避免 Vue DOM 更新被连续微任务阻塞。
+      const now = Date.now()
+      if (now - lastYield >= 50) {
+        await new Promise(resolve => requestAnimationFrame(resolve))
+        lastYield = Date.now()
       }
-
-      let payload = payloadText
-      try {
-        payload = JSON.parse(payloadText)
-      } catch (e) {
-      }
-
-      if (eventName === 'error') {
-        handlers.onError && handlers.onError(payload)
-      } else {
-        handlers.onMessage && handlers.onMessage(payload, eventName)
-      }
-    })
-
-    // 每 50ms 让出一次执行权给浏览器渲染，避免 Vue DOM 更新被连续微任务阻塞。
-    const now = Date.now()
-    if (now - lastYield >= 50) {
-      await new Promise(resolve => requestAnimationFrame(resolve))
-      lastYield = Date.now()
+    }
+  } catch (e) {
+    if (e.name === 'AbortError') {
+      handlers.onAbort && handlers.onAbort()
+    } else {
+      throw e
     }
   }
 }

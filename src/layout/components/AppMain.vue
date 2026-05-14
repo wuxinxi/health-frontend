@@ -1,9 +1,15 @@
 <template>
   <section class="app-main">
     <router-view v-slot="{ Component, route }">
-      <transition name="fade-transform" mode="out-in">
+      <transition name="fade-transform" mode="out-in" @after-enter="notifyRouteRendered(route)">
         <keep-alive :include="tagsViewStore.cachedViews">
-          <component v-if="!route.meta.link" :is="Component" :key="route.path"/>
+          <component
+            v-if="!route.meta.link"
+            :is="Component"
+            :key="route.path"
+            @vue:mounted="notifyRouteRendered(route)"
+            @vue:activated="notifyRouteRendered(route)"
+          />
         </keep-alive>
       </transition>
     </router-view>
@@ -31,7 +37,18 @@ watch(() => route.meta.link, () => {
 function addIframe() {
   if (route.meta.link) {
     useTagsViewStore().addIframeView(route)
+    notifyRouteRendered(route)
   }
+}
+
+function notifyRouteRendered(renderedRoute = route) {
+  nextTick(() => {
+    requestAnimationFrame(() => {
+      window.dispatchEvent(new CustomEvent('app-main-route-rendered', {
+        detail: { fullPath: renderedRoute.fullPath }
+      }))
+    })
+  })
 }
 </script>
 
@@ -82,4 +99,3 @@ function addIframe() {
   border-radius: 3px;
 }
 </style>
-

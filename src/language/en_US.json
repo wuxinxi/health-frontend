@@ -243,6 +243,7 @@
     "thoughtsTitle": "Model thoughts",
     "generating": "Generating response...",
     "emptyReply": "Thinking...",
+    "stopped": "Generation stopped.",
     "requestFailed": "Request failed. Please try again later.",
     "promptRequired": "Please enter a prompt before sending.",
     "sessionResetTip": "The session ID has been cleared. The next message will start a new conversation.",

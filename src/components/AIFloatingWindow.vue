@@ -56,6 +56,7 @@
         :model-options="chat.modelOptions"
         :status-dot="chat.multiTurnEnabled.value && chat.sessionId.value ? 'active' : 'idle'"
         @send="handleSend"
+        @stop="chat.stopChat"
         @apply-prompt="applyPrompt"
         @copy="handleCopy"
         @toggle-thoughts="chat.toggleThoughts"
@@ -85,7 +86,7 @@
 <script setup name="AIFloatingWindow">
 import AIChatPanel from '@/components/AIChatPanel.vue'
 import { useChat } from '@/composables/useChat'
-import { searchResident } from '@/api/health/resident'
+import { searchResident, getResidentContext } from '@/api/health/resident'
 import { ChatDotRound, Close, FullScreen, Setting } from '@element-plus/icons-vue'
 import { nextTick, onMounted, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
@@ -139,25 +140,32 @@ const scopeTrend = ref(false)
 const scopeTypes = ref([])
 
 const checkupTypeOptions = [
-  { label: '血压', value: 'bp' },
-  { label: '血糖', value: 'bs' },
-  { label: '血脂', value: 'cho' },
-  { label: '尿酸', value: 'ua' },
-  { label: '心电', value: 'ecg' },
-  { label: '肺功能', value: 'lung' },
-  { label: '中医体质', value: 'tcm' },
-  { label: '体脂', value: 'bf' },
-  { label: '血氧', value: 'spo2' },
-  { label: '体温', value: 'temperature' },
-  { label: '尿常规', value: 'urine' },
-  { label: '血红蛋白', value: 'hemoglobin' },
-  { label: '视力', value: 'vision' },
-  { label: '腰臀比', value: 'whr' }
+  { label: '血压', value: 'BP' },
+  { label: '血糖', value: 'BG' },
+  { label: '血脂', value: 'BF' },
+  { label: '尿酸', value: 'UA' },
+  { label: '心电', value: 'ECG' },
+  { label: '肺功能', value: 'LUNG' },
+  { label: '中医体质', value: 'ZYTZBS' },
+  { label: '血氧', value: 'BO' },
+  { label: '体温', value: 'AH' },
+  { label: '尿常规', value: 'UE' },
+  { label: '血红蛋白', value: 'XHDB' },
+  { label: '胆固醇', value: 'CHO' },
+  { label: '视力', value: 'VISION' },
+  { label: '腰臀比', value: 'WAIST' },
+  { label: '人体成分', value: 'RTCF' },
+  { label: '心理健康', value: 'SCL90' }
 ]
 
 function onEditableInput() {
   const el = chatPanelRef.value?.editableRef
   if (!el) return
+  // 已有居民 chip 时不再触发 @ 搜索
+  if (el.querySelector('.resident-chip')) {
+    showSearchDropdown.value = false
+    return
+  }
   const text = el.textContent || ''
   const atMatch = text.match(/@(\S{0,20})$/)
   if (atMatch) {
@@ -225,18 +233,32 @@ function onEditableKeydown(e) {
     if (sel.rangeCount === 0) return
     const range = sel.getRangeAt(0)
     if (!range.collapsed) return
-    const preNode = range.startContainer
-    if (preNode.nodeType === 1 && preNode.classList?.contains('resident-chip') && range.startOffset === 0) {
-      residentChip.value = null
-      preNode.remove()
-      e.preventDefault()
-    } else if (preNode.nodeType === 3 && range.startOffset === 0) {
-      const prev = preNode.previousSibling
-      if (prev && prev.classList?.contains('resident-chip')) {
+    const node = range.startContainer
+    const offset = range.startOffset
+
+    function removeChipIfFound(chipEl) {
+      if (chipEl && chipEl.classList?.contains('resident-chip')) {
         residentChip.value = null
-        prev.remove()
+        chipEl.remove()
         e.preventDefault()
+        return true
       }
+      return false
+    }
+
+    // 光标在 chip 元素内部
+    if (node.nodeType === 1) {
+      const prev = node.childNodes[offset - 1]
+      if (removeChipIfFound(prev)) return
+    }
+    // 光标在文本节点开头，检查前一个兄弟
+    if (node.nodeType === 3 && offset === 0) {
+      if (removeChipIfFound(node.previousSibling)) return
+    }
+    // 光标在可编辑 div 开头，检查第一个子元素
+    if (node === el && offset > 0) {
+      const prev = node.childNodes[offset - 1]
+      if (removeChipIfFound(prev)) return
     }
   }
 }
@@ -275,22 +297,108 @@ async function handleSend() {
     url: item.preview || item.name
   }))
 
-  // 构建居民上下文
-  let residentContext = undefined
+  // 构建居民健康上下文并注入 prompt
+  let aiPrompt = content
   if (residentChip.value) {
-    residentContext = {
-      residentId: residentChip.value.id,
-      residentName: residentChip.value.name,
-      scope: {
-        latest: scopeLatest.value,
-        trend: scopeTrend.value,
-        types: scopeTypes.value
+    const scope = {
+      latest: scopeLatest.value,
+      trend: scopeTrend.value,
+      types: scopeTypes.value
+    }
+    try {
+      const ctxRes = await getResidentContext(residentChip.value.id, scope)
+      const healthData = ctxRes?.data || ctxRes
+      if (healthData) {
+        const ctxText = formatHealthContext(residentChip.value.name, healthData, scope)
+        aiPrompt = ctxText + '\n\n用户问题：' + content
       }
+    } catch (e) {
+      console.error('获取居民健康数据失败', e)
     }
   }
 
+  const resident = residentChip.value ? { ...residentChip.value } : null
+  const extraBody = {}
+  if (aiPrompt !== content) extraBody.aiPrompt = aiPrompt
+  if (resident) extraBody.resident = resident
   clearInput()
-  await chat.sendMessage(content, attachments, residentContext ? { residentContext } : {})
+  await chat.sendMessage(content, attachments, extraBody)
+}
+
+function formatHealthContext(name, data, scope) {
+  const lines = [`以下是居民【${name}】的健康档案数据，请基于这些数据分析并回答用户的问题。`]
+
+  // 基本信息
+  if (data.gender || data.age) {
+    lines.push(`\n## 基本信息`)
+    if (data.gender) lines.push(`性别：${data.gender}`)
+    if (data.age) lines.push(`年龄：${data.age}岁`)
+  }
+
+  // 基础档案
+  if (data.basicInfo) {
+    const b = data.basicInfo
+    lines.push(`\n## 基础档案`)
+    if (b.height) lines.push(`身高：${b.height}cm`)
+    if (b.weight) lines.push(`体重：${b.weight}kg`)
+    if (b.waist) lines.push(`腰围：${b.waist}cm`)
+    if (b.bloodType) lines.push(`血型：${b.bloodType}`)
+    if (b.groupName) lines.push(`重点人群：${b.groupName}`)
+    if (b.diseaseTypes) lines.push(`病种：${b.diseaseTypes}`)
+    if (b.habits) lines.push(`生活习惯：${b.habits}`)
+    if (b.healthNeeds) lines.push(`健康需求：${b.healthNeeds}`)
+  }
+
+  // 健康详情（病史、用药、生活方式等）
+  if (data.healthDetail) {
+    const d = data.healthDetail
+    lines.push(`\n## 健康详情`)
+    if (d.symptoms) lines.push(`当前症状：${d.symptoms}`)
+    if (d.medicationHistory) lines.push(`用药史：${d.medicationHistory}`)
+    if (d.drugAllergy) lines.push(`药物过敏：${d.drugAllergy}`)
+    if (d.diseasesList) lines.push(`既往病史：${d.diseasesList}`)
+    if (d.surgeriesList) lines.push(`手术史：${d.surgeriesList}`)
+    if (d.fatherDiseasesList) lines.push(`父亲病史：${d.fatherDiseasesList}`)
+    if (d.matherDiseasesList) lines.push(`母亲病史：${d.matherDiseasesList}`)
+    if (d.sportFrequency) lines.push(`运动频率：${d.sportFrequency}`)
+    if (d.drinkingFrequency) lines.push(`饮酒频率：${d.drinkingFrequency}`)
+    if (d.smokingFrequency) lines.push(`吸烟频率：${d.smokingFrequency}`)
+    if (d.eatingHabit) lines.push(`饮食习惯：${d.eatingHabit}`)
+  }
+
+  // 最新体检数据
+  if (scope.latest && data.latestCheckups && data.latestCheckups.length) {
+    lines.push(`\n## 最新体检数据`)
+    for (const item of data.latestCheckups) {
+      const typeName = item.typeName || item.checkType
+      const date = item.checkupDate || ''
+      let line = `【${typeName}】${date ? '(' + date + ')' : ''}`
+      if (item.data && typeof item.data === 'object') {
+        const metrics = Object.entries(item.data)
+          .filter(([k]) => k !== 'AI建议')
+          .map(([k, v]) => `${k}:${v}`)
+          .join('，')
+        if (metrics) line += ` ${metrics}`
+        if (item.data['AI建议']) line += `。AI建议：${item.data['AI建议']}`
+      } else if (item.content) {
+        line += ` ${item.content}`
+      }
+      lines.push(line)
+    }
+  }
+
+  // 历史趋势
+  if (scope.trend && data.trends && Object.keys(data.trends).length) {
+    lines.push(`\n## 历史趋势（近10次）`)
+    for (const [type, points] of Object.entries(data.trends)) {
+      if (!points || !points.length) continue
+      const typeName = points[0]?.typeName || type
+      const trendText = points.map(p => `${p.date || ''}:${p.content || ''}`).join(' → ')
+      lines.push(`【${typeName}】${trendText}`)
+    }
+  }
+
+  return lines.join('\n')
 }
 
 // ==================== 复制 ====================
