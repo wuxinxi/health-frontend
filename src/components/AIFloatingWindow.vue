@@ -47,6 +47,7 @@
         :show-search-dropdown="showSearchDropdown"
         :search-results="searchResults"
         :search-loading="searchLoading"
+        :active-search-index="activeSearchIndex"
         :scope-latest="scopeLatest"
         :scope-trend="scopeTrend"
         :scope-types="scopeTypes"
@@ -65,6 +66,7 @@
         @config-reset-session="chat.resetSession"
         @config-clear-messages="chat.clearMessages"
         @select-resident="selectResident"
+        @search-item-hover="activeSearchIndex = $event"
         @editable-input="onEditableInput"
         @editable-keydown="onEditableKeydown"
         @editable-blur="onEditableBlur"
@@ -133,6 +135,7 @@ const residentChip = ref(null)
 const showSearchDropdown = ref(false)
 const searchResults = ref([])
 const searchLoading = ref(false)
+const activeSearchIndex = ref(-1)
 let searchTimer = null
 
 const scopeLatest = ref(true)
@@ -164,6 +167,7 @@ function onEditableInput() {
   // 已有居民 chip 时不再触发 @ 搜索
   if (el.querySelector('.resident-chip')) {
     showSearchDropdown.value = false
+    activeSearchIndex.value = -1
     return
   }
   const text = el.textContent || ''
@@ -174,9 +178,11 @@ function onEditableInput() {
       triggerSearch(keyword)
     } else {
       showSearchDropdown.value = false
+      activeSearchIndex.value = -1
     }
   } else {
     showSearchDropdown.value = false
+    activeSearchIndex.value = -1
   }
 }
 
@@ -188,8 +194,10 @@ function triggerSearch(keyword) {
     try {
       const res = await searchResident(keyword)
       searchResults.value = res?.rows || res?.data?.rows || res?.data || []
+      activeSearchIndex.value = searchResults.value.length > 0 ? 0 : -1
     } catch {
       searchResults.value = []
+      activeSearchIndex.value = -1
     } finally {
       searchLoading.value = false
     }
@@ -197,8 +205,16 @@ function triggerSearch(keyword) {
 }
 
 function selectResident(item) {
-  residentChip.value = { id: item.id, name: item.name, gender: item.gender, age: item.age }
+  if (!item) return
+  residentChip.value = {
+    id: item.id,
+    name: item.name,
+    gender: item.gender,
+    age: item.age,
+    idCardSuffix: item.idCardSuffix
+  }
   showSearchDropdown.value = false
+  activeSearchIndex.value = -1
   const el = chatPanelRef.value?.editableRef
   if (el) {
     const text = el.textContent || ''
@@ -220,6 +236,31 @@ function selectResident(item) {
 }
 
 function onEditableKeydown(e) {
+  if (showSearchDropdown.value && searchResults.value.length > 0) {
+    if (e.key === 'ArrowDown') {
+      e.preventDefault()
+      activeSearchIndex.value = (activeSearchIndex.value + 1) % searchResults.value.length
+      return
+    }
+    if (e.key === 'ArrowUp') {
+      e.preventDefault()
+      activeSearchIndex.value = (activeSearchIndex.value - 1 + searchResults.value.length) % searchResults.value.length
+      return
+    }
+    if (e.key === 'Enter' && !e.shiftKey) {
+      e.preventDefault()
+      const selected = searchResults.value[activeSearchIndex.value] || searchResults.value[0]
+      selectResident(selected)
+      return
+    }
+    if (e.key === 'Escape') {
+      e.preventDefault()
+      showSearchDropdown.value = false
+      activeSearchIndex.value = -1
+      return
+    }
+  }
+
   if (e.key === 'Enter' && !e.shiftKey) {
     e.preventDefault()
     if (!chat.sending.value) {
@@ -419,7 +460,13 @@ onMounted(() => {
 
 // ==================== 外部注入居民 ====================
 function setResident(resident) {
-  residentChip.value = { id: resident.id, name: resident.name, gender: resident.gender, age: resident.age }
+  residentChip.value = {
+    id: resident.id,
+    name: resident.name,
+    gender: resident.gender,
+    age: resident.age,
+    idCardSuffix: resident.idCardSuffix
+  }
   visible.value = true
 }
 

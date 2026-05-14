@@ -255,7 +255,7 @@
     "scopeLatest": "Latest Checkup",
     "scopeTrend": "History Trend",
     "scopeTypes": "Checkup Types",
-    "noResident": "No resident found",
+    "noResident": "No user found",
     "stats": {
       "mode": "Response mode",
       "session": "Current session",

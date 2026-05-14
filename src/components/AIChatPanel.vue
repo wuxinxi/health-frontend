@@ -148,13 +148,22 @@
         <div v-if="showResident && showSearchDropdown" class="chat-panel__search-dropdown">
           <div v-if="searchLoading" class="search-loading">{{ '搜索中...' }}</div>
           <div
-            v-for="item in searchResults"
+            v-for="(item, index) in searchResults"
             :key="item.id"
+            :ref="el => setSearchItemRef(el, index)"
             class="search-item"
+            :class="{ 'is-active': index === activeSearchIndex }"
+            @mouseenter="$emit('search-item-hover', index)"
             @mousedown.prevent="$emit('select-resident', item)"
           >
-            <span class="search-item__name">{{ item.name }}</span>
-            <span class="search-item__info">{{ item.gender }} {{ item.age ? item.age + '岁' : '' }}</span>
+            <span class="search-item__main">
+              <span class="search-item__name">{{ item.name }}</span>
+              <span class="search-item__meta">
+                <span v-if="item.gender">{{ item.gender }}</span>
+                <span v-if="item.age">{{ item.age }}岁</span>
+              </span>
+            </span>
+            <span v-if="item.idCardSuffix" class="search-item__suffix">尾号 {{ item.idCardSuffix }}</span>
           </div>
           <div v-if="!searchLoading && searchResults.length === 0" class="search-empty">{{ $t('chat.noResident') || '未找到居民' }}</div>
         </div>
@@ -264,9 +273,9 @@ import {
   ArrowDown, ChatDotRound, Close, CopyDocument, DocumentCopy,
   FolderOpened, Paperclip, PictureRounded, User, VideoPause
 } from '@element-plus/icons-vue'
-import { ref } from 'vue'
+import { nextTick, ref, watch } from 'vue'
 
-defineProps({
+const props = defineProps({
   mode: { type: String, default: 'floating' },
   messages: { type: Array, default: () => [] },
   sending: { type: Boolean, default: false },
@@ -279,6 +288,7 @@ defineProps({
   showSearchDropdown: { type: Boolean, default: false },
   searchResults: { type: Array, default: () => [] },
   searchLoading: { type: Boolean, default: false },
+  activeSearchIndex: { type: Number, default: -1 },
   scopeLatest: { type: Boolean, default: true },
   scopeTrend: { type: Boolean, default: false },
   scopeTypes: { type: Array, default: () => [] },
@@ -293,7 +303,7 @@ defineEmits([
   'send', 'stop', 'apply-prompt', 'copy', 'toggle-thoughts',
   'config-open', 'config-close', 'config-apply',
   'config-reset-session', 'config-clear-messages',
-  'search-resident', 'select-resident', 'clear-resident',
+  'search-resident', 'select-resident', 'search-item-hover', 'clear-resident',
   'image-pick', 'file-pick', 'remove-image', 'remove-file',
   'clear-input', 'editable-input', 'editable-keydown',
   'editable-focus', 'editable-blur',
@@ -303,8 +313,28 @@ defineEmits([
 
 const messageScrollerRef = ref(null)
 const editableRef = ref(null)
+const searchItemRefs = ref([])
 
 const scopeTypesVisible = ref(false)
+
+function setSearchItemRef(el, index) {
+  if (el) {
+    searchItemRefs.value[index] = el
+  }
+}
+
+watch(() => props.searchResults, () => {
+  searchItemRefs.value = []
+})
+
+watch(() => props.activeSearchIndex, (index) => {
+  if (index < 0) return
+  nextTick(() => {
+    searchItemRefs.value[index]?.scrollIntoView({
+      block: 'nearest'
+    })
+  })
+})
 
 defineExpose({ messageScrollerRef, editableRef })
 </script>
@@ -868,21 +898,47 @@ defineExpose({ messageScrollerRef, editableRef })
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 8px 12px;
+  gap: 12px;
+  padding: 9px 12px;
   cursor: pointer;
   font-size: 13px;
   transition: background 0.15s;
 }
-.search-item:hover {
+.search-item:hover,
+.search-item.is-active {
   background: #f5f3ff;
+}
+.search-item.is-active {
+  box-shadow: inset 3px 0 0 #7c3aed;
+}
+.search-item__main {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 0;
 }
 .search-item__name {
   color: #1e1b4b;
-  font-weight: 500;
+  font-weight: 600;
+  white-space: nowrap;
 }
-.search-item__info {
+.search-item__meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   color: #999;
   font-size: 12px;
+  white-space: nowrap;
+}
+.search-item__suffix {
+  flex: none;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: #f4f1ff;
+  color: #7c3aed;
+  font-size: 12px;
+  line-height: 1.4;
+  white-space: nowrap;
 }
 .search-loading,
 .search-empty {

@@ -255,7 +255,7 @@
     "scopeLatest": "最近体检摘要",
     "scopeTrend": "历史趋势",
     "scopeTypes": "体检类型",
-    "noResident": "未找到居民",
+    "noResident": "未找到用户",
     "stats": {
       "mode": "响应模式",
       "session": "当前会话",
