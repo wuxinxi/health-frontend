@@ -27,7 +27,8 @@ import IndicatorCard from '@/components/HealthDetail/IndicatorCard.vue'
 import ReferenceRangeCard from '@/components/HealthDetail/ReferenceRangeCard.vue'
 import TrendCard from '@/components/HealthDetail/TrendCard.vue'
 import { temperatureIndicatorRanges, temperatureReferenceData } from '@/config/indicatorRanges'
-import { onMounted, reactive, ref } from 'vue'
+import { onMounted, reactive, ref, computed } from 'vue'
+import { useHealthContext } from '@/composables/useHealthContext'
 
 import i18n from '@/language'
 import { useRoute } from 'vue-router'
@@ -48,6 +49,19 @@ const aiEvaluation = ref('')
 const indicators = ref([
   { name: i18n.global.t('views.temperature.indicators.temperature'), value: 0, unit: '°C' }
 ]);
+
+// 注册 AI 上下文
+useHealthContext(computed(() => {
+  if (!userInfo.value.id || indicators.value[0].value === 0) return null
+  return {
+    type: 'AH',
+    typeName: i18n.global.t('views.temperature.title'),
+    residentId: userInfo.value.id,
+    residentName: userInfo.value.name,
+    checkTime: checkTime.value,
+    data: indicators.value.map(item => ({ name: item.name, value: item.value, unit: item.unit }))
+  }
+}))
 
 const measurementAdvice = ref(i18n.global.t('views.temperature.measurementAdvice'));
 

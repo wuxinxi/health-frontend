@@ -19,6 +19,8 @@
 </template>
 
 <script setup name="MedicalUaDetail">
+import { onMounted, reactive, ref, computed } from 'vue'
+import { useHealthContext } from '@/composables/useHealthContext'
 import AiSuggestionCard from '@/components/HealthDetail/AiSuggestionCard.vue'
 import BaseLayout from '@/components/HealthDetail/BaseLayout.vue'
 import IndicatorCard from '@/components/HealthDetail/IndicatorCard.vue'
@@ -26,7 +28,6 @@ import ReferenceRangeCard from '@/components/HealthDetail/ReferenceRangeCard.vue
 import TrendCard from '@/components/HealthDetail/TrendCard.vue'
 import { uaIndicatorRanges, uaReferenceData } from '@/config/indicatorRanges'
 import i18n from '@/language'
-import { onMounted, reactive, ref } from 'vue'
 
 import { getArchiveById } from "@/api/health/archive"
 import { getUaByCheckupId, listUaByLatest } from "@/api/health/ua"
@@ -50,6 +51,19 @@ const checkTime = ref('')
 const indicators = ref([
   { name: i18n.global.t('views.ua.indicators.ua'), value: 0, unit: 'μmol/L', status: i18n.global.t('common.unknown') }
 ])
+ 
+ // 注册 AI 上下文
+ useHealthContext(computed(() => {
+   if (!userInfo.value.id || indicators.value[0].value === 0) return null
+   return {
+     type: 'UA',
+     typeName: i18n.global.t('views.ua.title'),
+     residentId: userInfo.value.id,
+     residentName: userInfo.value.name,
+     checkTime: checkTime.value,
+     data: indicators.value.map(item => ({ name: item.name, value: item.value, unit: item.unit }))
+   }
+ }))
 
 // 指标范围配置 - 男性和女性的尿酸正常值范围不同
 const indicatorRanges = {

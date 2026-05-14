@@ -78,7 +78,8 @@
 </template>
 
 <script setup>
-import { ref, reactive, onMounted } from 'vue'
+import { ref, reactive, onMounted, computed } from 'vue'
+import { useHealthContext } from '@/composables/useHealthContext'
 import { useRoute } from 'vue-router'
 import { getArchiveById } from "@/api/health/archive"
 import { getInfoByCheckupId, getListByLatest } from "@/api/health/lung"
@@ -108,6 +109,19 @@ const lungIndicators = ref([
   { key: 'fef75', name: 'FEF75', unit: 'L/s', value: null, preValue: null },
   { key: 'fef275', name: 'FEF2575', unit: 'L/s', value: null, preValue: null },
 ])
+ 
+ // 注册 AI 上下文
+ useHealthContext(computed(() => {
+   if (!userInfo.value.id || !lungIndicators.value[0].value) return null
+   return {
+     type: 'LUNG',
+     typeName: i18n.global.t('route.lung'),
+     residentId: userInfo.value.id,
+     residentName: userInfo.value.name,
+     checkTime: checkTime.value,
+     data: lungIndicators.value.map(item => ({ name: item.name, value: item.value, unit: item.unit }))
+   }
+ }))
 
 // 趋势图数据
 const chartData = reactive({

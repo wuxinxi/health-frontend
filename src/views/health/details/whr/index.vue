@@ -19,6 +19,8 @@
 </template>
 
 <script setup name="MedicalWhrDetail">
+import { onMounted, ref, reactive, computed } from 'vue'
+import { useHealthContext } from '@/composables/useHealthContext'
 import AiSuggestionCard from '@/components/HealthDetail/AiSuggestionCard.vue'
 import BaseLayout from '@/components/HealthDetail/BaseLayout.vue'
 import IndicatorCard from '@/components/HealthDetail/IndicatorCard.vue'
@@ -51,6 +53,19 @@ const whrIndicators = ref([
   { name: i18n.global.t('views.whr.indicators.hipLine'), value: 0, key: 'hipLine', unit: 'cm' },
   { name: i18n.global.t('views.whr.indicators.ratio'), value: 0, key: 'ratio', unit: '' }
 ])
+ 
+ // 注册 AI 上下文
+ useHealthContext(computed(() => {
+   if (!userInfo.value.id || whrIndicators.value[0].value === 0) return null
+   return {
+     type: 'WHR',
+     typeName: i18n.global.t('views.whr.title'),
+     residentId: userInfo.value.id,
+     residentName: userInfo.value.name,
+     checkTime: checkTime.value,
+     data: whrIndicators.value.map(item => ({ name: item.name, value: item.value, unit: item.unit }))
+   }
+ }))
 
 const measurementAdvice = ref(i18n.global.t('views.whr.measurementAdvice'))
 

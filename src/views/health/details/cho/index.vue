@@ -19,7 +19,8 @@
 </template>
 
 <script setup name="MedicalChoDetail">
-import { onMounted, ref, reactive } from 'vue'
+import { onMounted, ref, reactive, computed } from 'vue'
+import { useHealthContext } from '@/composables/useHealthContext'
 import BaseLayout from '@/components/HealthDetail/BaseLayout.vue'
 import IndicatorCard from '@/components/HealthDetail/IndicatorCard.vue'
 import ReferenceRangeCard from '@/components/HealthDetail/ReferenceRangeCard.vue'
@@ -48,6 +49,19 @@ const checkTime = ref('')
 const cholesterolIndicators = ref([
   { name: i18n.global.t('views.cho.indicators.cholesterol'), value: 0, key: 'cholesterol', unit: i18n.global.t('views.cho.units.mmolL') }
 ])
+
+// 注册 AI 上下文
+useHealthContext(computed(() => {
+  if (!userInfo.value.id || cholesterolIndicators.value[0].value === 0) return null
+  return {
+    type: 'CHO',
+    typeName: i18n.global.t('views.cho.title'),
+    residentId: userInfo.value.id,
+    residentName: userInfo.value.name,
+    checkTime: checkTime.value,
+    data: cholesterolIndicators.value.map(item => ({ name: item.name, value: item.value, unit: item.unit }))
+  }
+}))
 
 onMounted(() => {
   const stateMeta = route.query

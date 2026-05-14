@@ -39,7 +39,8 @@
 </template>
 
 <script setup name="MedicalVisionDetail">
-import { onMounted, ref, reactive } from 'vue'
+import { onMounted, ref, reactive, computed } from 'vue'
+import { useHealthContext } from '@/composables/useHealthContext'
 import BaseLayout from '@/components/HealthDetail/BaseLayout.vue'
 import ReferenceRangeCard from '@/components/HealthDetail/ReferenceRangeCard.vue'
 import TrendCard from '@/components/HealthDetail/TrendCard.vue'
@@ -68,6 +69,21 @@ const checkTime = ref('')
 const leftEyeIndicators = ref([])
 // 右眼仪表盘指标数据
 const rightEyeIndicators = ref([])
+ 
+ // 注册 AI 上下文
+ useHealthContext(computed(() => {
+   if (!userInfo.value.id || leftEyeIndicators.value.length === 0) return null
+   const leftData = leftEyeIndicators.value.map(item => ({ name: `左眼-${item.name}`, value: item.value, unit: item.unit }))
+   const rightData = rightEyeIndicators.value.map(item => ({ name: `右眼-${item.name}`, value: item.value, unit: item.unit }))
+   return {
+     type: 'VISION',
+     typeName: i18n.global.t('views.vision.title'),
+     residentId: userInfo.value.id,
+     residentName: userInfo.value.name,
+     checkTime: checkTime.value,
+     data: [...leftData, ...rightData]
+   }
+ }))
 
 // 指标范围配置
 const indicatorRanges = {

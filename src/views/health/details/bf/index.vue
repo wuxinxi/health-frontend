@@ -19,6 +19,8 @@
 </template>
 
 <script setup name="MedicalBfDetail">
+import { onMounted, ref, reactive, computed } from 'vue'
+import { useHealthContext } from '@/composables/useHealthContext'
 import AiSuggestionCard from '@/components/HealthDetail/AiSuggestionCard.vue'
 import BaseLayout from '@/components/HealthDetail/BaseLayout.vue'
 import IndicatorCard from '@/components/HealthDetail/IndicatorCard.vue'
@@ -50,6 +52,19 @@ const lipidIndicators = ref([
   { name: i18n.global.t('views.bf.indicators.ldl'), value: 0, key: 'ldl', unit: 'mmol/L' },
   { name: i18n.global.t('views.bf.indicators.trig'), value: 0, key: 'trig', unit: 'mmol/L' }
 ])
+ 
+ // 注册 AI 上下文
+ useHealthContext(computed(() => {
+   if (!userInfo.value.id || lipidIndicators.value[0].value === 0) return null
+   return {
+     type: 'BF',
+     typeName: i18n.global.t('views.bf.title'),
+     residentId: userInfo.value.id,
+     residentName: userInfo.value.name,
+     checkTime: checkTime.value,
+     data: lipidIndicators.value.map(item => ({ name: item.name, value: item.value, unit: item.unit }))
+   }
+ }))
 
 onMounted(() => {
   const stateMeta = route.query

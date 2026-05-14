@@ -38,12 +38,13 @@
       >
         <div class="msg-avatar">
           <el-icon v-if="message.role === 'assistant'"><ChatDotRound /></el-icon>
+          <el-icon v-else-if="message.role === 'context'"><DataAnalysis /></el-icon>
           <el-icon v-else><User /></el-icon>
         </div>
 
         <div class="msg-box">
           <div class="msg-meta">
-            <span>{{ message.role === 'assistant' ? $t('chat.assistantLabel') : $t('chat.userLabel') }}</span>
+            <span>{{ message.role === 'assistant' ? $t('chat.assistantLabel') : message.role === 'context' ? '系统' : $t('chat.userLabel') }}</span>
             <span class="msg-time">{{ message.createdAt }}</span>
           </div>
 
@@ -100,8 +101,28 @@
           </div>
 
           <!-- user -->
-          <div v-else class="msg-user">
+          <div v-else-if="message.role === 'user'" class="msg-user">
             <p><span v-if="message.resident" class="resident-chip">@{{ message.resident.name }}</span>{{ message.content }}</p>
+          </div>
+
+          <!-- context (imported health data) -->
+          <div v-else-if="message.role === 'context'" class="msg-context">
+            <div class="context-card">
+              <div class="context-card__header">
+                <el-icon><DataAnalysis /></el-icon>
+                <span class="context-card__title">已导入数据</span>
+                <el-tag size="small" type="success" effect="plain">{{ message.typeName }}</el-tag>
+              </div>
+              <div class="context-card__info">
+                <span>居民：{{ message.residentName }}</span>
+                <span>时间：{{ message.checkTime }}</span>
+              </div>
+              <div class="context-card__data">
+                <span v-for="(item, idx) in message.data" :key="idx" class="context-card__metric">
+                  {{ item.name }}: <strong>{{ item.value }}</strong>{{ item.unit }}
+                </span>
+              </div>
+            </div>
           </div>
 
           <div v-if="message.attachments?.length" class="msg-assets">
@@ -114,8 +135,8 @@
       </article>
     </section>
 
-    <!-- 居民数据范围选择 -->
-    <div v-if="showResident && residentChip" class="chat-panel__scope">
+    <!-- 居民数据范围选择 (仅在未导入当前特定页面数据时显示，节省空间并防止误操作) -->
+    <div v-if="showResident && residentChip && !hasContextMessages" class="chat-panel__scope">
       <el-checkbox :model-value="scopeLatest" @update:model-value="$emit('update:scopeLatest', $event)" size="small">{{ $t('chat.scopeLatest') || '最近体检摘要' }}</el-checkbox>
       <el-checkbox :model-value="scopeTrend" @update:model-value="$emit('update:scopeTrend', $event)" size="small">{{ $t('chat.scopeTrend') || '历史趋势' }}</el-checkbox>
       <span class="scope-types-btn" :class="{ 'is-active': scopeTypesVisible }" @click="scopeTypesVisible = !scopeTypesVisible">
@@ -123,7 +144,7 @@
         <el-icon><ArrowDown /></el-icon>
       </span>
     </div>
-    <div v-if="showResident && residentChip && scopeTypesVisible" class="chat-panel__scope-types">
+    <div v-if="showResident && residentChip && !hasContextMessages && scopeTypesVisible" class="chat-panel__scope-types">
       <el-checkbox-group :model-value="scopeTypes" @update:model-value="$emit('update:scopeTypes', $event)" size="small">
         <el-checkbox v-for="item in checkupTypeOptions" :key="item.value" :label="item.value" :value="item.value">{{ item.label }}</el-checkbox>
       </el-checkbox-group>
@@ -271,7 +292,7 @@ import MarkdownViewer from '@/components/MarkdownViewer/index.vue'
 import ThinkingContent from '@/components/ThinkingContent.vue'
 import {
   ArrowDown, ChatDotRound, Close, CopyDocument, DocumentCopy,
-  FolderOpened, Paperclip, PictureRounded, User, VideoPause
+  FolderOpened, Paperclip, PictureRounded, User, VideoPause, DataAnalysis
 } from '@element-plus/icons-vue'
 import { nextTick, ref, watch } from 'vue'
 
@@ -296,7 +317,8 @@ const props = defineProps({
   configVisible: { type: Boolean, default: false },
   configDraft: { type: Object, default: () => ({}) },
   modelOptions: { type: Array, default: () => [] },
-  statusDot: { type: String, default: 'idle' }
+  statusDot: { type: String, default: 'idle' },
+  hasContextMessages: { type: Boolean, default: false }
 })
 
 defineEmits([
@@ -1064,5 +1086,58 @@ defineExpose({ messageScrollerRef, editableRef })
   line-height: 1.4;
   vertical-align: baseline;
   user-select: all;
+}
+</style>
+
+<style scoped>
+/* ==================== 导入数据卡片 ==================== */
+.msg-row--context .msg-avatar {
+  background: linear-gradient(135deg, #10b981, #059669);
+}
+.msg-row--context .msg-box {
+  width: 85%;
+}
+.context-card {
+  background: linear-gradient(135deg, #f0fdf4, #ecfdf5);
+  border: 1px solid #bbf7d0;
+  border-radius: 10px;
+  padding: 12px 14px;
+  font-size: 13px;
+}
+.context-card__header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 8px;
+  color: #059669;
+  font-weight: 600;
+}
+.context-card__title {
+  flex: 1;
+}
+.context-card__info {
+  display: flex;
+  gap: 16px;
+  font-size: 12px;
+  color: #6b7280;
+  margin-bottom: 8px;
+}
+.context-card__data {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.context-card__metric {
+  display: inline-block;
+  background: #fff;
+  border: 1px solid #d1fae5;
+  border-radius: 6px;
+  padding: 2px 8px;
+  font-size: 12px;
+  color: #374151;
+}
+.context-card__metric strong {
+  color: #059669;
+  font-weight: 600;
 }
 </style>

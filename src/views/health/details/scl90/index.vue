@@ -38,6 +38,8 @@
 </template>
 
 <script setup name="MedicalScal90Detail">
+import { ref, reactive, onMounted, computed } from 'vue';
+import { useHealthContext } from '@/composables/useHealthContext';
 import { getArchiveById } from "@/api/health/archive";
 import { getInfoByCheckupId, getListByLatest } from "@/api/health/scl90";
 import AiSuggestionCard from '@/components/HealthDetail/AiSuggestionCard.vue';
@@ -68,6 +70,23 @@ const userData = ref([])
 const data = ref({})
 
 const suggestions = ref([])
+ 
+ // 注册 AI 上下文
+ useHealthContext(computed(() => {
+   if (!userInfo.value.id || !data.value.measuredAt) return null
+   return {
+     type: 'SCL90',
+     typeName: i18n.global.t('views.scl90.title'),
+     residentId: userInfo.value.id,
+     residentName: userInfo.value.name,
+     checkTime: checkTime.value,
+     data: [
+       { name: i18n.global.t('views.scl90.totalScore'), value: data.value.totalScore, unit: '' },
+       { name: i18n.global.t('views.scl90.totalAvg'), value: data.value.totalAvg, unit: '' },
+       { name: i18n.global.t('views.scl90.result'), value: data.value.result, unit: '' }
+     ]
+   }
+ }))
 
 onMounted(() => {
   const stateMeta = route.query

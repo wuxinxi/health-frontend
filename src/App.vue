@@ -1,7 +1,7 @@
 <template>
   <el-config-provider :locale="language">
     <router-view/>
-    <AIFloatingWindow v-if="showAIFloatingWindow && hasAiChatPermission"/>
+    <AIFloatingWindow v-if="hasAiChatPermission" :disabled="!showAIFloatingWindow"/>
   </el-config-provider>
 </template>
 
@@ -22,7 +22,7 @@ const language = ref(getElementLang(getCurrentLang()))
 
 watch(() => route.fullPath, () => {
   routeRendered.value = false
-}, { immediate: true })
+})
 
 function handleRouteRendered(event) {
   if (event.detail?.fullPath === route.fullPath) {

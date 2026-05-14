@@ -30,6 +30,8 @@
 </template>
 
 <script setup name="MedicalTcmDetail">
+import { ref, onMounted, computed } from 'vue'
+import { useHealthContext } from '@/composables/useHealthContext'
 import AiSuggestionCard from '@/components/HealthDetail/AiSuggestionCard.vue'
 import BaseLayout from '@/components/HealthDetail/BaseLayout.vue'
 import IndicatorCard from '@/components/HealthDetail/IndicatorCard.vue'
@@ -59,6 +61,19 @@ const indicators = ref([
   { name: i18n.global.t('views.tcmCi.type'), value: '', unit: '', status: i18n.global.t('views.bp.status.unknown') },
   { name: i18n.global.t('views.tcmCi.score'), value: '', unit: '', status: i18n.global.t('views.bp.status.unknown') }
 ])
+ 
+ // 注册 AI 上下文
+ useHealthContext(computed(() => {
+   if (!userInfo.value.id || !indicators.value[0].value) return null
+   return {
+     type: 'TCM',
+     typeName: i18n.global.t('views.tcmCi.title'),
+     residentId: userInfo.value.id,
+     residentName: userInfo.value.name,
+     checkTime: checkTime.value,
+     data: indicators.value.map(item => ({ name: item.name, value: item.value, unit: item.unit }))
+   }
+ }))
 
 const indicatorLabels = {
   positive: "正常",

@@ -2,7 +2,7 @@
   <Teleport to="body">
   <div class="ai-float">
     <!-- 悬浮触发按钮 -->
-    <button v-if="!visible" type="button" class="ai-float__trigger" @click="visible = true">
+    <button v-if="!visible && !disabled" type="button" class="ai-float__trigger" @click="visible = true">
       <el-icon :size="24"><ChatDotRound /></el-icon>
     </button>
 
@@ -12,6 +12,30 @@
       class="ai-float__window"
       :class="{ 'ai-float__window--maximized': maximized }"
     >
+      <!-- 上下文数据提示横幅 -->
+      <div v-if="showContextHint && contextStore.currentContext && !disabled" 
+           class="ai-float__context-hint"
+           :class="{ 'ai-float__context-hint--warning': contextHintMode === 'switch' }">
+        <div class="context-hint__content">
+          <el-icon><InfoFilled /></el-icon>
+          <span v-if="contextHintMode === 'import'">
+            检测到【{{ contextStore.currentContext.residentName }}】的【{{ contextStore.currentContext.typeName }}】数据，是否导入分析？
+          </span>
+          <span v-else>
+            当前对话为其他居民的数据，导入【{{ contextStore.currentContext.residentName }}】的数据将清除当前对话。
+          </span>
+        </div>
+        <div class="context-hint__actions">
+          <template v-if="contextHintMode === 'import'">
+            <el-button size="small" type="primary" link @click="importHealthData">导入</el-button>
+          </template>
+          <template v-else>
+            <el-button size="small" type="warning" link @click="switchResidentAndImport">切换并导入</el-button>
+          </template>
+          <el-button size="small" link @click="dismissContextHint">忽略</el-button>
+        </div>
+      </div>
+
       <!-- 标题栏 -->
       <div class="ai-float__header">
         <div class="ai-float__header-left">
@@ -56,6 +80,7 @@
         :config-draft="chat.configDraft"
         :model-options="chat.modelOptions"
         :status-dot="chat.multiTurnEnabled.value && chat.sessionId.value ? 'active' : 'idle'"
+        :has-context-messages="hasContextMessages"
         @send="handleSend"
         @stop="chat.stopChat"
         @apply-prompt="applyPrompt"
@@ -89,12 +114,50 @@
 import AIChatPanel from '@/components/AIChatPanel.vue'
 import { useChat } from '@/composables/useChat'
 import { searchResident, getResidentContext } from '@/api/health/resident'
-import { ChatDotRound, Close, FullScreen, Setting } from '@element-plus/icons-vue'
-import { nextTick, onMounted, ref, watch } from 'vue'
+import { ChatDotRound, Close, FullScreen, Setting, InfoFilled } from '@element-plus/icons-vue'
+import { nextTick, onMounted, ref, watch, computed } from 'vue'
 import { useI18n } from 'vue-i18n'
+import useChatContextStore from '@/store/modules/chatContext'
+
+const props = defineProps({
+  disabled: { type: Boolean, default: false }
+})
 
 const { t } = useI18n()
 const chat = useChat()
+const contextStore = useChatContextStore()
+
+const showContextHint = ref(false)
+// 当前提示横幅的模式：'import'=普通导入, 'switch'=切换居民警告
+const contextHintMode = ref('import')
+// 记录用户已忽略的上下文（仅在当前页面生效，切页后重置）
+const dismissedContextKey = ref(null)
+
+// 是否在聊天记录中已有 context 消息
+const hasContextMessages = computed(() => {
+  return chat.messages.value.some(m => m.role === 'context')
+})
+
+// 获取聊天记录中所有 context 消息
+function getAllContextMessages() {
+  return chat.messages.value.filter(m => m.role === 'context')
+}
+
+// 获取聊天记录中最近一条 context 消息
+function getLatestContextMessage() {
+  for (let i = chat.messages.value.length - 1; i >= 0; i--) {
+    if (chat.messages.value[i].role === 'context') {
+      return chat.messages.value[i]
+    }
+  }
+  return null
+}
+
+// 生成上下文唯一标识 key
+function contextKey(ctx) {
+  if (!ctx) return null
+  return `${ctx.type}|${ctx.residentId}|${ctx.checkTime}`
+}
 
 // ==================== 窗口状态 ====================
 const visible = ref(false)
@@ -117,9 +180,114 @@ function toggleMaximize() {
   refreshFloatingQuickPrompts()
 }
 
+// 决定是否显示提示以及显示什么模式
+function evaluateContextHint() {
+  const current = contextStore.currentContext
+  if (!current) {
+    showContextHint.value = false
+    return
+  }
+
+  const currentKey = contextKey(current)
+  
+  // 如果本次页面浏览中用户已忽略，不再提示
+  if (dismissedContextKey.value === currentKey) {
+    showContextHint.value = false
+    return
+  }
+
+  // 检查是否存在不同居民的数据 → 切换居民模式
+  const existingCtx = getLatestContextMessage()
+  if (existingCtx && existingCtx.residentId !== current.residentId) {
+    contextHintMode.value = 'switch'
+    showContextHint.value = true
+    return
+  }
+
+  // 普通导入模式
+  contextHintMode.value = 'import'
+  showContextHint.value = true
+}
+
 watch(visible, (nextVisible) => {
-  if (nextVisible) refreshFloatingQuickPrompts()
+  if (nextVisible) {
+    refreshFloatingQuickPrompts()
+    evaluateContextHint()
+  } else {
+    showContextHint.value = false
+  }
 }, { immediate: true })
+
+// 监听 currentContext 变化（切页时），重置忽略状态并重新评估
+watch(() => contextStore.currentContext, (newCtx, oldCtx) => {
+  // 页面切换时重置忽略状态
+  if (contextKey(newCtx) !== contextKey(oldCtx)) {
+    dismissedContextKey.value = null
+  }
+  if (!visible.value || !newCtx) return
+  evaluateContextHint()
+}, { deep: true })
+
+function importHealthData() {
+  const ctx = contextStore.currentContext
+  if (!ctx) return
+  doImport(ctx)
+}
+
+// 切换居民：清空全部聊天记录 + 重置会话 + 导入新数据
+function switchResidentAndImport() {
+  const ctx = contextStore.currentContext
+  if (!ctx) return
+  
+  // 清空全部聊天记录
+  chat.clearMessages()
+  // 重置 AI 会话
+  chat.resetSession()
+  // 切换居民
+  residentChip.value = { id: ctx.residentId, name: ctx.residentName }
+  
+  doImport(ctx)
+}
+
+function doImport(ctx) {
+  // 插入一条 context 类型的消息到聊天记录
+  chat.messages.value.push({
+    id: chat.createUid(),
+    role: 'context',
+    content: '',
+    type: ctx.type,
+    typeName: ctx.typeName,
+    residentId: ctx.residentId,
+    residentName: ctx.residentName,
+    checkTime: ctx.checkTime,
+    data: ctx.data,
+    createdAt: chat.formatTime()
+  })
+  
+  showContextHint.value = false
+  dismissedContextKey.value = null
+  
+  // 性能优化：关闭全局范围的数据拉取
+  scopeLatest.value = false
+  scopeTrend.value = false
+  scopeTypes.value = []
+  
+  // 自动填充居民信息
+  if (!residentChip.value) {
+    residentChip.value = {
+      id: ctx.residentId,
+      name: ctx.residentName
+    }
+  }
+  
+  chat.scrollToBottom()
+}
+
+function dismissContextHint() {
+  showContextHint.value = false
+  const current = contextStore.currentContext
+  dismissedContextKey.value = contextKey(current)
+}
 
 // ==================== 快捷提问 ====================
 function applyPrompt(text) {
@@ -331,7 +499,14 @@ function clearInput() {
 // ==================== 发送 ====================
 async function handleSend() {
   const content = extractEditableText()
-  if (!content) return
+  
+  let displayContent = content
+  // 如果输入为空但有已导入的数据，使用通用提问
+  if (!displayContent && hasContextMessages.value) {
+    displayContent = '请综合分析我已导入的体检数据'
+  }
+  
+  if (!displayContent) return
 
   const attachments = [...chat.imageFiles.value, ...chat.docFiles.value].map(item => ({
     originalFilename: item.name,
@@ -339,7 +514,7 @@ async function handleSend() {
   }))
 
   // 构建居民健康上下文并注入 prompt
-  let aiPrompt = content
+  let aiPrompt = displayContent
   if (residentChip.value) {
     const scope = {
       latest: scopeLatest.value,
@@ -351,19 +526,30 @@ async function handleSend() {
       const healthData = ctxRes?.data || ctxRes
       if (healthData) {
         const ctxText = formatHealthContext(residentChip.value.name, healthData, scope)
-        aiPrompt = ctxText + '\n\n用户问题：' + content
+        aiPrompt = ctxText + '\n\n用户问题：' + displayContent
       }
     } catch (e) {
       console.error('获取居民健康数据失败', e)
     }
   }
 
+  // 从聊天记录中提取所有已导入的健康数据，注入到 prompt
+  const allCtxMsgs = getAllContextMessages()
+  if (allCtxMsgs.length > 0) {
+    const sections = allCtxMsgs.map(ctx => {
+      const dataText = ctx.data.map(d => `${d.name}: ${d.value}${d.unit}`).join(', ')
+      return `【${ctx.typeName}】(${ctx.checkTime}) ${dataText}`
+    })
+    const hiddenPrompt = `\n\n【补充上下文 - 已导入的体检数据】\n居民：${allCtxMsgs[0].residentName}\n${sections.join('\n')}\n请结合以上所有体检数据综合分析并回答用户。`
+    aiPrompt += hiddenPrompt
+  }
+
   const resident = residentChip.value ? { ...residentChip.value } : null
   const extraBody = {}
-  if (aiPrompt !== content) extraBody.aiPrompt = aiPrompt
+  if (aiPrompt !== displayContent) extraBody.aiPrompt = aiPrompt
   if (resident) extraBody.resident = resident
   clearInput()
-  await chat.sendMessage(content, attachments, extraBody)
+  await chat.sendMessage(displayContent, attachments, extraBody)
 }
 
 function formatHealthContext(name, data, scope) {
@@ -565,5 +751,40 @@ defineExpose({ setResident, visible })
 }
 .ai-float__header-btn:hover {
   background: rgba(255,255,255,0.25);
+}
+
+/* ==================== 上下文提示 ==================== */
+.ai-float__context-hint {
+  background: #fdf6ec;
+  border-bottom: 1px solid #faecd8;
+  padding: 8px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  animation: slideDown 0.3s ease;
+}
+@keyframes slideDown {
+  from { transform: translateY(-100%); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+.context-hint__content {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: #e6a23c;
+  line-height: 1.4;
+}
+.context-hint__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+}
+.ai-float__context-hint--warning {
+  background: #fef0f0;
+  border-bottom-color: #fde2e2;
+}
+.ai-float__context-hint--warning .context-hint__content {
+  color: #f56c6c;
 }
 </style>

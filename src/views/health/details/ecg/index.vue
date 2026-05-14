@@ -31,6 +31,8 @@
 </template>
 
 <script setup name="MedicalEcgDetail">
+import { onMounted, ref, reactive, computed } from 'vue'
+import { useHealthContext } from '@/composables/useHealthContext'
 import AiSuggestionCard from '@/components/HealthDetail/AiSuggestionCard.vue'
 import BaseLayout from '@/components/HealthDetail/BaseLayout.vue'
 import ReferenceRangeCard from '@/components/HealthDetail/ReferenceRangeCard.vue'
@@ -65,6 +67,19 @@ const ecgIndicators = ref([
   { name: i18n.global.t('views.ecg.indicators.qtc'), value: 0, key: 'qtc', unit: i18n.global.t('views.ecg.units.ms') },
   { name: i18n.global.t('views.ecg.indicators.pd'), value: 0, key: 'pd', unit: i18n.global.t('views.ecg.units.ms') }
 ])
+ 
+ // 注册 AI 上下文
+ useHealthContext(computed(() => {
+   if (!userInfo.value.id || ecgIndicators.value[0].value === 0) return null
+   return {
+     type: 'ECG',
+     typeName: i18n.global.t('views.ecg.title'),
+     residentId: userInfo.value.id,
+     residentName: userInfo.value.name,
+     checkTime: checkTime.value,
+     data: ecgIndicators.value.map(item => ({ name: item.name, value: item.value, unit: item.unit }))
+   }
+ }))
 
 onMounted(() => {
   const stateMeta = route.query

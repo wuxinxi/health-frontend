@@ -57,6 +57,8 @@
 </template>
 
 <script setup>
+import { ref, reactive, onMounted, computed } from 'vue'
+import { useHealthContext } from '@/composables/useHealthContext'
 import { getArchiveById } from "@/api/health/archive"
 import { getInfoByCheckupId, getListByLatest } from "@/api/health/urine"
 import AiSuggestionCard from '@/components/HealthDetail/AiSuggestionCard.vue'
@@ -91,6 +93,25 @@ const urineIndicators = ref([
   { key: 'pro', name: i18n.global.t('views.urine.protein'), value: '', key: 'pro' },
   { key: 'vc', name: i18n.global.t('views.urine.vitaminC'), value: '', key: 'vc' }
 ])
+ 
+ // 注册 AI 上下文
+ useHealthContext(computed(() => {
+   if (!userInfo.value.id || !sgValue.value) return null
+   const baseData = [
+     { name: i18n.global.t('views.urine.specificGravity'), value: sgValue.value, unit: '' },
+     { name: i18n.global.t('views.urine.ph'), value: phValue.value, unit: '' },
+     { name: i18n.global.t('views.urine.urobilinogen'), value: uroValue.value, unit: '' }
+   ]
+   const otherData = urineIndicators.value.map(item => ({ name: item.name, value: item.value, unit: '' }))
+   return {
+     type: 'URINE',
+     typeName: i18n.global.t('views.urine.title'),
+     residentId: userInfo.value.id,
+     residentName: userInfo.value.name,
+     checkTime: checkTime.value,
+     data: [...baseData, ...otherData]
+   }
+ }))
 
 
 // 趋势图数据

@@ -19,7 +19,8 @@
 </template>
 
 <script setup name="MedicalSpoDetail">
-import { onMounted, ref, reactive } from 'vue'
+import { onMounted, ref, reactive, computed } from 'vue'
+import { useHealthContext } from '@/composables/useHealthContext'
 import BaseLayout from '@/components/HealthDetail/BaseLayout.vue'
 import IndicatorCard from '@/components/HealthDetail/IndicatorCard.vue'
 import ReferenceRangeCard from '@/components/HealthDetail/ReferenceRangeCard.vue'
@@ -29,6 +30,8 @@ import { getArchiveById } from "@/api/health/archive";
 import { getInfoByCheckupId, getListByLatest } from "@/api/health/spo2";
 import { spo2IndicatorRanges, spo2ReferenceData } from "@/config/indicatorRanges";
 import { useRoute } from 'vue-router'
+import i18n from '@/language';
+
 const route = useRoute()
 
 const userInfo = ref({
@@ -43,11 +46,23 @@ const userInfo = ref({
 const checkTime = ref('')
 
 // 血氧指标
-import i18n from '@/language';
 const spo2Indicators = ref([
   { name: i18n.global.t('views.spo2.indicators.bloodOxygenSaturation'), value: 0, key: 'bloodOxygenSaturation', unit: '%' },
   { name: i18n.global.t('views.spo2.indicators.heartRate'), value: 0, key: 'heartRate', unit: 'bpm' }
 ]);
+
+// 注册 AI 上下文
+useHealthContext(computed(() => {
+  if (!userInfo.value.id || spo2Indicators.value[0].value === 0) return null
+  return {
+    type: 'BO',
+    typeName: i18n.global.t('views.spo2.title'),
+    residentId: userInfo.value.id,
+    residentName: userInfo.value.name,
+    checkTime: checkTime.value,
+    data: spo2Indicators.value.map(item => ({ name: item.name, value: item.value, unit: item.unit }))
+  }
+}))
 
 const measurementAdvice = ref(i18n.global.t('views.spo2.measurementAdvice'));
 
