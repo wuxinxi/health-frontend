@@ -16,7 +16,7 @@ const route = useRoute()
 const routeRendered = ref(false)
 const allowAIFloatingWindow = computed(() => route.meta.showAIFloatingWindow !== false)
 const showAIFloatingWindow = computed(() => allowAIFloatingWindow.value && routeRendered.value)
-const hasAiChatPermission = computed(() => auth.hasPermi('health:ai:chat'))
+const hasAiChatPermission = computed(() => auth.hasPermi('system:ai:chat'))
 
 const language = ref(getElementLang(getCurrentLang()))
 
