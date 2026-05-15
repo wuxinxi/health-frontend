@@ -49,7 +49,7 @@ const chatPanelRef = ref(null)
 const pageQuickPrompts = ref([])
 
 function refreshPageQuickPrompts() {
-  const source = [...chat.quickPrompts]
+  const source = [...chat.quickPrompts.value]
   const count = Math.min(source.length, 15)
   for (let i = source.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1))

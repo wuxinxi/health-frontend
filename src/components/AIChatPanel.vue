@@ -14,7 +14,7 @@
           class="chat-panel__refresh-prompts"
           @click="$emit('refresh-prompts')"
         >
-          换一批
+          {{ $t('chat.refreshPrompts') }}
         </button>
         <div v-if="quickPrompts.length" class="chat-panel__prompts">
           <button
@@ -44,7 +44,7 @@
 
         <div class="msg-box">
           <div v-if="message.role !== 'context'" class="msg-meta">
-            <span>{{ message.role === 'assistant' ? $t('chat.assistantLabel') : message.role === 'context' ? '系统' : $t('chat.userLabel') }}</span>
+            <span>{{ message.role === 'assistant' ? $t('chat.assistantLabel') : message.role === 'context' ? $t('chat.contextSystemLabel') : $t('chat.userLabel') }}</span>
             <span class="msg-time">{{ message.createdAt }}</span>
           </div>
 
@@ -111,21 +111,21 @@
               <div class="context-card__summary">
                 <div class="context-card__summary-main">
                   <el-icon><DataAnalysis /></el-icon>
-                  <span class="context-card__title">已导入</span>
+                  <span class="context-card__title">{{ $t('chat.contextImported') }}</span>
                   <el-tag size="small" type="success" effect="plain">{{ message.typeName }}</el-tag>
                 </div>
                 <div class="context-card__summary-meta">
                   <span>{{ contextDisplayTime(message) }}</span>
                   <button type="button" class="context-card__view" @click="toggleContextExpanded(message)">
-                    {{ isContextExpanded(message) ? '收起' : '查看' }}
+                    {{ isContextExpanded(message) ? $t('common.collapse') : $t('common.viewDetail') }}
                   </button>
                 </div>
               </div>
 
               <div v-if="isContextExpanded(message)" class="context-card__detail">
                 <div class="context-card__info">
-                  <span>居民：{{ message.residentName }}</span>
-                  <span>时间：{{ message.checkTime }}</span>
+                  <span>{{ $t('chat.contextResident') }}{{ message.residentName }}</span>
+                  <span>{{ $t('chat.contextCheckTime') }}{{ message.checkTime }}</span>
                 </div>
                 <div class="context-card__data">
                   <span v-for="(item, idx) in message.data" :key="idx" class="context-card__metric">
@@ -148,10 +148,10 @@
 
     <!-- 居民数据范围选择 (仅在未导入当前特定页面数据时显示，节省空间并防止误操作) -->
     <div v-if="showResident && residentChip && !hasContextMessages" class="chat-panel__scope">
-      <el-checkbox :model-value="scopeLatest" @update:model-value="$emit('update:scopeLatest', $event)" size="small">{{ $t('chat.scopeLatest') || '最近体检摘要' }}</el-checkbox>
-      <el-checkbox :model-value="scopeTrend" @update:model-value="$emit('update:scopeTrend', $event)" size="small">{{ $t('chat.scopeTrend') || '历史趋势' }}</el-checkbox>
+      <el-checkbox :model-value="scopeLatest" @update:model-value="$emit('update:scopeLatest', $event)" size="small">{{ $t('chat.scopeLatest') }}</el-checkbox>
+      <el-checkbox :model-value="scopeTrend" @update:model-value="$emit('update:scopeTrend', $event)" size="small">{{ $t('chat.scopeTrend') }}</el-checkbox>
       <span class="scope-types-btn" :class="{ 'is-active': scopeTypesVisible }" @click="scopeTypesVisible = !scopeTypesVisible">
-        体检类型{{ scopeTypes.length ? `(${scopeTypes.length})` : '' }}
+        {{ $t('chat.scopeTypes') }}{{ scopeTypes.length ? `(${scopeTypes.length})` : '' }}
         <el-icon><ArrowDown /></el-icon>
       </span>
     </div>
@@ -178,7 +178,7 @@
       <div class="chat-panel__input-wrap">
         <!-- @搜索下拉 -->
         <div v-if="showResident && showSearchDropdown" class="chat-panel__search-dropdown">
-          <div v-if="searchLoading" class="search-loading">{{ '搜索中...' }}</div>
+          <div v-if="searchLoading" class="search-loading">{{ $t('chat.searchingResident') }}</div>
           <div
             v-for="(item, index) in searchResults"
             :key="item.id"
@@ -192,12 +192,12 @@
               <span class="search-item__name">{{ item.name }}</span>
               <span class="search-item__meta">
                 <span v-if="item.gender">{{ item.gender }}</span>
-                <span v-if="item.age">{{ item.age }}岁</span>
+                <span v-if="item.age">{{ item.age }}{{ $t('user.ageSuffix') }}</span>
               </span>
             </span>
-            <span v-if="item.idCardSuffix" class="search-item__suffix">尾号 {{ item.idCardSuffix }}</span>
+            <span v-if="item.idCardSuffix" class="search-item__suffix">{{ $t('chat.idCardSuffix', { suffix: item.idCardSuffix }) }}</span>
           </div>
-          <div v-if="!searchLoading && searchResults.length === 0" class="search-empty">{{ $t('chat.noResident') || '未找到居民' }}</div>
+          <div v-if="!searchLoading && searchResults.length === 0" class="search-empty">{{ $t('chat.noResident') }}</div>
         </div>
 
         <div
@@ -224,7 +224,7 @@
         <div class="toolbar-spacer"></div>
         <el-button size="small" :disabled="sending" @click="$emit('clear-input')">{{ $t('chat.clearInput') }}</el-button>
         <el-button v-if="sending" size="small" type="danger" @click="$emit('stop')">
-          <el-icon class="stop-icon"><VideoPause /></el-icon>停止
+          <el-icon class="stop-icon"><VideoPause /></el-icon>{{ $t('chat.stop') }}
         </el-button>
         <el-button v-else size="small" type="primary" @click="$emit('send')">
           {{ $t('chat.send') }}

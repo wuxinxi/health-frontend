@@ -82,8 +82,8 @@ useHealthContext(computed(() => {
     residentName: userInfo.value.name,
     checkTime: checkTime.value,
     data: [
-      { name: '症状调查', value: data.value.symptomSurvey?.map(s => symptomLabel(s)).join(', '), unit: '' },
-      { name: 'AI分析结论', value: data.value.aiAnalysis, unit: '' }
+      { name: i18n.global.t('views.mediaDiagnosis.symptomSurvey'), value: data.value.symptomSurvey?.map(s => symptomLabel(s)).join(', '), unit: '' },
+      { name: i18n.global.t('views.mediaDiagnosis.aiAnalysisConclusion'), value: data.value.aiAnalysis, unit: '' }
     ]
   }
 }))

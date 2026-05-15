@@ -4,12 +4,12 @@ import {
   dashScopeUpload,
 } from "@/api/health/dashscope";
 import { ElMessage } from "element-plus";
-import { nextTick, reactive, ref } from "vue";
+import { computed, nextTick, reactive, ref } from "vue";
 import { useI18n } from "vue-i18n";
 import auth from "@/plugins/auth";
 
 export function useChat() {
-  const { t } = useI18n();
+  const { t, tm } = useI18n();
 
   // ==================== 聊天状态 ====================
   const messages = ref([]);
@@ -30,8 +30,8 @@ export function useChat() {
   const showConfigPanel = ref(false);
 
   const promptParams = ref({
-    factory_name: "物土智能",
-    assistant_name: "小乐助",
+    factory_name: t("chat.defaultFactoryName"),
+    assistant_name: t("chat.defaultAssistantName"),
   });
 
   const configDraft = reactive({
@@ -41,8 +41,8 @@ export function useChat() {
     enableThinking: true,
     hasThoughts: true,
     modelId: "qwen3.6-plus",
-    factory_name: "物土智能",
-    assistant_name: "小乐助",
+    factory_name: t("chat.defaultFactoryName"),
+    assistant_name: t("chat.defaultAssistantName"),
   });
 
   const modelOptions = [
@@ -54,66 +54,15 @@ export function useChat() {
     "deepseek-v3",
   ];
 
-  const quickPrompts = [
-    "如何有效预防高血压?",
-    "如何有效预防高血脂?",
-    "日常生活中如何预防糖尿病？",
-    "哪些运动有助于增强免疫力？",
-    "怎样合理饮食才能保持肠道健康？",
-    "如何通过睡眠管理提升身体素质？",
-    "预防心血管疾病的有效方法有哪些？",
-    "如何科学减肥而不损害身体健康？",
-    "日常工作中怎样缓解压力？",
-    "哪些生活习惯可以降低癌症风险？",
-    "如何改善心理健康，预防焦虑和抑郁？",
-    "如何保护视力，预防眼睛疲劳和近视？",
-    "如何正确进行家庭急救，处理常见意外伤害？",
-    "如何通过中医养生调理身体，增强体质？",
-    "如何预防骨质疏松，保持骨骼健康？",
-    "如何在冬季预防感冒和流感？",
-    "如何合理安排作息时间，提高工作效率？",
-    "如何通过冥想和呼吸练习减轻压力？",
-    "如何预防和应对颈椎病？",
-    "如何选择合适的保健品，补充营养？",
-    "如何预防和治疗失眠？",
-    "如何保持良好的口腔卫生，预防牙龈疾病？",
-    "如何通过饮食调节血糖水平？",
-    "如何预防和缓解关节疼痛？",
-    "如何通过按摩和拉伸缓解肌肉紧张？",
-    "如何预防和治疗皮肤过敏？",
-    "如何通过饮食和运动控制体重？",
-    "如何预防和缓解偏头痛？",
-    "如何保持心理健康，应对长期压力？",
-    "如何预防和治疗便秘？",
-    "如何通过瑜伽提升身心平衡？",
-    "如何预防和治疗胃酸倒流？",
-    "如何通过自然疗法缓解痛经？",
-    "如何预防和治疗耳鸣？",
-    "如何通过合理饮水保持身体水分平衡？",
-    "如何预防和治疗鼻炎？",
-    "如何通过饮食和运动增强肺功能？",
-    "如何预防和治疗静脉曲张？",
-    "如何预防老年人跌倒，确保居家安全？",
-    "如何通过适当的运动延缓衰老，保持活力？",
-    "如何预防和治疗老年人常见的关节炎？",
-    "如何管理老年人的慢性疾病，如高血压、糖尿病等？",
-    "如何预防老年人的认知功能衰退，如阿尔茨海默病？",
-    "如何通过合理的饮食预防老年人便秘？",
-    "如何帮助老年人保持良好的口腔健康？",
-    "如何预防老年人的心脏病发作？",
-    "如何通过社交活动改善老年人的心理健康？",
-    "如何预防老年人的听力损失？",
-    "如何通过按摩和拉伸缓解老年人的肌肉疼痛？",
-    "如何帮助老年人更好地适应气候变化，预防感冒？",
-    "如何通过定期体检早期发现老年人的健康问题？",
-    "如何预防老年人的皮肤干燥和瘙痒？",
-    "如何通过适当的休息和放松缓解老年人的疲劳？",
-  ];
+  const quickPrompts = computed(() => {
+    const prompts = tm("chat.quickPrompts");
+    return Array.isArray(prompts) ? prompts : [];
+  });
 
   // ==================== 发送消息 ====================
   async function sendMessage(text, attachments = [], extraBody = {}) {
     if (!auth.hasPermi("health:ai:chat")) {
-      ElMessage.warning("暂无 AI 聊天权限");
+      ElMessage.warning(t("chat.noAiPermission"));
       return false;
     }
 

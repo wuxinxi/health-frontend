@@ -74,8 +74,10 @@ const rightEyeIndicators = ref([])
  // 注册 AI 上下文
  useHealthContext(computed(() => {
    if (!userInfo.value.id || leftEyeIndicators.value.length === 0) return null
-   const leftData = leftEyeIndicators.value.map(item => ({ name: `左眼-${item.name}`, value: item.value, unit: item.unit }))
-   const rightData = rightEyeIndicators.value.map(item => ({ name: `右眼-${item.name}`, value: item.value, unit: item.unit }))
+   const leftEyeLabel = i18n.global.t('views.vision.context.leftEye')
+   const rightEyeLabel = i18n.global.t('views.vision.context.rightEye')
+   const leftData = leftEyeIndicators.value.map(item => ({ name: `${leftEyeLabel}-${item.name}`, value: item.value, unit: item.unit }))
+   const rightData = rightEyeIndicators.value.map(item => ({ name: `${rightEyeLabel}-${item.name}`, value: item.value, unit: item.unit }))
    return {
      type: CHECK_TYPE.VISION,
      typeName: i18n.global.t('views.vision.title'),

@@ -51,9 +51,9 @@ const chartData = reactive({
 });
 
 const indicatorLabels = {
-  normal: "正常",
-  low: "需关注",
-  high: "需关注",
+  normal: i18n.global.t('common.normal'),
+  low: i18n.global.t('views.ad8.attention'),
+  high: i18n.global.t('views.ad8.attention'),
 }
 
 // 指标范围配置

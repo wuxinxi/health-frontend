@@ -215,8 +215,33 @@
     "factoryNamePlaceholder": "例如 物土智能 / XX医院体检中心",
     "assistantName": "助手名称",
     "assistantNamePlaceholder": "例如 小乐助",
+    "defaultFactoryName": "物土智能",
+    "defaultAssistantName": "小乐助",
     "quickPromptTitle": "快捷提问",
     "quickPromptHint": "点一下就能快速试跑不同医疗场景。",
+    "refreshPrompts": "换一批",
+    "quickPrompts": [
+      "如何有效预防高血压？",
+      "如何有效预防高血脂？",
+      "日常生活中如何预防糖尿病？",
+      "哪些运动有助于增强免疫力？",
+      "怎样合理饮食才能保持肠道健康？",
+      "如何通过睡眠管理提升身体素质？",
+      "预防心血管疾病的有效方法有哪些？",
+      "如何科学减肥而不损害身体健康？",
+      "日常工作中怎样缓解压力？",
+      "哪些生活习惯可以降低癌症风险？",
+      "如何改善心理健康，预防焦虑和抑郁？",
+      "如何保护视力，预防眼睛疲劳和近视？",
+      "如何正确进行家庭急救，处理常见意外伤害？",
+      "如何通过中医养生调理身体，增强体质？",
+      "如何预防骨质疏松，保持骨骼健康？",
+      "如何在冬季预防感冒和流感？",
+      "如何预防和治疗失眠？",
+      "如何通过饮食调节血糖水平？",
+      "如何预防老年人跌倒，确保居家安全？",
+      "如何通过定期体检早期发现老年人的健康问题？"
+    ],
     "dialogTitle": "临床沟通区",
     "dialogHint": "对话内容仅用于当前页面展示；多轮问答实际依赖 DashScope session_id。",
     "resetSession": "重置会话",
@@ -245,6 +270,7 @@
     "emptyReply": "思考中...",
     "stopped": "已停止生成。",
     "requestFailed": "请求失败，请稍后重试。",
+    "noAiPermission": "暂无 AI 聊天权限",
     "promptRequired": "请输入问题后再发送。",
     "sessionResetTip": "会话 ID 已清空，下一次提问将重新开启对话。",
     "copyAnswer": "复制回答",
@@ -256,6 +282,37 @@
     "scopeTrend": "历史趋势",
     "scopeTypes": "体检类型",
     "noResident": "未找到用户",
+    "contextSystemLabel": "系统",
+    "contextImported": "已导入",
+    "contextResident": "用户",
+    "contextCheckTime": "时间：",
+    "contextHintImport": "检测到【{resident}】的【{type}】数据，是否导入分析？",
+    "contextHintSwitch": "当前对话为其他用户的数据，导入【{resident}】的数据将清除当前对话。",
+    "importContext": "导入",
+    "switchAndImport": "切换并导入",
+    "dismissContext": "忽略",
+    "searchingResident": "搜索中...",
+    "idCardSuffix": "尾号 {suffix}",
+    "stop": "停止",
+    "defaultAnalyzeImportedData": "请综合分析我已导入的体检数据",
+    "promptUserQuestion": "用户问题：{question}",
+    "promptNewImportedContextTitle": "【补充上下文 - 新导入的体检数据】",
+    "promptResident": "用户：{resident}",
+    "promptNewImportedInstruction": "请结合当前会话中已有信息和以上新导入数据回答用户。",
+    "promptResidentContextIntro": "以下是用户【{resident}】的健康档案数据，请基于这些数据分析并回答用户的问题。",
+    "promptBasicInfo": "基本信息",
+    "promptBaseArchive": "基础档案",
+    "promptHealthDetail": "健康详情",
+    "promptGender": "性别",
+    "promptHeight": "身高",
+    "promptWeight": "体重",
+    "promptWaist": "腰围",
+    "promptBloodType": "血型",
+    "promptSymptoms": "当前症状",
+    "promptFatherHistory": "父亲病史",
+    "promptMotherHistory": "母亲病史",
+    "promptLatestCheckups": "最新体检数据",
+    "promptTrendRecent": "历史趋势（近10次）",
     "stats": {
       "mode": "响应模式",
       "session": "当前会话",
@@ -616,6 +673,10 @@
       "chart": {
         "leftEye": "左眼视力",
         "rightEye": "右眼视力"
+      },
+      "context": {
+        "leftEye": "左眼",
+        "rightEye": "右眼"
       }
     },
     "ua": {
@@ -749,6 +810,9 @@
         "muscleRate": "肌肉率",
         "boneMass": "骨量",
         "waterContent": "水分",
+        "bmr": "基础代谢",
+        "totalBodyFat": "总体脂肪",
+        "healthScore": "健康评分",
         "protein": "蛋白质",
         "otherIndicators": "其他指标"
       }
@@ -956,13 +1020,55 @@
     "tcmCi": {
       "title": "中医体质辨识",
       "score": "体质得分",
-      "type": "体质类型"
+      "type": "体质类型",
+      "description": "体质描述",
+      "constitutionIntro": "体质介绍",
+      "constitutions": {
+        "balanced": {
+          "type": "平和质",
+          "description": "正常体质"
+        },
+        "qiDeficiency": {
+          "type": "气虚质",
+          "description": "常形体消瘦或偏胖，面色也比较苍白，身体容易疲倦乏力，常自汗出，说话声音低怯，心跳较快，且动则尤甚，食量偏少，舌头颜色淡、舌苔白，脉虚弱。"
+        },
+        "yangDeficiency": {
+          "type": "阳虚质",
+          "description": "平时比较怕冷，不爱说话，口唇的颜色也较白，手脚常冰冷，而且睡眠也偏多。"
+        },
+        "yinDeficiency": {
+          "type": "阴虚质",
+          "description": "常有热象表现，经常口渴，喉咙干、容易心烦、气躁、脾气差容易失眠、头昏眼花，皮肤枯燥无光泽、盗汗、形体消瘦、小便黄、手足易冒汗发热、粪便硬、常便秘等。"
+        },
+        "phlegmDampness": {
+          "type": "痰湿质",
+          "description": "目前比较常见的一种体质类型，多见于肥胖人，或以前偏瘦后来发胖的人。常表现有腹部肥满松软，体形肥胖，多汗且粘，面部皮肤油脂较多，面色淡黄而暗，胸闷，痰多，容易困倦。"
+        },
+        "dampHeat": {
+          "type": "湿热质",
+          "description": "湿热内蕴，口苦苔黄腻、以面垢油光等湿热表现为主要特征的体质状态。"
+        },
+        "bloodStasis": {
+          "type": "血瘀质",
+          "description": "通常血行不畅，舌质紫暗、肤色晦暗等血瘀表现为主要特征的体质状态。"
+        },
+        "qiStagnation": {
+          "type": "气郁质",
+          "description": "通常气机郁滞，以忧虑脆弱、神情抑郁等气郁表现为主要特征的体质状态。"
+        },
+        "specialDiathesis": {
+          "type": "特禀质",
+          "description": "通常先天失常，以过敏反应、生理缺陷等为主要特征的体质状态。"
+        }
+      }
     },
     "mediaDiagnosis": {
       "title": "AI 望颜观舌",
       "userSymptoms": "用户症状",
       "symptoms": "症状",
+      "symptomSurvey": "症状调查",
       "aiAnalysis": "AI 分析",
+      "aiAnalysisConclusion": "AI 分析结论",
       "symptom": {
         "symptom_fatigue": "容易疲乏，稍动即累",
         "symptom_heat_sensitive": "怕热,常觉燥热/手心脚心发热",
@@ -982,7 +1088,10 @@
     },
     "mmse": {
       "rawScore": "原始得分",
-      "correctedScore": "矫正得分"
+      "correctedScore": "矫正得分",
+      "resultNormal": "正常",
+      "resultMildAbnormal": "轻度异常",
+      "resultModerateOrAbove": "中度及以上异常"
     },
     "lung": {
       "preValue": "预计值",

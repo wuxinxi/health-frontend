@@ -215,8 +215,33 @@
     "factoryNamePlaceholder": "For example Wutu Intelligence or a hospital screening center",
     "assistantName": "Assistant name",
     "assistantNamePlaceholder": "For example Xiao Le",
+    "defaultFactoryName": "Wutu Intelligence",
+    "defaultAssistantName": "Xiao Le",
     "quickPromptTitle": "Quick prompts",
     "quickPromptHint": "Tap one to quickly test different healthcare workflows.",
+    "refreshPrompts": "Refresh",
+    "quickPrompts": [
+      "How can high blood pressure be effectively prevented?",
+      "How can high blood lipids be effectively prevented?",
+      "How can diabetes be prevented in daily life?",
+      "What exercises help strengthen immunity?",
+      "How should I eat to maintain gut health?",
+      "How can sleep management improve physical health?",
+      "What are effective ways to prevent cardiovascular disease?",
+      "How can I lose weight scientifically without harming my health?",
+      "How can I reduce stress during daily work?",
+      "Which lifestyle habits can lower cancer risk?",
+      "How can I improve mental health and prevent anxiety or depression?",
+      "How can I protect eyesight and prevent eye fatigue or myopia?",
+      "How should common household first-aid situations be handled?",
+      "How can TCM wellness practices help regulate the body?",
+      "How can osteoporosis be prevented?",
+      "How can colds and flu be prevented in winter?",
+      "How can insomnia be prevented or improved?",
+      "How can diet help regulate blood glucose?",
+      "How can fall risk be reduced for older adults?",
+      "How can regular checkups help detect health problems early?"
+    ],
     "dialogTitle": "Clinical conversation area",
     "dialogHint": "The visible chat history belongs to this page; actual multi-turn continuity depends on DashScope session_id.",
     "resetSession": "Reset session",
@@ -245,6 +270,7 @@
     "emptyReply": "Thinking...",
     "stopped": "Generation stopped.",
     "requestFailed": "Request failed. Please try again later.",
+    "noAiPermission": "You do not have AI chat permission.",
     "promptRequired": "Please enter a prompt before sending.",
     "sessionResetTip": "The session ID has been cleared. The next message will start a new conversation.",
     "copyAnswer": "Copy answer",
@@ -256,6 +282,37 @@
     "scopeTrend": "History Trend",
     "scopeTypes": "Checkup Types",
     "noResident": "No user found",
+    "contextSystemLabel": "System",
+    "contextImported": "Imported",
+    "contextResident": "Resident: ",
+    "contextCheckTime": "Time: ",
+    "contextHintImport": "{resident}'s {type} data was detected. Import it for analysis?",
+    "contextHintSwitch": "The current conversation contains another resident's data. Importing {resident}'s data will clear the current conversation.",
+    "importContext": "Import",
+    "switchAndImport": "Switch and import",
+    "dismissContext": "Dismiss",
+    "searchingResident": "Searching...",
+    "idCardSuffix": "Suffix {suffix}",
+    "stop": "Stop",
+    "defaultAnalyzeImportedData": "Please analyze the health checkup data I imported.",
+    "promptUserQuestion": "User question: {question}",
+    "promptNewImportedContextTitle": "[Supplemental Context - Newly Imported Checkup Data]",
+    "promptResident": "Resident: {resident}",
+    "promptNewImportedInstruction": "Answer the user by combining the existing conversation context with the newly imported data above.",
+    "promptResidentContextIntro": "The following is the health archive data for resident {resident}. Use it to analyze and answer the user's question.",
+    "promptBasicInfo": "Basic Information",
+    "promptBaseArchive": "Basic Archive",
+    "promptHealthDetail": "Health Details",
+    "promptGender": "Gender",
+    "promptHeight": "Height",
+    "promptWeight": "Weight",
+    "promptWaist": "Waist",
+    "promptBloodType": "Blood Type",
+    "promptSymptoms": "Current Symptoms",
+    "promptFatherHistory": "Father's Medical History",
+    "promptMotherHistory": "Mother's Medical History",
+    "promptLatestCheckups": "Latest Checkup Data",
+    "promptTrendRecent": "Historical Trends (Last 10 Times)",
     "stats": {
       "mode": "Response mode",
       "session": "Current session",
@@ -614,6 +671,10 @@
       "chart": {
         "leftEye": "Left Eye Vision",
         "rightEye": "Right Eye Vision"
+      },
+      "context": {
+        "leftEye": "Left Eye",
+        "rightEye": "Right Eye"
       }
     },
     "ua": {
@@ -747,6 +808,9 @@
         "muscleRate": "Muscle Rate",
         "boneMass": "Bone Mass",
         "waterContent": "Water Content",
+        "bmr": "Basal Metabolic Rate",
+        "totalBodyFat": "Total Body Fat",
+        "healthScore": "Health Score",
         "protein": "Protein Content",
         "otherIndicators": "Other Indicators"
       }
@@ -954,13 +1018,55 @@
     "tcmCi": {
       "title": "TCM Constitution Identification",
       "score": "Constitution Score",
-      "type": "Constitution Type"
+      "type": "Constitution Type",
+      "description": "Constitution Description",
+      "constitutionIntro": "Constitution Introduction",
+      "constitutions": {
+        "balanced": {
+          "type": "Balanced",
+          "description": "Normal constitution."
+        },
+        "qiDeficiency": {
+          "type": "Qi Deficiency",
+          "description": "Often thin or overweight with pale complexion, fatigue, spontaneous sweating, low voice, faster heartbeat that worsens with activity, reduced appetite, pale tongue with white coating, and weak pulse."
+        },
+        "yangDeficiency": {
+          "type": "Yang Deficiency",
+          "description": "Often sensitive to cold, quiet, pale lips, cold hands and feet, and tends to sleep more."
+        },
+        "yinDeficiency": {
+          "type": "Yin Deficiency",
+          "description": "Often has heat signs such as thirst, dry throat, irritability, poor temper, insomnia, dizziness, dull dry skin, night sweats, thin body shape, yellow urine, hot or sweaty palms and soles, dry stool, and constipation."
+        },
+        "phlegmDampness": {
+          "type": "Phlegm Dampness",
+          "description": "A common constitution, often seen in people with obesity or later weight gain. It may present as soft abdominal fullness, obesity, sticky sweating, oily facial skin, dull yellow complexion, chest tightness, phlegm, and fatigue."
+        },
+        "dampHeat": {
+          "type": "Damp Heat",
+          "description": "Internal damp heat with bitter taste, yellow greasy tongue coating, oily facial appearance, and other damp-heat features."
+        },
+        "bloodStasis": {
+          "type": "Blood Stasis",
+          "description": "Usually marked by poor blood circulation, purple-dark tongue, dull complexion, and other blood stasis features."
+        },
+        "qiStagnation": {
+          "type": "Qi Stagnation",
+          "description": "Usually marked by qi stagnation, worry, emotional fragility, depressed mood, and related features."
+        },
+        "specialDiathesis": {
+          "type": "Special Diathesis",
+          "description": "Usually related to congenital factors, with allergic reactions, physical defects, or similar features."
+        }
+      }
     },
     "mediaDiagnosis": {
       "title": "AI Facial & Tongue Diagnosis",
       "userSymptoms": "User's Symptoms",
       "symptoms": "Symptoms",
+      "symptomSurvey": "Symptom Survey",
       "aiAnalysis": "AI Analysis",
+      "aiAnalysisConclusion": "AI Analysis Conclusion",
       "symptom": {
         "symptom_fatigue": "Easily fatigued; tired after slight activity",
         "symptom_heat_sensitive": "Heat intolerance; frequent feeling of heat/dryness in palms and soles",
@@ -980,7 +1086,10 @@
     },
     "mmse": {
       "rawScore": "Raw Score",
-      "correctedScore": "Corrected Score"
+      "correctedScore": "Corrected Score",
+      "resultNormal": "Normal",
+      "resultMildAbnormal": "Mild Abnormality",
+      "resultModerateOrAbove": "Moderate or Above Abnormality"
     },
      "lung": {
       "preValue": "Pre Value",

@@ -78,11 +78,11 @@ const mmseData = ref({
 const resultText = computed(() => {
   switch (mmseData.value.resultValue) {
     case '1':
-      return '正常'
+      return i18n.global.t('views.mmse.resultNormal')
     case '2':
-      return '轻度异常'
+      return i18n.global.t('views.mmse.resultMildAbnormal')
     case '3':
-      return '中度及以上异常'
+      return i18n.global.t('views.mmse.resultModerateOrAbove')
     default:
       return i18n.global.t('views.bp.status.unknown')
   }

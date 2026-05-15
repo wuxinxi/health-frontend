@@ -5,12 +5,12 @@
     <el-card class="box-card">
       <template #header>
         <div class="card-header">
-          <span class="header-title">体质介绍</span>
+          <span class="header-title">{{ $t('views.tcmCi.constitutionIntro') }}</span>
         </div>
       </template>
       <el-table :data="tcmDescriptions" style="width: 100%">
-        <el-table-column prop="type" label="体质类型" width="180"></el-table-column>
-        <el-table-column prop="description" label="体质描述"></el-table-column>
+        <el-table-column prop="type" :label="$t('views.tcmCi.type')" width="180"></el-table-column>
+        <el-table-column prop="description" :label="$t('views.tcmCi.description')"></el-table-column>
       </el-table>
     </el-card>
     <el-card class="box-card">
@@ -77,14 +77,16 @@ const indicators = ref([
  }))
 
 const indicatorLabels = {
-  positive: "正常",
-  negative: "需关注"
+  positive: i18n.global.t('common.normal'),
+  negative: i18n.global.t('views.ad8.attention')
 }
+
+const TCM_NORMAL_TYPE = '\u5e73\u548c\u8d28'
 
 // 指标范围配置
 const indicatorRanges = {
   [i18n.global.t('views.tcmCi.type')]: {
-    normal: '平和质'
+    normal: TCM_NORMAL_TYPE
   },
   [i18n.global.t('views.tcmCi.score')]: {
     normal: ['0-100'] 
@@ -131,15 +133,15 @@ const suggestions = ref('')
 
 // 体质描述数据
 const tcmDescriptions = ref([
-  { type: '平和质', description: '正常体质' },
-  { type: '气虚质', description: '常形体消瘦或偏胖，面色也比较苍白，身体容易疲倦乏力，常自汗出，说话声音低怯，心跳较快，且动则尤甚，食量偏少，舌头颜色淡、舌苔白，脉虚弱。' },
-  { type: '阳虚质', description: '平时比较怕冷，不爱说话，口唇的颜色也较白，手脚常冰冷，而且睡眠也偏多。' },
-  { type: '阴虚质', description: '常有热象表现，经常口渴，喉咙干、容易心烦、气躁、脾气差容易失眠、头昏眼花，皮肤枯燥无光泽、盗汗、形体消瘦、小便黄、手足易冒汗发热、粪便硬、常便秘等。' },
-  { type: '痰湿质', description: '目前比较常见的一种体质类型，多见于肥胖人，或以前偏瘦后来发胖的人。常表现有腹部肥满松软，体形肥胖，多汗且粘，面部皮肤油脂较多，面色淡黄而暗，胸闷，痰多，容易困倦。' },
-  { type: '湿热质', description: '湿热内蕴，口苦苔黄腻、 以面垢油光等湿热表现为主要特征的体质状态。' },
-  { type: '血瘀质', description: '通常血行不畅，舌质紫暗、肤色晦暗等血瘀表现为主要特征的体质状态。' },
-  { type: '气郁质', description: '通常气机郁滞，以忧虑脆弱、神情抑郁等气郁表现为主要特征的体质状态。' },
-  { type: '特禀质', description: '通常先天失常，以过敏反应、生理缺陷等为主要特征的体质状态。' }
+  { type: i18n.global.t('views.tcmCi.constitutions.balanced.type'), description: i18n.global.t('views.tcmCi.constitutions.balanced.description') },
+  { type: i18n.global.t('views.tcmCi.constitutions.qiDeficiency.type'), description: i18n.global.t('views.tcmCi.constitutions.qiDeficiency.description') },
+  { type: i18n.global.t('views.tcmCi.constitutions.yangDeficiency.type'), description: i18n.global.t('views.tcmCi.constitutions.yangDeficiency.description') },
+  { type: i18n.global.t('views.tcmCi.constitutions.yinDeficiency.type'), description: i18n.global.t('views.tcmCi.constitutions.yinDeficiency.description') },
+  { type: i18n.global.t('views.tcmCi.constitutions.phlegmDampness.type'), description: i18n.global.t('views.tcmCi.constitutions.phlegmDampness.description') },
+  { type: i18n.global.t('views.tcmCi.constitutions.dampHeat.type'), description: i18n.global.t('views.tcmCi.constitutions.dampHeat.description') },
+  { type: i18n.global.t('views.tcmCi.constitutions.bloodStasis.type'), description: i18n.global.t('views.tcmCi.constitutions.bloodStasis.description') },
+  { type: i18n.global.t('views.tcmCi.constitutions.qiStagnation.type'), description: i18n.global.t('views.tcmCi.constitutions.qiStagnation.description') },
+  { type: i18n.global.t('views.tcmCi.constitutions.specialDiathesis.type'), description: i18n.global.t('views.tcmCi.constitutions.specialDiathesis.description') }
 ])
 
 </script>

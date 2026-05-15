@@ -19,20 +19,20 @@
         <div class="context-hint__content">
           <el-icon><InfoFilled /></el-icon>
           <span v-if="contextHintMode === 'import'">
-            检测到【{{ contextStore.currentContext.residentName }}】的【{{ contextStore.currentContext.typeName }}】数据，是否导入分析？
+            {{ $t('chat.contextHintImport', { resident: contextStore.currentContext.residentName, type: contextStore.currentContext.typeName }) }}
           </span>
           <span v-else>
-            当前对话为其他居民的数据，导入【{{ contextStore.currentContext.residentName }}】的数据将清除当前对话。
+            {{ $t('chat.contextHintSwitch', { resident: contextStore.currentContext.residentName }) }}
           </span>
         </div>
         <div class="context-hint__actions">
           <template v-if="contextHintMode === 'import'">
-            <el-button size="small" type="primary" link @click="importHealthData">导入</el-button>
+            <el-button size="small" type="primary" link @click="importHealthData">{{ $t('chat.importContext') }}</el-button>
           </template>
           <template v-else>
-            <el-button size="small" type="warning" link @click="switchResidentAndImport">切换并导入</el-button>
+            <el-button size="small" type="warning" link @click="switchResidentAndImport">{{ $t('chat.switchAndImport') }}</el-button>
           </template>
-          <el-button size="small" link @click="dismissContextHint">忽略</el-button>
+          <el-button size="small" link @click="dismissContextHint">{{ $t('chat.dismissContext') }}</el-button>
         </div>
       </div>
 
@@ -127,8 +127,9 @@ const { t } = useI18n()
 const chat = useChat()
 const contextStore = useChatContextStore()
 
+const AI_SUGGESTION_FIELD = '\u0041\u0049\u5efa\u8bae'
 const showContextHint = ref(false)
-// 当前提示横幅的模式：'import'=普通导入, 'switch'=切换居民警告
+// Current hint mode: import for normal context, switch for resident changes.
 const contextHintMode = ref('import')
 // 记录用户已忽略的上下文（仅在当前页面生效，切页后重置）
 const dismissedContextKey = ref(null)
@@ -195,6 +196,7 @@ function clearInjectedContextState() {
 
 function clearConversation() {
   chat.clearMessages()
+  chat.resetSession()
   clearInjectedContextState()
   residentChip.value = null
 }
@@ -211,7 +213,7 @@ const chatPanelRef = ref(null)
 const floatingQuickPrompts = ref([])
 
 function refreshFloatingQuickPrompts() {
-  const source = [...chat.quickPrompts]
+  const source = [...chat.quickPrompts.value]
   const count = Math.min(source.length, maximized.value ? 12 : 3)
   for (let i = source.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1))
@@ -368,24 +370,24 @@ const scopeLatest = ref(true)
 const scopeTrend = ref(false)
 const scopeTypes = ref([])
 
-const checkupTypeOptions = [
-  { label: '血压', value: 'BP' },
-  { label: '血糖', value: 'BG' },
-  { label: '血脂', value: 'BF' },
-  { label: '尿酸', value: 'UA' },
-  { label: '心电', value: 'ECG' },
-  { label: '肺功能', value: 'LUNG' },
-  { label: '中医体质', value: 'ZYTZBS' },
-  { label: '血氧', value: 'BO' },
-  { label: '体温', value: 'AH' },
-  { label: '尿常规', value: 'UE' },
-  { label: '血红蛋白', value: 'XHDB' },
-  { label: '胆固醇', value: 'CHO' },
-  { label: '视力', value: 'VISION' },
-  { label: '腰臀比', value: 'WAIST' },
-  { label: '人体成分', value: 'RTCF' },
-  { label: '心理健康', value: 'SCL90' }
-]
+const checkupTypeOptions = computed(() => [
+  { label: t('route.bp'), value: 'BP' },
+  { label: t('route.bs'), value: 'BG' },
+  { label: t('route.bf'), value: 'BF' },
+  { label: t('route.ua'), value: 'UA' },
+  { label: t('route.ecg'), value: 'ECG' },
+  { label: t('route.lung'), value: 'LUNG' },
+  { label: t('route.zytzbs'), value: 'ZYTZBS' },
+  { label: t('route.spo'), value: 'BO' },
+  { label: t('route.temperature'), value: 'AH' },
+  { label: t('route.urine'), value: 'UE' },
+  { label: t('route.hemoglobin'), value: 'XHDB' },
+  { label: t('route.cho'), value: 'CHO' },
+  { label: t('route.vision'), value: 'VISION' },
+  { label: t('route.whr'), value: 'WAIST' },
+  { label: t('route.rtcf'), value: 'RTCF' },
+  { label: t('route.scl90'), value: 'SCL90' }
+])
 
 function onEditableInput() {
   const el = chatPanelRef.value?.editableRef
@@ -560,7 +562,7 @@ async function handleSend() {
   let displayContent = content
   // 如果输入为空但有已导入的数据，使用通用提问
   if (!displayContent && hasContextMessages.value) {
-    displayContent = '请综合分析我已导入的体检数据'
+    displayContent = t('chat.defaultAnalyzeImportedData')
   }
   
   if (!displayContent) return
@@ -589,10 +591,10 @@ async function handleSend() {
       const healthData = ctxRes?.data || ctxRes
       if (healthData) {
         const ctxText = formatHealthContext(residentChip.value.name, healthData, scope)
-        aiPrompt = ctxText + '\n\n用户问题：' + displayContent
+        aiPrompt = ctxText + '\n\n' + t('chat.promptUserQuestion', { question: displayContent })
       }
     } catch (e) {
-      console.error('获取居民健康数据失败', e)
+      console.error('Failed to fetch resident health data', e)
     }
   }
 
@@ -602,7 +604,7 @@ async function handleSend() {
       const dataText = ctx.data.map(d => `${d.name}: ${d.value}${d.unit}`).join(', ')
       return `【${ctx.typeName}】(${ctx.checkTime}) ${dataText}`
     })
-    const hiddenPrompt = `\n\n【补充上下文 - 新导入的体检数据】\n居民：${pendingCtxMsgs[0].residentName}\n${sections.join('\n')}\n请结合当前会话中已有信息和以上新导入数据回答用户。`
+    const hiddenPrompt = `\n\n${t('chat.promptNewImportedContextTitle')}\n${t('chat.promptResident', { resident: pendingCtxMsgs[0].residentName })}\n${sections.join('\n')}\n${t('chat.promptNewImportedInstruction')}`
     aiPrompt += hiddenPrompt
   }
 
@@ -625,60 +627,60 @@ async function handleSend() {
 }
 
 function formatHealthContext(name, data, scope) {
-  const lines = [`以下是居民【${name}】的健康档案数据，请基于这些数据分析并回答用户的问题。`]
+  const lines = [t('chat.promptResidentContextIntro', { resident: name })]
 
   // 基本信息
   if (data.gender || data.age) {
-    lines.push(`\n## 基本信息`)
-    if (data.gender) lines.push(`性别：${data.gender}`)
-    if (data.age) lines.push(`年龄：${data.age}岁`)
+    lines.push(`\n## ${t('chat.promptBasicInfo')}`)
+    if (data.gender) lines.push(`${t('chat.promptGender')}：${data.gender}`)
+    if (data.age) lines.push(`${t('user.age')}：${data.age}${t('user.ageSuffix')}`)
   }
 
   // 基础档案
   if (data.basicInfo) {
     const b = data.basicInfo
-    lines.push(`\n## 基础档案`)
-    if (b.height) lines.push(`身高：${b.height}cm`)
-    if (b.weight) lines.push(`体重：${b.weight}kg`)
-    if (b.waist) lines.push(`腰围：${b.waist}cm`)
-    if (b.bloodType) lines.push(`血型：${b.bloodType}`)
-    if (b.groupName) lines.push(`重点人群：${b.groupName}`)
-    if (b.diseaseTypes) lines.push(`病种：${b.diseaseTypes}`)
-    if (b.habits) lines.push(`生活习惯：${b.habits}`)
-    if (b.healthNeeds) lines.push(`健康需求：${b.healthNeeds}`)
+    lines.push(`\n## ${t('chat.promptBaseArchive')}`)
+    if (b.height) lines.push(`${t('chat.promptHeight')}：${b.height}cm`)
+    if (b.weight) lines.push(`${t('chat.promptWeight')}：${b.weight}kg`)
+    if (b.waist) lines.push(`${t('chat.promptWaist')}：${b.waist}cm`)
+    if (b.bloodType) lines.push(`${t('chat.promptBloodType')}：${b.bloodType}`)
+    if (b.groupName) lines.push(`${t('user.populationClassification.populationClassification')}：${b.groupName}`)
+    if (b.diseaseTypes) lines.push(`${t('user.diseaseType.diseaseType')}：${b.diseaseTypes}`)
+    if (b.habits) lines.push(`${t('user.livingHabits.livingHabits')}：${b.habits}`)
+    if (b.healthNeeds) lines.push(`${t('user.healthNeeds.healthNeeds')}：${b.healthNeeds}`)
   }
 
   // 健康详情（病史、用药、生活方式等）
   if (data.healthDetail) {
     const d = data.healthDetail
-    lines.push(`\n## 健康详情`)
-    if (d.symptoms) lines.push(`当前症状：${d.symptoms}`)
-    if (d.medicationHistory) lines.push(`用药史：${d.medicationHistory}`)
-    if (d.drugAllergy) lines.push(`药物过敏：${d.drugAllergy}`)
-    if (d.diseasesList) lines.push(`既往病史：${d.diseasesList}`)
-    if (d.surgeriesList) lines.push(`手术史：${d.surgeriesList}`)
-    if (d.fatherDiseasesList) lines.push(`父亲病史：${d.fatherDiseasesList}`)
-    if (d.matherDiseasesList) lines.push(`母亲病史：${d.matherDiseasesList}`)
-    if (d.sportFrequency) lines.push(`运动频率：${d.sportFrequency}`)
-    if (d.drinkingFrequency) lines.push(`饮酒频率：${d.drinkingFrequency}`)
-    if (d.smokingFrequency) lines.push(`吸烟频率：${d.smokingFrequency}`)
-    if (d.eatingHabit) lines.push(`饮食习惯：${d.eatingHabit}`)
+    lines.push(`\n## ${t('chat.promptHealthDetail')}`)
+    if (d.symptoms) lines.push(`${t('chat.promptSymptoms')}：${d.symptoms}`)
+    if (d.medicationHistory) lines.push(`${t('user.medicationHistory.medicationHistory')}：${d.medicationHistory}`)
+    if (d.drugAllergy) lines.push(`${t('user.drugAllergy.drugAllergy')}：${d.drugAllergy}`)
+    if (d.diseasesList) lines.push(`${t('user.diseases.diseases')}：${d.diseasesList}`)
+    if (d.surgeriesList) lines.push(`${t('user.surgeries.surgeries')}：${d.surgeriesList}`)
+    if (d.fatherDiseasesList) lines.push(`${t('chat.promptFatherHistory')}：${d.fatherDiseasesList}`)
+    if (d.matherDiseasesList) lines.push(`${t('chat.promptMotherHistory')}：${d.matherDiseasesList}`)
+    if (d.sportFrequency) lines.push(`${t('user.pse.sportFrequency.sportFrequency')}：${d.sportFrequency}`)
+    if (d.drinkingFrequency) lines.push(`${t('user.drinkingSituation.drinkingFrequency')}：${d.drinkingFrequency}`)
+    if (d.smokingFrequency) lines.push(`${t('user.smokingSituation.smokingFrequency')}：${d.smokingFrequency}`)
+    if (d.eatingHabit) lines.push(`${t('user.eatingHabit.eatingHabit')}：${d.eatingHabit}`)
   }
 
   // 最新体检数据
   if (scope.latest && data.latestCheckups && data.latestCheckups.length) {
-    lines.push(`\n## 最新体检数据`)
+    lines.push(`\n## ${t('chat.promptLatestCheckups')}`)
     for (const item of data.latestCheckups) {
       const typeName = item.typeName || item.checkType
       const date = item.checkupDate || ''
       let line = `【${typeName}】${date ? '(' + date + ')' : ''}`
       if (item.data && typeof item.data === 'object') {
         const metrics = Object.entries(item.data)
-          .filter(([k]) => k !== 'AI建议')
+          .filter(([k]) => k !== AI_SUGGESTION_FIELD)
           .map(([k, v]) => `${k}:${v}`)
           .join('，')
         if (metrics) line += ` ${metrics}`
-        if (item.data['AI建议']) line += `。AI建议：${item.data['AI建议']}`
+        if (item.data[AI_SUGGESTION_FIELD]) line += `。${t('common.aiSuggestion')}：${item.data[AI_SUGGESTION_FIELD]}`
       } else if (item.content) {
         line += ` ${item.content}`
       }
@@ -688,7 +690,7 @@ function formatHealthContext(name, data, scope) {
 
   // 历史趋势
   if (scope.trend && data.trends && Object.keys(data.trends).length) {
-    lines.push(`\n## 历史趋势（近10次）`)
+    lines.push(`\n## ${t('chat.promptTrendRecent')}`)
     for (const [type, points] of Object.entries(data.trends)) {
       if (!points || !points.length) continue
       const typeName = points[0]?.typeName || type

@@ -142,23 +142,23 @@ useHealthContext(computed(() => {
   }
 
   if(rtcfData.value.bmr && rtcfData.value.bmr > 0) {
-    data.push({ name: "基础代谢", value: rtcfData.value.bmr, unit: "kcal" })
+    data.push({ name: i18n.global.t('views.rtcf.bodyDetail.bmr'), value: rtcfData.value.bmr, unit: "kcal" })
   }
   
   if(rtcfData.value.bodyFat && rtcfData.value.bodyFat > 0) {
-    data.push({ name: "总体脂肪", value: rtcfData.value.bodyFat, unit: "%" })
+    data.push({ name: i18n.global.t('views.rtcf.bodyDetail.totalBodyFat'), value: rtcfData.value.bodyFat, unit: "%" })
   }
 
   if(rtcfData.value.bone && rtcfData.value.bone > 0) {
-    data.push({ name: "骨量", value: rtcfData.value.bone, unit: "kg" })
+    data.push({ name: i18n.global.t('views.rtcf.bodyDetail.boneMass'), value: rtcfData.value.bone, unit: "kg" })
   }
 
   if(rtcfData.value.sinew && rtcfData.value.sinew > 0) {
-    data.push({ name: "肌肉质量", value: rtcfData.value.sinew, unit: "kg" })
+    data.push({ name: i18n.global.t('views.rtcf.bodyDetail.muscleMass'), value: rtcfData.value.sinew, unit: "kg" })
   }
   
   if(rtcfData.value.score && rtcfData.value.score > 0) {
-    data.push({ name: "健康评分", value: rtcfData.value.score, unit: "" })
+    data.push({ name: i18n.global.t('views.rtcf.bodyDetail.healthScore'), value: rtcfData.value.score, unit: "" })
   }
   
   return {
