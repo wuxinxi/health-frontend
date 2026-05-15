@@ -313,6 +313,7 @@
     "promptMotherHistory": "Mother's Medical History",
     "promptLatestCheckups": "Latest Checkup Data",
     "promptTrendRecent": "Historical Trends (Last 10 Times)",
+    "promptYearUnit": " years",
     "stats": {
       "mode": "Response mode",
       "session": "Current session",

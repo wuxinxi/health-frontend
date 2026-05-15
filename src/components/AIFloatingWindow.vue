@@ -118,6 +118,28 @@ import { ChatDotRound, Close, FullScreen, Setting, InfoFilled } from '@element-p
 import { nextTick, onMounted, ref, watch, computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import useChatContextStore from '@/store/modules/chatContext'
+import {
+  diseaseTypeList,
+  diseasesList,
+  drugAllergyList,
+  eatingHabitList,
+  eduList,
+  exposureList,
+  geneticHistoryList,
+  healthNeedList,
+  itemAllergyList,
+  jobList,
+  livingHabitList,
+  medicationHistoryList,
+  populationClassificationList,
+  sportFrequencyList,
+  sportTimePerSessionList,
+  sportTypeList,
+  surgeriesList,
+  symptomsList,
+  tagList,
+  timesList
+} from '@/views/health/archive/info/string/info_string'
 
 const props = defineProps({
   disabled: { type: Boolean, default: false }
@@ -601,8 +623,8 @@ async function handleSend() {
   // 从聊天记录中提取尚未注入的健康数据，避免新导入时把旧数据重复喂给多轮会话
   if (injectImportedContext) {
     const sections = pendingCtxMsgs.map(ctx => {
-      const dataText = ctx.data.map(d => `${d.name}: ${d.value}${d.unit}`).join(', ')
-      return `【${ctx.typeName}】(${ctx.checkTime}) ${dataText}`
+      const dataText = formatContextDataItems(ctx.data)
+      return `【${ctx.typeName}】(${ctx.checkTime})${dataText ? ` ${dataText}` : ''}`
     })
     const hiddenPrompt = `\n\n${t('chat.promptNewImportedContextTitle')}\n${t('chat.promptResident', { resident: pendingCtxMsgs[0].residentName })}\n${sections.join('\n')}\n${t('chat.promptNewImportedInstruction')}`
     aiPrompt += hiddenPrompt
@@ -630,41 +652,57 @@ function formatHealthContext(name, data, scope) {
   const lines = [t('chat.promptResidentContextIntro', { resident: name })]
 
   // 基本信息
-  if (data.gender || data.age) {
-    lines.push(`\n## ${t('chat.promptBasicInfo')}`)
-    if (data.gender) lines.push(`${t('chat.promptGender')}：${data.gender}`)
-    if (data.age) lines.push(`${t('user.age')}：${data.age}${t('user.ageSuffix')}`)
-  }
+  const basicLines = []
+  pushPlainField(basicLines, t('chat.promptGender'), data.gender)
+  pushPlainField(basicLines, t('user.age'), data.age, t('user.ageSuffix'))
+  pushSection(lines, t('chat.promptBasicInfo'), basicLines)
 
   // 基础档案
   if (data.basicInfo) {
     const b = data.basicInfo
-    lines.push(`\n## ${t('chat.promptBaseArchive')}`)
-    if (b.height) lines.push(`${t('chat.promptHeight')}：${b.height}cm`)
-    if (b.weight) lines.push(`${t('chat.promptWeight')}：${b.weight}kg`)
-    if (b.waist) lines.push(`${t('chat.promptWaist')}：${b.waist}cm`)
-    if (b.bloodType) lines.push(`${t('chat.promptBloodType')}：${b.bloodType}`)
-    if (b.groupName) lines.push(`${t('user.populationClassification.populationClassification')}：${b.groupName}`)
-    if (b.diseaseTypes) lines.push(`${t('user.diseaseType.diseaseType')}：${b.diseaseTypes}`)
-    if (b.habits) lines.push(`${t('user.livingHabits.livingHabits')}：${b.habits}`)
-    if (b.healthNeeds) lines.push(`${t('user.healthNeeds.healthNeeds')}：${b.healthNeeds}`)
+    const baseArchiveLines = []
+    pushPlainField(baseArchiveLines, t('chat.promptHeight'), b.height, 'cm')
+    pushPlainField(baseArchiveLines, t('chat.promptWeight'), b.weight, 'kg')
+    pushPlainField(baseArchiveLines, t('chat.promptWaist'), b.waist, 'cm')
+    pushMappedField(baseArchiveLines, t('chat.promptBloodType'), b.bloodType, bloodTypeOptions)
+    pushMappedField(baseArchiveLines, t('views.rhType'), b.rhType, rhTypeOptions)
+    pushMappedField(baseArchiveLines, t('user.populationClassification.populationClassification'), b.groupName, populationClassificationList)
+    pushMappedField(baseArchiveLines, t('user.jobs.job'), b.job, jobList)
+    pushMappedField(baseArchiveLines, t('user.edu.edu'), b.education, eduList)
+    pushMappedField(baseArchiveLines, t('user.diseaseType.diseaseType'), b.diseaseTypes, diseaseTypeList)
+    pushMappedField(baseArchiveLines, t('user.livingHabits.livingHabits'), b.habits, livingHabitList)
+    pushMappedField(baseArchiveLines, t('user.healthNeeds.healthNeeds'), b.healthNeeds, healthNeedList)
+    pushMappedField(baseArchiveLines, t('user.tags.tag'), b.tags, tagList)
+    pushPlainField(baseArchiveLines, t('views.address'), b.address)
+    pushSection(lines, t('chat.promptBaseArchive'), baseArchiveLines)
   }
 
   // 健康详情（病史、用药、生活方式等）
   if (data.healthDetail) {
     const d = data.healthDetail
-    lines.push(`\n## ${t('chat.promptHealthDetail')}`)
-    if (d.symptoms) lines.push(`${t('chat.promptSymptoms')}：${d.symptoms}`)
-    if (d.medicationHistory) lines.push(`${t('user.medicationHistory.medicationHistory')}：${d.medicationHistory}`)
-    if (d.drugAllergy) lines.push(`${t('user.drugAllergy.drugAllergy')}：${d.drugAllergy}`)
-    if (d.diseasesList) lines.push(`${t('user.diseases.diseases')}：${d.diseasesList}`)
-    if (d.surgeriesList) lines.push(`${t('user.surgeries.surgeries')}：${d.surgeriesList}`)
-    if (d.fatherDiseasesList) lines.push(`${t('chat.promptFatherHistory')}：${d.fatherDiseasesList}`)
-    if (d.matherDiseasesList) lines.push(`${t('chat.promptMotherHistory')}：${d.matherDiseasesList}`)
-    if (d.sportFrequency) lines.push(`${t('user.pse.sportFrequency.sportFrequency')}：${d.sportFrequency}`)
-    if (d.drinkingFrequency) lines.push(`${t('user.drinkingSituation.drinkingFrequency')}：${d.drinkingFrequency}`)
-    if (d.smokingFrequency) lines.push(`${t('user.smokingSituation.smokingFrequency')}：${d.smokingFrequency}`)
-    if (d.eatingHabit) lines.push(`${t('user.eatingHabit.eatingHabit')}：${d.eatingHabit}`)
+    const healthDetailLines = []
+    pushMappedField(healthDetailLines, t('chat.promptSymptoms'), d.symptoms, symptomsList)
+    pushMappedField(healthDetailLines, t('user.medicationHistory.medicationHistory'), d.medicationHistory, medicationHistoryList)
+    pushMappedField(healthDetailLines, t('user.drugAllergy.drugAllergy'), d.drugAllergy, drugAllergyList)
+    pushMappedField(healthDetailLines, t('user.itemAllergy.itemAllergy'), d.itemAllergy, itemAllergyList)
+    pushMappedField(healthDetailLines, t('user.exposure.exposure'), d.exposure, exposureList)
+    pushMappedField(healthDetailLines, t('user.geneticHistory.geneticHistory'), d.geneticHistory, geneticHistoryList)
+    pushMappedField(healthDetailLines, t('user.diseases.diseases'), d.diseasesList, diseasesList)
+    pushMappedField(healthDetailLines, t('user.surgeries.surgeries'), d.surgeriesList, surgeriesList)
+    pushMappedField(healthDetailLines, t('chat.promptFatherHistory'), d.fatherDiseasesList, diseasesList)
+    pushMappedField(healthDetailLines, t('chat.promptMotherHistory'), d.matherDiseasesList, diseasesList)
+    pushMappedField(healthDetailLines, t('user.diseases.brothersAndSisters'), d.brothersAndSistersList, diseasesList)
+    pushMappedField(healthDetailLines, t('user.diseases.children'), d.childrenList, diseasesList)
+    pushMappedField(healthDetailLines, t('user.pse.sportFrequency.sportFrequency'), d.sportFrequency, sportFrequencyList)
+    pushMappedField(healthDetailLines, t('user.pse.sportTimePerSession.sportTimePerSession'), d.sportTimePerSession, sportTimePerSessionList)
+    pushMappedField(healthDetailLines, t('user.pse.sportType.sportType'), d.sportType, sportTypeList)
+    pushMappedField(healthDetailLines, t('user.drinkingSituation.drinkingFrequency'), d.drinkingFrequency, timesList)
+    pushPlainField(healthDetailLines, t('user.drinkingSituation.drinkingAge'), d.drinkingAge, t('chat.promptYearUnit'))
+    pushMappedField(healthDetailLines, t('user.smokingSituation.smokingFrequency'), d.smokingFrequency, timesList)
+    pushPlainField(healthDetailLines, t('user.smokingSituation.smokingAge'), d.smokingAge, t('chat.promptYearUnit'))
+    pushMappedField(healthDetailLines, t('user.smokingSituation.passive'), d.smokingPassive, timesList)
+    pushMappedField(healthDetailLines, t('user.eatingHabit.eatingHabit'), d.eatingHabit, eatingHabitList)
+    pushSection(lines, t('chat.promptHealthDetail'), healthDetailLines)
   }
 
   // 最新体检数据
@@ -700,6 +738,114 @@ function formatHealthContext(name, data, scope) {
   }
 
   return lines.join('\n')
+}
+
+function formatContextDataItems(items) {
+  if (!Array.isArray(items)) return ''
+  return items
+    .map(item => {
+      const text = formatPlainValue(item?.value)
+      if (!item?.name || !text) return ''
+      return `${item.name}: ${text}${item.unit || ''}`
+    })
+    .filter(Boolean)
+    .join(', ')
+}
+
+// 只有章节里真的有内容时才输出标题，避免 prompt 里出现空的“基本信息/健康详情”段落。
+function pushSection(lines, title, sectionLines) {
+  if (!sectionLines.length) return
+  lines.push(`\n## ${title}`)
+  lines.push(...sectionLines)
+}
+
+// 普通字段只做空值过滤和数组/字符串展开，不做字典映射，适合身高、体重、地址这类原始值。
+function pushPlainField(lines, label, value, unit = '') {
+  const text = formatPlainValue(value)
+  if (!text) return
+  lines.push(`${label}：${text}${unit}`)
+}
+
+// 字典字段会把后端编码值转换成页面同款中文/英文标签，适合 checkbox、select 这类字段。
+function pushMappedField(lines, label, value, optionsFactory) {
+  const text = formatMappedValue(value, optionsFactory)
+  if (!text) return
+  lines.push(`${label}：${text}`)
+}
+
+function formatPlainValue(value) {
+  const values = normalizeValueList(value)
+  return values.length ? values.join('、') : ''
+}
+
+function formatMappedValue(value, optionsFactory) {
+  const values = normalizeValueList(value)
+  if (!values.length) return ''
+  const optionMap = buildOptionMap(optionsFactory)
+  return values.map(item => optionMap.get(String(item)) || item).filter(Boolean).join('、')
+}
+
+function buildOptionMap(optionsFactory) {
+  const options = typeof optionsFactory === 'function' ? optionsFactory() : optionsFactory
+  return new Map((options || []).map(item => [String(item.value), item.label]))
+}
+
+// 统一把后端可能返回的数组、逗号字符串、JSON 字符串、{ label/value/name } 对象整理成可读数组。
+function normalizeValueList(value) {
+  if (!hasMeaningfulValue(value)) return []
+  if (Array.isArray(value)) {
+    return value.flatMap(item => normalizeValueList(item))
+  }
+  if (typeof value === 'object') {
+    if (hasMeaningfulValue(value.label)) return normalizeValueList(value.label)
+    if (hasMeaningfulValue(value.name)) return normalizeValueList(value.name)
+    if (hasMeaningfulValue(value.value)) return normalizeValueList(value.value)
+    return []
+  }
+  if (typeof value === 'string') {
+    const trimmed = value.trim()
+    if (!hasMeaningfulValue(trimmed)) return []
+    if ((trimmed.startsWith('[') && trimmed.endsWith(']')) || (trimmed.startsWith('{') && trimmed.endsWith('}'))) {
+      try {
+        return normalizeValueList(JSON.parse(trimmed))
+      } catch {
+        return [trimmed]
+      }
+    }
+    return trimmed.split(/[,，]/).map(item => item.trim()).filter(hasMeaningfulValue)
+  }
+  return [String(value)]
+}
+
+// prompt 里不应该喂空数组、空对象、空字符串或字符串形式的 null/undefined。
+function hasMeaningfulValue(value) {
+  if (value === null || value === undefined) return false
+  if (Array.isArray(value)) return value.some(hasMeaningfulValue)
+  if (typeof value === 'object') return Object.keys(value).length > 0
+  if (typeof value === 'string') {
+    const trimmed = value.trim()
+    return trimmed !== '' && trimmed !== '[]' && trimmed !== '{}' && trimmed !== 'null' && trimmed !== 'undefined'
+  }
+  return true
+}
+
+// 基础档案里血型保存的是编码，这里补成本页面使用的固定映射。
+function bloodTypeOptions() {
+  return [
+    { value: '1', label: 'A' },
+    { value: '2', label: 'B' },
+    { value: '3', label: 'AB' },
+    { value: '4', label: 'O' }
+  ]
+}
+
+// RH 血型同样是编码值，转成和档案表单一致的显示文案。
+function rhTypeOptions() {
+  return [
+    { value: '1', label: t('views.urine.positive') },
+    { value: '2', label: t('views.urine.negative') },
+    { value: '3', label: t('views.bp.status.unknown') }
+  ]
 }
 
 // ==================== 复制 ====================

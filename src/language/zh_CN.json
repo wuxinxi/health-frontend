@@ -313,6 +313,7 @@
     "promptMotherHistory": "母亲病史",
     "promptLatestCheckups": "最新体检数据",
     "promptTrendRecent": "历史趋势（近10次）",
+    "promptYearUnit": "年",
     "stats": {
       "mode": "响应模式",
       "session": "当前会话",
