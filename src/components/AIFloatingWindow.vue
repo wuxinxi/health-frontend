@@ -632,6 +632,14 @@ async function handleSend() {
       const ctxRes = await getResidentContext(residentChip.value.id, scope)
       const healthData = ctxRes?.data || ctxRes
       if (healthData) {
+        // 从详情页直接导入时可能缺少性别和年龄，在这里补全以供打印/显示使用
+        if (residentChip.value.gender === undefined || residentChip.value.age === undefined) {
+          residentChip.value = {
+            ...residentChip.value,
+            gender: healthData.gender,
+            age: healthData.age
+          }
+        }
         const ctxText = formatHealthContext(residentChip.value.name, healthData, scope)
         aiPrompt = ctxText + '\n\n' + t('chat.promptUserQuestion', { question: displayContent })
       }
@@ -674,7 +682,9 @@ function formatHealthContext(name, data, scope) {
   // 基本信息
   const basicLines = []
   pushPlainField(basicLines, t('chat.promptGender'), data.gender)
-  pushPlainField(basicLines, t('user.age'), data.age, t('user.ageSuffix'))
+  if (data.age) {
+    basicLines.push(`${t('user.age')}：${data.age}岁 (Age: ${data.age})`)
+  }
   pushSection(lines, t('chat.promptBasicInfo'), basicLines)
 
   // 基础档案
@@ -766,7 +776,7 @@ function formatContextDataItems(items) {
     .map(item => {
       const text = formatPlainValue(item?.value)
       if (!item?.name || !text) return ''
-      return `${item.name}: ${text}${item.unit || ''}`
+      return `${item.name}: ${text}${item.unit ? ' ' + item.unit : ''}`
     })
     .filter(Boolean)
     .join(', ')
@@ -783,7 +793,7 @@ function pushSection(lines, title, sectionLines) {
 function pushPlainField(lines, label, value, unit = '') {
   const text = formatPlainValue(value)
   if (!text) return
-  lines.push(`${label}：${text}${unit}`)
+  lines.push(`${label}：${text}${unit ? ' ' + unit : ''}`)
 }
 
 // 字典字段会把后端编码值转换成页面同款中文/英文标签，适合 checkbox、select 这类字段。

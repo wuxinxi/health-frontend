@@ -91,12 +91,17 @@
                   total: message.usage.total_tokens ?? '-'
                 }) }}
               </span>
-              <button type="button" class="action-btn" :title="$t('chat.copyAnswer')" @click="$emit('copy', { message, type: 'markdown' })">
-                <el-icon><CopyDocument /></el-icon>
-              </button>
-              <button type="button" class="action-btn" :title="$t('chat.copyPlainAnswer')" @click="$emit('copy', { message, type: 'plain' })">
-                <el-icon><DocumentCopy /></el-icon>
-              </button>
+              <div class="action-btn-group">
+                <button type="button" class="action-btn" :title="$t('chat.copyAnswer')" @click="$emit('copy', { message, type: 'markdown' })">
+                  <el-icon><CopyDocument /></el-icon>
+                </button>
+                <button type="button" class="action-btn" :title="$t('chat.copyPlainAnswer')" @click="$emit('copy', { message, type: 'plain' })">
+                  <el-icon><DocumentCopy /></el-icon>
+                </button>
+                <button v-if="residentChip" type="button" class="action-btn" title="导出报告" @click="handlePrintReport(message)">
+                  <el-icon><Printer /></el-icon>
+                </button>
+              </div>
             </div>
           </div>
 
@@ -310,9 +315,10 @@
 <script setup>
 import MarkdownViewer from '@/components/MarkdownViewer/index.vue'
 import ThinkingContent from '@/components/ThinkingContent.vue'
+import { printAIReport } from '@/utils/printReport'
 import {
   ArrowDown, ChatDotRound, Close, CopyDocument, DocumentCopy,
-  FolderOpened, Paperclip, PictureRounded, User, VideoPause, DataAnalysis
+  FolderOpened, Paperclip, PictureRounded, User, VideoPause, DataAnalysis, Printer
 } from '@element-plus/icons-vue'
 import { nextTick, ref, watch } from 'vue'
 
@@ -407,6 +413,16 @@ watch(() => props.activeSearchIndex, (index) => {
     })
   })
 })
+
+function handlePrintReport(message) {
+  if (!props.residentChip) return
+
+  const msgEl = messageScrollerRef.value?.querySelector(`[data-msg-id="${message.id}"]`)
+  const contentEl = msgEl?.querySelector('.answer-body .markdown-content')
+  if (!contentEl) return
+
+  printAIReport(props.residentChip, contentEl.innerHTML)
+}
 
 defineExpose({ messageScrollerRef, editableRef, deleteExpandedContext })
 </script>
@@ -601,16 +617,23 @@ defineExpose({ messageScrollerRef, editableRef, deleteExpandedContext })
 /* ==================== 消息操作 ==================== */
 .msg-actions {
   display: flex;
-  align-items: center;
-  gap: 8px;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
   margin-top: 8px;
   padding-top: 6px;
   border-top: 1px dashed #f0f0f0;
 }
 .usage-info {
+  width: 100%;
   font-size: 11px;
   color: #aaa;
-  margin-right: auto;
+  text-align: left;
+}
+.action-btn-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
 .action-btn {
   display: grid;
