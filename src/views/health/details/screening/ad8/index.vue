@@ -14,6 +14,8 @@ import TrendCard from '@/components/HealthDetail/TrendCard.vue'
 import AiSuggestionCard from '@/components/HealthDetail/AiSuggestionCard.vue'
 import BaseLayout from '@/components/HealthDetail/BaseLayout.vue'
 import IndicatorCard from '@/components/HealthDetail/IndicatorCard.vue'
+import { useHealthContext } from '@/composables/useHealthContext'
+import { CHECK_TYPE } from '@/constants/check_type_constants'
 
 import { getArchiveById } from "@/api/health/archive"
 import { getInfoByCheckupId, getListByLatest } from "@/api/health/ad8"
@@ -97,6 +99,19 @@ function getAd8ListByLatest(query) {
 // AI 建议
 const aiEvaluation = ref('')
 const suggestions = ref('')
+
+// 注册 AI 上下文
+useHealthContext(computed(() => {
+  if (!userInfo.value.id || indicators.value[0].value === '') return null
+  return {
+    type: CHECK_TYPE.AD8_SCREENING,
+    typeName: i18n.global.t('route.ad8'),
+    residentId: userInfo.value.id,
+    residentName: userInfo.value.name,
+    checkTime: checkTime.value,
+    data: indicators.value.map(item => ({ name: item.name, value: item.value, unit: item.unit }))
+  }
+}))
 
 </script>
 

@@ -39,6 +39,7 @@
 
 <script setup name="MedicalScal90Detail">
 import { ref, reactive, onMounted, computed } from 'vue';
+import { CHECK_TYPE } from '@/constants/check_type_constants'
 import { useHealthContext } from '@/composables/useHealthContext';
 import { getArchiveById } from "@/api/health/archive";
 import { getInfoByCheckupId, getListByLatest } from "@/api/health/scl90";
@@ -75,7 +76,7 @@ const suggestions = ref([])
  useHealthContext(computed(() => {
    if (!userInfo.value.id || !data.value.measuredAt) return null
    return {
-     type: 'SCL90',
+     type: CHECK_TYPE.SCL90,
      typeName: i18n.global.t('views.scl90.title'),
      residentId: userInfo.value.id,
      residentName: userInfo.value.name,

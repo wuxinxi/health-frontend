@@ -20,6 +20,7 @@
 
 <script setup name="MedicalBfDetail">
 import { onMounted, ref, reactive, computed } from 'vue'
+import { CHECK_TYPE } from '@/constants/check_type_constants'
 import { useHealthContext } from '@/composables/useHealthContext'
 import AiSuggestionCard from '@/components/HealthDetail/AiSuggestionCard.vue'
 import BaseLayout from '@/components/HealthDetail/BaseLayout.vue'
@@ -57,7 +58,7 @@ const lipidIndicators = ref([
  useHealthContext(computed(() => {
    if (!userInfo.value.id || lipidIndicators.value[0].value === 0) return null
    return {
-     type: 'BF',
+     type: CHECK_TYPE.BF,
      typeName: i18n.global.t('views.bf.title'),
      residentId: userInfo.value.id,
      residentName: userInfo.value.name,

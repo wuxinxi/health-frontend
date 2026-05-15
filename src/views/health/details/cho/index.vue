@@ -20,6 +20,7 @@
 
 <script setup name="MedicalChoDetail">
 import { onMounted, ref, reactive, computed } from 'vue'
+import { CHECK_TYPE } from '@/constants/check_type_constants'
 import { useHealthContext } from '@/composables/useHealthContext'
 import BaseLayout from '@/components/HealthDetail/BaseLayout.vue'
 import IndicatorCard from '@/components/HealthDetail/IndicatorCard.vue'
@@ -54,7 +55,7 @@ const cholesterolIndicators = ref([
 useHealthContext(computed(() => {
   if (!userInfo.value.id || cholesterolIndicators.value[0].value === 0) return null
   return {
-    type: 'CHO',
+    type: CHECK_TYPE.CHO,
     typeName: i18n.global.t('views.cho.title'),
     residentId: userInfo.value.id,
     residentName: userInfo.value.name,

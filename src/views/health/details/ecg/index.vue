@@ -32,6 +32,7 @@
 
 <script setup name="MedicalEcgDetail">
 import { onMounted, ref, reactive, computed } from 'vue'
+import { CHECK_TYPE } from '@/constants/check_type_constants'
 import { useHealthContext } from '@/composables/useHealthContext'
 import AiSuggestionCard from '@/components/HealthDetail/AiSuggestionCard.vue'
 import BaseLayout from '@/components/HealthDetail/BaseLayout.vue'
@@ -72,7 +73,7 @@ const ecgIndicators = ref([
  useHealthContext(computed(() => {
    if (!userInfo.value.id || ecgIndicators.value[0].value === 0) return null
    return {
-     type: 'ECG',
+     type: CHECK_TYPE.ECG,
      typeName: i18n.global.t('views.ecg.title'),
      residentId: userInfo.value.id,
      residentName: userInfo.value.name,

@@ -20,7 +20,8 @@
 
 <script setup name="MedicalHemoglobinDetail">
 import { onMounted, reactive, ref, computed } from 'vue';
-import { useHealthContext } from '@/composables/useHealthContext';
+import { useHealthContext } from '@/composables/useHealthContext'
+import { CHECK_TYPE } from '@/constants/check_type_constants';
 import AiSuggestionCard from '@/components/HealthDetail/AiSuggestionCard.vue';
 import BaseLayout from '@/components/HealthDetail/BaseLayout.vue';
 import IndicatorCard from '@/components/HealthDetail/IndicatorCard.vue';
@@ -57,7 +58,7 @@ const indicators = ref([
  useHealthContext(computed(() => {
    if (!userInfo.value.id || indicators.value[0].value === 0) return null
    return {
-     type: 'HEMOGLOBIN',
+     type: CHECK_TYPE.XHDB,
      typeName: i18n.global.t('views.hemoglobin.title'),
      residentId: userInfo.value.id,
      residentName: userInfo.value.name,

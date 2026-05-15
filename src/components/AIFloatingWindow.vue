@@ -88,8 +88,8 @@
         @toggle-thoughts="chat.toggleThoughts"
         @config-close="chat.showConfigPanel.value = false"
         @config-apply="chat.applyConfig"
-        @config-reset-session="chat.resetSession"
-        @config-clear-messages="chat.clearMessages"
+        @config-reset-session="resetChatSession"
+        @config-clear-messages="clearConversation"
         @select-resident="selectResident"
         @search-item-hover="activeSearchIndex = $event"
         @editable-input="onEditableInput"
@@ -132,6 +132,9 @@ const showContextHint = ref(false)
 const contextHintMode = ref('import')
 // 记录用户已忽略的上下文（仅在当前页面生效，切页后重置）
 const dismissedContextKey = ref(null)
+// 多轮会话中，记录已经注入过的上下文，避免每一轮重复喂同一批数据
+const injectedContextKeys = ref(new Set())
+const lastInjectedResidentContextSignature = ref('')
 
 // 是否在聊天记录中已有 context 消息
 const hasContextMessages = computed(() => {
@@ -157,6 +160,48 @@ function getLatestContextMessage() {
 function contextKey(ctx) {
   if (!ctx) return null
   return `${ctx.type}|${ctx.residentId}|${ctx.checkTime}`
+}
+
+function contextDataKey(ctx) {
+  return contextKey(ctx)
+}
+
+function getPendingContextMessages(allCtxMsgs) {
+  if (!chat.multiTurnEnabled.value || !chat.sessionId.value) {
+    return allCtxMsgs
+  }
+  return allCtxMsgs.filter(ctx => !injectedContextKeys.value.has(contextDataKey(ctx)))
+}
+
+function buildResidentContextSignature(scope) {
+  const existingCtx = getLatestContextMessage()
+  return JSON.stringify({
+    residentId: residentChip.value?.id || existingCtx?.residentId || null,
+    scope
+  })
+}
+
+function shouldInjectResidentContext(signature) {
+  if (!signature) return false
+  if (!chat.multiTurnEnabled.value) return true
+  if (!chat.sessionId.value) return true
+  return lastInjectedResidentContextSignature.value !== signature
+}
+
+function clearInjectedContextState() {
+  injectedContextKeys.value = new Set()
+  lastInjectedResidentContextSignature.value = ''
+}
+
+function clearConversation() {
+  chat.clearMessages()
+  clearInjectedContextState()
+  residentChip.value = null
+}
+
+function resetChatSession() {
+  chat.resetSession()
+  clearInjectedContextState()
 }
 
 // ==================== 窗口状态 ====================
@@ -192,6 +237,13 @@ function evaluateContextHint() {
   
   // 如果本次页面浏览中用户已忽略，不再提示
   if (dismissedContextKey.value === currentKey) {
+    showContextHint.value = false
+    return
+  }
+
+  // 如果完全相同的数据已经导入过，不再提示
+  const alreadyImported = getAllContextMessages().some(m => contextKey(m) === currentKey)
+  if (alreadyImported) {
     showContextHint.value = false
     return
   }
@@ -243,6 +295,8 @@ function switchResidentAndImport() {
   chat.clearMessages()
   // 重置 AI 会话
   chat.resetSession()
+  // 清空已注入上下文记录，避免新居民沿用旧会话状态
+  clearInjectedContextState()
   // 切换居民
   residentChip.value = { id: ctx.residentId, name: ctx.residentName }
   
@@ -261,7 +315,7 @@ function doImport(ctx) {
     residentName: ctx.residentName,
     checkTime: ctx.checkTime,
     data: ctx.data,
-    createdAt: chat.formatTime()
+    createdAt: formatImportDateTime()
   })
   
   showContextHint.value = false
@@ -272,12 +326,10 @@ function doImport(ctx) {
   scopeTrend.value = false
   scopeTypes.value = []
   
-  // 自动填充居民信息
-  if (!residentChip.value) {
-    residentChip.value = {
-      id: ctx.residentId,
-      name: ctx.residentName
-    }
+  // 导入数据后，顶部目标居民始终与当前导入数据保持一致
+  residentChip.value = {
+    id: ctx.residentId,
+    name: ctx.residentName
   }
   
   chat.scrollToBottom()
@@ -287,6 +339,12 @@ function dismissContextHint() {
   showContextHint.value = false
   const current = contextStore.currentContext
   dismissedContextKey.value = contextKey(current)
+}
+
+function formatImportDateTime() {
+  const date = new Date()
+  const pad = value => String(value).padStart(2, '0')
+  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())} ${pad(date.getHours())}:${pad(date.getMinutes())}`
 }
 
 // ==================== 快捷提问 ====================
@@ -493,7 +551,6 @@ function extractEditableText() {
 function clearInput() {
   const el = chatPanelRef.value?.editableRef
   if (el) el.textContent = ''
-  residentChip.value = null
 }
 
 // ==================== 发送 ====================
@@ -513,14 +570,20 @@ async function handleSend() {
     url: item.preview || item.name
   }))
 
-  // 构建居民健康上下文并注入 prompt
   let aiPrompt = displayContent
-  if (residentChip.value) {
-    const scope = {
-      latest: scopeLatest.value,
-      trend: scopeTrend.value,
-      types: scopeTypes.value
-    }
+  const scope = {
+    latest: scopeLatest.value,
+    trend: scopeTrend.value,
+    types: scopeTypes.value
+  }
+  const allCtxMsgs = getAllContextMessages()
+  const pendingCtxMsgs = getPendingContextMessages(allCtxMsgs)
+  const residentContextSignature = buildResidentContextSignature(scope)
+  const injectResidentContext = shouldInjectResidentContext(residentContextSignature)
+  const injectImportedContext = pendingCtxMsgs.length > 0
+
+  // 构建居民健康上下文并注入 prompt。多轮会话里同一居民档案只注入一次。
+  if (residentChip.value && injectResidentContext) {
     try {
       const ctxRes = await getResidentContext(residentChip.value.id, scope)
       const healthData = ctxRes?.data || ctxRes
@@ -533,14 +596,13 @@ async function handleSend() {
     }
   }
 
-  // 从聊天记录中提取所有已导入的健康数据，注入到 prompt
-  const allCtxMsgs = getAllContextMessages()
-  if (allCtxMsgs.length > 0) {
-    const sections = allCtxMsgs.map(ctx => {
+  // 从聊天记录中提取尚未注入的健康数据，避免新导入时把旧数据重复喂给多轮会话
+  if (injectImportedContext) {
+    const sections = pendingCtxMsgs.map(ctx => {
       const dataText = ctx.data.map(d => `${d.name}: ${d.value}${d.unit}`).join(', ')
       return `【${ctx.typeName}】(${ctx.checkTime}) ${dataText}`
     })
-    const hiddenPrompt = `\n\n【补充上下文 - 已导入的体检数据】\n居民：${allCtxMsgs[0].residentName}\n${sections.join('\n')}\n请结合以上所有体检数据综合分析并回答用户。`
+    const hiddenPrompt = `\n\n【补充上下文 - 新导入的体检数据】\n居民：${pendingCtxMsgs[0].residentName}\n${sections.join('\n')}\n请结合当前会话中已有信息和以上新导入数据回答用户。`
     aiPrompt += hiddenPrompt
   }
 
@@ -549,7 +611,17 @@ async function handleSend() {
   if (aiPrompt !== displayContent) extraBody.aiPrompt = aiPrompt
   if (resident) extraBody.resident = resident
   clearInput()
-  await chat.sendMessage(displayContent, attachments, extraBody)
+  const sentSuccessfully = await chat.sendMessage(displayContent, attachments, extraBody)
+  if (sentSuccessfully && chat.multiTurnEnabled.value && chat.sessionId.value) {
+    if (injectResidentContext) {
+      lastInjectedResidentContextSignature.value = residentContextSignature
+    }
+    if (injectImportedContext) {
+      const nextKeys = new Set(injectedContextKeys.value)
+      pendingCtxMsgs.forEach(ctx => nextKeys.add(contextDataKey(ctx)))
+      injectedContextKeys.value = nextKeys
+    }
+  }
 }
 
 function formatHealthContext(name, data, scope) {

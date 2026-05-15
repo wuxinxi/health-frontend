@@ -58,6 +58,7 @@
 
 <script setup>
 import { ref, reactive, onMounted, computed } from 'vue'
+import { CHECK_TYPE } from '@/constants/check_type_constants'
 import { useHealthContext } from '@/composables/useHealthContext'
 import { getArchiveById } from "@/api/health/archive"
 import { getInfoByCheckupId, getListByLatest } from "@/api/health/urine"
@@ -104,7 +105,7 @@ const urineIndicators = ref([
    ]
    const otherData = urineIndicators.value.map(item => ({ name: item.name, value: item.value, unit: '' }))
    return {
-     type: 'URINE',
+     type: CHECK_TYPE.UE,
      typeName: i18n.global.t('views.urine.title'),
      residentId: userInfo.value.id,
      residentName: userInfo.value.name,

@@ -46,6 +46,8 @@
 import TrendCard from '@/components/HealthDetail/TrendCard.vue'
 import AiSuggestionCard from '@/components/HealthDetail/AiSuggestionCard.vue'
 import BaseLayout from '@/components/HealthDetail/BaseLayout.vue'
+import { useHealthContext } from '@/composables/useHealthContext'
+import { CHECK_TYPE } from '@/constants/check_type_constants'
 
 import { getArchiveById } from "@/api/health/archive"
 import { getInfoByCheckupId, getListByLatest } from "@/api/health/mmse"
@@ -148,6 +150,26 @@ function getMmseListByLatest(query) {
 // AI 建议
 const aiEvaluation = ref('')
 const suggestions = ref('')
+
+// 注册 AI 上下文
+useHealthContext(computed(() => {
+  if (!userInfo.value.id || !mmseData.value.rawScore) return null
+  
+  const data = [
+    { name: i18n.global.t('views.mmse.rawScore'), value: mmseData.value.rawScore, unit: '' },
+    { name: i18n.global.t('views.mmse.correctedScore'), value: mmseData.value.correctedScore, unit: '' },
+    { name: i18n.global.t('views.scl90.result'), value: resultText.value, unit: '' }
+  ]
+  
+  return {
+    type: CHECK_TYPE.MMSE_SCREENING,
+    typeName: i18n.global.t('route.mmse'),
+    residentId: userInfo.value.id,
+    residentName: userInfo.value.name,
+    checkTime: checkTime.value,
+    data: data
+  }
+}))
 
 </script>
 

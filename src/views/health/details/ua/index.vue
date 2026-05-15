@@ -20,6 +20,7 @@
 
 <script setup name="MedicalUaDetail">
 import { onMounted, reactive, ref, computed } from 'vue'
+import { CHECK_TYPE } from '@/constants/check_type_constants'
 import { useHealthContext } from '@/composables/useHealthContext'
 import AiSuggestionCard from '@/components/HealthDetail/AiSuggestionCard.vue'
 import BaseLayout from '@/components/HealthDetail/BaseLayout.vue'
@@ -56,7 +57,7 @@ const indicators = ref([
  useHealthContext(computed(() => {
    if (!userInfo.value.id || indicators.value[0].value === 0) return null
    return {
-     type: 'UA',
+     type: CHECK_TYPE.UA,
      typeName: i18n.global.t('views.ua.title'),
      residentId: userInfo.value.id,
      residentName: userInfo.value.name,

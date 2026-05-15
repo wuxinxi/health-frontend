@@ -79,6 +79,7 @@
 
 <script setup>
 import { ref, reactive, onMounted, computed } from 'vue'
+import { CHECK_TYPE } from '@/constants/check_type_constants'
 import { useHealthContext } from '@/composables/useHealthContext'
 import { useRoute } from 'vue-router'
 import { getArchiveById } from "@/api/health/archive"
@@ -114,7 +115,7 @@ const lungIndicators = ref([
  useHealthContext(computed(() => {
    if (!userInfo.value.id || !lungIndicators.value[0].value) return null
    return {
-     type: 'LUNG',
+     type: CHECK_TYPE.LUNG,
      typeName: i18n.global.t('route.lung'),
      residentId: userInfo.value.id,
      residentName: userInfo.value.name,

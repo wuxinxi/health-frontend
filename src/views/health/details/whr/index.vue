@@ -20,6 +20,7 @@
 
 <script setup name="MedicalWhrDetail">
 import { onMounted, ref, reactive, computed } from 'vue'
+import { CHECK_TYPE } from '@/constants/check_type_constants'
 import { useHealthContext } from '@/composables/useHealthContext'
 import AiSuggestionCard from '@/components/HealthDetail/AiSuggestionCard.vue'
 import BaseLayout from '@/components/HealthDetail/BaseLayout.vue'
@@ -58,7 +59,7 @@ const whrIndicators = ref([
  useHealthContext(computed(() => {
    if (!userInfo.value.id || whrIndicators.value[0].value === 0) return null
    return {
-     type: 'WHR',
+     type: CHECK_TYPE.WAIST,
      typeName: i18n.global.t('views.whr.title'),
      residentId: userInfo.value.id,
      residentName: userInfo.value.name,

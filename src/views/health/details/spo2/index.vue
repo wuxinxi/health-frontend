@@ -20,6 +20,7 @@
 
 <script setup name="MedicalSpoDetail">
 import { onMounted, ref, reactive, computed } from 'vue'
+import { CHECK_TYPE } from '@/constants/check_type_constants'
 import { useHealthContext } from '@/composables/useHealthContext'
 import BaseLayout from '@/components/HealthDetail/BaseLayout.vue'
 import IndicatorCard from '@/components/HealthDetail/IndicatorCard.vue'
@@ -55,7 +56,7 @@ const spo2Indicators = ref([
 useHealthContext(computed(() => {
   if (!userInfo.value.id || spo2Indicators.value[0].value === 0) return null
   return {
-    type: 'BO',
+    type: CHECK_TYPE.BO,
     typeName: i18n.global.t('views.spo2.title'),
     residentId: userInfo.value.id,
     residentName: userInfo.value.name,

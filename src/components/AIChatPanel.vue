@@ -43,7 +43,7 @@
         </div>
 
         <div class="msg-box">
-          <div class="msg-meta">
+          <div v-if="message.role !== 'context'" class="msg-meta">
             <span>{{ message.role === 'assistant' ? $t('chat.assistantLabel') : message.role === 'context' ? '系统' : $t('chat.userLabel') }}</span>
             <span class="msg-time">{{ message.createdAt }}</span>
           </div>
@@ -107,20 +107,31 @@
 
           <!-- context (imported health data) -->
           <div v-else-if="message.role === 'context'" class="msg-context">
-            <div class="context-card">
-              <div class="context-card__header">
-                <el-icon><DataAnalysis /></el-icon>
-                <span class="context-card__title">已导入数据</span>
-                <el-tag size="small" type="success" effect="plain">{{ message.typeName }}</el-tag>
+            <div class="context-card" :class="{ 'context-card--expanded': isContextExpanded(message) }">
+              <div class="context-card__summary">
+                <div class="context-card__summary-main">
+                  <el-icon><DataAnalysis /></el-icon>
+                  <span class="context-card__title">已导入</span>
+                  <el-tag size="small" type="success" effect="plain">{{ message.typeName }}</el-tag>
+                </div>
+                <div class="context-card__summary-meta">
+                  <span>{{ contextDisplayTime(message) }}</span>
+                  <button type="button" class="context-card__view" @click="toggleContextExpanded(message)">
+                    {{ isContextExpanded(message) ? '收起' : '查看' }}
+                  </button>
+                </div>
               </div>
-              <div class="context-card__info">
-                <span>居民：{{ message.residentName }}</span>
-                <span>时间：{{ message.checkTime }}</span>
-              </div>
-              <div class="context-card__data">
-                <span v-for="(item, idx) in message.data" :key="idx" class="context-card__metric">
-                  {{ item.name }}: <strong>{{ item.value }}</strong>{{ item.unit }}
-                </span>
+
+              <div v-if="isContextExpanded(message)" class="context-card__detail">
+                <div class="context-card__info">
+                  <span>居民：{{ message.residentName }}</span>
+                  <span>时间：{{ message.checkTime }}</span>
+                </div>
+                <div class="context-card__data">
+                  <span v-for="(item, idx) in message.data" :key="idx" class="context-card__metric">
+                    {{ item.name }}: <strong>{{ item.value }}</strong>{{ item.unit }}
+                  </span>
+                </div>
               </div>
             </div>
           </div>
@@ -338,6 +349,24 @@ const editableRef = ref(null)
 const searchItemRefs = ref([])
 
 const scopeTypesVisible = ref(false)
+const expandedContextMap = ref({})
+
+function isContextExpanded(message) {
+  return Boolean(expandedContextMap.value[message.id])
+}
+
+function toggleContextExpanded(message) {
+  expandedContextMap.value = {
+    ...expandedContextMap.value,
+    [message.id]: !expandedContextMap.value[message.id]
+  }
+}
+
+function contextDisplayTime(message) {
+  const text = message.createdAt || message.checkTime || ''
+  const timeMatch = String(text).match(/(\d{2}:\d{2})(?::\d{2})?/)
+  return timeMatch ? timeMatch[1] : text
+}
 
 function setSearchItemRef(el, index) {
   if (el) {
@@ -473,16 +502,18 @@ defineExpose({ messageScrollerRef, editableRef })
   width: 32px;
   height: 32px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #ede9fe, #f5f3ff);
+  background: linear-gradient(135deg, #7c3aed, #6366f1);
   display: grid;
   place-items: center;
-  color: #7c3aed;
+  color: #fff;
   flex-shrink: 0;
   font-size: 16px;
+  box-shadow: 0 2px 8px rgba(124, 58, 237, 0.2);
 }
 .msg-row--user .msg-avatar {
-  background: linear-gradient(135deg, #e0e7ff, #eef2ff);
-  color: #4f46e5;
+  background: linear-gradient(135deg, #3b82f6, #2563eb);
+  color: #fff;
+  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.2);
 }
 .msg-box {
   max-width: 85%;
@@ -1093,27 +1124,83 @@ defineExpose({ messageScrollerRef, editableRef })
 /* ==================== 导入数据卡片 ==================== */
 .msg-row--context .msg-avatar {
   background: linear-gradient(135deg, #10b981, #059669);
+  color: #fff;
+  box-shadow: 0 2px 8px rgba(16, 185, 129, 0.2);
 }
 .msg-row--context .msg-box {
-  width: 85%;
+  width: auto;
+  max-width: min(520px, 85%);
 }
 .context-card {
-  background: linear-gradient(135deg, #f0fdf4, #ecfdf5);
-  border: 1px solid #bbf7d0;
-  border-radius: 10px;
-  padding: 12px 14px;
+  background: #ffffff;
+  border: 1px solid #d1fae5;
+  border-radius: 8px;
+  padding: 8px 10px;
   font-size: 13px;
+  box-shadow: 0 1px 4px rgba(16, 185, 129, 0.08);
+  width: fit-content;
+  max-width: 100%;
+  box-sizing: border-box;
 }
-.context-card__header {
+.context-card--expanded {
+  background: linear-gradient(135deg, #f0fdf4, #ecfdf5);
+  padding: 10px 12px;
+  width: min(520px, 100%);
+}
+.context-card__summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.context-card__summary-main {
+  flex: 1;
+  min-width: 0;
   display: flex;
   align-items: center;
   gap: 6px;
-  margin-bottom: 8px;
   color: #059669;
   font-weight: 600;
 }
 .context-card__title {
-  flex: 1;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+.context-card__summary-main :deep(.el-tag) {
+  max-width: 120px;
+  min-width: 0;
+}
+.context-card__summary-main :deep(.el-tag__content) {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.context-card__summary-meta {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: #6b7280;
+}
+.context-card__view {
+  border: none;
+  background: transparent;
+  color: #059669;
+  font-size: 12px;
+  line-height: 1;
+  padding: 0;
+  cursor: pointer;
+}
+.context-card__view:hover {
+  color: #047857;
+  text-decoration: underline;
+}
+.context-card__detail {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px dashed #bbf7d0;
 }
 .context-card__info {
   display: flex;
@@ -1139,5 +1226,20 @@ defineExpose({ messageScrollerRef, editableRef })
 .context-card__metric strong {
   color: #059669;
   font-weight: 600;
+}
+
+@media (max-width: 520px) {
+  .context-card__summary {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .context-card__summary-meta {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .context-card__info {
+    flex-direction: column;
+    gap: 4px;
+  }
 }
 </style>

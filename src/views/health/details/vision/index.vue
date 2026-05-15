@@ -40,6 +40,7 @@
 
 <script setup name="MedicalVisionDetail">
 import { onMounted, ref, reactive, computed } from 'vue'
+import { CHECK_TYPE } from '@/constants/check_type_constants'
 import { useHealthContext } from '@/composables/useHealthContext'
 import BaseLayout from '@/components/HealthDetail/BaseLayout.vue'
 import ReferenceRangeCard from '@/components/HealthDetail/ReferenceRangeCard.vue'
@@ -76,7 +77,7 @@ const rightEyeIndicators = ref([])
    const leftData = leftEyeIndicators.value.map(item => ({ name: `左眼-${item.name}`, value: item.value, unit: item.unit }))
    const rightData = rightEyeIndicators.value.map(item => ({ name: `右眼-${item.name}`, value: item.value, unit: item.unit }))
    return {
-     type: 'VISION',
+     type: CHECK_TYPE.VISION,
      typeName: i18n.global.t('views.vision.title'),
      residentId: userInfo.value.id,
      residentName: userInfo.value.name,

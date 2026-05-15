@@ -54,6 +54,7 @@
 
 <script setup name="MedicalScal90Detail">
 import { onMounted, ref, computed } from 'vue';
+import { CHECK_TYPE } from '@/constants/check_type_constants'
 import { useHealthContext } from '@/composables/useHealthContext';
 import { getArchiveById } from "@/api/health/archive";
 import { getInfoByCheckupId } from "@/api/health/diagnosis";
@@ -75,7 +76,7 @@ const suggestions = ref([])
 useHealthContext(computed(() => {
   if (!userInfo.value.id || !data.value.measuredAt) return null
   return {
-    type: 'DIAGNOSIS',
+    type: CHECK_TYPE.DIAGNOSIS,
     typeName: i18n.global.t('views.mediaDiagnosis.title'),
     residentId: userInfo.value.id,
     residentName: userInfo.value.name,

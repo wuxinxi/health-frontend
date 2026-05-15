@@ -29,6 +29,7 @@ import TrendCard from '@/components/HealthDetail/TrendCard.vue'
 import { temperatureIndicatorRanges, temperatureReferenceData } from '@/config/indicatorRanges'
 import { onMounted, reactive, ref, computed } from 'vue'
 import { useHealthContext } from '@/composables/useHealthContext'
+import { CHECK_TYPE } from '@/constants/check_type_constants'
 
 import i18n from '@/language'
 import { useRoute } from 'vue-router'
@@ -54,7 +55,7 @@ const indicators = ref([
 useHealthContext(computed(() => {
   if (!userInfo.value.id || indicators.value[0].value === 0) return null
   return {
-    type: 'AH',
+    type: CHECK_TYPE.AH,
     typeName: i18n.global.t('views.temperature.title'),
     residentId: userInfo.value.id,
     residentName: userInfo.value.name,

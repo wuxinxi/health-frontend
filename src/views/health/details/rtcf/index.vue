@@ -21,6 +21,8 @@ import BodyCompositionVisual from '@/components/HealthDetail/BodyCompositionVisu
 import ReferenceRangeCard from '@/components/HealthDetail/ReferenceRangeCard.vue'
 import TrendCard from '@/components/HealthDetail/TrendCard.vue'
 import { rtcfReferenceData } from '@/config/indicatorRanges'
+import { useHealthContext } from '@/composables/useHealthContext'
+import { CHECK_TYPE } from '@/constants/check_type_constants'
 
 import { getArchiveById } from "@/api/health/archive"
 import { getInfoByCheckupId, getListByLatest } from "@/api/health/rtcf"
@@ -120,6 +122,54 @@ const chartData = reactive({
     }
   ]
 })
+
+// 注册 AI 上下文
+useHealthContext(computed(() => {
+  if (!userInfo.value.id || !rtcfData.value.weight) return null
+  
+  const data = [
+    { name: i18n.global.t('views.rtcf.bodyDetail.weight'), value: rtcfData.value.weight, unit: 'kg' },
+    { name: i18n.global.t('views.rtcf.bodyDetail.height'), value: rtcfData.value.height, unit: 'cm' },
+    { name: i18n.global.t('views.rtcf.chartData.bodyFat.label'), value: rtcfData.value.bodyFat, unit: '%' },
+    { name: i18n.global.t('views.rtcf.chartData.bmi.label'), value: rtcfData.value.bmi, unit: '' },
+    { name: i18n.global.t('views.rtcf.chartData.muscle.label'), value: rtcfData.value.muscle, unit: 'kg' },
+    { name: i18n.global.t('views.rtcf.bodyDetail.waterContent'), value: rtcfData.value.water, unit: '%' }
+  ]
+
+
+  if(rtcfData.value.muscleRate && rtcfData.value.muscleRate > 0) {
+    data.push({ name: i18n.global.t('views.rtcf.bodyDetail.muscleRate'), value: rtcfData.value.muscleRate, unit: '%' })
+  }
+
+  if(rtcfData.value.bmr && rtcfData.value.bmr > 0) {
+    data.push({ name: "基础代谢", value: rtcfData.value.bmr, unit: "kcal" })
+  }
+  
+  if(rtcfData.value.bodyFat && rtcfData.value.bodyFat > 0) {
+    data.push({ name: "总体脂肪", value: rtcfData.value.bodyFat, unit: "%" })
+  }
+
+  if(rtcfData.value.bone && rtcfData.value.bone > 0) {
+    data.push({ name: "骨量", value: rtcfData.value.bone, unit: "kg" })
+  }
+
+  if(rtcfData.value.sinew && rtcfData.value.sinew > 0) {
+    data.push({ name: "肌肉质量", value: rtcfData.value.sinew, unit: "kg" })
+  }
+  
+  if(rtcfData.value.score && rtcfData.value.score > 0) {
+    data.push({ name: "健康评分", value: rtcfData.value.score, unit: "" })
+  }
+  
+  return {
+    type: CHECK_TYPE.RTCF,
+    typeName: i18n.global.t('views.rtcf.title'),
+    residentId: userInfo.value.id,
+    residentName: userInfo.value.name,
+    checkTime: checkTime.value,
+    data: data
+  }
+}))
 </script>
 
 <style scoped>

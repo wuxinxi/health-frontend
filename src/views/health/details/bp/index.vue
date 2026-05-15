@@ -21,6 +21,7 @@
 <script setup name="MedicalBpDetail">
 import { onMounted, ref, reactive, computed } from 'vue'
 import { useHealthContext } from '@/composables/useHealthContext'
+import { CHECK_TYPE } from '@/constants/check_type_constants'
 import BaseLayout from '@/components/HealthDetail/BaseLayout.vue'
 import IndicatorCard from '@/components/HealthDetail/IndicatorCard.vue'
 import ReferenceRangeCard from '@/components/HealthDetail/ReferenceRangeCard.vue'
@@ -57,7 +58,7 @@ const indicators = ref([
 useHealthContext(computed(() => {
   if (!userInfo.value.id || indicators.value[0].value === 0) return null
   return {
-    type: 'BP',
+    type: CHECK_TYPE.BP,
     typeName: i18n.global.t('views.bp.title'),
     residentId: userInfo.value.id,
     residentName: userInfo.value.name,

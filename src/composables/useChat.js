@@ -114,12 +114,12 @@ export function useChat() {
   async function sendMessage(text, attachments = [], extraBody = {}) {
     if (!auth.hasPermi("health:ai:chat")) {
       ElMessage.warning("暂无 AI 聊天权限");
-      return;
+      return false;
     }
 
     if (!text) {
       ElMessage.warning(t("chat.promptRequired"));
-      return;
+      return false;
     }
 
     sending.value = true;
@@ -137,14 +137,16 @@ export function useChat() {
       }
 
       clearLocalAssets();
+      return !getLatestAssistantMessage()?.error;
     } catch (error) {
       if (error.name === "AbortError") {
         markLatestAssistantStopped();
-        return;
+        return false;
       }
       console.error(error);
       ElMessage.error(error?.message || t("chat.requestFailed"));
       markLatestAssistantError(error?.message || t("chat.requestFailed"));
+      return false;
     } finally {
       abortController = null;
       sending.value = false;
@@ -349,6 +351,12 @@ export function useChat() {
       error: true,
       content: message,
     });
+  }
+
+  function getLatestAssistantMessage() {
+    return [...messages.value]
+      .reverse()
+      .find((item) => item.role === "assistant");
   }
 
   function markLatestAssistantStopped() {
