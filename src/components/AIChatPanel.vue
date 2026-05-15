@@ -119,6 +119,15 @@
                   <button type="button" class="context-card__view" @click="toggleContextExpanded(message)">
                     {{ isContextExpanded(message) ? $t('common.collapse') : $t('common.viewDetail') }}
                   </button>
+                  <button
+                    v-if="!injectedContextKeys.has(contextDataKey(message))"
+                    type="button"
+                    class="context-card__remove"
+                    :title="$t('chat.removeImportedContext')"
+                    @click="$emit('remove-context', message)"
+                  >
+                    <el-icon><Close /></el-icon>
+                  </button>
                 </div>
               </div>
 
@@ -329,7 +338,8 @@ const props = defineProps({
   configDraft: { type: Object, default: () => ({}) },
   modelOptions: { type: Array, default: () => [] },
   statusDot: { type: String, default: 'idle' },
-  hasContextMessages: { type: Boolean, default: false }
+  hasContextMessages: { type: Boolean, default: false },
+  injectedContextKeys: { type: Object, default: () => new Set() }
 })
 
 defineEmits([
@@ -341,7 +351,7 @@ defineEmits([
   'clear-input', 'editable-input', 'editable-keydown',
   'editable-focus', 'editable-blur',
   'update:scopeLatest', 'update:scopeTrend', 'update:scopeTypes',
-  'refresh-prompts'
+  'refresh-prompts', 'remove-context'
 ])
 
 const messageScrollerRef = ref(null)
@@ -350,6 +360,11 @@ const searchItemRefs = ref([])
 
 const scopeTypesVisible = ref(false)
 const expandedContextMap = ref({})
+
+const contextDataKey = (ctx) => {
+  if (!ctx) return null
+  return `${ctx.type}|${ctx.residentId}|${ctx.checkTime}`
+}
 
 function isContextExpanded(message) {
   return Boolean(expandedContextMap.value[message.id])
@@ -360,6 +375,12 @@ function toggleContextExpanded(message) {
     ...expandedContextMap.value,
     [message.id]: !expandedContextMap.value[message.id]
   }
+}
+
+function deleteExpandedContext(messageId) {
+  const next = { ...expandedContextMap.value }
+  delete next[messageId]
+  expandedContextMap.value = next
 }
 
 function contextDisplayTime(message) {
@@ -387,7 +408,7 @@ watch(() => props.activeSearchIndex, (index) => {
   })
 })
 
-defineExpose({ messageScrollerRef, editableRef })
+defineExpose({ messageScrollerRef, editableRef, deleteExpandedContext })
 </script>
 
 <style>
@@ -1196,6 +1217,23 @@ defineExpose({ messageScrollerRef, editableRef })
 .context-card__view:hover {
   color: #047857;
   text-decoration: underline;
+}
+.context-card__remove {
+  border: none;
+  background: transparent;
+  color: #9ca3af;
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+}
+.context-card__remove:hover {
+  background: #fee2e2;
+  color: #dc2626;
 }
 .context-card__detail {
   margin-top: 8px;

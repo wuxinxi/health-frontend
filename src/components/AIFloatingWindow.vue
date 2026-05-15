@@ -81,6 +81,7 @@
         :model-options="chat.modelOptions"
         :status-dot="chat.multiTurnEnabled.value && chat.sessionId.value ? 'active' : 'idle'"
         :has-context-messages="hasContextMessages"
+        :injected-context-keys="injectedContextKeys"
         @send="handleSend"
         @stop="chat.stopChat"
         @apply-prompt="applyPrompt"
@@ -101,6 +102,7 @@
         @remove-file="chat.removeFile"
         @clear-input="clearInput"
         @refresh-prompts="refreshFloatingQuickPrompts"
+        @remove-context="removeImportedContext"
         @update:scopeLatest="scopeLatest = $event"
         @update:scopeTrend="scopeTrend = $event"
         @update:scopeTypes="scopeTypes = $event"
@@ -226,6 +228,24 @@ function clearConversation() {
 function resetChatSession() {
   chat.resetSession()
   clearInjectedContextState()
+}
+
+function removeImportedContext(message) {
+  if (!message || message.role !== 'context') return
+
+  const removedKey = contextDataKey(message)
+  chat.messages.value = chat.messages.value.filter(item => item.id !== message.id)
+  chatPanelRef.value?.deleteExpandedContext?.(message.id)
+
+  if (removedKey) {
+    const nextKeys = new Set(injectedContextKeys.value)
+    nextKeys.delete(removedKey)
+    injectedContextKeys.value = nextKeys
+  }
+
+  if (!hasContextMessages.value) {
+    dismissedContextKey.value = null
+  }
 }
 
 // ==================== 窗口状态 ====================

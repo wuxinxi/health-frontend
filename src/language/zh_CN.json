@@ -286,6 +286,7 @@
     "contextImported": "已导入",
     "contextResident": "用户",
     "contextCheckTime": "时间：",
+    "removeImportedContext": "移除已导入内容",
     "contextHintImport": "检测到【{resident}】的【{type}】数据，是否导入分析？",
     "contextHintSwitch": "当前对话为其他用户的数据，导入【{resident}】的数据将清除当前对话。",
     "importContext": "导入",

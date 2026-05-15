@@ -286,6 +286,7 @@
     "contextImported": "Imported",
     "contextResident": "Resident: ",
     "contextCheckTime": "Time: ",
+    "removeImportedContext": "Remove imported context",
     "contextHintImport": "{resident}'s {type} data was detected. Import it for analysis?",
     "contextHintSwitch": "The current conversation contains another resident's data. Importing {resident}'s data will clear the current conversation.",
     "importContext": "Import",
