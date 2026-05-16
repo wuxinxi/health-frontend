@@ -44,9 +44,7 @@
           <span v-if="residentChip" class="ai-float__target">@{{ residentChip.name }}</span>
         </div>
         <div class="ai-float__header-right">
-          <button type="button" class="ai-float__header-btn" @click.stop="chat.openConfig()">
-            <el-icon><Setting /></el-icon>
-          </button>
+
           <button type="button" class="ai-float__header-btn" @click.stop="toggleMaximize">
             <el-icon><FullScreen /></el-icon>
           </button>
@@ -76,9 +74,7 @@
         :scope-trend="scopeTrend"
         :scope-types="scopeTypes"
         :checkup-type-options="checkupTypeOptions"
-        :config-visible="chat.showConfigPanel.value"
-        :config-draft="chat.configDraft"
-        :model-options="chat.modelOptions"
+
         :status-dot="chat.multiTurnEnabled.value && chat.sessionId.value ? 'active' : 'idle'"
         :has-context-messages="hasContextMessages"
         :injected-context-keys="injectedContextKeys"
@@ -87,8 +83,7 @@
         @apply-prompt="applyPrompt"
         @copy="handleCopy"
         @toggle-thoughts="chat.toggleThoughts"
-        @config-close="chat.showConfigPanel.value = false"
-        @config-apply="chat.applyConfig"
+
         @config-reset-session="resetChatSession"
         @config-clear-messages="clearConversation"
         @select-resident="selectResident"
@@ -116,7 +111,7 @@
 import AIChatPanel from '@/components/AIChatPanel.vue'
 import { useChat } from '@/composables/useChat'
 import { searchResident, getResidentContext } from '@/api/health/resident'
-import { ChatDotRound, Close, FullScreen, Setting, InfoFilled } from '@element-plus/icons-vue'
+import { ChatDotRound, Close, FullScreen, InfoFilled } from '@element-plus/icons-vue'
 import { nextTick, onMounted, ref, watch, computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import useChatContextStore from '@/store/modules/chatContext'

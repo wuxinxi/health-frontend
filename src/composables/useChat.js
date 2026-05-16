@@ -5,11 +5,14 @@ import {
 } from "@/api/health/dashscope";
 import { getActiveConfig } from "@/api/health/ai/config";
 import { ElMessage } from "element-plus";
-import { computed, nextTick, onMounted, reactive, ref } from "vue";
+import { computed, nextTick, onMounted, reactive, ref, watch } from "vue";
 import { useI18n } from "vue-i18n";
+import { getToken } from "@/utils/auth";
+import useUserStore from '@/store/modules/user';
 
 export function useChat() {
   const { t, tm } = useI18n();
+  const userStore = useUserStore();
 
   // ==================== 聊天状态 ====================
   const messages = ref([]);
@@ -29,32 +32,13 @@ export function useChat() {
   const modelId = ref("qwen3.6-plus");
   const activeConfigId = ref(null);
   const activeConfigLoaded = ref(false);
-  const showConfigPanel = ref(false);
+
 
   const promptParams = ref({
     factory_name: t("chat.defaultFactoryName"),
     assistant_name: t("chat.defaultAssistantName"),
   });
 
-  const configDraft = reactive({
-    streamEnabled: true,
-    multiTurnEnabled: true,
-    incrementalOutput: true,
-    enableThinking: true,
-    hasThoughts: true,
-    modelId: "qwen3.6-plus",
-    factory_name: t("chat.defaultFactoryName"),
-    assistant_name: t("chat.defaultAssistantName"),
-  });
-
-  const modelOptions = [
-    "qwen3.6-plus",
-    "qwen-max",
-    "qwen-plus",
-    "qwen-turbo",
-    "deepseek-r1",
-    "deepseek-v3",
-  ];
 
   const quickPrompts = computed(() => {
     const prompts = tm("chat.quickPrompts");
@@ -62,7 +46,19 @@ export function useChat() {
   });
 
   onMounted(() => {
-    loadActiveConfig();
+    if (userStore.token || getToken()) {
+      loadActiveConfig();
+    } else {
+      activeConfigLoaded.value = true;
+    }
+  });
+
+  watch(() => userStore.token, (newToken) => {
+    if (newToken) {
+      loadActiveConfig();
+    } else {
+      activeConfigId.value = null;
+    }
   });
 
   // ==================== 发送消息 ====================
@@ -624,29 +620,7 @@ export function useChat() {
     };
   }
 
-  function openConfig() {
-    configDraft.streamEnabled = streamEnabled.value;
-    configDraft.multiTurnEnabled = multiTurnEnabled.value;
-    configDraft.incrementalOutput = incrementalOutput.value;
-    configDraft.enableThinking = enableThinking.value;
-    configDraft.hasThoughts = hasThoughts.value;
-    configDraft.modelId = modelId.value;
-    configDraft.factory_name = promptParams.value.factory_name;
-    configDraft.assistant_name = promptParams.value.assistant_name;
-    showConfigPanel.value = true;
-  }
 
-  function applyConfig() {
-    streamEnabled.value = configDraft.streamEnabled;
-    multiTurnEnabled.value = configDraft.multiTurnEnabled;
-    incrementalOutput.value = configDraft.incrementalOutput;
-    enableThinking.value = configDraft.enableThinking;
-    hasThoughts.value = configDraft.hasThoughts;
-    modelId.value = configDraft.modelId;
-    promptParams.value.factory_name = configDraft.factory_name;
-    promptParams.value.assistant_name = configDraft.assistant_name;
-    showConfigPanel.value = false;
-  }
 
   return {
     // 状态
@@ -665,10 +639,7 @@ export function useChat() {
     modelId,
     activeConfigId,
     activeConfigLoaded,
-    showConfigPanel,
     promptParams,
-    configDraft,
-    modelOptions,
     quickPrompts,
     // 方法
     sendMessage,
@@ -700,7 +671,5 @@ export function useChat() {
     mergeStreamText,
     createUid,
     formatTime,
-    openConfig,
-    applyConfig,
   };
 }

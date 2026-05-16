@@ -65,7 +65,12 @@ const useUserStore = defineStore(
             removeToken()
             resolve()
           }).catch(error => {
-            reject(error)
+            // 如果因为 Token 已经过期导致注销接口报错(401)，前端依然必须清空本地 Token，否则会陷入无限重登的死循环
+            this.token = ''
+            this.roles = []
+            this.permissions = []
+            removeToken()
+            resolve()
           })
         })
       }

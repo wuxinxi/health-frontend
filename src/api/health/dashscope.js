@@ -1,9 +1,7 @@
-import request from '@/utils/request'
+import request, { isRelogin } from '@/utils/request'
 import { getToken } from '@/utils/auth'
 import { ElMessageBox } from 'element-plus'
 import useUserStore from '@/store/modules/user'
-
-let isRelogin = { show: false }
 
 // 非流式调用 DashScope 应用代理接口。
 // data 结构建议与 DashScope HTTP body 保持一致，便于前后端和官方文档一一对应。

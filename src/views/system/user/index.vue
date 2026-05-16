@@ -268,6 +268,7 @@
 <script setup name="User">
 import { getToken } from "@/utils/auth";
 import useAppStore from '@/store/modules/app'
+import useUserStore from '@/store/modules/user'
 import { changeUserStatus, listUser, resetUserPwd, delUser, getUser, updateUser, addUser, deptTreeSelect } from "@/api/system/user";
 import { addDept, listDept, getMaxOrderNum } from "@/api/system/dept";
 import { ElMessageBox } from "element-plus";
@@ -278,6 +279,7 @@ import SplitPaneLayout from "@/components/SplitPaneLayout";
 
 const router = useRouter();
 const appStore = useAppStore()
+const userStore = useUserStore()
 const { proxy } = getCurrentInstance();
 const { sys_normal_disable, sys_user_sex } = proxy.useDict("sys_normal_disable", "sys_user_sex");
 const splitPaneRef = ref(null)
@@ -610,7 +612,10 @@ function submitForm() {
           };
           open.value = false;
           getList();
-          confirmOpenAiConfig(createdUser);
+          // 只有管理员（或包含 ai:config:add 权限的账户）才引导去创建 AI 配置
+          if (userStore.roles.includes('admin') || userStore.permissions.includes('*:*:*') || userStore.permissions.includes('ai:config:add')) {
+            confirmOpenAiConfig(createdUser);
+          }
         });
       }
     }
@@ -624,7 +629,7 @@ function confirmOpenAiConfig(user) {
     type: 'warning'
   }).then(() => {
     router.push({
-      path: '/health/ai/config',
+      path: '/system/ai/config',
       query: {
         openAdd: '1',
         userId: user.userId,
