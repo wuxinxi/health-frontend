@@ -34,8 +34,16 @@
     </el-row>
 
     <!-- 数据表格 -->
-    <el-table v-loading="loading" :data="configList" @selection-change="handleSelectionChange" border>
+    <el-table v-loading="loading" :data="configList" @selection-change="handleSelectionChange" border :row-class-name="tableRowClassName">
       <el-table-column type="selection" width="55" align="center" />
+      <el-table-column :label="tConfig('ownerAccount')" align="center" min-width="120">
+        <template #default="scope">
+          <div class="user-info-cell">
+            <el-icon><User /></el-icon>
+            <span>{{ parseUserName(scope.row.userId) }}</span>
+          </div>
+        </template>
+      </el-table-column>
       <el-table-column :label="tConfig('configName')" align="center" prop="configName" min-width="120" show-overflow-tooltip />
       <el-table-column :label="tConfig('model')" align="center" prop="modelId" min-width="100">
         <template #default="scope">
@@ -73,13 +81,7 @@
           </div>
         </template>
       </el-table-column>
-      <el-table-column :label="tConfig('default')" align="center" prop="isDefault" width="90">
-        <template #default="scope">
-          <el-tag :type="scope.row.isDefault === 'Y' ? 'warning' : 'info'" size="small" effect="light">
-            {{ scope.row.isDefault === 'Y' ? tConfig('default') : tConfig('regular') }}
-          </el-tag>
-        </template>
-      </el-table-column>
+
       <el-table-column :label="tConfig('status')" align="center" prop="status" width="90">
         <template #default="scope">
           <el-tag :type="scope.row.status === '0' ? 'success' : 'danger'" size="small">{{ scope.row.status === '0' ? tConfig('normal') : tConfig('disabled') }}</el-tag>
@@ -124,7 +126,7 @@
             </el-col>
             <el-col :xs="24" :sm="12">
               <el-form-item :label="tConfig('ownerAccount')" prop="userId">
-                <el-select v-model="form.userId" filterable clearable :placeholder="tConfig('ownerAccountPlaceholder')" style="width: 100%" @change="handleUserIdChange">
+                <el-select v-model="form.userId" filterable :placeholder="tConfig('ownerAccountPlaceholder')" style="width: 100%">
                   <template #prefix><el-icon><User /></el-icon></template>
                   <el-option
                     v-for="user in userList"
@@ -135,14 +137,7 @@
                 </el-select>
               </el-form-item>
             </el-col>
-            <el-col :xs="24" :sm="12">
-              <el-form-item :label="tConfig('defaultConfig')">
-                <el-tag :type="form.isDefault === 'Y' ? 'warning' : 'info'" effect="light">
-                  {{ form.isDefault === 'Y' ? tConfig('globalDefault') : tConfig('accountOnly') }}
-                </el-tag>
-                <el-text class="form-tip" type="info" size="small">{{ tConfig('defaultTip') }}</el-text>
-              </el-form-item>
-            </el-col>
+
             <el-col :xs="24" :sm="12">
               <el-form-item :label="tConfig('status')">
                 <el-radio-group v-model="form.status">
@@ -355,7 +350,7 @@ const configMessages = {
     baseInfo: "基础信息",
     configNamePlaceholder: "如：默认策略 / 子账号专用",
     ownerAccount: "归属账号",
-    ownerAccountPlaceholder: "留空为全局默认",
+    ownerAccountPlaceholder: "必选以统计 Token 用量",
     defaultConfig: "默认配置",
     globalDefault: "全局默认",
     accountOnly: "账号专用",
@@ -399,6 +394,7 @@ const configMessages = {
     notSet: "未设置",
     configNameRequired: "配置名称不能为空",
     modelIdRequired: "模型ID不能为空",
+    userIdRequired: "必须选择归属账号以统计用量",
     limitTypeRequired: "限制类型不能为空",
     updateSuccess: "修改成功",
     addSuccess: "新增成功",
@@ -437,7 +433,7 @@ const configMessages = {
     baseInfo: "Basic Info",
     configNamePlaceholder: "E.g. Default policy / Sub-account only",
     ownerAccount: "Owner Account",
-    ownerAccountPlaceholder: "Leave blank for global default",
+    ownerAccountPlaceholder: "Must select to track tokens",
     defaultConfig: "Default Config",
     globalDefault: "Global Default",
     accountOnly: "Account Only",
@@ -481,6 +477,7 @@ const configMessages = {
     notSet: "Not set",
     configNameRequired: "Config name is required",
     modelIdRequired: "Model ID is required",
+    userIdRequired: "Must select an account to track usage",
     limitTypeRequired: "Limit type is required",
     updateSuccess: "Updated successfully",
     addSuccess: "Added successfully",
@@ -525,6 +522,7 @@ const formLabelWidth = computed(() => locale.value === "en_US" ? "150px" : "110p
 const rules = computed(() => ({
   configName: [{ required: true, message: tConfig("configNameRequired"), trigger: "blur" }],
   modelId: [{ required: true, message: tConfig("modelIdRequired"), trigger: "blur" }],
+  userId: [{ required: true, message: tConfig("userIdRequired"), trigger: "change" }],
   limitType: [{ required: true, message: tConfig("limitTypeRequired"), trigger: "change" }],
 }));
 
@@ -554,16 +552,17 @@ function getDefaultModelId() {
   return modelOptions.value.find(model => model?.modelCode)?.modelCode || null;
 }
 
-function handleUserIdChange(val) {
-  if (val) {
-    form.value.isDefault = 'N';
-  } else {
-    form.value.isDefault = 'Y';
-  }
-}
+
 
 function hasCapabilities(row) {
   return row.streamEnabled || row.multiTurnEnabled || row.enableThinking || row.incrementalOutput || row.hasThoughts;
+}
+
+/** 翻译用户名称 */
+function parseUserName(userId) {
+  if (!userId) return "-";
+  const user = userList.value.find(u => u.userId === userId);
+  return user ? (user.nickName || user.userName) : userId;
 }
 
 function getLimitTypeText(limitType) {
@@ -649,7 +648,7 @@ function reset() {
     maxTokens: 50000,
     usedTokens: 0,
     lastResetTime: null,
-    isDefault: "Y",
+    isDefault: "N",
     status: "0",
     remark: null
   };
@@ -737,6 +736,14 @@ function handleDelete(row) {
   }).catch(() => {});
 }
 
+/** 行样式控制：停用状态整行变灰 */
+function tableRowClassName({ row }) {
+  if (row.status === '1') {
+    return 'row-disabled';
+  }
+  return '';
+}
+
 getUserList();
 getList();
 getModelOptions().finally(() => {
@@ -750,6 +757,28 @@ getModelOptions().finally(() => {
   border-radius: 8px !important;
   overflow: hidden !important;
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.12) !important;
+}
+
+/** 停用行样式优化 */
+.el-table .row-disabled {
+  background-color: #f9fafb !important;
+  color: #94a3b8;
+
+  td.el-table__cell {
+    opacity: 0.65;
+    filter: grayscale(0.9);
+    transition: all 0.3s ease;
+  }
+
+  &:hover td.el-table__cell {
+    opacity: 0.85;
+    filter: grayscale(0.3);
+  }
+
+  .el-tag {
+    filter: grayscale(1);
+    opacity: 0.8;
+  }
 }
 
 .ai-config-dialog .el-dialog__header {
@@ -798,6 +827,20 @@ getModelOptions().finally(() => {
 .ai-config-dialog .el-dialog__body::-webkit-scrollbar-thumb {
   background: #e2e8f0;
   border-radius: 10px;
+}
+
+.user-info-cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: #606266;
+  font-weight: 500;
+
+  .el-icon {
+    color: #409eff;
+    font-size: 16px;
+  }
 }
 
 .ai-config-dialog .el-dialog__footer {
