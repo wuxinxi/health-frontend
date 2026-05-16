@@ -32,29 +32,31 @@
       <right-toolbar v-model:showSearch="showSearch" @queryTable="getList"></right-toolbar>
     </el-row>
 
-    <el-table v-loading="loading" :data="modelList" @selection-change="handleSelectionChange" border class="ai-model-table">
+    <el-table v-loading="loading" :data="modelList" @selection-change="handleSelectionChange" @sort-change="handleSortChange" border class="ai-model-table">
       <el-table-column type="selection" width="55" align="center" />
-      <el-table-column :label="$t('aiModel.model')" align="left" min-width="300" show-overflow-tooltip>
+      <el-table-column :label="$t('aiModel.model')" align="left" >
         <template #default="scope">
-          <div class="model-main">
-            <div class="model-name">{{ scope.row.modelName || "-" }}</div>
-            <div class="model-code">
-              <span>{{ scope.row.modelCode || "-" }}</span>
+          <div class="model-info-wrapper">
+            <div class="model-icon">
+              <el-icon><Cpu /></el-icon>
             </div>
-            <el-text v-if="scope.row.remark" class="model-remark" type="info" size="small" truncated>
-              {{ scope.row.remark }}
-            </el-text>
+            <div class="model-main">
+              <div class="model-name">{{ scope.row.modelName || "-" }}</div>
+              <div class="model-code">
+                <span>{{ scope.row.modelCode || "-" }}</span>
+              </div>
+            </div>
           </div>
         </template>
       </el-table-column>
-      <el-table-column :label="$t('aiModel.vendor')" align="center" prop="provider" width="110">
+      <el-table-column :label="$t('aiModel.vendor')" align="center" prop="provider" >
         <template #default="scope">
           <el-tag :type="getProviderTagType(scope.row.provider)" size="small" effect="light">
             {{ scope.row.provider || $t('aiModel.notSet') }}
           </el-tag>
         </template>
       </el-table-column>
-      <el-table-column :label="$t('aiModel.inputModalities')" align="center" width="150">
+      <el-table-column :label="$t('aiModel.inputModalities')" align="center">
         <template #default="scope">
           <div class="modality-tags">
             <el-tag
@@ -70,14 +72,14 @@
           </div>
         </template>
       </el-table-column>
-      <el-table-column :label="$t('aiModel.streaming')" align="center" width="100">
+      <el-table-column :label="$t('aiModel.streaming')" align="center">
         <template #default="scope">
           <el-tag :type="scope.row.streamSupport === 'Y' ? 'success' : 'info'" size="small">
             {{ scope.row.streamSupport === "Y" ? $t('aiModel.supported') : $t('aiModel.unsupported') }}
           </el-tag>
         </template>
       </el-table-column>
-      <el-table-column :label="$t('aiModel.pricePerMillionToken')" align="center" min-width="240">
+      <el-table-column :label="$t('aiModel.pricePerMillionToken')" align="center" prop="inputPrice" sortable="custom">
         <template #default="scope">
           <div class="price-metrics">
             <div class="price-metric">
@@ -92,15 +94,15 @@
           </div>
         </template>
       </el-table-column>
-      <el-table-column :label="$t('aiModel.sort')" align="center" prop="orderNum" width="90" />
-      <el-table-column :label="$t('common.status')" align="center" prop="status" width="90">
+
+      <el-table-column :label="$t('common.status')" align="center" prop="status">
         <template #default="scope">
           <el-tag :type="scope.row.status === '0' ? 'success' : 'danger'" size="small">
             {{ scope.row.status === "0" ? $t('aiModel.enabled') : $t('aiModel.disabled') }}
           </el-tag>
         </template>
       </el-table-column>
-      <el-table-column :label="$t('views.operation')" align="center" width="140" class-name="small-padding fixed-width">
+      <el-table-column :label="$t('views.operation')" align="center" class-name="small-padding fixed-width">
         <template #default="scope">
           <el-button link type="primary" icon="Edit" @click="handleUpdate(scope.row)" v-hasPermi="['health:model:edit']">{{ $t('common.edit') }}</el-button>
           <el-button link type="danger" icon="Delete" @click="handleDelete(scope.row)" v-hasPermi="['health:model:remove']">{{ $t('common.delete') }}</el-button>
@@ -148,11 +150,7 @@
                 </el-input>
               </el-form-item>
             </el-col>
-            <el-col :xs="24" :sm="12">
-              <el-form-item :label="$t('aiModel.displayOrder')" prop="orderNum">
-                <el-input-number v-model="form.orderNum" :min="0" controls-position="right" style="width: 100%" />
-              </el-form-item>
-            </el-col>
+
           </el-row>
         </div>
 
@@ -360,7 +358,6 @@ function reset() {
     streamSupport: "Y",
     inputPrice: 0,
     outputPrice: 0,
-    orderNum: 0,
     status: "0",
     remark: null,
     createBy: null,
@@ -439,6 +436,12 @@ function handleDelete(row) {
   }).catch(() => {});
 }
 
+function handleSortChange({ prop, order }) {
+  queryParams.value.orderByColumn = prop;
+  queryParams.value.isAsc = order;
+  handleQuery();
+}
+
 function handleExport() {
   proxy.download("health/model/export", {
     ...queryParams.value
@@ -454,16 +457,38 @@ getList();
   white-space: nowrap;
 }
 
-.model-main {
+.model-info-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 12px;
   min-width: 0;
-  padding: 6px 0;
+  padding: 4px 0;
+}
+
+.model-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #f0f7ff 0%, #e1efff 100%);
+  color: #409eff;
+  font-size: 20px;
+  border: 1px solid #d9ecff;
+}
+
+.model-main {
+  flex: 1;
+  min-width: 0;
 }
 
 .model-name {
   color: #303133;
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 600;
-  line-height: 1.35;
+  line-height: 1.4;
 }
 
 .model-code {
@@ -487,10 +512,7 @@ getList();
   }
 }
 
-.model-remark {
-  display: block;
-  margin-top: 5px;
-}
+
 
 .modality-tags {
   display: flex;
