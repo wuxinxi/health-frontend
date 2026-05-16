@@ -3,38 +3,38 @@
     <!-- 搜索栏 -->
     <el-form :model="queryParams" ref="queryRef" :inline="true" v-show="showSearch" :label-width="queryLabelWidth"
       class="ai-config-query">
-      <el-form-item :label="tConfig('configName')" prop="configName">
-        <el-input v-model="queryParams.configName" :placeholder="tConfig('enterName')" clearable
+      <el-form-item :label="$t('aiConfig.configName')" prop="configName">
+        <el-input v-model="queryParams.configName" :placeholder="$t('aiConfig.enterName')" clearable
           @keyup.enter="handleQuery" />
       </el-form-item>
-      <el-form-item :label="tConfig('modelId')" prop="modelId">
-        <el-input v-model="queryParams.modelId" :placeholder="tConfig('enterModelId')" clearable
+      <el-form-item :label="$t('aiConfig.modelId')" prop="modelId">
+        <el-input v-model="queryParams.modelId" :placeholder="$t('aiConfig.enterModelId')" clearable
           @keyup.enter="handleQuery" />
       </el-form-item>
-      <el-form-item :label="tConfig('status')" prop="status">
-        <el-select v-model="queryParams.status" :placeholder="tConfig('configStatus')" clearable style="width: 150px">
-          <el-option :label="tConfig('normal')" value="0" />
-          <el-option :label="tConfig('disabled')" value="1" />
+      <el-form-item :label="$t('common.status')" prop="status">
+        <el-select v-model="queryParams.status" :placeholder="$t('aiConfig.configStatus')" clearable style="width: 150px">
+          <el-option :label="$t('aiConfig.normal')" value="0" />
+          <el-option :label="$t('aiConfig.disabled')" value="1" />
         </el-select>
       </el-form-item>
       <el-form-item>
-        <el-button type="primary" icon="Search" @click="handleQuery">{{ tConfig('search') }}</el-button>
-        <el-button icon="Refresh" @click="resetQuery">{{ tConfig('reset') }}</el-button>
+        <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.search') }}</el-button>
+        <el-button icon="Refresh" @click="resetQuery">{{ $t('common.reset') }}</el-button>
       </el-form-item>
     </el-form>
 
     <el-row :gutter="10" class="mb8">
       <el-col :span="1.5">
         <el-button type="primary" plain icon="Plus" @click="handleAdd" v-hasPermi="['ai:config:add']">{{
-          tConfig('addConfig') }}</el-button>
+          $t('aiConfig.addConfig') }}</el-button>
       </el-col>
       <el-col :span="1.5">
         <el-button type="success" plain icon="Edit" :disabled="single" @click="handleUpdate"
-          v-hasPermi="['ai:config:edit']">{{ tConfig('edit') }}</el-button>
+          v-hasPermi="['ai:config:edit']">{{ $t('common.edit') }}</el-button>
       </el-col>
       <el-col :span="1.5">
         <el-button type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete"
-          v-hasPermi="['ai:config:remove']">{{ tConfig('delete') }}</el-button>
+          v-hasPermi="['ai:config:remove']">{{ $t('common.delete') }}</el-button>
       </el-col>
       <right-toolbar v-model:showSearch="showSearch" @queryTable="getList"></right-toolbar>
     </el-row>
@@ -43,7 +43,7 @@
     <el-table v-loading="loading" :data="configList" @selection-change="handleSelectionChange" border
       :row-class-name="tableRowClassName">
       <el-table-column type="selection" width="55" align="center" />
-      <el-table-column :label="tConfig('ownerAccount')" align="center" min-width="120">
+      <el-table-column :label="$t('aiConfig.ownerAccount')" align="center" min-width="120">
         <template #default="scope">
           <div class="user-info-cell">
             <el-icon>
@@ -53,38 +53,38 @@
           </div>
         </template>
       </el-table-column>
-      <el-table-column :label="tConfig('configName')" align="center" prop="configName" min-width="120"
+      <el-table-column :label="$t('aiConfig.configName')" align="center" prop="configName" min-width="120"
         show-overflow-tooltip />
-      <el-table-column :label="tConfig('model')" align="center" prop="modelId" min-width="100">
+      <el-table-column :label="$t('aiConfig.model')" align="center" prop="modelId" min-width="100">
         <template #default="scope">
           <el-tag size="small" effect="plain">{{ scope.row.modelId }}</el-tag>
         </template>
       </el-table-column>
-      <el-table-column :label="tConfig('coreCapabilities')" align="center" min-width="260">
+      <el-table-column :label="$t('aiConfig.coreCapabilities')" align="center" min-width="260">
         <template #default="scope">
           <div class="capability-tags">
-            <el-tag v-if="scope.row.streamEnabled" type="success" size="small" effect="light">{{ tConfig('streamOutput')
+            <el-tag v-if="scope.row.streamEnabled" type="success" size="small" effect="light">{{ $t('aiConfig.streamOutput')
               }}</el-tag>
-            <el-tag v-if="scope.row.multiTurnEnabled" type="primary" size="small" effect="light">{{ tConfig('multiTurn')
+            <el-tag v-if="scope.row.multiTurnEnabled" type="primary" size="small" effect="light">{{ $t('aiConfig.multiTurn')
               }}</el-tag>
             <el-tag v-if="scope.row.enableThinking" type="warning" size="small" effect="light">{{
-              tConfig('showThinking') }}</el-tag>
+              $t('aiConfig.showThinking') }}</el-tag>
             <el-tag v-if="scope.row.incrementalOutput" type="info" size="small" effect="light">{{
-              tConfig('incrementalOutput') }}</el-tag>
-            <el-tag v-if="scope.row.hasThoughts" type="warning" size="small" effect="plain">{{ tConfig('thoughtParam')
+              $t('aiConfig.incrementalOutput') }}</el-tag>
+            <el-tag v-if="scope.row.hasThoughts" type="warning" size="small" effect="plain">{{ $t('aiConfig.thoughtParam')
               }}</el-tag>
-            <el-text v-if="!hasCapabilities(scope.row)" type="info" size="small">{{ tConfig('noCapabilities')
+            <el-text v-if="!hasCapabilities(scope.row)" type="info" size="small">{{ $t('aiConfig.noCapabilities')
               }}</el-text>
           </div>
         </template>
       </el-table-column>
-      <el-table-column :label="tConfig('quotaStatus')" align="center" min-width="160">
+      <el-table-column :label="$t('aiConfig.quotaStatus')" align="center" min-width="160">
         <template #default="scope">
           <div class="quota-display">
             <div class="quota-line">
               <span class="quota-type">{{ getLimitTypeText(scope.row.limitType) }}</span>
               <el-text size="small" type="primary">
-                {{ formatToken(scope.row.usedTokens) }} / {{ scope.row.maxTokens == -1 ? tConfig('unlimited') :
+                {{ formatToken(scope.row.usedTokens) }} / {{ scope.row.maxTokens == -1 ? $t('aiConfig.unlimited') :
                   formatToken(scope.row.maxTokens) }}
               </el-text>
             </div>
@@ -94,20 +94,20 @@
         </template>
       </el-table-column>
 
-      <el-table-column :label="tConfig('status')" align="center" prop="status" width="90">
+      <el-table-column :label="$t('common.status')" align="center" prop="status" width="90">
         <template #default="scope">
           <el-tag :type="scope.row.status === '0' ? 'success' : 'danger'" size="small">{{ scope.row.status === '0' ?
-            tConfig('normal') : tConfig('disabled') }}</el-tag>
+            $t('aiConfig.normal') : $t('aiConfig.disabled') }}</el-tag>
         </template>
       </el-table-column>
-      <el-table-column :label="tConfig('operation')" align="center" width="150" class-name="small-padding fixed-width">
+      <el-table-column :label="$t('views.operation')" align="center" width="150" class-name="small-padding fixed-width">
         <template #default="scope">
           <el-button link type="primary" icon="Edit" @click="handleUpdate(scope.row)" v-hasPermi="['ai:config:edit']">{{
-            tConfig('edit') }}</el-button>
+            $t('common.edit') }}</el-button>
           <el-button v-if="isAdminConfig(scope.row.userId)" link type="info" disabled icon="Lock">{{
-            tConfig('systemLocked') || '不可删' }}</el-button>
+            $t('aiConfig.systemLocked') }}</el-button>
           <el-button v-else link type="danger" icon="Delete" @click="handleDelete(scope.row)"
-            v-hasPermi="['ai:config:remove']">{{ tConfig('delete') }}</el-button>
+            v-hasPermi="['ai:config:remove']">{{ $t('common.delete') }}</el-button>
         </template>
       </el-table-column>
     </el-table>
@@ -116,7 +116,7 @@
       @pagination="getList" />
 
     <!-- 弹窗优化：高度限制在 80% -->
-    <el-dialog :title="tConfig(titleKey)" v-model="open" width="780px" top="8vh" append-to-body class="ai-config-dialog"
+    <el-dialog :title="$t('aiConfig.' + titleKey)" v-model="open" width="780px" top="8vh" append-to-body class="ai-config-dialog"
       :close-on-click-modal="false" destroy-on-close>
       <el-form ref="configRef" :model="form" :rules="rules" :label-width="formLabelWidth" class="ai-config-form">
 
@@ -126,12 +126,12 @@
             <el-icon>
               <InfoFilled />
             </el-icon>
-            <span>{{ tConfig('baseInfo') }}</span>
+            <span>{{ $t('aiConfig.baseInfo') }}</span>
           </div>
           <el-row :gutter="24">
             <el-col :xs="24" :sm="12">
-              <el-form-item :label="tConfig('configName')" prop="configName">
-                <el-input v-model="form.configName" :placeholder="tConfig('configNamePlaceholder')">
+              <el-form-item :label="$t('aiConfig.configName')" prop="configName">
+                <el-input v-model="form.configName" :placeholder="$t('aiConfig.configNamePlaceholder')">
                   <template #prefix><el-icon>
                       <Postcard />
                     </el-icon></template>
@@ -139,13 +139,13 @@
               </el-form-item>
             </el-col>
             <el-col :xs="24" :sm="12">
-              <el-form-item :label="tConfig('ownerAccount')" prop="userId">
-                <el-select v-model="form.userId" filterable :placeholder="tConfig('ownerAccountPlaceholder')"
+              <el-form-item :label="$t('aiConfig.ownerAccount')" prop="userId">
+                <el-select v-model="form.userId" filterable :placeholder="$t('aiConfig.ownerAccountPlaceholder')"
                   style="width: 100%" :disabled="isAdminConfig(form.userId)">
                   <template #prefix><el-icon>
                       <User />
                     </el-icon></template>
-                  <el-option v-if="isAdminConfig(form.userId)" label="管理员" :value="form.userId" />
+                  <el-option v-if="isAdminConfig(form.userId)" :label="$t('aiConfig.administrator') || '管理员'" :value="form.userId" />
                   <el-option v-for="user in userList" :key="user.userId" :label="`${user.userName} (${user.nickName})`"
                     :value="user.userId" />
                 </el-select>
@@ -153,10 +153,10 @@
             </el-col>
 
             <el-col :xs="24" :sm="12">
-              <el-form-item :label="tConfig('status')">
+              <el-form-item :label="$t('common.status')">
                 <el-radio-group v-model="form.status">
-                  <el-radio label="0">{{ tConfig('normal') }}</el-radio>
-                  <el-radio label="1">{{ tConfig('disabled') }}</el-radio>
+                  <el-radio label="0">{{ $t('aiConfig.normal') }}</el-radio>
+                  <el-radio label="1">{{ $t('aiConfig.disabled') }}</el-radio>
                 </el-radio-group>
               </el-form-item>
             </el-col>
@@ -169,13 +169,13 @@
             <el-icon>
               <Cpu />
             </el-icon>
-            <span>{{ tConfig('modelAndCapabilities') }}</span>
+            <span>{{ $t('aiConfig.modelAndCapabilities') }}</span>
           </div>
           <el-row :gutter="24">
             <el-col :span="24">
-              <el-form-item :label="tConfig('modelId')" prop="modelId">
+              <el-form-item :label="$t('aiConfig.modelId')" prop="modelId">
                 <el-select v-model="form.modelId" filterable :loading="modelOptionsLoading"
-                  :placeholder="tConfig('selectOrEnterModelId')" style="width: 100%">
+                  :placeholder="$t('aiConfig.selectOrEnterModelId')" style="width: 100%">
                   <template #prefix><el-icon>
                       <Box />
                     </el-icon></template>
@@ -192,27 +192,27 @@
             </el-col>
 
             <el-col :xs="24" :sm="12" :md="8">
-              <el-form-item :label="tConfig('streamOutput')">
+              <el-form-item :label="$t('aiConfig.streamOutput')">
                 <el-switch v-model="form.streamEnabled" :active-value="1" :inactive-value="0" />
               </el-form-item>
             </el-col>
             <el-col :xs="24" :sm="12" :md="8">
-              <el-form-item :label="tConfig('multiTurnSession')">
+              <el-form-item :label="$t('aiConfig.multiTurnSession')">
                 <el-switch v-model="form.multiTurnEnabled" :active-value="1" :inactive-value="0" />
               </el-form-item>
             </el-col>
             <el-col :xs="24" :sm="12" :md="8">
-              <el-form-item :label="tConfig('thinkingProcess')">
+              <el-form-item :label="$t('aiConfig.thinkingProcess')">
                 <el-switch v-model="form.enableThinking" :active-value="1" :inactive-value="0" />
               </el-form-item>
             </el-col>
             <el-col :xs="24" :sm="12" :md="8">
-              <el-form-item :label="tConfig('incrementalOutput')">
+              <el-form-item :label="$t('aiConfig.incrementalOutput')">
                 <el-switch v-model="form.incrementalOutput" :active-value="1" :inactive-value="0" />
               </el-form-item>
             </el-col>
             <el-col :xs="24" :sm="12" :md="8">
-              <el-form-item :label="tConfig('thoughtParam')">
+              <el-form-item :label="$t('aiConfig.thoughtParam')">
                 <el-switch v-model="form.hasThoughts" :active-value="1" :inactive-value="0" />
               </el-form-item>
             </el-col>
@@ -225,12 +225,12 @@
             <el-icon>
               <HomeFilled />
             </el-icon>
-            <span>{{ tConfig('businessIdentity') }}</span>
+            <span>{{ $t('aiConfig.businessIdentity') }}</span>
           </div>
           <el-row :gutter="24">
             <el-col :xs="24" :sm="12">
-              <el-form-item :label="tConfig('assistantName')" prop="assistantName">
-                <el-input v-model="form.assistantName" :placeholder="tConfig('assistantNamePlaceholder')">
+              <el-form-item :label="$t('aiConfig.assistantName')" prop="assistantName">
+                <el-input v-model="form.assistantName" :placeholder="$t('aiConfig.assistantNamePlaceholder')">
                   <template #prefix><el-icon>
                       <ChatLineRound />
                     </el-icon></template>
@@ -238,8 +238,8 @@
               </el-form-item>
             </el-col>
             <el-col :xs="24" :sm="12">
-              <el-form-item :label="tConfig('factoryName')" prop="factoryName">
-                <el-input v-model="form.factoryName" :placeholder="tConfig('factoryNamePlaceholder')">
+              <el-form-item :label="$t('aiConfig.factoryName')" prop="factoryName">
+                <el-input v-model="form.factoryName" :placeholder="$t('aiConfig.factoryNamePlaceholder')">
                   <template #prefix><el-icon>
                       <OfficeBuilding />
                     </el-icon></template>
@@ -255,40 +255,40 @@
             <el-icon>
               <Coin />
             </el-icon>
-            <span>{{ tConfig('quotaControl') }}</span>
+            <span>{{ $t('aiConfig.quotaControl') }}</span>
           </div>
           <el-row :gutter="24">
             <el-col :xs="24" :sm="12">
-              <el-form-item :label="tConfig('limitType')" prop="limitType">
-                <el-select v-model="form.limitType" :placeholder="tConfig('selectType')" style="width: 100%">
+              <el-form-item :label="$t('aiConfig.limitType')" prop="limitType">
+                <el-select v-model="form.limitType" :placeholder="$t('aiConfig.selectType')" style="width: 100%">
                   <template #prefix><el-icon>
                       <Timer />
                     </el-icon></template>
-                  <el-option :label="tConfig('totalQuota')" :value="1" />
-                  <el-option :label="tConfig('dailyQuota')" :value="2" />
-                  <el-option :label="tConfig('monthlyQuota')" :value="3" />
+                  <el-option :label="$t('aiConfig.totalQuota')" :value="1" />
+                  <el-option :label="$t('aiConfig.dailyQuota')" :value="2" />
+                  <el-option :label="$t('aiConfig.monthlyQuota')" :value="3" />
                 </el-select>
               </el-form-item>
             </el-col>
             <el-col :xs="24" :sm="12">
-              <el-form-item :label="tConfig('maxToken')" prop="maxTokens">
+              <el-form-item :label="$t('aiConfig.maxToken')" prop="maxTokens">
                 <el-input-number v-model="form.maxTokens" :min="-1" style="width: 100%"
-                  :placeholder="tConfig('unlimitedPlaceholder')" />
+                  :placeholder="$t('aiConfig.unlimitedPlaceholder')" />
               </el-form-item>
             </el-col>
             <el-col :span="24">
-              <el-form-item :label="tConfig('quotaRuntime')">
+              <el-form-item :label="$t('aiConfig.quotaRuntime')">
                 <div class="quota-runtime">
                   <div class="quota-runtime-item">
-                    <span class="quota-runtime-label">{{ tConfig('usedTokens') }}</span>
+                    <span class="quota-runtime-label">{{ $t('aiConfig.usedTokens') }}</span>
                     <strong>{{ formatToken(form.usedTokens) }}</strong>
                   </div>
                   <div class="quota-runtime-item">
-                    <span class="quota-runtime-label">{{ tConfig('lastResetTime') }}</span>
+                    <span class="quota-runtime-label">{{ $t('aiConfig.lastResetTime') }}</span>
                     <strong>{{ formatDateTime(form.lastResetTime) }}</strong>
                   </div>
                   <div class="quota-runtime-item">
-                    <span class="quota-runtime-label">{{ tConfig('nextResetTime') }}</span>
+                    <span class="quota-runtime-label">{{ $t('aiConfig.nextResetTime') }}</span>
                     <strong>{{ getNextResetText(form.limitType) }}</strong>
                   </div>
                 </div>
@@ -303,10 +303,10 @@
             <el-icon>
               <Document />
             </el-icon>
-            <span>{{ tConfig('remarkSection') }}</span>
+            <span>{{ $t('aiConfig.remarkSection') }}</span>
           </div>
-          <el-form-item :label="tConfig('remarkContent')" prop="remark">
-            <el-input v-model="form.remark" type="textarea" :rows="3" :placeholder="tConfig('remarkPlaceholder')"
+          <el-form-item :label="$t('aiConfig.remarkContent')" prop="remark">
+            <el-input v-model="form.remark" type="textarea" :rows="3" :placeholder="$t('aiConfig.remarkPlaceholder')"
               maxlength="500" show-word-limit />
           </el-form-item>
         </div>
@@ -317,12 +317,12 @@
           <el-button @click="cancel" class="cancel-btn" size="large">
             <el-icon>
               <Close />
-            </el-icon> {{ tConfig('cancel') }}
+            </el-icon> {{ $t('common.cancel') }}
           </el-button>
           <el-button type="primary" @click="submitForm" class="submit-btn" size="large">
             <el-icon>
               <Check />
-            </el-icon> {{ tConfig('saveConfig') }}
+            </el-icon> {{ $t('aiConfig.saveConfig') }}
           </el-button>
         </div>
       </template>
@@ -335,6 +335,7 @@ import { listConfig, getConfig, delConfig, addConfig, updateConfig } from "@/api
 import { listModel } from "@/api/health/ai/model";
 import { listUser } from "@/api/system/user";
 import useUserStore from '@/store/modules/user';
+import i18n from "@/language";
 import { useI18n } from "vue-i18n";
 import {
   InfoFilled, Postcard, User, Cpu, Box, HomeFilled, OfficeBuilding, 
@@ -351,182 +352,6 @@ function isAdminConfig(userId) {
   if (!userId) return false;
   if (String(userId) === '1') return true;
   return String(userId) === String(userStore.id) && userStore.roles.includes('admin');
-}
-
-const configMessages = {
-  zh_CN: {
-    configName: "配置名称",
-    enterName: "请输入名称",
-    modelId: "模型ID",
-    enterModelId: "请输入模型ID",
-    status: "状态",
-    configStatus: "配置状态",
-    normal: "正常",
-    disabled: "停用",
-    search: "搜索",
-    reset: "重置",
-    addConfig: "新增配置",
-    edit: "修改",
-    delete: "删除",
-    model: "模型",
-    coreCapabilities: "核心能力",
-    streamOutput: "流式输出",
-    multiTurn: "多轮对话",
-    showThinking: "展示思维链",
-    incrementalOutput: "增量输出",
-    thoughtParam: "思维链参数",
-    noCapabilities: "无特殊能力",
-    quotaStatus: "额度情况",
-    unlimited: "不限",
-    default: "默认",
-    regular: "普通",
-    operation: "操作",
-    addTitle: "添加 AI 智能配置",
-    editTitle: "修改 AI 智能配置",
-    baseInfo: "基础信息",
-    configNamePlaceholder: "如：默认策略 / 子账号专用",
-    ownerAccount: "归属账号",
-    ownerAccountPlaceholder: "必选以统计 Token 用量",
-    defaultConfig: "默认配置",
-    globalDefault: "全局默认",
-    accountOnly: "账号专用",
-    defaultTip: "由归属账号自动判断",
-    modelAndCapabilities: "AI 模型与能力设置",
-    selectOrEnterModelId: "请选择或输入模型ID",
-    qwenPlusLabel: "qwen-plus (阿里云)",
-    qwenMaxLabel: "qwen-max (阿里云)",
-    qwenLongLabel: "qwen-long (阿里云)",
-    multiTurnSession: "多轮会话",
-    thinkingProcess: "思考过程",
-    businessIdentity: "业务标识",
-    assistantName: "助手名称",
-    assistantNamePlaceholder: "如：小乐助",
-    factoryName: "厂商名称",
-    factoryNamePlaceholder: "如：物土智能",
-    quotaControl: "额度管控设置",
-    limitType: "限制类型",
-    selectType: "请选择类型",
-    totalQuota: "总额度",
-    dailyQuota: "日限额",
-    monthlyQuota: "月限额",
-    maxToken: "最大 Token",
-    unlimitedPlaceholder: "-1 为不限",
-    usedTokens: "已消耗",
-    quotaRuntime: "运行状态",
-    lastResetTime: "最近重置时间",
-    nextResetTime: "下次重置时间",
-    totalQuotaNoAutoReset: "总额度不自动重置",
-    tomorrowMidnight: "明日 00:00",
-    nextMonthFirstDay: "下月 1 日 00:00",
-    notResetYet: "尚未重置",
-    remarkSection: "备注说明",
-    remarkContent: "备注内容",
-    remarkPlaceholder: "描述该配置的应用对象或特殊场景...",
-    cancel: "取 消",
-    saveConfig: "保 存 配 置",
-    total: "总额",
-    daily: "日限",
-    monthly: "月限",
-    notSet: "未设置",
-    systemLocked: "系统锁定",
-    configNameRequired: "配置名称不能为空",
-    modelIdRequired: "模型ID不能为空",
-    userIdRequired: "必须选择归属账号以统计用量",
-    limitTypeRequired: "限制类型不能为空",
-    updateSuccess: "修改成功",
-    addSuccess: "新增成功",
-    deleteConfirm: "是否确认删除该 AI 配置？",
-    deleteSuccess: "删除成功"
-  },
-  en_US: {
-    configName: "Config Name",
-    enterName: "Enter name",
-    modelId: "Model ID",
-    enterModelId: "Enter model ID",
-    status: "Status",
-    configStatus: "Config status",
-    normal: "Enabled",
-    disabled: "Disabled",
-    search: "Search",
-    reset: "Reset",
-    addConfig: "Add Config",
-    edit: "Edit",
-    delete: "Delete",
-    model: "Model",
-    coreCapabilities: "Core Capabilities",
-    streamOutput: "Streaming",
-    multiTurn: "Multi-turn",
-    showThinking: "Show Thinking",
-    incrementalOutput: "Incremental",
-    thoughtParam: "Thought Params",
-    noCapabilities: "No special capabilities",
-    quotaStatus: "Quota",
-    unlimited: "Unlimited",
-    default: "Default",
-    regular: "Regular",
-    operation: "Actions",
-    addTitle: "Add AI Config",
-    editTitle: "Edit AI Config",
-    baseInfo: "Basic Info",
-    configNamePlaceholder: "E.g. Default policy / Sub-account only",
-    ownerAccount: "Owner Account",
-    ownerAccountPlaceholder: "Must select to track tokens",
-    defaultConfig: "Default Config",
-    globalDefault: "Global Default",
-    accountOnly: "Account Only",
-    defaultTip: "Determined by owner account",
-    modelAndCapabilities: "AI Model and Capabilities",
-    selectOrEnterModelId: "Select or enter model ID",
-    qwenPlusLabel: "qwen-plus (Alibaba Cloud)",
-    qwenMaxLabel: "qwen-max (Alibaba Cloud)",
-    qwenLongLabel: "qwen-long (Alibaba Cloud)",
-    multiTurnSession: "Multi-turn Chat",
-    thinkingProcess: "Thinking Process",
-    businessIdentity: "Business Identity",
-    assistantName: "Assistant Name",
-    assistantNamePlaceholder: "E.g. Xiaole Assistant",
-    factoryName: "Vendor Name",
-    factoryNamePlaceholder: "E.g. Wutu Intelligence",
-    quotaControl: "Quota Control",
-    limitType: "Limit Type",
-    selectType: "Select type",
-    totalQuota: "Total Quota",
-    dailyQuota: "Daily Quota",
-    monthlyQuota: "Monthly Quota",
-    maxToken: "Max Tokens",
-    unlimitedPlaceholder: "-1 means unlimited",
-    usedTokens: "Used",
-    quotaRuntime: "Runtime Status",
-    lastResetTime: "Last reset time",
-    nextResetTime: "Next reset time",
-    totalQuotaNoAutoReset: "No auto reset for total quota",
-    tomorrowMidnight: "Tomorrow 00:00",
-    nextMonthFirstDay: "First day of next month 00:00",
-    notResetYet: "Not reset yet",
-    remarkSection: "Remarks",
-    remarkContent: "Remark",
-    remarkPlaceholder: "Describe applicable users or special scenarios...",
-    cancel: "Cancel",
-    saveConfig: "Save Config",
-    total: "Total",
-    daily: "Daily",
-    monthly: "Monthly",
-    notSet: "Not set",
-    systemLocked: "Locked",
-    configNameRequired: "Config name is required",
-    modelIdRequired: "Model ID is required",
-    userIdRequired: "Must select an account to track usage",
-    limitTypeRequired: "Limit type is required",
-    updateSuccess: "Updated successfully",
-    addSuccess: "Added successfully",
-    deleteConfirm: "Are you sure you want to delete this AI config?",
-    deleteSuccess: "Deleted successfully"
-  }
-};
-
-function tConfig(key) {
-  const lang = locale.value || "zh_CN";
-  return configMessages[lang]?.[key] || configMessages.zh_CN[key] || key;
 }
 
 const configList = ref([]);
@@ -555,13 +380,13 @@ const data = reactive({
 });
 
 const { queryParams, form } = toRefs(data);
-const queryLabelWidth = computed(() => locale.value === "en_US" ? "110px" : "70px");
-const formLabelWidth = computed(() => locale.value === "en_US" ? "150px" : "110px");
+const queryLabelWidth = computed(() => locale.value === "zh_CN" ? "86px" : "110px");
+const formLabelWidth = computed(() => locale.value === "zh_CN" ? "110px" : "150px");
 const rules = computed(() => ({
-  configName: [{ required: true, message: tConfig("configNameRequired"), trigger: "blur" }],
-  modelId: [{ required: true, message: tConfig("modelIdRequired"), trigger: "blur" }],
-  userId: [{ required: true, message: tConfig("userIdRequired"), trigger: "change" }],
-  limitType: [{ required: true, message: tConfig("limitTypeRequired"), trigger: "change" }],
+  configName: [{ required: true, message: i18n.global.t("aiConfig.configNameRequired"), trigger: "blur" }],
+  modelId: [{ required: true, message: i18n.global.t("aiConfig.modelIdRequired"), trigger: "blur" }],
+  userId: [{ required: true, message: i18n.global.t("aiConfig.userIdRequired"), trigger: "change" }],
+  limitType: [{ required: true, message: i18n.global.t("aiConfig.limitTypeRequired"), trigger: "change" }],
 }));
 
 function getList() {
@@ -599,18 +424,18 @@ function hasCapabilities(row) {
 /** 翻译用户名称 */
 function parseUserName(userId) {
   if (!userId) return "-";
-  if (isAdminConfig(userId)) return "管理员";
+  if (isAdminConfig(userId)) return i18n.global.t("aiConfig.administrator");
   const user = userList.value.find(u => u.userId === userId);
   return user ? (user.nickName || user.userName) : userId;
 }
 
 function getLimitTypeText(limitType) {
   const typeMap = {
-    1: tConfig("total"),
-    2: tConfig("daily"),
-    3: tConfig("monthly")
+    1: i18n.global.t("aiConfig.total"),
+    2: i18n.global.t("aiConfig.daily"),
+    3: i18n.global.t("aiConfig.monthly")
   };
-  return typeMap[limitType] || tConfig("notSet");
+  return typeMap[limitType] || i18n.global.t("aiConfig.notSet");
 }
 
 function formatToken(value) {
@@ -619,7 +444,7 @@ function formatToken(value) {
 
 function formatDateTime(value) {
   if (!value) {
-    return tConfig("notResetYet");
+    return i18n.global.t("aiConfig.notResetYet");
   }
   const date = new Date(value);
   if (Number.isNaN(date.getTime())) {
@@ -631,12 +456,12 @@ function formatDateTime(value) {
 
 function getNextResetText(limitType) {
   if (limitType === 2) {
-    return tConfig("tomorrowMidnight");
+    return i18n.global.t("aiConfig.tomorrowMidnight");
   }
   if (limitType === 3) {
-    return tConfig("nextMonthFirstDay");
+    return i18n.global.t("aiConfig.nextMonthFirstDay");
   }
-  return tConfig("totalQuotaNoAutoReset");
+  return i18n.global.t("aiConfig.totalQuotaNoAutoReset");
 }
 
 function getQuotaPercent(row) {
@@ -776,13 +601,13 @@ function submitForm() {
     if (valid) {
       if (form.value.id != null) {
         updateConfig(form.value).then(() => {
-          proxy.$modal.msgSuccess(tConfig("updateSuccess"));
+          proxy.$modal.msgSuccess(i18n.global.t("views.editSuccess"));
           open.value = false;
           getList();
         });
       } else {
         addConfig(form.value).then(() => {
-          proxy.$modal.msgSuccess(tConfig("addSuccess"));
+          proxy.$modal.msgSuccess(i18n.global.t("views.addSuccess"));
           open.value = false;
           getList();
         });
@@ -793,11 +618,11 @@ function submitForm() {
 
 function handleDelete(row) {
   const _ids = row.id || ids.value;
-  proxy.$modal.confirm(tConfig("deleteConfirm")).then(() => {
+  proxy.$modal.confirm(i18n.global.t("aiConfig.deleteConfirm")).then(() => {
     return delConfig(_ids);
   }).then(() => {
     getList();
-    proxy.$modal.msgSuccess(tConfig("deleteSuccess"));
+    proxy.$modal.msgSuccess(i18n.global.t("views.deleteSuccess"));
   }).catch(() => {});
 }
 

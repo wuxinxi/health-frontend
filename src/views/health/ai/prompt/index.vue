@@ -1,6 +1,6 @@
 <template>
   <div class="app-container">
-    <el-form :model="queryParams" ref="queryRef" :inline="true" v-show="showSearch" label-width="58px"
+    <el-form :model="queryParams" ref="queryRef" :inline="true" v-show="showSearch" label-width="86px"
       class="ai-prompt-query">
       <el-form-item :label="$t('aiPrompt.language')" prop="languageCode">
         <el-select v-model="queryParams.languageCode" :placeholder="$t('aiPrompt.selectLanguage')" clearable
@@ -244,7 +244,7 @@ function getLanguageLabel(languageCode) {
 }
 
 function getLanguageOptionLabel(item) {
-  return item ? `${item.label} ${item.value}` : "";
+  return item ? `${item.label}` : "";
 }
 
 function getDefaultLanguageCode() {

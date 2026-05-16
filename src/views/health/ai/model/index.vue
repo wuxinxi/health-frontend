@@ -1,6 +1,6 @@
 <template>
   <div class="app-container">
-    <el-form :model="queryParams" ref="queryRef" :inline="true" v-show="showSearch" label-width="86px" class="ai-model-query">
+    <el-form :model="queryParams" ref="queryRef" :inline="true" v-show="showSearch" :label-width="queryLabelWidth" class="ai-model-query">
       <el-form-item :label="$t('aiModel.modelCode')" prop="modelCode">
         <el-input v-model="queryParams.modelCode" :placeholder="$t('aiModel.enterModelCode')" clearable @keyup.enter="handleQuery" />
       </el-form-item>
@@ -246,6 +246,8 @@
 <script setup name="Model">
 import { listModel, getModel, delModel, addModel, updateModel } from "@/api/health/ai/model";
 import i18n from "@/language";
+import { useI18n } from "vue-i18n";
+
 import { Check, Close, Connection, Cpu, Document, InfoFilled, OfficeBuilding, Postcard } from "@element-plus/icons-vue";
 
 const { proxy } = getCurrentInstance();
@@ -261,6 +263,8 @@ const total = ref(0);
 const title = ref("");
 const modalitiesDraft = ref([]);
 
+const { locale } = useI18n();
+
 const data = reactive({
   form: {},
   queryParams: {
@@ -274,6 +278,8 @@ const data = reactive({
 });
 
 const { queryParams, form } = toRefs(data);
+const queryLabelWidth = computed(() => locale.value === "zh_CN" ? "86px" : "110px");
+const formLabelWidth = computed(() => locale.value === "zh_CN" ? "110px" : "150px");
 const rules = computed(() => ({
   modelCode: [{ required: true, message: i18n.global.t("aiModel.modelCodeRequired"), trigger: "blur" }],
   modelName: [{ required: true, message: i18n.global.t("aiModel.modelNameRequired"), trigger: "blur" }],
