@@ -251,6 +251,7 @@
     "dialogTitle": "Clinical conversation area",
     "dialogHint": "The visible chat history belongs to this page; actual multi-turn continuity depends on DashScope session_id.",
     "resetSession": "Reset session",
+    "moreOptions": "More",
     "clearConversation": "Clear messages",
     "emptyTitle": "Start with a health question",
     "emptyDesc": "Upload reports, lab sheets, images, or medical documents so the assistant can read the context before answering.",

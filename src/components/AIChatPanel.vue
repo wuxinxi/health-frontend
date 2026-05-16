@@ -235,6 +235,21 @@
           <input type="file" multiple class="hidden-input" @change="$emit('file-pick', $event)" />
           <el-icon><FolderOpened /></el-icon>
         </label>
+        <el-dropdown trigger="click" @command="(cmd) => $emit(cmd)" placement="top-start" popper-class="ai-chat-dropdown">
+          <span class="toolbar-btn el-dropdown-link" :title="$t('chat.moreOptions')" style="outline: none;">
+            <el-icon><More /></el-icon>
+          </span>
+          <template #dropdown>
+            <el-dropdown-menu>
+              <el-dropdown-item command="config-reset-session">
+                <el-icon><RefreshRight /></el-icon>{{ $t('chat.resetSession') }}
+              </el-dropdown-item>
+              <el-dropdown-item command="config-clear-messages" divided style="color: #f56c6c;">
+                <el-icon><Delete /></el-icon>{{ $t('chat.clearConversation') }}
+              </el-dropdown-item>
+            </el-dropdown-menu>
+          </template>
+        </el-dropdown>
         <div class="toolbar-spacer"></div>
         <el-button size="small" :disabled="sending" @click="$emit('clear-input')">{{ $t('chat.clearInput') }}</el-button>
         <el-button v-if="sending" size="small" type="danger" @click="$emit('stop')">
@@ -318,7 +333,8 @@ import ThinkingContent from '@/components/ThinkingContent.vue'
 import { printAIReport } from '@/utils/printReport'
 import {
   ArrowDown, ChatDotRound, Close, CopyDocument, DocumentCopy,
-  FolderOpened, Paperclip, PictureRounded, User, VideoPause, DataAnalysis, Printer
+  FolderOpened, Paperclip, PictureRounded, User, VideoPause, DataAnalysis, Printer,
+  More, RefreshRight, Delete
 } from '@element-plus/icons-vue'
 import { nextTick, ref, watch } from 'vue'
 
@@ -428,6 +444,11 @@ defineExpose({ messageScrollerRef, editableRef, deleteExpandedContext })
 </script>
 
 <style>
+/* ==================== 浮动菜单层级 ==================== */
+.ai-chat-dropdown {
+  z-index: 10000 !important;
+}
+
 /* ==================== 面板容器 ==================== */
 .chat-panel {
   display: flex;

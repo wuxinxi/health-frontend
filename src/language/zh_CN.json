@@ -245,6 +245,7 @@
     "dialogTitle": "临床沟通区",
     "dialogHint": "对话内容仅用于当前页面展示；多轮问答实际依赖 DashScope session_id。",
     "resetSession": "重置会话",
+    "moreOptions": "更多操作",
     "clearConversation": "清空记录",
     "emptyTitle": "从一条健康问题开始",
     "emptyDesc": "你可以上传体检报告、检验单、图片或诊疗资料，让助手先理解附件，再给出结构化建议。",
