@@ -603,13 +603,37 @@ function submitForm() {
       } else {
         addUser(form.value).then(response => {
           proxy.$modal.msgSuccess(i18n.global.t('views.addSuccess'));
+          const createdUser = {
+            userId: response.userId,
+            userName: response.userName || form.value.userName,
+            nickName: form.value.nickName
+          };
           open.value = false;
           getList();
+          confirmOpenAiConfig(createdUser);
         });
       }
     }
   });
 };
+
+function confirmOpenAiConfig(user) {
+  proxy.$modal.confirm('是否现在为该账号开通 AI 助手？未开通时该账号将无法使用 AI 悬浮助手，也不会产生独立额度统计。', '开通 AI 助手', {
+    confirmButtonText: '立即开通',
+    cancelButtonText: '稍后处理',
+    type: 'warning'
+  }).then(() => {
+    router.push({
+      path: '/health/ai/config',
+      query: {
+        openAdd: '1',
+        userId: user.userId,
+        userName: user.userName,
+        nickName: user.nickName
+      }
+    });
+  }).catch(() => {});
+}
 
 /** 新增部门 - 打开对话框 */
 function handleAddDept() {

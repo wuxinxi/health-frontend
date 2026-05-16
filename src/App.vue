@@ -1,7 +1,7 @@
 <template>
   <el-config-provider :locale="language">
     <router-view/>
-    <AIFloatingWindow v-if="hasAiChatPermission" :disabled="!showAIFloatingWindow"/>
+    <AIFloatingWindow :disabled="!showAIFloatingWindow"/>
   </el-config-provider>
 </template>
 
@@ -10,13 +10,11 @@ import useSettingsStore from '@/store/modules/settings'
 import { handleThemeStyle } from '@/utils/theme'
 import { getCurrentLang, getElementLang } from '@/language'
 import AIFloatingWindow from '@/components/AIFloatingWindow.vue'
-import auth from '@/plugins/auth'
 
 const route = useRoute()
 const routeRendered = ref(false)
 const allowAIFloatingWindow = computed(() => route.meta.showAIFloatingWindow !== false)
 const showAIFloatingWindow = computed(() => allowAIFloatingWindow.value && routeRendered.value)
-const hasAiChatPermission = computed(() => auth.hasPermi('system:ai:chat'))
 
 const language = ref(getElementLang(getCurrentLang()))
 

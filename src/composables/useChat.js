@@ -3,10 +3,10 @@ import {
   dashScopeCompletionStream,
   dashScopeUpload,
 } from "@/api/health/dashscope";
+import { getActiveConfig } from "@/api/health/ai/config";
 import { ElMessage } from "element-plus";
-import { computed, nextTick, reactive, ref } from "vue";
+import { computed, nextTick, onMounted, reactive, ref } from "vue";
 import { useI18n } from "vue-i18n";
-import auth from "@/plugins/auth";
 
 export function useChat() {
   const { t, tm } = useI18n();
@@ -27,6 +27,8 @@ export function useChat() {
   const enableThinking = ref(true);
   const hasThoughts = ref(true);
   const modelId = ref("qwen3.6-plus");
+  const activeConfigId = ref(null);
+  const activeConfigLoaded = ref(false);
   const showConfigPanel = ref(false);
 
   const promptParams = ref({
@@ -59,10 +61,17 @@ export function useChat() {
     return Array.isArray(prompts) ? prompts : [];
   });
 
+  onMounted(() => {
+    loadActiveConfig();
+  });
+
   // ==================== 发送消息 ====================
   async function sendMessage(text, attachments = [], extraBody = {}) {
-    if (!auth.hasPermi("health:ai:chat")) {
-      ElMessage.warning(t("chat.noAiPermission"));
+    if (!activeConfigLoaded.value) {
+      await loadActiveConfig();
+    }
+    if (!activeConfigId.value) {
+      ElMessage.warning(t("chat.aiConfigRequired"));
       return false;
     }
 
@@ -138,7 +147,11 @@ export function useChat() {
       parameters.model_id = modelId.value;
     }
 
-    return { input, parameters };
+    const body = { input, parameters };
+    if (activeConfigId.value) {
+      body.aiConfigId = activeConfigId.value;
+    }
+    return body;
   }
 
   function normalizeUsage(raw) {
@@ -578,6 +591,39 @@ export function useChat() {
   }
 
   // ==================== 配置面板 ====================
+  async function loadActiveConfig() {
+    try {
+      const response = await getActiveConfig();
+      const config = response?.data || response;
+      if (config?.id) {
+        applyRemoteConfig(config);
+      } else {
+        activeConfigId.value = null;
+      }
+    } catch (error) {
+      activeConfigId.value = null;
+      console.warn("Failed to load active AI config", error);
+    } finally {
+      activeConfigLoaded.value = true;
+    }
+  }
+
+  function applyRemoteConfig(config) {
+    activeConfigId.value = config.id;
+    streamEnabled.value = config.streamEnabled === 1;
+    multiTurnEnabled.value = config.multiTurnEnabled === 1;
+    incrementalOutput.value = config.incrementalOutput === 1;
+    enableThinking.value = config.enableThinking === 1;
+    hasThoughts.value = config.hasThoughts === 1;
+    if (config.modelId) {
+      modelId.value = config.modelId;
+    }
+    promptParams.value = {
+      factory_name: config.factoryName || t("chat.defaultFactoryName"),
+      assistant_name: config.assistantName || t("chat.defaultAssistantName"),
+    };
+  }
+
   function openConfig() {
     configDraft.streamEnabled = streamEnabled.value;
     configDraft.multiTurnEnabled = multiTurnEnabled.value;
@@ -617,6 +663,8 @@ export function useChat() {
     enableThinking,
     hasThoughts,
     modelId,
+    activeConfigId,
+    activeConfigLoaded,
     showConfigPanel,
     promptParams,
     configDraft,
@@ -645,6 +693,7 @@ export function useChat() {
     uploadPendingAssets,
     normalizeUploadResponse,
     normalizeUsage,
+    loadActiveConfig,
     extractDisplayText,
     extractAnswerText,
     extractThoughtsText,

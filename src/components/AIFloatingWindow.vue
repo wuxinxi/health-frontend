@@ -2,7 +2,7 @@
   <Teleport to="body">
   <div class="ai-float">
     <!-- 悬浮触发按钮 -->
-    <button v-if="!visible && !disabled" type="button" class="ai-float__trigger" @click="visible = true">
+    <button v-if="!visible && !effectiveDisabled" type="button" class="ai-float__trigger" @click="visible = true">
       <el-icon :size="24"><ChatDotRound /></el-icon>
     </button>
 
@@ -13,7 +13,7 @@
       :class="{ 'ai-float__window--maximized': maximized }"
     >
       <!-- 上下文数据提示横幅 -->
-      <div v-if="showContextHint && contextStore.currentContext && !disabled" 
+      <div v-if="showContextHint && contextStore.currentContext && !effectiveDisabled" 
            class="ai-float__context-hint"
            :class="{ 'ai-float__context-hint--warning': contextHintMode === 'switch' }">
         <div class="context-hint__content">
@@ -150,6 +150,7 @@ const props = defineProps({
 const { t } = useI18n()
 const chat = useChat()
 const contextStore = useChatContextStore()
+const effectiveDisabled = computed(() => props.disabled || !chat.activeConfigLoaded.value || !chat.activeConfigId.value)
 
 const AI_SUGGESTION_FIELD = '\u0041\u0049\u5efa\u8bae'
 const showContextHint = ref(false)
@@ -313,6 +314,12 @@ watch(visible, (nextVisible) => {
     showContextHint.value = false
   }
 }, { immediate: true })
+
+watch(effectiveDisabled, (nextDisabled) => {
+  if (nextDisabled) {
+    visible.value = false
+  }
+})
 
 // 监听 currentContext 变化（切页时），重置忽略状态并重新评估
 watch(() => contextStore.currentContext, (newCtx, oldCtx) => {
