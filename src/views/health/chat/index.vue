@@ -1,3 +1,4 @@
+<!-- Deprecated: AI chat now uses the floating/window entry. Keep this page out of active config-flow reviews. -->
 <template>
   <div class="health-chat-page">
     <button type="button" class="settings-fab" @click="chat.openConfig()">

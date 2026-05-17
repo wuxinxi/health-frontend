@@ -145,7 +145,7 @@ const props = defineProps({
 const { t } = useI18n()
 const chat = useChat()
 const contextStore = useChatContextStore()
-const effectiveDisabled = computed(() => props.disabled || !chat.activeConfigLoaded.value || !chat.activeConfigId.value)
+const effectiveDisabled = computed(() => props.disabled || !chat.activeConfigLoaded.value)
 
 const AI_SUGGESTION_FIELD = '\u0041\u0049\u5efa\u8bae'
 const showContextHint = ref(false)

@@ -91,11 +91,12 @@ export async function dashScopeCompletionStream(data, handlers = {}) {
       }
 
       buffer += decoder.decode(value, { stream: true })
-      const chunks = buffer.split('\n\n')
-      buffer = chunks.pop() || ''
+      const parsed = splitSseEvents(buffer)
+      const chunks = parsed.chunks
+      buffer = parsed.buffer
 
       chunks.forEach(chunk => {
-        const lines = chunk.split('\n')
+        const lines = chunk.split(/\r?\n/)
         let eventName = 'message'
         const dataLines = []
 
@@ -138,5 +139,28 @@ export async function dashScopeCompletionStream(data, handlers = {}) {
     } else {
       throw e
     }
+  }
+}
+
+function splitSseEvents(rawBuffer) {
+  const chunks = []
+  let buffer = rawBuffer
+
+  while (true) {
+    const lfIndex = buffer.indexOf('\n\n')
+    const crlfIndex = buffer.indexOf('\r\n\r\n')
+    if (lfIndex === -1 && crlfIndex === -1) {
+      return { chunks, buffer }
+    }
+
+    let index = lfIndex
+    let separatorLength = 2
+    if (crlfIndex !== -1 && (lfIndex === -1 || crlfIndex < lfIndex)) {
+      index = crlfIndex
+      separatorLength = 4
+    }
+
+    chunks.push(buffer.slice(0, index))
+    buffer = buffer.slice(index + separatorLength)
   }
 }

@@ -66,10 +66,6 @@ export function useChat() {
     if (!activeConfigLoaded.value) {
       await loadActiveConfig();
     }
-    if (!activeConfigId.value) {
-      ElMessage.warning(t("chat.aiConfigRequired"));
-      return false;
-    }
 
     if (!text) {
       ElMessage.warning(t("chat.promptRequired"));
@@ -110,8 +106,7 @@ export function useChat() {
 
   function buildRequestBody(currentPrompt, uploaded, extraBody = {}) {
     const prompt = extraBody.aiPrompt || currentPrompt;
-    const { aiPrompt, ...rest } = extraBody;
-    const input = { prompt, ...rest };
+    const input = { prompt };
 
     if (multiTurnEnabled.value && sessionId.value) {
       input.session_id = sessionId.value;
@@ -125,29 +120,7 @@ export function useChat() {
       input.file_list = uploaded.fileList;
     }
 
-    const userPromptParams = {};
-    Object.entries(promptParams.value).forEach(([key, value]) => {
-      if (value) userPromptParams[key] = value;
-    });
-    if (Object.keys(userPromptParams).length) {
-      input.biz_params = { user_prompt_params: userPromptParams };
-    }
-
-    const parameters = {};
-    if (streamEnabled.value) {
-      parameters.incremental_output = incrementalOutput.value;
-    }
-    parameters.enable_thinking = enableThinking.value;
-    parameters.has_thoughts = hasThoughts.value;
-    if (modelId.value) {
-      parameters.model_id = modelId.value;
-    }
-
-    const body = { input, parameters };
-    if (activeConfigId.value) {
-      body.aiConfigId = activeConfigId.value;
-    }
-    return body;
+    return { input };
   }
 
   function normalizeUsage(raw) {
