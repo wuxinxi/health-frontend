@@ -233,7 +233,7 @@
         </label>
         <label class="toolbar-btn" :title="$t('chat.fileUploadTitle')">
           <input type="file" multiple class="hidden-input" @change="$emit('file-pick', $event)" />
-          <el-icon><FolderOpened /></el-icon
+          <el-icon><FolderOpened /></el-icon>
         </label>
         <el-dropdown trigger="click" @command="(cmd) => $emit(cmd)" placement="top-start" popper-class="ai-chat-dropdown">
           <span class="toolbar-btn el-dropdown-link" :title="$t('chat.moreOptions')" style="outline: none;">
