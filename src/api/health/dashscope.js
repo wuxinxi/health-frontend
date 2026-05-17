@@ -95,7 +95,8 @@ export async function dashScopeCompletionStream(data, handlers = {}) {
       const chunks = parsed.chunks
       buffer = parsed.buffer
 
-      chunks.forEach(chunk => {
+      let terminalEvent = false
+      for (const chunk of chunks) {
         const lines = chunk.split(/\r?\n/)
         let eventName = 'message'
         const dataLines = []
@@ -110,7 +111,7 @@ export async function dashScopeCompletionStream(data, handlers = {}) {
 
         const payloadText = dataLines.join('\n')
         if (!payloadText) {
-          return
+          continue
         }
 
         let payload = payloadText
@@ -121,10 +122,22 @@ export async function dashScopeCompletionStream(data, handlers = {}) {
 
         if (eventName === 'error') {
           handlers.onError && handlers.onError(payload)
+          terminalEvent = true
+          break
         } else {
           handlers.onMessage && handlers.onMessage(payload, eventName)
+          if (payloadText === '[DONE]') {
+            handlers.onDone && handlers.onDone()
+            terminalEvent = true
+            break
+          }
         }
-      })
+      }
+
+      if (terminalEvent) {
+        await reader.cancel().catch(() => {})
+        return
+      }
 
       // 每 50ms 让出一次执行权给浏览器渲染，避免 Vue DOM 更新被连续微任务阻塞。
       const now = Date.now()
