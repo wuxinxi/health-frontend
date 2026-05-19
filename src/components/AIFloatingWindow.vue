@@ -74,6 +74,7 @@
         :scope-trend="scopeTrend"
         :scope-types="scopeTypes"
         :checkup-type-options="checkupTypeOptions"
+        :quota-info="chat.quotaInfo.value"
 
         :status-dot="chat.multiTurnEnabled.value && chat.sessionId.value ? 'active' : 'idle'"
         :has-context-messages="hasContextMessages"

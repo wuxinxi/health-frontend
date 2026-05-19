@@ -32,6 +32,45 @@ export function useChat() {
   const modelId = ref("qwen3.6-plus");
   const activeConfigId = ref(null);
   const activeConfigLoaded = ref(false);
+  const quotaState = reactive({
+    limitType: 1,
+    maxTokens: -1,
+    usedTokens: 0,
+    lastResetTime: null,
+  });
+
+  const quotaInfo = computed(() => {
+    if (!activeConfigId.value) {
+      return null;
+    }
+    const maxTokens = Number(quotaState.maxTokens ?? -1);
+    const usedTokens = Number(quotaState.usedTokens ?? 0);
+    const unlimited = maxTokens < 0;
+    const remainingTokens = unlimited ? null : Math.max(maxTokens - usedTokens, 0);
+    const percent = unlimited || maxTokens === 0
+      ? 0
+      : Math.min(100, Math.round((usedTokens / maxTokens) * 100));
+    const exhausted = !unlimited && usedTokens >= maxTokens;
+    const nearLimit = !unlimited && !exhausted && percent >= 80;
+
+    return {
+      limitType: quotaState.limitType,
+      maxTokens,
+      usedTokens,
+      remainingTokens,
+      percent,
+      unlimited,
+      exhausted,
+      nearLimit,
+      label: unlimited
+        ? t("chat.quotaUnlimited")
+        : t("chat.quotaRemaining", {
+          remaining: formatToken(remainingTokens),
+          total: formatToken(maxTokens),
+        }),
+      usedLabel: t("chat.quotaUsed", { used: formatToken(usedTokens) }),
+    };
+  });
 
 
   const promptParams = ref({
@@ -58,17 +97,26 @@ export function useChat() {
       loadActiveConfig();
     } else {
       activeConfigId.value = null;
+      resetQuotaState();
     }
   });
 
   // ==================== 发送消息 ====================
   async function sendMessage(text, attachments = [], extraBody = {}) {
-    if (!activeConfigLoaded.value) {
-      await loadActiveConfig();
-    }
+    await loadActiveConfig();
 
     if (!text) {
       ElMessage.warning(t("chat.promptRequired"));
+      return false;
+    }
+
+    if (!activeConfigId.value) {
+      ElMessage.warning(t("chat.aiConfigRequired"));
+      return false;
+    }
+
+    if (quotaInfo.value.exhausted) {
+      ElMessage.warning(t("chat.quotaExhausted"));
       return false;
     }
 
@@ -126,10 +174,15 @@ export function useChat() {
   function normalizeUsage(raw) {
     if (!raw || typeof raw !== "object") return null;
     if (Array.isArray(raw.models) && raw.models.length > 0) {
-      const m = raw.models[0];
-      const inp = m.input_tokens ?? 0;
-      const out = m.output_tokens ?? 0;
-      return { input_tokens: inp, output_tokens: out, total_tokens: inp + out };
+      return raw.models.reduce((total, item) => {
+        const inputTokens = toFiniteTokenNumber(item?.input_tokens);
+        const outputTokens = toFiniteTokenNumber(item?.output_tokens);
+        const modelTotalTokens = toFiniteTokenNumber(item?.total_tokens);
+        total.input_tokens += inputTokens ?? 0;
+        total.output_tokens += outputTokens ?? 0;
+        total.total_tokens += modelTotalTokens ?? ((inputTokens ?? 0) + (outputTokens ?? 0));
+        return total;
+      }, { input_tokens: 0, output_tokens: 0, total_tokens: 0 });
     }
     if (
       raw.input_tokens != null ||
@@ -139,6 +192,12 @@ export function useChat() {
       return raw;
     }
     return null;
+  }
+
+  function toFiniteTokenNumber(value) {
+    if (value == null || value === "") return null;
+    const numberValue = Number(value);
+    return Number.isFinite(numberValue) ? numberValue : null;
   }
 
   async function sendNormalMessage(requestBody) {
@@ -159,7 +218,10 @@ export function useChat() {
     assistantMessage.thoughts = extractThoughtsText(output, workflowMessage);
     assistantMessage.loading = false;
     const normalized = normalizeUsage(response?.usage || response?.data?.usage);
-    if (normalized) assistantMessage.usage = normalized;
+    if (normalized) {
+      assistantMessage.usage = normalized;
+      updateLocalQuota(normalized.total_tokens);
+    }
     if (multiTurnEnabled.value && output.session_id) {
       sessionId.value = output.session_id;
     }
@@ -169,6 +231,7 @@ export function useChat() {
     const assistantMessage = reactive(createAssistantMessage());
     messages.value.push(assistantMessage);
     scrollToBottom();
+    let quotaCounted = false;
 
     await dashScopeCompletionStream(requestBody, {
       signal: abortController?.signal,
@@ -210,7 +273,13 @@ export function useChat() {
         }
 
         const normalized = normalizeUsage(payload?.usage);
-        if (normalized) assistantMessage.usage = normalized;
+        if (normalized) {
+          assistantMessage.usage = normalized;
+          if (!quotaCounted) {
+            updateLocalQuota(normalized.total_tokens);
+            quotaCounted = true;
+          }
+        }
 
         scrollToBottom();
       },
@@ -561,6 +630,12 @@ export function useChat() {
 
   // ==================== 配置面板 ====================
   async function loadActiveConfig() {
+    if (!userStore.token && !getToken()) {
+      activeConfigId.value = null;
+      resetQuotaState();
+      activeConfigLoaded.value = true;
+      return;
+    }
     try {
       const response = await getActiveConfig();
       const config = response?.data || response;
@@ -568,9 +643,11 @@ export function useChat() {
         applyRemoteConfig(config);
       } else {
         activeConfigId.value = null;
+        resetQuotaState();
       }
     } catch (error) {
       activeConfigId.value = null;
+      resetQuotaState();
       console.warn("Failed to load active AI config", error);
     } finally {
       activeConfigLoaded.value = true;
@@ -587,10 +664,35 @@ export function useChat() {
     if (config.modelId) {
       modelId.value = config.modelId;
     }
+    quotaState.limitType = config.limitType ?? 1;
+    quotaState.maxTokens = Number(config.maxTokens ?? -1);
+    quotaState.usedTokens = Number(config.usedTokens ?? 0);
+    quotaState.lastResetTime = config.lastResetTime || null;
     promptParams.value = {
       factory_name: config.factoryName || t("chat.defaultFactoryName"),
       assistant_name: config.assistantName || t("chat.defaultAssistantName"),
     };
+  }
+
+  function resetQuotaState() {
+    quotaState.limitType = 1;
+    quotaState.maxTokens = -1;
+    quotaState.usedTokens = 0;
+    quotaState.lastResetTime = null;
+  }
+
+  function updateLocalQuota(tokens) {
+    const value = Number(tokens || 0);
+    if (!Number.isFinite(value) || value <= 0) return;
+    if (quotaState.maxTokens == null || Number(quotaState.maxTokens) < 0) return;
+    quotaState.usedTokens = Number(quotaState.usedTokens || 0) + value;
+  }
+
+  function formatToken(value) {
+    const num = Number(value || 0);
+    if (num >= 1000000) return `${(num / 1000000).toFixed(num % 1000000 === 0 ? 0 : 1)}M`;
+    if (num >= 1000) return `${(num / 1000).toFixed(num % 1000 === 0 ? 0 : 1)}K`;
+    return `${num}`;
   }
 
 
@@ -612,6 +714,7 @@ export function useChat() {
     modelId,
     activeConfigId,
     activeConfigLoaded,
+    quotaInfo,
     promptParams,
     quickPrompts,
     // 方法

@@ -60,11 +60,3 @@ export function getListByLatest(query) {
     params: query
   })
 }
-
-// 查询详细
-export function getInfoByCheckupId(checkupId) {
-  return request({
-    url: `/health/config/info?checkupId=${checkupId}`,
-    method: 'get'
-  })
-}

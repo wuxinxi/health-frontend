@@ -227,6 +227,18 @@
       </div>
 
       <div class="chat-panel__toolbar">
+        <div
+          v-if="quotaInfo"
+          class="quota-chip"
+          :class="{
+            'quota-chip--warning': quotaInfo.nearLimit,
+            'quota-chip--danger': quotaInfo.exhausted
+          }"
+          :title="quotaInfo.usedLabel"
+        >
+          <span>{{ quotaInfo.label }}</span>
+          <span v-if="!quotaInfo.unlimited" class="quota-chip__percent">{{ quotaInfo.percent }}%</span>
+        </div>
         <label class="toolbar-btn" :title="$t('chat.imageUploadTitle')">
           <input type="file" accept="image/*" multiple class="hidden-input" @change="$emit('image-pick', $event)" />
           <el-icon><PictureRounded /></el-icon>
@@ -361,7 +373,8 @@ const props = defineProps({
   modelOptions: { type: Array, default: () => [] },
   statusDot: { type: String, default: 'idle' },
   hasContextMessages: { type: Boolean, default: false },
-  injectedContextKeys: { type: Object, default: () => new Set() }
+  injectedContextKeys: { type: Object, default: () => new Set() },
+  quotaInfo: { type: Object, default: null }
 })
 
 defineEmits([
@@ -975,6 +988,39 @@ defineExpose({ messageScrollerRef, editableRef, deleteExpandedContext })
   align-items: center;
   gap: 4px;
   margin-top: 8px;
+}
+.quota-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 170px;
+  height: 28px;
+  padding: 0 8px;
+  border: 1px solid #dbeafe;
+  border-radius: 6px;
+  background: #eff6ff;
+  color: #1d4ed8;
+  font-size: 11px;
+  line-height: 1;
+  white-space: nowrap;
+}
+.quota-chip span:first-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.quota-chip__percent {
+  flex-shrink: 0;
+  font-weight: 600;
+}
+.quota-chip--warning {
+  border-color: #fde68a;
+  background: #fffbeb;
+  color: #b45309;
+}
+.quota-chip--danger {
+  border-color: #fecaca;
+  background: #fef2f2;
+  color: #b91c1c;
 }
 .toolbar-btn {
   display: grid;

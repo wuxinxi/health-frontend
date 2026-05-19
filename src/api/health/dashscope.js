@@ -42,7 +42,7 @@ export function dashScopeUpload(files, options = {}) {
 // 流式调用 DashScope 应用代理接口。
 // handlers.onMessage 用于消费普通 SSE 消息；
 // handlers.onError 用于消费服务端主动发出的 error 事件；
-// handlers.onDone 会在流结束时触发。
+// handlers.onDone 会在流正常结束或服务端 error 事件后触发，调用方可统一清理 loading/锁定状态。
 // handlers.onAbort 会在用户主动停止生成时触发。
 export async function dashScopeCompletionStream(data, handlers = {}) {
   const fetchOptions = {
@@ -122,6 +122,7 @@ export async function dashScopeCompletionStream(data, handlers = {}) {
 
         if (eventName === 'error') {
           handlers.onError && handlers.onError(payload)
+          handlers.onDone && handlers.onDone(payload)
           terminalEvent = true
           break
         } else {

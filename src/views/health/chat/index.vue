@@ -16,6 +16,7 @@
       :config-visible="chat.showConfigPanel.value"
       :config-draft="chat.configDraft"
       :model-options="chat.modelOptions"
+      :quota-info="chat.quotaInfo.value"
       :status-dot="chat.multiTurnEnabled.value && chat.sessionId.value ? 'active' : 'idle'"
       @send="handleSend"
       @stop="chat.stopChat"

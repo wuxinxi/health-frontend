@@ -249,6 +249,58 @@
           </el-row>
         </div>
 
+        <!-- 场景知识库与统计卡片 -->
+        <div class="form-section">
+          <div class="section-title">
+            <el-icon>
+              <Document />
+            </el-icon>
+            <span>{{ $t('aiConfig.sceneKnowledge') }}</span>
+          </div>
+          <el-row :gutter="24">
+            <el-col :span="24">
+              <el-form-item :label="$t('aiConfig.chatKnowledgeBaseIds')" prop="chatKnowledgeBaseIds">
+                <el-select v-model="form.chatKnowledgeBaseIds" multiple filterable clearable
+                  :placeholder="$t('aiConfig.knowledgeBasePlaceholder')" style="width: 100%" :disabled="!form.userId">
+                  <el-option v-for="item in getKnowledgeBaseOptionsByScene('chat')" :key="item.id"
+                    :label="formatKnowledgeBaseOption(item)" :value="String(item.id)"
+                    :disabled="isKnowledgeBaseOptionDisabled(item)" />
+                </el-select>
+              </el-form-item>
+            </el-col>
+            <el-col :span="24">
+              <el-form-item :label="$t('aiConfig.tongueDiagnosisKnowledgeBaseIds')" prop="tongueDiagnosisKnowledgeBaseIds">
+                <el-select v-model="form.tongueDiagnosisKnowledgeBaseIds" multiple filterable clearable
+                  :placeholder="$t('aiConfig.knowledgeBasePlaceholder')" style="width: 100%" :disabled="!form.userId">
+                  <el-option v-for="item in getKnowledgeBaseOptionsByScene('tongue_diagnosis')" :key="item.id"
+                    :label="formatKnowledgeBaseOption(item)" :value="String(item.id)"
+                    :disabled="isKnowledgeBaseOptionDisabled(item)" />
+                </el-select>
+              </el-form-item>
+            </el-col>
+            <el-col :span="24">
+              <el-form-item :label="$t('aiConfig.riskAssessmentKnowledgeBaseIds')" prop="riskAssessmentKnowledgeBaseIds">
+                <el-select v-model="form.riskAssessmentKnowledgeBaseIds" multiple filterable clearable
+                  :placeholder="$t('aiConfig.knowledgeBasePlaceholder')" style="width: 100%" :disabled="!form.userId">
+                  <el-option v-for="item in getKnowledgeBaseOptionsByScene('risk_assessment')" :key="item.id"
+                    :label="formatKnowledgeBaseOption(item)" :value="String(item.id)"
+                    :disabled="isKnowledgeBaseOptionDisabled(item)" />
+                </el-select>
+              </el-form-item>
+            </el-col>
+            <el-col :xs="24" :sm="12">
+              <el-form-item :label="$t('aiConfig.tongueDiagnosisCountInTotal')">
+                <el-switch v-model="form.tongueDiagnosisCountInTotal" :active-value="1" :inactive-value="0" />
+              </el-form-item>
+            </el-col>
+            <el-col :xs="24" :sm="12">
+              <el-form-item :label="$t('aiConfig.riskAssessmentCountInTotal')">
+                <el-switch v-model="form.riskAssessmentCountInTotal" :active-value="1" :inactive-value="0" />
+              </el-form-item>
+            </el-col>
+          </el-row>
+        </div>
+
         <!-- 额度管控卡片 -->
         <div class="form-section">
           <div class="section-title">
@@ -332,6 +384,7 @@
 
 <script setup name="Config">
 import { listConfig, getConfig, delConfig, addConfig, updateConfig } from "@/api/health/ai/config";
+import { listKnowledgeBaseOptions } from "@/api/health/ai/knowledgeBase";
 import { listModel } from "@/api/health/ai/model";
 import { listUser } from "@/api/system/user";
 import useUserStore from '@/store/modules/user';
@@ -357,6 +410,7 @@ function isAdminConfig(userId) {
 const configList = ref([]);
 const modelOptions = ref([]);
 const modelOptionsLoading = ref(false);
+const knowledgeBaseOptions = ref([]);
 const userList = ref([]);
 const open = ref(false);
 const loading = ref(true);
@@ -366,6 +420,8 @@ const single = ref(true);
 const multiple = ref(true);
 const total = ref(0);
 const titleKey = ref("");
+const originalQuotaState = ref(null);
+const quotaTypeResetWarned = ref(false);
 
 const data = reactive({
   form: {},
@@ -464,6 +520,23 @@ function getNextResetText(limitType) {
   return i18n.global.t("aiConfig.totalQuotaNoAutoReset");
 }
 
+function shouldUsePeriodQuota(limitType) {
+  return Number(limitType) === 2 || Number(limitType) === 3;
+}
+
+function getCurrentDateTimeText() {
+  return formatDateTime(new Date());
+}
+
+function rememberOriginalQuotaState(config) {
+  originalQuotaState.value = {
+    limitType: config?.limitType ?? null,
+    usedTokens: config?.usedTokens ?? 0,
+    lastResetTime: config?.lastResetTime || null
+  };
+  quotaTypeResetWarned.value = false;
+}
+
 function getQuotaPercent(row) {
   if (!row.maxTokens || row.maxTokens === -1) {
     return 0;
@@ -483,6 +556,106 @@ function getQuotaStatus(row) {
   return undefined;
 }
 
+function getKnowledgeBaseOptions(userId = form.value.userId) {
+  if (!userId) {
+    knowledgeBaseOptions.value = [];
+    return Promise.resolve();
+  }
+  return listKnowledgeBaseOptions({ userId }).then(response => {
+    knowledgeBaseOptions.value = response.data || [];
+  }).catch(() => {
+    knowledgeBaseOptions.value = [];
+  });
+}
+
+function formatKnowledgeBaseOption(item) {
+  if (!item) return "";
+  const label = item.name ? `${item.name} (${item.pipelineId || item.id})` : String(item.id);
+  if (item.grantStatus === "expired") {
+    return `${label} - 已过期`;
+  }
+  if (item.grantStatus === "not_started") {
+    return `${label} - 未生效`;
+  }
+  return label;
+}
+
+function isKnowledgeBaseOptionDisabled(item) {
+  return item?.grantAvailable === false;
+}
+
+function isKnowledgeBaseAllowedForScene(item, sceneType) {
+  if (!item || !sceneType) {
+    return true;
+  }
+  const sceneScope = item.sceneScope || "all";
+  return String(sceneScope)
+    .split(/[,，;；\s]+/)
+    .filter(Boolean)
+    .some(scope => scope.toLowerCase() === "all" || scope.toLowerCase() === sceneType);
+}
+
+function getKnowledgeBaseOptionsByScene(sceneType) {
+  return knowledgeBaseOptions.value.filter(item => isKnowledgeBaseAllowedForScene(item, sceneType));
+}
+
+function parseKnowledgeBaseIds(value) {
+  if (Array.isArray(value)) {
+    return value.map(item => String(item));
+  }
+  if (!value) {
+    return [];
+  }
+  return String(value).split(/[,，;；\s]+/).filter(Boolean);
+}
+
+function serializeKnowledgeBaseIds(value) {
+  return parseKnowledgeBaseIds(value).join(",");
+}
+
+function normalizeFormKnowledgeBaseFields(target) {
+  target.chatKnowledgeBaseIds = serializeKnowledgeBaseIds(target.chatKnowledgeBaseIds);
+  target.tongueDiagnosisKnowledgeBaseIds = serializeKnowledgeBaseIds(target.tongueDiagnosisKnowledgeBaseIds);
+  target.riskAssessmentKnowledgeBaseIds = serializeKnowledgeBaseIds(target.riskAssessmentKnowledgeBaseIds);
+  return target;
+}
+
+function hydrateFormKnowledgeBaseFields(target) {
+  target.chatKnowledgeBaseIds = parseKnowledgeBaseIds(target.chatKnowledgeBaseIds);
+  target.tongueDiagnosisKnowledgeBaseIds = parseKnowledgeBaseIds(target.tongueDiagnosisKnowledgeBaseIds);
+  target.riskAssessmentKnowledgeBaseIds = parseKnowledgeBaseIds(target.riskAssessmentKnowledgeBaseIds);
+  return target;
+}
+
+function clearSelectedKnowledgeBases() {
+  form.value.chatKnowledgeBaseIds = [];
+  form.value.tongueDiagnosisKnowledgeBaseIds = [];
+  form.value.riskAssessmentKnowledgeBaseIds = [];
+}
+
+function validateKnowledgeBaseScenes() {
+  const sceneFields = [
+    { key: "chatKnowledgeBaseIds", sceneType: "chat", label: i18n.global.t("aiConfig.chatKnowledgeBaseIds") },
+    { key: "tongueDiagnosisKnowledgeBaseIds", sceneType: "tongue_diagnosis", label: i18n.global.t("aiConfig.tongueDiagnosisKnowledgeBaseIds") },
+    { key: "riskAssessmentKnowledgeBaseIds", sceneType: "risk_assessment", label: i18n.global.t("aiConfig.riskAssessmentKnowledgeBaseIds") }
+  ];
+  for (const field of sceneFields) {
+    const ids = parseKnowledgeBaseIds(form.value[field.key]);
+    for (const id of ids) {
+      const item = knowledgeBaseOptions.value.find(option => String(option.id) === String(id));
+      if (!item || !isKnowledgeBaseAllowedForScene(item, field.sceneType)) {
+        proxy.$modal.msgError(`${field.label}存在不适用当前场景的知识库，请重新选择`);
+        return false;
+      }
+      if (isKnowledgeBaseOptionDisabled(item)) {
+        proxy.$modal.msgError(`${field.label}存在已过期或未生效的知识库，请重新选择`);
+        return false;
+      }
+    }
+  }
+  return true;
+}
+
 function getUserList() {
   // 查询用户列表，加载前1000个用户作为下拉选项，并过滤掉 admin 超级管理员
   listUser({ pageNum: 1, pageSize: 1000 }).then(response => {
@@ -499,6 +672,8 @@ function cancel() {
 }
 
 function reset() {
+  originalQuotaState.value = null;
+  quotaTypeResetWarned.value = false;
   form.value = {
     id: null,
     userId: null,
@@ -511,6 +686,11 @@ function reset() {
     hasThoughts: 1,
     factoryName: "",
     assistantName: "",
+    chatKnowledgeBaseIds: [],
+    tongueDiagnosisKnowledgeBaseIds: [],
+    riskAssessmentKnowledgeBaseIds: [],
+    tongueDiagnosisCountInTotal: 1,
+    riskAssessmentCountInTotal: 1,
     limitType: 1,
     maxTokens: 50000,
     usedTokens: 0,
@@ -569,6 +749,7 @@ function handleGuideAdd() {
   form.value.assistantName = "小乐助";
   form.value.factoryName = nickName || userName || "";
   open.value = true;
+  getKnowledgeBaseOptions(form.value.userId);
   titleKey.value = "addTitle";
   
   // 清除 url 上的全部引导标记，防止页面刷新或切换回来再次弹窗，保持地址栏干净
@@ -586,11 +767,47 @@ watch(() => route.query.openAdd, (newVal) => {
   }
 });
 
+watch(() => form.value.userId, (newUserId, oldUserId) => {
+  if (!open.value) {
+    return;
+  }
+  if (oldUserId && String(newUserId) !== String(oldUserId)) {
+    clearSelectedKnowledgeBases();
+  }
+  getKnowledgeBaseOptions(newUserId);
+});
+
+watch(() => form.value.limitType, (newLimitType) => {
+  if (!open.value || form.value.id == null || !originalQuotaState.value) {
+    return;
+  }
+  const originalLimitType = Number(originalQuotaState.value.limitType);
+  const nextLimitType = Number(newLimitType);
+  if (!Number.isFinite(originalLimitType) || !Number.isFinite(nextLimitType)) {
+    return;
+  }
+  if (nextLimitType === originalLimitType) {
+    form.value.usedTokens = originalQuotaState.value.usedTokens;
+    form.value.lastResetTime = originalQuotaState.value.lastResetTime;
+    return;
+  }
+
+  form.value.usedTokens = 0;
+  form.value.lastResetTime = shouldUsePeriodQuota(nextLimitType) ? getCurrentDateTimeText() : null;
+  if (!quotaTypeResetWarned.value) {
+    proxy.$modal.msgWarning(i18n.global.t("aiConfig.limitTypeResetWarning"));
+    quotaTypeResetWarned.value = true;
+  }
+});
+
 function handleUpdate(row) {
   reset();
   const _id = row.id || ids.value;
   getConfig(_id).then(response => {
-    form.value = response.data;
+    const detail = hydrateFormKnowledgeBaseFields(response.data || {});
+    rememberOriginalQuotaState(detail);
+    form.value = detail;
+    getKnowledgeBaseOptions(form.value.userId);
     open.value = true;
     titleKey.value = "editTitle";
   });
@@ -599,14 +816,17 @@ function handleUpdate(row) {
 function submitForm() {
   proxy.$refs["configRef"].validate(valid => {
     if (valid) {
+      if (!validateKnowledgeBaseScenes()) {
+        return;
+      }
       if (form.value.id != null) {
-        updateConfig(form.value).then(() => {
+        updateConfig(normalizeFormKnowledgeBaseFields({ ...form.value })).then(() => {
           proxy.$modal.msgSuccess(i18n.global.t("views.editSuccess"));
           open.value = false;
           getList();
         });
       } else {
-        addConfig(form.value).then(() => {
+        addConfig(normalizeFormKnowledgeBaseFields({ ...form.value })).then(() => {
           proxy.$modal.msgSuccess(i18n.global.t("views.addSuccess"));
           open.value = false;
           getList();
