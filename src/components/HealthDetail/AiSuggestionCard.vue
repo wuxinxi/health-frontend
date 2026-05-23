@@ -7,7 +7,7 @@
     </template>
     
     <div class="ai-content-wrapper">
-      <MarkdownViewer :content="evaluation" class="markdown-body" />
+      <MarkdownViewer :content="evaluation" class="markdown-body" :allow-images="allowImages" />
       
       <div class="suggestion-detail" v-if="suggestions.length > 0">
         <div class="detail-label">
@@ -38,6 +38,10 @@ defineProps({
   suggestions: {
     type: Array,
     required: true
+  },
+  allowImages: {
+    type: Boolean,
+    default: true
   }
 })
 </script>

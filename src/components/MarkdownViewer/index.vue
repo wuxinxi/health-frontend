@@ -7,8 +7,8 @@
       :style="contentStyle"
     >
       <Markdown 
-        :source="content"
-        v-if="content"
+        :source="displayContent"
+        v-if="displayContent"
         :options="{
           html: true,
           linkify: true,
@@ -19,7 +19,7 @@
       />
     </div>
     <div
-      v-if="showToggle && maxLines > 0 && content && content.length > (isMobile ? 15 : 100)"
+      v-if="showToggle && maxLines > 0 && displayContent && displayContent.length > (isMobile ? 15 : 100)"
       class="markdown-toggle"
       @click="toggleExpand"
     >
@@ -51,6 +51,10 @@ const props = defineProps({
   showToggle: {
     type: Boolean,
     default: true
+  },
+  allowImages: {
+    type: Boolean,
+    default: true
   }
 })
 const isMobile = ref(false);
@@ -73,6 +77,24 @@ const contentStyle = computed(() => {
     }
   }
 })
+
+const displayContent = computed(() => {
+  if (props.allowImages) {
+    return props.content
+  }
+  return stripMarkdownImages(props.content)
+})
+
+function stripMarkdownImages(content = '') {
+  return content
+    .replace(/<img\b[^>]*>/gi, '')
+    .replace(/!\[[^\]]*]\([^)]*\)/g, '')
+    .replace(/!\[[^\]]*]\[[^\]]*]/g, '')
+    .replace(/^[ \t]*\[[^\]]+]:[ \t]*(?:https?:)?\/\/\S+\.(?:png|jpe?g|gif|webp|bmp|svg)(?:\?\S*)?[^\n]*$/gim, '')
+    .replace(/^[ \t>]*(?:[-*+]\s*)?(?:https?:)?\/\/\S+\.(?:png|jpe?g|gif|webp|bmp|svg)(?:\?\S*)?[ \t]*$/gim, '')
+    .replace(/\n{3,}/g, '\n\n')
+    .trim()
+}
 
 const toggleExpand = async () => {
   if (!isExpanded.value && contentRef.value) {

@@ -39,16 +39,16 @@
       </ul>
     </el-card>
 
-    <el-card class="box-card">
+    <!-- <el-card class="box-card">
       <template #header>
         <div class="card-header">
           <span class="header-title">{{ $t('views.mediaDiagnosis.aiAnalysis') }}</span>
         </div>
       </template>
-      <MarkdownViewer :content="data.aiAnalysis" />
-    </el-card>
+      <MarkdownViewer :content="data.aiAnalysis" :allow-images="false" />
+    </el-card> -->
 
-    <AiSuggestionCard :evaluation="data.aiSuggestion" :suggestions="suggestions" />
+    <AiSuggestionCard :evaluation="data.aiSuggestion" :suggestions="suggestions" :allow-images="false" />
   </BaseLayout>
 </template>
 
@@ -60,8 +60,8 @@ import { getArchiveById } from "@/api/health/archive";
 import { getInfoByCheckupId } from "@/api/health/diagnosis";
 import AiSuggestionCard from '@/components/HealthDetail/AiSuggestionCard.vue';
 import BaseLayout from '@/components/HealthDetail/BaseLayout.vue';
-import MarkdownViewer from '@/components/MarkdownViewer';
 import { symptomLabel } from '@/language';
+import i18n from '@/language';
 
 import { useRoute } from 'vue-router';
 const route = useRoute()
@@ -83,7 +83,7 @@ useHealthContext(computed(() => {
     checkTime: checkTime.value,
     data: [
       { name: i18n.global.t('views.mediaDiagnosis.symptomSurvey'), value: data.value.symptomSurvey?.map(s => symptomLabel(s)).join(', '), unit: '' },
-      { name: i18n.global.t('views.mediaDiagnosis.aiAnalysisConclusion'), value: data.value.aiAnalysis, unit: '' }
+      { name: i18n.global.t('views.mediaDiagnosis.aiAnalysisConclusion'), value: data.value.aiSuggestion, unit: '' }
     ]
   }
 }))

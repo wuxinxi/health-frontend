@@ -1,11 +1,11 @@
 <template>
   <HistoryDetailViewer v-if="userDefault" :descriptionItems="descriptionItems" :latestData="latestData"
     :aiSuggestion="latestData.aiSuggestion" aiSuggestionMaxHeight="220px" :chartData="nonChartData" :showChart="false"
-    :showCustomSlot="true" chart-type="line">
-    <el-card class="card-box" :header="$t('views.mediaDiagnosis.aiAnalysis')">
-      <AiSuggestionViewer :show-title="false" :aiSuggestion="latestData.aiAnalysis"
+    :showCustomSlot="false" :aiSuggestionAllowImages="false" chart-type="line">
+    <!-- <el-card class="card-box" :header="$t('views.mediaDiagnosis.aiAnalysis')">
+      <AiSuggestionViewer :show-title="false" :aiSuggestion="latestData.aiAnalysis" :allow-images="false"
         :dialog-title="$t('views.mediaDiagnosis.aiAnalysis')" maxHeight="300px" :maxLines="-1" />
-    </el-card>
+    </el-card> -->
   </HistoryDetailViewer>
 
   <ReportElement v-else :show-history-trend="false" :descriptionItems="descriptionItems" :latestData="latestData"
@@ -22,15 +22,14 @@
         </div>
       </el-card>
     </template>
-    <div class="ai-suggestion" v-if="latestData.aiAnalysis">
-      <label>AI分析：</label>
-      <MarkdownViewer :content="latestData.aiAnalysis" :maxLines="-1" />
+    <div class="ai-suggestion" v-if="latestData.aiSuggestion">
+      <label>AI建议：</label>
+      <MarkdownViewer :content="latestData.aiSuggestion" :maxLines="-1" :allow-images="false" />
     </div>
   </ReportElement>
 </template>
 
 <script setup>
-import AiSuggestionViewer from '@/components/HealthDetail/AiSuggestionViewer.vue';
 import HistoryDetailViewer from '@/components/HealthDetail/HistoryDetailViewer.vue';
 import MarkdownViewer from '@/components/MarkdownViewer';
 import i18n, { symptomLabel } from '@/language';

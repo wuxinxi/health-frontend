@@ -108,6 +108,9 @@ export function symptomLabel(item) {
     return i18n.global.t('user.medicationHistory.none')
   }
   const key = 'views.mediaDiagnosis.symptom.' + item;
+  if (!i18n.global.te(key)) {
+    return item
+  }
   return i18n.global.t(key)
 }
 

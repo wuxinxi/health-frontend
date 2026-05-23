@@ -3,7 +3,7 @@
     <span class="label" v-if="showTitle">{{ $t('common.aiSuggestion') }}：</span>
     <div class="value scrollable">
       <el-icon class="expand-icon" @click="showAiSuggestionDialog = true" v-if="expand"><ZoomIn /></el-icon>
-      <MarkdownViewer :content="aiSuggestion" :max-lines="maxLines"/>
+      <MarkdownViewer :content="aiSuggestion" :max-lines="maxLines" :allow-images="allowImages"/>
     </div>
   </div>
 
@@ -19,7 +19,7 @@
       </div>
     </template>
     <div class="dialog-content">
-      <MarkdownViewer :content="aiSuggestion" :max-lines="maxLines"/>
+      <MarkdownViewer :content="aiSuggestion" :max-lines="maxLines" :allow-images="allowImages"/>
     </div>
   </el-dialog>
 
@@ -52,6 +52,10 @@ const props = defineProps({
   maxLines: {
     type: Number,
     default: 5
+  },
+  allowImages: {
+    type: Boolean,
+    default: true
   }
 });
 

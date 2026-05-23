@@ -32,7 +32,7 @@
           </div>
           <el-collapse-transition>
             <div v-show="expandedReportId === item.id" class="ai-report-content">
-              <MarkdownViewer :content="item.aiAnalysis" mask-color="#f8f9f9" />
+              <MarkdownViewer :content="item.aiSuggestion" mask-color="#f8f9f9" :allow-images="false" />
             </div>
           </el-collapse-transition>
         </div>

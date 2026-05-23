@@ -35,6 +35,14 @@ export function updateDevice(data) {
   })
 }
 
+// 生成或重置设备 AI 激活码
+export function generateDeviceAiActivationCode(id) {
+  return request({
+    url: '/health/device/' + id + '/ai-activation-code',
+    method: 'post'
+  })
+}
+
 // 删除设备管理
 export function delDevice(id) {
   return request({
