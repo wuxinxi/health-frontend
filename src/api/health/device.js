@@ -43,6 +43,14 @@ export function generateDeviceAiActivationCode(id) {
   })
 }
 
+// 作废设备 AI 激活码，允许设备后续静默换发 AI 密钥
+export function clearDeviceAiActivationCode(id) {
+  return request({
+    url: '/health/device/' + id + '/ai-activation-code',
+    method: 'delete'
+  })
+}
+
 // 删除设备管理
 export function delDevice(id) {
   return request({

@@ -350,7 +350,11 @@
       <template #footer>
         <div class="dialog-footer">
           <el-button @click="aiActivationOpen = false">{{ $t('common.cancel') }}</el-button>
-          <el-button type="primary" :loading="aiActivationLoading" @click="handleGenerateAiActivationCode">
+          <el-button v-if="isAdmin && aiActivationDevice?.aiActivationExpireTime" type="warning" plain
+            :loading="aiActivationLoading" @click="handleClearAiActivationCode">
+            {{ $t('device.clearAiActivation') }}
+          </el-button>
+          <el-button v-if="isAdmin" type="primary" :loading="aiActivationLoading" @click="handleGenerateAiActivationCode">
             {{ aiActivationDevice?.aiSecretIssuedTime ? $t('device.resetAiActivation') :
               $t('device.generateAiActivation') }}
           </el-button>
@@ -361,7 +365,7 @@
 </template>
 
 <script setup name="Device">
-import { addDevice, delDevice, generateDeviceAiActivationCode, getDevice, listDevice, updateDevice } from "@/api/health/device";
+import { addDevice, clearDeviceAiActivationCode, delDevice, generateDeviceAiActivationCode, getDevice, listDevice, updateDevice } from "@/api/health/device";
 import SplitPaneLayout from "@/components/SplitPaneLayout";
 import i18n from "@/language";
 import { booleanDicts } from "@/utils/dict";
@@ -588,7 +592,7 @@ function submitForm() {
 	        addDevice(form.value).then(response => {
 	          proxy.$modal.msgSuccess(i18n.global.t('device.addSuccess'));
 	          open.value = false;
-	          if (response.data?.aiActivationCode) {
+	          if (isAdmin.value && response.data?.aiActivationCode) {
 	            showAiActivationResult(response.data);
 	          }
             getList();
@@ -600,6 +604,9 @@ function submitForm() {
 
 
 function showAiActivationResult(device) {
+  if (!isAdmin.value) {
+    return;
+  }
   aiActivationDevice.value = device;
   aiActivationCode.value = device.aiActivationCode || "";
   aiActivationOpen.value = true;
@@ -638,6 +645,24 @@ function handleGenerateAiActivationCode() {
   } else {
     generate();
   }
+}
+
+function handleClearAiActivationCode() {
+  if (!isAdmin.value || !aiActivationDevice.value?.id) {
+    return;
+  }
+  proxy.$modal.confirm(i18n.global.t('device.clearAiActivationConfirm')).then(() => {
+    aiActivationLoading.value = true;
+    clearDeviceAiActivationCode(aiActivationDevice.value.id).then(response => {
+      aiActivationLoading.value = false;
+      aiActivationDevice.value = response.data;
+      aiActivationCode.value = "";
+      proxy.$modal.msgSuccess(i18n.global.t('device.clearAiActivationSuccess'));
+      getList();
+    }).catch(() => {
+      aiActivationLoading.value = false;
+    });
+  }).catch(() => {});
 }
 
 

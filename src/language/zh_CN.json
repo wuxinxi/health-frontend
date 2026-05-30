@@ -1307,7 +1307,10 @@
 	    "generateAiActivation": "生成激活码",
 	    "resetAiActivation": "重置激活码",
 	    "resetAiActivationConfirm": "重新生成激活码会使当前设备已领取的 AI 密钥失效，设备需要重新激活。是否继续？",
-	    "aiActivationGeneratedSuccess": "AI激活码已生成"
+	    "aiActivationGeneratedSuccess": "AI激活码已生成",
+	    "clearAiActivation": "作废激活码",
+	    "clearAiActivationConfirm": "作废后，该设备可通过 App 静默换发 AI 密钥，不再需要输入激活码。仅用于线上老设备迁移或误生成激活码后的恢复。是否继续？",
+	    "clearAiActivationSuccess": "AI激活码已作废，设备可静默换发 AI 密钥"
 	  },
   "h5": {
     "identityAuth": "身份验证",
