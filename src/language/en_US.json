@@ -348,19 +348,21 @@
     "later": "Maybe later",
     "footnote": "After activation, backend configuration still controls models, knowledge bases, and quota.",
     "chatBlocked": "This feature is part of the advanced AI plan. Please enable it to continue.",
-    "currentTitle": "Current entitlement",
+    "currentTitle": "Basic entitlements",
     "currentTag": "Basic",
     "unlockTitle": "Unlock with upgrade",
     "unlockTag": "Advanced",
     "currentEntitlements": [
       "Health archive and checkup records",
-      "Basic checkup suggestions",
-      "Available AI features configured by backend"
+      "Web Cloud AI Assistant",
+      "App AI Assistant",
+      "AI checkup suggestions",
+      "AI risk assessment generation"
     ],
     "unlockEntitlements": [
-      "Cloud AI multi-turn health follow-up",
       "Tongue diagnosis result follow-up",
       "Risk assessment result follow-up",
+      "Cloud AI multi-turn health follow-up",
       "Intelligent image analysis",
       "Structured file interpretation",
       "Deep analysis with user archives"

@@ -342,19 +342,21 @@
     "later": "稍后再说",
     "footnote": "开通后由后台统一生效，模型、知识库、额度仍以后端配置为准。",
     "chatBlocked": "当前功能属于高级 AI 权益，请开通后继续使用。",
-    "currentTitle": "当前权益",
+    "currentTitle": "基础权益",
     "currentTag": "基础能力",
     "unlockTitle": "升级后解锁",
     "unlockTag": "高级能力",
     "currentEntitlements": [
       "健康档案与体检记录查看",
-      "基础体检建议生成",
-      "后台统一配置的可用 AI 能力"
+      "Web 云端 AI 助手",
+      "App 端 AI 助手",
+      "AI 体检建议生成",
+      "AI 风险评估生成"
     ],
     "unlockEntitlements": [
-      "云端 AI 多轮健康追问",
       "舌诊面诊结果继续问答",
       "风险评估结果继续问答",
+      "云端 AI 多轮健康追问",
       "图片资料智能分析",
       "文件资料结构化解读",
       "结合用户档案深度分析"
