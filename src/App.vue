@@ -2,6 +2,7 @@
   <el-config-provider :locale="language">
     <router-view/>
     <AIFloatingWindow :disabled="!showAIFloatingWindow"/>
+    <AIUpgradeDialog/>
   </el-config-provider>
 </template>
 
@@ -10,6 +11,7 @@ import useSettingsStore from '@/store/modules/settings'
 import { handleThemeStyle } from '@/utils/theme'
 import { getCurrentLang, getElementLang } from '@/language'
 import AIFloatingWindow from '@/components/AIFloatingWindow.vue'
+import AIUpgradeDialog from '@/components/AIUpgradeDialog.vue'
 
 const route = useRoute()
 const routeRendered = ref(false)

@@ -273,6 +273,9 @@
     "requestFailed": "请求失败，请稍后重试。",
     "noAiPermission": "暂无 AI 聊天权限",
     "aiConfigRequired": "请先开通 AI 助手",
+    "cloudAiChatDisabled": "当前账号暂未开通云端 AI 聊天，请联系管理员升级开通。",
+    "cloudAiImageDisabled": "当前账号暂未开通图片分析能力，请联系管理员升级开通。",
+    "cloudAiFileDisabled": "当前账号暂未开通文件分析能力，请联系管理员升级开通。",
     "promptRequired": "请输入问题后再发送。",
     "sessionResetTip": "会话 ID 已清空，下一次提问将重新开启对话。",
     "copyAnswer": "复制回答",
@@ -330,6 +333,128 @@
       "screening": "体检问答",
       "guidance": "临床解释",
       "followup": "随访建议"
+    }
+  },
+  "aiUpgrade": {
+    "eyebrow": "高级 AI 权益",
+    "planBadge": "推荐升级",
+    "contactAdmin": "联系管理员开通",
+    "later": "稍后再说",
+    "footnote": "开通后由后台统一生效，模型、知识库、额度仍以后端配置为准。",
+    "chatBlocked": "当前功能属于高级 AI 权益，请开通后继续使用。",
+    "currentTitle": "当前权益",
+    "currentTag": "基础能力",
+    "unlockTitle": "升级后解锁",
+    "unlockTag": "高级能力",
+    "currentEntitlements": [
+      "健康档案与体检记录查看",
+      "基础体检建议生成",
+      "后台统一配置的可用 AI 能力"
+    ],
+    "unlockEntitlements": [
+      "云端 AI 多轮健康追问",
+      "舌诊面诊结果继续问答",
+      "风险评估结果继续问答",
+      "图片资料智能分析",
+      "文件资料结构化解读",
+      "结合用户档案深度分析"
+    ],
+    "preview": {
+      "title": "云端健康顾问",
+      "locked": "待开通",
+      "user": "我的体检指标需要注意什么？",
+      "ai": "开通高级 AI 后，我可以结合你的健康档案、体检记录和上下文，持续给出更完整的个性化建议。"
+    },
+    "stack": {
+      "secure": "后端统一管控",
+      "backend": "配置即刻生效",
+      "quota": "额度与知识库",
+      "scalable": "可按账号扩展",
+      "pro": "高级套餐"
+    },
+    "defaultBenefits": [
+      "更高 AI 额度与稳定调用能力",
+      "解锁多模态图片/文件分析",
+      "支持深度追问和连续健康管理"
+    ],
+    "reasons": {
+      "config": {
+        "title": "开通 AI 健康助手",
+        "subtitle": "当前账号还没有可用 AI 配置。开通后可使用健康问答、体检数据解读和智能建议能力。",
+        "highlight": "适合需要完整 AI 健康管理能力的账号",
+        "unlock": "账号级 AI 健康助手配置",
+        "benefits": [
+          "健康聊天与体检数据问答",
+          "账号级模型、知识库和额度控制",
+          "Web 与 App 统一使用"
+        ]
+      },
+      "quota": {
+        "title": "AI 额度已用尽",
+        "subtitle": "当前周期额度已经耗尽。升级套餐或调整额度后，可继续使用 AI 分析和问答。",
+        "highlight": "提升额度，保障高频业务场景连续可用",
+        "unlock": "更高 AI 额度与稳定调用能力",
+        "benefits": [
+          "更高 Token 总量",
+          "支持日/月/总额度策略",
+          "适合多设备和高频问答"
+        ]
+      },
+      "cloudChat": {
+        "title": "升级云端 AI 聊天",
+        "subtitle": "云端 AI 聊天属于高级能力。开通后可持续追问健康问题、解读体检数据并生成个性化建议。",
+        "highlight": "面向健康咨询和慢病管理的核心 AI 能力",
+        "unlock": "云端 AI 多轮健康追问",
+        "benefits": [
+          "流式健康问答",
+          "多轮上下文连续追问",
+          "结合用户档案智能分析"
+        ]
+      },
+      "image": {
+        "title": "解锁图片分析能力",
+        "subtitle": "图片理解属于高级套餐能力。开通后可上传检查截图、报告图片等资料，让 AI 辅助解读。",
+        "highlight": "让 AI 看懂图片资料，减少人工录入成本",
+        "unlock": "图片资料智能分析",
+        "benefits": [
+          "支持检查截图分析",
+          "支持图像化报告辅助解读",
+          "适合体检资料快速归纳"
+        ]
+      },
+      "file": {
+        "title": "开通文件分析能力",
+        "subtitle": "文件分析属于高级套餐能力。开通后可上传 PDF、Word、Excel 等资料进行结构化解读。",
+        "highlight": "适合报告、表格、文档类健康资料分析",
+        "unlock": "文件资料结构化解读",
+        "benefits": [
+          "支持 PDF/Word/Excel 等文件",
+          "报告重点自动归纳",
+          "辅助生成复查和管理建议"
+        ]
+      },
+      "tongueChat": {
+        "title": "解锁舌诊面诊深度追问",
+        "subtitle": "首次舌诊面诊分析可正常使用，继续追问属于高级权益。开通后可围绕本次结果做连续问答。",
+        "highlight": "从一次分析升级为连续健康指导",
+        "unlock": "舌诊面诊结果继续问答",
+        "benefits": [
+          "围绕舌诊结果继续追问",
+          "结合症状问卷深入解释",
+          "支持后续调理建议沟通"
+        ]
+      },
+      "riskChat": {
+        "title": "解锁风险评估追问",
+        "subtitle": "风险评估生成后，继续追问属于高级权益。开通后可解释风险来源、指标意义和干预重点。",
+        "highlight": "让风险评估从报告变成可沟通的健康管理方案",
+        "unlock": "风险评估结果继续问答",
+        "benefits": [
+          "解释风险等级和来源",
+          "追问异常指标原因",
+          "生成更细的干预建议"
+        ]
+      }
     }
   },
   "user": {
@@ -1721,6 +1846,12 @@
     "selectOrEnterModelId": "请选择或输入模型ID",
     "multiTurnSession": "多轮会话",
     "thinkingProcess": "思考过程",
+    "entitlementCapabilities": "权益能力",
+    "cloudAiChat": "云端AI聊天",
+    "cloudAiImage": "图片分析",
+    "cloudAiFile": "文件分析",
+    "tongueDiagnosisChat": "舌诊追问",
+    "riskAssessmentChat": "风险追问",
     "businessIdentity": "业务标识",
     "assistantName": "助手名称",
     "assistantNamePlaceholder": "如：小乐助",

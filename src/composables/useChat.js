@@ -9,10 +9,12 @@ import { computed, nextTick, onMounted, reactive, ref, watch } from "vue";
 import { useI18n } from "vue-i18n";
 import { getToken } from "@/utils/auth";
 import useUserStore from '@/store/modules/user';
+import { useAiUpgradeGuide } from '@/composables/useAiUpgradeGuide';
 
 export function useChat() {
   const { t, tm } = useI18n();
   const userStore = useUserStore();
+  const { openUpgradeGuide, showUpgradeForMessage } = useAiUpgradeGuide();
 
   // ==================== 聊天状态 ====================
   const messages = ref([]);
@@ -32,6 +34,13 @@ export function useChat() {
   const modelId = ref("qwen3.6-plus");
   const activeConfigId = ref(null);
   const activeConfigLoaded = ref(false);
+  const featureState = reactive({
+    cloudAiChatEnabled: true,
+    cloudAiImageEnabled: true,
+    cloudAiFileEnabled: true,
+    tongueDiagnosisChatEnabled: true,
+    riskAssessmentChatEnabled: true,
+  });
   const quotaState = reactive({
     limitType: 1,
     maxTokens: -1,
@@ -98,6 +107,7 @@ export function useChat() {
     } else {
       activeConfigId.value = null;
       resetQuotaState();
+      resetFeatureState(false);
     }
   });
 
@@ -111,12 +121,27 @@ export function useChat() {
     }
 
     if (!activeConfigId.value) {
-      ElMessage.warning(t("chat.aiConfigRequired"));
+      openUpgradeGuide("config");
       return false;
     }
 
     if (quotaInfo.value.exhausted) {
-      ElMessage.warning(t("chat.quotaExhausted"));
+      openUpgradeGuide("quota");
+      return false;
+    }
+
+    if (!featureState.cloudAiChatEnabled) {
+      openUpgradeGuide("cloudChat");
+      return false;
+    }
+
+    if (imageFiles.value.length && !featureState.cloudAiImageEnabled) {
+      openUpgradeGuide("image");
+      return false;
+    }
+
+    if (docFiles.value.length && !featureState.cloudAiFileEnabled) {
+      openUpgradeGuide("file");
       return false;
     }
 
@@ -141,9 +166,14 @@ export function useChat() {
         markLatestAssistantStopped();
         return false;
       }
+      const errorMessage = error?.message || t("chat.requestFailed");
+      if (showUpgradeForMessage(errorMessage)) {
+        markLatestAssistantError(t("aiUpgrade.chatBlocked"));
+        return false;
+      }
       console.error(error);
-      ElMessage.error(error?.message || t("chat.requestFailed"));
-      markLatestAssistantError(error?.message || t("chat.requestFailed"));
+      ElMessage.error(errorMessage);
+      markLatestAssistantError(errorMessage);
       return false;
     } finally {
       abortController = null;
@@ -207,7 +237,11 @@ export function useChat() {
 
     const response = await dashScopeCompletion(requestBody, { signal: abortController?.signal });
     if (response?.code && response.code !== 200) {
-      throw new Error(response.msg || t("chat.requestFailed"));
+      const message = response.msg || t("chat.requestFailed");
+      if (showUpgradeForMessage(message)) {
+        throw new Error(message);
+      }
+      throw new Error(message);
     }
 
     const output = response?.output || response?.data?.output || {};
@@ -285,8 +319,12 @@ export function useChat() {
       },
       onError(payload) {
         assistantMessage.loading = false;
-        assistantMessage.content =
-          payload?.msg || payload?.message || t("chat.requestFailed");
+        const message = payload?.msg || payload?.message || t("chat.requestFailed");
+        if (showUpgradeForMessage(message)) {
+          assistantMessage.content = t("aiUpgrade.chatBlocked");
+        } else {
+          assistantMessage.content = message;
+        }
         assistantMessage.error = true;
       },
       onAbort() {
@@ -436,6 +474,21 @@ export function useChat() {
   }
 
   function handleImagePick(event) {
+    if (activeConfigLoaded.value && !activeConfigId.value) {
+      openUpgradeGuide("config");
+      event.target.value = "";
+      return;
+    }
+    if (!featureState.cloudAiChatEnabled) {
+      openUpgradeGuide("cloudChat");
+      event.target.value = "";
+      return;
+    }
+    if (!featureState.cloudAiImageEnabled) {
+      openUpgradeGuide("image");
+      event.target.value = "";
+      return;
+    }
     const files = Array.from(event.target.files || []);
     files.forEach((file) => {
       imageFiles.value.push({
@@ -449,6 +502,21 @@ export function useChat() {
   }
 
   function handleFilePick(event) {
+    if (activeConfigLoaded.value && !activeConfigId.value) {
+      openUpgradeGuide("config");
+      event.target.value = "";
+      return;
+    }
+    if (!featureState.cloudAiChatEnabled) {
+      openUpgradeGuide("cloudChat");
+      event.target.value = "";
+      return;
+    }
+    if (!featureState.cloudAiFileEnabled) {
+      openUpgradeGuide("file");
+      event.target.value = "";
+      return;
+    }
     const files = Array.from(event.target.files || []);
     files.forEach((file) => {
       docFiles.value.push({ uid: createUid(), file, name: file.name });
@@ -644,10 +712,12 @@ export function useChat() {
       } else {
         activeConfigId.value = null;
         resetQuotaState();
+        resetFeatureState(false);
       }
     } catch (error) {
       activeConfigId.value = null;
       resetQuotaState();
+      resetFeatureState(false);
       console.warn("Failed to load active AI config", error);
     } finally {
       activeConfigLoaded.value = true;
@@ -661,6 +731,11 @@ export function useChat() {
     incrementalOutput.value = config.incrementalOutput === 1;
     enableThinking.value = config.enableThinking === 1;
     hasThoughts.value = config.hasThoughts === 1;
+    featureState.cloudAiChatEnabled = config.cloudAiChatEnabled !== 0;
+    featureState.cloudAiImageEnabled = config.cloudAiImageEnabled !== 0;
+    featureState.cloudAiFileEnabled = config.cloudAiFileEnabled !== 0;
+    featureState.tongueDiagnosisChatEnabled = config.tongueDiagnosisChatEnabled !== 0;
+    featureState.riskAssessmentChatEnabled = config.riskAssessmentChatEnabled !== 0;
     if (config.modelId) {
       modelId.value = config.modelId;
     }
@@ -679,6 +754,14 @@ export function useChat() {
     quotaState.maxTokens = -1;
     quotaState.usedTokens = 0;
     quotaState.lastResetTime = null;
+  }
+
+  function resetFeatureState(enabled = true) {
+    featureState.cloudAiChatEnabled = enabled;
+    featureState.cloudAiImageEnabled = enabled;
+    featureState.cloudAiFileEnabled = enabled;
+    featureState.tongueDiagnosisChatEnabled = enabled;
+    featureState.riskAssessmentChatEnabled = enabled;
   }
 
   function updateLocalQuota(tokens) {
@@ -715,6 +798,7 @@ export function useChat() {
     activeConfigId,
     activeConfigLoaded,
     quotaInfo,
+    featureState,
     promptParams,
     quickPrompts,
     // 方法

@@ -279,6 +279,9 @@
     "requestFailed": "Request failed. Please try again later.",
     "noAiPermission": "You do not have AI chat permission.",
     "aiConfigRequired": "Please enable AI assistant first.",
+    "cloudAiChatDisabled": "Cloud AI chat is not enabled for this account. Please contact an administrator to upgrade.",
+    "cloudAiImageDisabled": "Image analysis is not enabled for this account. Please contact an administrator to upgrade.",
+    "cloudAiFileDisabled": "File analysis is not enabled for this account. Please contact an administrator to upgrade.",
     "promptRequired": "Please enter a prompt before sending.",
     "sessionResetTip": "The session ID has been cleared. The next message will start a new conversation.",
     "copyAnswer": "Copy answer",
@@ -336,6 +339,128 @@
       "screening": "Screening QA",
       "guidance": "Clinical explanation",
       "followup": "Follow-up planning"
+    }
+  },
+  "aiUpgrade": {
+    "eyebrow": "Advanced AI Entitlement",
+    "planBadge": "Recommended",
+    "contactAdmin": "Contact admin",
+    "later": "Maybe later",
+    "footnote": "After activation, backend configuration still controls models, knowledge bases, and quota.",
+    "chatBlocked": "This feature is part of the advanced AI plan. Please enable it to continue.",
+    "currentTitle": "Current entitlement",
+    "currentTag": "Basic",
+    "unlockTitle": "Unlock with upgrade",
+    "unlockTag": "Advanced",
+    "currentEntitlements": [
+      "Health archive and checkup records",
+      "Basic checkup suggestions",
+      "Available AI features configured by backend"
+    ],
+    "unlockEntitlements": [
+      "Cloud AI multi-turn health follow-up",
+      "Tongue diagnosis result follow-up",
+      "Risk assessment result follow-up",
+      "Intelligent image analysis",
+      "Structured file interpretation",
+      "Deep analysis with user archives"
+    ],
+    "preview": {
+      "title": "Cloud Health Advisor",
+      "locked": "Locked",
+      "user": "What should I watch in my checkup results?",
+      "ai": "After enabling advanced AI, I can combine health archives, checkup records, and context to provide more complete personalized guidance."
+    },
+    "stack": {
+      "secure": "Backend-controlled",
+      "backend": "Effective instantly",
+      "quota": "Quota and knowledge base",
+      "scalable": "Account-level scaling",
+      "pro": "Advanced plan"
+    },
+    "defaultBenefits": [
+      "Higher AI quota and stable usage",
+      "Unlock image and file analysis",
+      "Support deeper follow-up conversations"
+    ],
+    "reasons": {
+      "config": {
+        "title": "Enable AI Health Assistant",
+        "subtitle": "This account does not have an active AI configuration yet. Enable it to use health Q&A, checkup interpretation, and intelligent suggestions.",
+        "highlight": "Best for accounts that need full AI health management.",
+        "unlock": "Account-level AI health assistant configuration",
+        "benefits": [
+          "Health chat and checkup Q&A",
+          "Account-level model, KB, and quota control",
+          "Unified Web and App experience"
+        ]
+      },
+      "quota": {
+        "title": "AI quota has been used up",
+        "subtitle": "The current quota period has been exhausted. Upgrade the plan or adjust quota to continue AI analysis and chat.",
+        "highlight": "Increase quota for frequent business usage.",
+        "unlock": "Higher AI quota and stable usage",
+        "benefits": [
+          "Higher token quota",
+          "Daily, monthly, or total quota strategy",
+          "Fit for multi-device and frequent Q&A"
+        ]
+      },
+      "cloudChat": {
+        "title": "Upgrade Cloud AI Chat",
+        "subtitle": "Cloud AI chat is an advanced capability. Enable it for continuous health Q&A, checkup interpretation, and personalized guidance.",
+        "highlight": "Core AI capability for health consultation and chronic care.",
+        "unlock": "Cloud AI multi-turn health follow-up",
+        "benefits": [
+          "Streaming health conversations",
+          "Multi-turn contextual follow-up",
+          "Analysis based on user archives"
+        ]
+      },
+      "image": {
+        "title": "Unlock Image Analysis",
+        "subtitle": "Image understanding is an advanced plan feature. Enable it to upload screenshots, report images, and other visual materials for AI interpretation.",
+        "highlight": "Let AI read image materials and reduce manual input.",
+        "unlock": "Intelligent image analysis",
+        "benefits": [
+          "Analyze examination screenshots",
+          "Interpret visual reports",
+          "Summarize checkup materials faster"
+        ]
+      },
+      "file": {
+        "title": "Enable File Analysis",
+        "subtitle": "File analysis is an advanced plan feature. Enable it to upload PDF, Word, Excel, and other documents for structured interpretation.",
+        "highlight": "Designed for health reports, spreadsheets, and documents.",
+        "unlock": "Structured file interpretation",
+        "benefits": [
+          "Support PDF, Word, and Excel files",
+          "Summarize report highlights",
+          "Assist follow-up and care suggestions"
+        ]
+      },
+      "tongueChat": {
+        "title": "Unlock Tongue Diagnosis Follow-up",
+        "subtitle": "Initial tongue diagnosis remains available. Follow-up Q&A on the result is an advanced entitlement.",
+        "highlight": "Turn one-time analysis into continuous health guidance.",
+        "unlock": "Tongue diagnosis result follow-up",
+        "benefits": [
+          "Ask follow-up questions about the result",
+          "Explain findings with symptom survey context",
+          "Support ongoing wellness guidance"
+        ]
+      },
+      "riskChat": {
+        "title": "Unlock Risk Assessment Follow-up",
+        "subtitle": "Risk assessment generation remains available. Follow-up Q&A is an advanced entitlement for deeper explanation.",
+        "highlight": "Turn a risk report into an interactive care plan.",
+        "unlock": "Risk assessment result follow-up",
+        "benefits": [
+          "Explain risk level and sources",
+          "Ask about abnormal indicators",
+          "Generate more detailed interventions"
+        ]
+      }
     }
   },
   "user": {
@@ -1716,6 +1841,12 @@
     "selectOrEnterModelId": "Select or enter model ID",
     "multiTurnSession": "Multi-turn Chat",
     "thinkingProcess": "Thinking Process",
+    "entitlementCapabilities": "Entitlements",
+    "cloudAiChat": "Cloud AI Chat",
+    "cloudAiImage": "Image Analysis",
+    "cloudAiFile": "File Analysis",
+    "tongueDiagnosisChat": "Tongue Follow-up",
+    "riskAssessmentChat": "Risk Follow-up",
     "businessIdentity": "Business Identity",
     "assistantName": "Assistant Name",
     "assistantNamePlaceholder": "E.g. Xiaole Assistant",

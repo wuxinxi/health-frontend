@@ -73,6 +73,16 @@
               $t('aiConfig.incrementalOutput') }}</el-tag>
             <el-tag v-if="scope.row.hasThoughts" type="warning" size="small" effect="plain">{{ $t('aiConfig.thoughtParam')
               }}</el-tag>
+            <el-tag v-if="scope.row.cloudAiChatEnabled" type="success" size="small" effect="plain">{{
+              $t('aiConfig.cloudAiChat') }}</el-tag>
+            <el-tag v-if="scope.row.cloudAiImageEnabled" type="success" size="small" effect="plain">{{
+              $t('aiConfig.cloudAiImage') }}</el-tag>
+            <el-tag v-if="scope.row.cloudAiFileEnabled" type="success" size="small" effect="plain">{{
+              $t('aiConfig.cloudAiFile') }}</el-tag>
+            <el-tag v-if="scope.row.tongueDiagnosisChatEnabled" type="primary" size="small" effect="plain">{{
+              $t('aiConfig.tongueDiagnosisChat') }}</el-tag>
+            <el-tag v-if="scope.row.riskAssessmentChatEnabled" type="primary" size="small" effect="plain">{{
+              $t('aiConfig.riskAssessmentChat') }}</el-tag>
             <el-text v-if="!hasCapabilities(scope.row)" type="info" size="small">{{ $t('aiConfig.noCapabilities')
               }}</el-text>
           </div>
@@ -214,6 +224,43 @@
             <el-col :xs="24" :sm="12" :md="8">
               <el-form-item :label="$t('aiConfig.thoughtParam')">
                 <el-switch v-model="form.hasThoughts" :active-value="1" :inactive-value="0" />
+              </el-form-item>
+            </el-col>
+          </el-row>
+        </div>
+
+        <!-- 权益能力卡片 -->
+        <div class="form-section">
+          <div class="section-title">
+            <el-icon>
+              <ChatLineRound />
+            </el-icon>
+            <span>{{ $t('aiConfig.entitlementCapabilities') }}</span>
+          </div>
+          <el-row :gutter="24">
+            <el-col :xs="24" :sm="12">
+              <el-form-item :label="$t('aiConfig.cloudAiChat')">
+                <el-switch v-model="form.cloudAiChatEnabled" :active-value="1" :inactive-value="0" />
+              </el-form-item>
+            </el-col>
+            <el-col :xs="24" :sm="12">
+              <el-form-item :label="$t('aiConfig.cloudAiImage')">
+                <el-switch v-model="form.cloudAiImageEnabled" :active-value="1" :inactive-value="0" />
+              </el-form-item>
+            </el-col>
+            <el-col :xs="24" :sm="12">
+              <el-form-item :label="$t('aiConfig.cloudAiFile')">
+                <el-switch v-model="form.cloudAiFileEnabled" :active-value="1" :inactive-value="0" />
+              </el-form-item>
+            </el-col>
+            <el-col :xs="24" :sm="12">
+              <el-form-item :label="$t('aiConfig.tongueDiagnosisChat')">
+                <el-switch v-model="form.tongueDiagnosisChatEnabled" :active-value="1" :inactive-value="0" />
+              </el-form-item>
+            </el-col>
+            <el-col :xs="24" :sm="12">
+              <el-form-item :label="$t('aiConfig.riskAssessmentChat')">
+                <el-switch v-model="form.riskAssessmentChatEnabled" :active-value="1" :inactive-value="0" />
               </el-form-item>
             </el-col>
           </el-row>
@@ -474,7 +521,9 @@ function getDefaultModelId() {
 
 
 function hasCapabilities(row) {
-  return row.streamEnabled || row.multiTurnEnabled || row.enableThinking || row.incrementalOutput || row.hasThoughts;
+  return row.streamEnabled || row.multiTurnEnabled || row.enableThinking || row.incrementalOutput || row.hasThoughts
+    || row.cloudAiChatEnabled || row.cloudAiImageEnabled || row.cloudAiFileEnabled
+    || row.tongueDiagnosisChatEnabled || row.riskAssessmentChatEnabled;
 }
 
 /** 翻译用户名称 */
@@ -684,6 +733,11 @@ function reset() {
     incrementalOutput: 1,
     enableThinking: 1,
     hasThoughts: 1,
+    cloudAiChatEnabled: 1,
+    cloudAiImageEnabled: 1,
+    cloudAiFileEnabled: 1,
+    tongueDiagnosisChatEnabled: 1,
+    riskAssessmentChatEnabled: 1,
     factoryName: "",
     assistantName: "",
     chatKnowledgeBaseIds: [],

@@ -2,7 +2,7 @@
   <Teleport to="body">
   <div class="ai-float">
     <!-- 悬浮触发按钮 -->
-    <button v-if="!visible && !effectiveDisabled" type="button" class="ai-float__trigger" @click="visible = true">
+    <button v-if="!visible && !routeDisabled" type="button" class="ai-float__trigger" @click="visible = true">
       <el-icon :size="24"><ChatDotRound /></el-icon>
     </button>
 
@@ -146,7 +146,8 @@ const props = defineProps({
 const { t } = useI18n()
 const chat = useChat()
 const contextStore = useChatContextStore()
-const effectiveDisabled = computed(() => props.disabled || !chat.activeConfigLoaded.value)
+const routeDisabled = computed(() => props.disabled)
+const effectiveDisabled = computed(() => routeDisabled.value)
 
 const AI_SUGGESTION_FIELD = '\u0041\u0049\u5efa\u8bae'
 const showContextHint = ref(false)

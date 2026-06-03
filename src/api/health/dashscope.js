@@ -11,7 +11,8 @@ export function dashScopeCompletion(data, options = {}) {
     method: 'post',
     data,
     timeout: 120000,
-    signal: options.signal
+    signal: options.signal,
+    silentError: true
   })
 }
 
@@ -33,9 +34,20 @@ export function dashScopeUpload(files, options = {}) {
     method: 'post',
     data: formData,
     signal: options.signal,
+    silentError: true,
     headers: {
       'Content-Type': 'multipart/form-data'
     }
+  })
+}
+
+// 查询当前账号 AI 权益能力。Web 走登录态；App 端同名后端接口走设备 AI 签名。
+export function dashScopeCapabilities(options = {}) {
+  return request({
+    url: '/tool/ai/dashscope/capabilities',
+    method: 'get',
+    signal: options.signal,
+    silentError: true
   })
 }
 
