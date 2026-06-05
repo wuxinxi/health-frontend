@@ -36,7 +36,21 @@
       <el-table-column type="selection" width="55" align="center" />
       <el-table-column label="知识库名称" prop="name" min-width="160" />
       <el-table-column label="阿里云 pipeline_id" prop="pipelineId" min-width="220" show-overflow-tooltip />
-      <el-table-column label="适用场景" prop="sceneScope" width="180" />
+      <el-table-column label="适用场景" prop="sceneScope" min-width="220">
+        <template #default="scope">
+          <el-space wrap :size="6">
+            <el-tag
+              v-for="scene in normalizeSceneScope(scope.row.sceneScope)"
+              :key="scene"
+              size="small"
+              effect="plain"
+              :type="scene === 'all' ? 'primary' : 'info'"
+            >
+              {{ getSceneLabel(scene) }}
+            </el-tag>
+          </el-space>
+        </template>
+      </el-table-column>
       <el-table-column label="说明" prop="description" min-width="220" show-overflow-tooltip />
       <el-table-column label="排序" prop="sort" width="80" align="center" />
       <el-table-column label="状态" prop="status" width="90" align="center">
@@ -65,15 +79,33 @@
           <el-input v-model.trim="form.pipelineId" placeholder="请输入阿里云百炼 pipeline_id" />
         </el-form-item>
         <el-form-item label="适用场景" prop="sceneScope">
-          <el-select v-model="sceneScopeDraft" multiple placeholder="请选择适用场景" style="width: 100%">
-            <el-option label="全部" value="all" />
-            <el-option label="健康聊天" value="chat" />
-            <el-option label="舌诊面诊" value="tongue_diagnosis" />
-            <el-option label="风险评估" value="risk_assessment" />
+          <el-select
+            v-model="sceneScopeDraft"
+            multiple
+            placeholder="请选择适用场景"
+            style="width: 100%"
+            @change="handleSceneScopeChange"
+          >
+            <el-option
+              v-for="scene in sceneOptions"
+              :key="scene.value"
+              :label="scene.label"
+              :value="scene.value"
+            />
           </el-select>
         </el-form-item>
         <el-form-item label="说明">
           <el-input v-model="form.description" type="textarea" :rows="3" placeholder="请输入知识库说明" />
+        </el-form-item>
+        <el-form-item label="检索提示词" prop="promptHint">
+          <el-input
+            v-model="form.promptHint"
+            type="textarea"
+            :rows="4"
+            maxlength="500"
+            show-word-limit
+            placeholder="请输入知识库检索提示词，语言由管理员按知识库内容自行决定，如：包含药食同源食材、适用体质、禁忌和调理建议。"
+          />
         </el-form-item>
         <el-form-item label="排序">
           <el-input-number v-model="form.sort" :min="0" controls-position="right" />
@@ -112,6 +144,14 @@ const total = ref(0);
 const title = ref("");
 const sceneScopeDraft = ref(["all"]);
 
+const sceneOptions = [
+  { label: "全部", value: "all" },
+  { label: "健康聊天", value: "chat" },
+  { label: "AI建议", value: "ai_suggestion" },
+  { label: "舌诊面诊", value: "tongue_diagnosis" },
+  { label: "风险评估", value: "risk_assessment" }
+];
+
 const data = reactive({
   form: {},
   queryParams: {
@@ -123,7 +163,8 @@ const data = reactive({
   },
   rules: {
     name: [{ required: true, message: "知识库名称不能为空", trigger: "blur" }],
-    pipelineId: [{ required: true, message: "阿里云 pipeline_id 不能为空", trigger: "blur" }]
+    pipelineId: [{ required: true, message: "阿里云 pipeline_id 不能为空", trigger: "blur" }],
+    promptHint: [{ required: true, message: "知识库检索提示词不能为空", trigger: "blur" }]
   }
 });
 
@@ -149,6 +190,7 @@ function reset() {
     name: "",
     pipelineId: "",
     description: "",
+    promptHint: "",
     sceneScope: "all",
     sort: 0,
     status: "0",
@@ -185,7 +227,7 @@ function handleUpdate(row) {
   const id = row.id || ids.value;
   getKnowledgeBase(id).then(response => {
     form.value = response.data;
-    sceneScopeDraft.value = parseSceneScope(response.data?.sceneScope);
+    sceneScopeDraft.value = normalizeSceneScope(response.data?.sceneScope);
     open.value = true;
     title.value = "修改知识库";
   });
@@ -194,7 +236,11 @@ function handleUpdate(row) {
 function submitForm() {
   proxy.$refs["knowledgeRef"].validate(valid => {
     if (!valid) return;
-    const payload = { ...form.value, sceneScope: sceneScopeDraft.value.join(",") };
+    const payload = {
+      ...form.value,
+      promptHint: String(form.value.promptHint || "").trim(),
+      sceneScope: normalizeSceneScope(sceneScopeDraft.value).join(",")
+    };
     const request = payload.id != null ? updateKnowledgeBase(payload) : addKnowledgeBase(payload);
     request.then(() => {
       proxy.$modal.msgSuccess(payload.id != null ? "修改成功" : "新增成功");
@@ -217,6 +263,27 @@ function handleDelete(row) {
 function parseSceneScope(value) {
   if (!value) return ["all"];
   return String(value).split(/[,，;；\s]+/).filter(Boolean);
+}
+
+function getSceneLabel(value) {
+  return sceneOptions.find(item => item.value === value)?.label || value;
+}
+
+function handleSceneScopeChange(value) {
+  sceneScopeDraft.value = normalizeSceneScope(value);
+}
+
+function normalizeSceneScope(value) {
+  const scopes = Array.isArray(value) ? value.filter(Boolean) : parseSceneScope(value);
+  if (!scopes.length) {
+    return ["all"];
+  }
+  const last = scopes[scopes.length - 1];
+  if (last === "all") {
+    return ["all"];
+  }
+  const withoutAll = scopes.filter(scope => scope !== "all");
+  return withoutAll.length ? Array.from(new Set(withoutAll)) : ["all"];
 }
 
 getList();

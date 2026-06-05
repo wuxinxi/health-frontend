@@ -300,6 +300,16 @@
               </el-form-item>
             </el-col>
             <el-col :span="24">
+              <el-form-item :label="$t('aiConfig.suggestionKnowledgeBaseIds')" prop="suggestionKnowledgeBaseIds">
+                <el-select v-model="form.suggestionKnowledgeBaseIds" multiple filterable clearable
+                  :placeholder="$t('aiConfig.knowledgeBasePlaceholder')" style="width: 100%" :disabled="!form.userId">
+                  <el-option v-for="item in getKnowledgeBaseOptionsByScene('ai_suggestion')" :key="item.id"
+                    :label="formatKnowledgeBaseOption(item)" :value="String(item.id)"
+                    :disabled="isKnowledgeBaseOptionDisabled(item)" />
+                </el-select>
+              </el-form-item>
+            </el-col>
+            <el-col :span="24">
               <el-form-item :label="$t('aiConfig.tongueDiagnosisKnowledgeBaseIds')" prop="tongueDiagnosisKnowledgeBaseIds">
                 <el-select v-model="form.tongueDiagnosisKnowledgeBaseIds" multiple filterable clearable
                   :placeholder="$t('aiConfig.knowledgeBasePlaceholder')" style="width: 100%" :disabled="!form.userId">
@@ -653,6 +663,7 @@ function serializeKnowledgeBaseIds(value) {
 
 function normalizeFormKnowledgeBaseFields(target) {
   target.chatKnowledgeBaseIds = serializeKnowledgeBaseIds(target.chatKnowledgeBaseIds);
+  target.suggestionKnowledgeBaseIds = serializeKnowledgeBaseIds(target.suggestionKnowledgeBaseIds);
   target.tongueDiagnosisKnowledgeBaseIds = serializeKnowledgeBaseIds(target.tongueDiagnosisKnowledgeBaseIds);
   target.riskAssessmentKnowledgeBaseIds = serializeKnowledgeBaseIds(target.riskAssessmentKnowledgeBaseIds);
   return target;
@@ -660,6 +671,7 @@ function normalizeFormKnowledgeBaseFields(target) {
 
 function hydrateFormKnowledgeBaseFields(target) {
   target.chatKnowledgeBaseIds = parseKnowledgeBaseIds(target.chatKnowledgeBaseIds);
+  target.suggestionKnowledgeBaseIds = parseKnowledgeBaseIds(target.suggestionKnowledgeBaseIds);
   target.tongueDiagnosisKnowledgeBaseIds = parseKnowledgeBaseIds(target.tongueDiagnosisKnowledgeBaseIds);
   target.riskAssessmentKnowledgeBaseIds = parseKnowledgeBaseIds(target.riskAssessmentKnowledgeBaseIds);
   return target;
@@ -667,6 +679,7 @@ function hydrateFormKnowledgeBaseFields(target) {
 
 function clearSelectedKnowledgeBases() {
   form.value.chatKnowledgeBaseIds = [];
+  form.value.suggestionKnowledgeBaseIds = [];
   form.value.tongueDiagnosisKnowledgeBaseIds = [];
   form.value.riskAssessmentKnowledgeBaseIds = [];
 }
@@ -674,6 +687,7 @@ function clearSelectedKnowledgeBases() {
 function validateKnowledgeBaseScenes() {
   const sceneFields = [
     { key: "chatKnowledgeBaseIds", sceneType: "chat", label: i18n.global.t("aiConfig.chatKnowledgeBaseIds") },
+    { key: "suggestionKnowledgeBaseIds", sceneType: "ai_suggestion", label: i18n.global.t("aiConfig.suggestionKnowledgeBaseIds") },
     { key: "tongueDiagnosisKnowledgeBaseIds", sceneType: "tongue_diagnosis", label: i18n.global.t("aiConfig.tongueDiagnosisKnowledgeBaseIds") },
     { key: "riskAssessmentKnowledgeBaseIds", sceneType: "risk_assessment", label: i18n.global.t("aiConfig.riskAssessmentKnowledgeBaseIds") }
   ];
@@ -730,6 +744,7 @@ function reset() {
     factoryName: "",
     assistantName: "",
     chatKnowledgeBaseIds: [],
+    suggestionKnowledgeBaseIds: [],
     tongueDiagnosisKnowledgeBaseIds: [],
     riskAssessmentKnowledgeBaseIds: [],
     tongueDiagnosisCountInTotal: 1,

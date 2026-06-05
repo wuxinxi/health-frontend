@@ -1861,6 +1861,7 @@
     "factoryNamePlaceholder": "如：物土智能",
     "sceneKnowledge": "场景知识库与统计",
     "chatKnowledgeBaseIds": "聊天知识库",
+    "suggestionKnowledgeBaseIds": "AI建议知识库",
     "tongueDiagnosisKnowledgeBaseIds": "舌诊知识库",
     "riskAssessmentKnowledgeBaseIds": "风险知识库",
     "knowledgeBasePlaceholder": "请选择平台知识库，最多 5 个",
