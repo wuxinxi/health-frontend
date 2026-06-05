@@ -94,6 +94,50 @@
             />
           </el-select>
         </el-form-item>
+        <el-form-item v-if="form.id == null" label="授权用户">
+          <el-select
+            v-model="form.userIds"
+            multiple
+            filterable
+            placeholder="请选择授权用户（可多选，可跳过）"
+            style="width: 100%"
+          >
+            <el-option
+              v-for="user in userList"
+              :key="user.userId"
+              :label="`${user.userName} (${user.nickName || user.userName})`"
+              :value="user.userId"
+            />
+          </el-select>
+        </el-form-item>
+        <template v-if="form.id == null && form.userIds && form.userIds.length">
+          <el-form-item label="永久有效">
+            <el-switch v-model="form.grantValidForever" :active-value="1" :inactive-value="0" />
+          </el-form-item>
+          <el-form-item v-if="form.grantValidForever !== 1" label="有效期">
+            <el-date-picker
+              v-model="grantValidRange"
+              type="datetimerange"
+              start-placeholder="开始时间"
+              end-placeholder="结束时间"
+              value-format="YYYY-MM-DD HH:mm:ss"
+              style="width: 100%"
+            />
+          </el-form-item>
+          <el-form-item label="授权来源">
+            <el-select v-model="form.grantSourceType" style="width: 100%">
+              <el-option label="手动授权" value="manual" />
+              <el-option label="订单购买" value="order" />
+              <el-option label="套餐赠送" value="package" />
+            </el-select>
+          </el-form-item>
+          <el-form-item label="授权状态">
+            <el-radio-group v-model="form.grantStatus">
+              <el-radio label="0">正常</el-radio>
+              <el-radio label="1">停用</el-radio>
+            </el-radio-group>
+          </el-form-item>
+        </template>
         <el-form-item label="说明">
           <el-input v-model="form.description" type="textarea" :rows="3" placeholder="请输入知识库说明" />
         </el-form-item>
@@ -128,12 +172,14 @@
   </div>
 </template>
 
-<script setup name="AiKnowledgeBase">
+<script setup name="Knowledge">
 import { listKnowledgeBase, getKnowledgeBase, delKnowledgeBase, addKnowledgeBase, updateKnowledgeBase } from "@/api/health/ai/knowledgeBase";
+import { listUser } from "@/api/system/user";
 
 const { proxy } = getCurrentInstance();
 
 const knowledgeList = ref([]);
+const userList = ref([]);
 const open = ref(false);
 const loading = ref(true);
 const showSearch = ref(true);
@@ -143,6 +189,7 @@ const multiple = ref(true);
 const total = ref(0);
 const title = ref("");
 const sceneScopeDraft = ref(["all"]);
+const grantValidRange = ref([]);
 
 const sceneOptions = [
   { label: "全部", value: "all" },
@@ -194,9 +241,14 @@ function reset() {
     sceneScope: "all",
     sort: 0,
     status: "0",
-    remark: null
+    remark: null,
+    userIds: [],
+    grantValidForever: 1,
+    grantSourceType: "manual",
+    grantStatus: "0"
   };
   sceneScopeDraft.value = ["all"];
+  grantValidRange.value = [];
   proxy.resetForm("knowledgeRef");
 }
 
@@ -241,6 +293,28 @@ function submitForm() {
       promptHint: String(form.value.promptHint || "").trim(),
       sceneScope: normalizeSceneScope(sceneScopeDraft.value).join(",")
     };
+    // 处理授权有效期
+    if (payload.userIds && payload.userIds.length) {
+      if (payload.grantValidForever !== 1) {
+        if (!grantValidRange.value || !grantValidRange.value[1]) {
+          proxy.$modal.msgError("非永久授权必须设置有效期");
+          return;
+        }
+        payload.grantValidFrom = grantValidRange.value[0];
+        payload.grantValidTo = grantValidRange.value[1];
+      } else {
+        payload.grantValidFrom = null;
+        payload.grantValidTo = null;
+      }
+    } else {
+      // 未选用户时清掉授权字段，避免传无用数据
+      payload.userIds = [];
+      payload.grantValidForever = undefined;
+      payload.grantValidFrom = undefined;
+      payload.grantValidTo = undefined;
+      payload.grantSourceType = undefined;
+      payload.grantStatus = undefined;
+    }
     const request = payload.id != null ? updateKnowledgeBase(payload) : addKnowledgeBase(payload);
     request.then(() => {
       proxy.$modal.msgSuccess(payload.id != null ? "修改成功" : "新增成功");
@@ -286,5 +360,14 @@ function normalizeSceneScope(value) {
   return withoutAll.length ? Array.from(new Set(withoutAll)) : ["all"];
 }
 
+function getUserList() {
+  listUser({ pageNum: 1, pageSize: 1000 }).then(response => {
+    userList.value = (response.rows || []).filter(user => {
+      return user.userName !== "admin" && String(user.userId) !== "1";
+    });
+  });
+}
+
+getUserList();
 getList();
 </script>
