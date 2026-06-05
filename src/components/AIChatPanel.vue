@@ -221,6 +221,7 @@
           :data-placeholder="$t('chat.promptPlaceholder')"
           @input="$emit('editable-input', $event)"
           @keydown="$emit('editable-keydown', $event)"
+          @paste="$emit('editable-paste', $event)"
           @focus="$emit('editable-focus', $event)"
           @blur="$emit('editable-blur', $event)"
         ></div>
@@ -383,7 +384,7 @@ defineEmits([
   'config-reset-session', 'config-clear-messages',
   'search-resident', 'select-resident', 'search-item-hover', 'clear-resident',
   'image-pick', 'file-pick', 'remove-image', 'remove-file',
-  'clear-input', 'editable-input', 'editable-keydown',
+  'clear-input', 'editable-input', 'editable-keydown', 'editable-paste',
   'editable-focus', 'editable-blur',
   'update:scopeLatest', 'update:scopeTrend', 'update:scopeTypes',
   'refresh-prompts', 'remove-context'

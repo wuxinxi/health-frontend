@@ -10,6 +10,7 @@ import { useI18n } from "vue-i18n";
 import { getToken } from "@/utils/auth";
 import useUserStore from '@/store/modules/user';
 import { useAiUpgradeGuide } from '@/composables/useAiUpgradeGuide';
+import { normalizeEntitlements } from '@/constants/aiEntitlements';
 
 export function useChat() {
   const { t, tm } = useI18n();
@@ -731,11 +732,7 @@ export function useChat() {
     incrementalOutput.value = config.incrementalOutput === 1;
     enableThinking.value = config.enableThinking === 1;
     hasThoughts.value = config.hasThoughts === 1;
-    featureState.cloudAiChatEnabled = config.cloudAiChatEnabled !== 0;
-    featureState.cloudAiImageEnabled = config.cloudAiImageEnabled !== 0;
-    featureState.cloudAiFileEnabled = config.cloudAiFileEnabled !== 0;
-    featureState.tongueDiagnosisChatEnabled = config.tongueDiagnosisChatEnabled !== 0;
-    featureState.riskAssessmentChatEnabled = config.riskAssessmentChatEnabled !== 0;
+    applyEntitlements(config);
     if (config.modelId) {
       modelId.value = config.modelId;
     }
@@ -762,6 +759,11 @@ export function useChat() {
     featureState.cloudAiFileEnabled = enabled;
     featureState.tongueDiagnosisChatEnabled = enabled;
     featureState.riskAssessmentChatEnabled = enabled;
+  }
+
+  function applyEntitlements(config) {
+    const entitlements = normalizeEntitlements(config?.entitlements, config);
+    Object.assign(featureState, entitlements);
   }
 
   function updateLocalQuota(tokens) {

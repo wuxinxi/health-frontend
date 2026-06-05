@@ -73,16 +73,13 @@
               $t('aiConfig.incrementalOutput') }}</el-tag>
             <el-tag v-if="scope.row.hasThoughts" type="warning" size="small" effect="plain">{{ $t('aiConfig.thoughtParam')
               }}</el-tag>
-            <el-tag v-if="scope.row.cloudAiChatEnabled" type="success" size="small" effect="plain">{{
-              $t('aiConfig.cloudAiChat') }}</el-tag>
-            <el-tag v-if="scope.row.cloudAiImageEnabled" type="success" size="small" effect="plain">{{
-              $t('aiConfig.cloudAiImage') }}</el-tag>
-            <el-tag v-if="scope.row.cloudAiFileEnabled" type="success" size="small" effect="plain">{{
-              $t('aiConfig.cloudAiFile') }}</el-tag>
-            <el-tag v-if="scope.row.tongueDiagnosisChatEnabled" type="primary" size="small" effect="plain">{{
-              $t('aiConfig.tongueDiagnosisChat') }}</el-tag>
-            <el-tag v-if="scope.row.riskAssessmentChatEnabled" type="primary" size="small" effect="plain">{{
-              $t('aiConfig.riskAssessmentChat') }}</el-tag>
+            <el-tag
+              v-for="entitlement in getEnabledEntitlements(scope.row)"
+              :key="entitlement.code"
+              type="success"
+              size="small"
+              effect="plain"
+            >{{ $t(entitlement.i18nKey) }}</el-tag>
             <el-text v-if="!hasCapabilities(scope.row)" type="info" size="small">{{ $t('aiConfig.noCapabilities')
               }}</el-text>
           </div>
@@ -237,33 +234,20 @@
             </el-icon>
             <span>{{ $t('aiConfig.entitlementCapabilities') }}</span>
           </div>
-          <el-row :gutter="24">
-            <el-col :xs="24" :sm="12">
-              <el-form-item :label="$t('aiConfig.cloudAiChat')">
-                <el-switch v-model="form.cloudAiChatEnabled" :active-value="1" :inactive-value="0" />
-              </el-form-item>
-            </el-col>
-            <el-col :xs="24" :sm="12">
-              <el-form-item :label="$t('aiConfig.cloudAiImage')">
-                <el-switch v-model="form.cloudAiImageEnabled" :active-value="1" :inactive-value="0" />
-              </el-form-item>
-            </el-col>
-            <el-col :xs="24" :sm="12">
-              <el-form-item :label="$t('aiConfig.cloudAiFile')">
-                <el-switch v-model="form.cloudAiFileEnabled" :active-value="1" :inactive-value="0" />
-              </el-form-item>
-            </el-col>
-            <el-col :xs="24" :sm="12">
-              <el-form-item :label="$t('aiConfig.tongueDiagnosisChat')">
-                <el-switch v-model="form.tongueDiagnosisChatEnabled" :active-value="1" :inactive-value="0" />
-              </el-form-item>
-            </el-col>
-            <el-col :xs="24" :sm="12">
-              <el-form-item :label="$t('aiConfig.riskAssessmentChat')">
-                <el-switch v-model="form.riskAssessmentChatEnabled" :active-value="1" :inactive-value="0" />
-              </el-form-item>
-            </el-col>
-          </el-row>
+          <div class="entitlement-grid">
+            <div
+              v-for="entitlement in aiEntitlements"
+              :key="entitlement.code"
+              class="entitlement-card"
+              :class="{ 'is-enabled': form[entitlement.legacyField] === 1 }"
+            >
+              <div class="entitlement-card__main">
+                <strong>{{ $t(entitlement.i18nKey) }}</strong>
+                <small>{{ entitlement.code }}</small>
+              </div>
+              <el-switch v-model="form[entitlement.legacyField]" :active-value="1" :inactive-value="0" />
+            </div>
+          </div>
         </div>
 
         <!-- 业务标识卡片 -->
@@ -437,6 +421,7 @@ import { listUser } from "@/api/system/user";
 import useUserStore from '@/store/modules/user';
 import i18n from "@/language";
 import { useI18n } from "vue-i18n";
+import { AI_ENTITLEMENT_LIST } from '@/constants/aiEntitlements';
 import {
   InfoFilled, Postcard, User, Cpu, Box, HomeFilled, OfficeBuilding, 
   ChatLineRound, Coin, Timer, Document, Close, Check
@@ -469,6 +454,7 @@ const total = ref(0);
 const titleKey = ref("");
 const originalQuotaState = ref(null);
 const quotaTypeResetWarned = ref(false);
+const aiEntitlements = AI_ENTITLEMENT_LIST;
 
 const data = reactive({
   form: {},
@@ -522,8 +508,11 @@ function getDefaultModelId() {
 
 function hasCapabilities(row) {
   return row.streamEnabled || row.multiTurnEnabled || row.enableThinking || row.incrementalOutput || row.hasThoughts
-    || row.cloudAiChatEnabled || row.cloudAiImageEnabled || row.cloudAiFileEnabled
-    || row.tongueDiagnosisChatEnabled || row.riskAssessmentChatEnabled;
+    || getEnabledEntitlements(row).length > 0;
+}
+
+function getEnabledEntitlements(row) {
+  return aiEntitlements.filter(entitlement => row?.[entitlement.legacyField]);
 }
 
 /** 翻译用户名称 */
@@ -1113,6 +1102,54 @@ getModelOptions().finally(() => {
   gap: 4px;
   flex-wrap: wrap;
   justify-content: center;
+}
+
+.entitlement-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  padding-bottom: 16px;
+}
+
+.entitlement-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-width: 0;
+  padding: 14px;
+  border: 1px solid #e4edf7;
+  border-radius: 8px;
+  background: #f8fafc;
+  transition: all 0.16s ease;
+}
+
+.entitlement-card.is-enabled {
+  border-color: rgba(37, 99, 235, 0.22);
+  background: linear-gradient(180deg, #ffffff, #eff6ff);
+  box-shadow: 0 10px 24px rgba(37, 99, 235, 0.08);
+}
+
+.entitlement-card__main {
+  min-width: 0;
+}
+
+.entitlement-card__main strong {
+  display: block;
+  color: #1f2937;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.entitlement-card__main small {
+  display: block;
+  margin-top: 4px;
+  overflow: hidden;
+  color: #94a3b8;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+  font-size: 11px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .model-option {

@@ -91,6 +91,7 @@
         @search-item-hover="activeSearchIndex = $event"
         @editable-input="onEditableInput"
         @editable-keydown="onEditableKeydown"
+        @editable-paste="onEditablePaste"
         @editable-blur="onEditableBlur"
         @image-pick="chat.handleImagePick"
         @file-pick="chat.handleFilePick"
@@ -460,6 +461,35 @@ function onEditableInput() {
   }
 }
 
+function onEditablePaste(e) {
+  const text = e.clipboardData?.getData('text/plain') || ''
+  if (!text) return
+  e.preventDefault()
+  insertPlainTextAtCursor(normalizePastedText(text))
+  nextTick(onEditableInput)
+}
+
+function insertPlainTextAtCursor(text) {
+  const el = chatPanelRef.value?.editableRef
+  if (!el) return
+
+  const selection = window.getSelection()
+  if (!selection || selection.rangeCount === 0 || !el.contains(selection.anchorNode)) {
+    el.appendChild(document.createTextNode(text))
+    el.focus()
+    return
+  }
+
+  const range = selection.getRangeAt(0)
+  range.deleteContents()
+  const textNode = document.createTextNode(text)
+  range.insertNode(textNode)
+  range.setStartAfter(textNode)
+  range.collapse(true)
+  selection.removeAllRanges()
+  selection.addRange(range)
+}
+
 function triggerSearch(keyword) {
   clearTimeout(searchTimer)
   searchTimer = setTimeout(async () => {
@@ -585,15 +615,49 @@ function onEditableBlur() {
 function extractEditableText() {
   const el = chatPanelRef.value?.editableRef
   if (!el) return ''
-  let text = ''
-  for (const node of el.childNodes) {
-    if (node.nodeType === 3) {
-      text += node.textContent
-    } else if (node.nodeType === 1 && node.classList?.contains('resident-chip')) {
-      text += node.textContent
-    }
+  return normalizeEditableText(extractTextFromEditableNode(el))
+}
+
+function extractTextFromEditableNode(node) {
+  if (!node) return ''
+  if (node.nodeType === Node.TEXT_NODE) {
+    return node.textContent || ''
   }
-  return text.trim()
+  if (node.nodeType !== Node.ELEMENT_NODE && node.nodeType !== Node.DOCUMENT_FRAGMENT_NODE) {
+    return ''
+  }
+  if (node.nodeName === 'BR') {
+    return '\n'
+  }
+  if (node.classList?.contains('resident-chip')) {
+    return node.textContent || ''
+  }
+
+  let text = ''
+  node.childNodes.forEach(child => {
+    text += extractTextFromEditableNode(child)
+  })
+  if (['DIV', 'P'].includes(node.nodeName) && text && !text.endsWith('\n')) {
+    text += '\n'
+  }
+  return text
+}
+
+function normalizeEditableText(text) {
+  return String(text || '')
+    .replace(/\u00a0/g, ' ')
+    .replace(/\r\n?/g, '\n')
+    .replace(/[ \t]+\n/g, '\n')
+    .replace(/\n{3,}/g, '\n\n')
+    .trim()
+}
+
+function normalizePastedText(text) {
+  return String(text || '')
+    .replace(/\u00a0/g, ' ')
+    .replace(/\r\n?/g, '\n')
+    .replace(/[ \t]+\n/g, '\n')
+    .replace(/\n{3,}/g, '\n\n')
 }
 
 function clearInput() {

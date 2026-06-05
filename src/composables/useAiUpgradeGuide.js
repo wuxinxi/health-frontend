@@ -14,7 +14,12 @@ const ERROR_REASON_MAP = {
   AI_CLOUD_IMAGE_DISABLED: 'image',
   AI_CLOUD_FILE_DISABLED: 'file',
   AI_TONGUE_DIAGNOSIS_CHAT_DISABLED: 'tongueChat',
-  AI_RISK_ASSESSMENT_CHAT_DISABLED: 'riskChat'
+  AI_RISK_ASSESSMENT_CHAT_DISABLED: 'riskChat',
+  'cloud.ai.chat': 'cloudChat',
+  'cloud.ai.image': 'image',
+  'cloud.ai.file': 'file',
+  'tongue.diagnosis.chat': 'tongueChat',
+  'risk.assessment.chat': 'riskChat'
 }
 
 const REASON_SET = new Set(Object.values(ERROR_REASON_MAP))

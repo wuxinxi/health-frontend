@@ -34,6 +34,7 @@
       @clear-input="clearInput"
       @refresh-prompts="refreshPageQuickPrompts"
       @editable-keydown="handleKeydown"
+      @editable-paste="handlePaste"
     />
   </div>
 </template>
@@ -84,6 +85,39 @@ function handleKeydown(e) {
       handleSend()
     }
   }
+}
+
+function handlePaste(e) {
+  const text = e.clipboardData?.getData('text/plain') || ''
+  if (!text) return
+  e.preventDefault()
+
+  const el = chatPanelRef.value?.editableRef
+  if (!el) return
+  const plainText = normalizePastedText(text)
+  const selection = window.getSelection()
+  if (!selection || selection.rangeCount === 0 || !el.contains(selection.anchorNode)) {
+    el.appendChild(document.createTextNode(plainText))
+    el.focus()
+    return
+  }
+
+  const range = selection.getRangeAt(0)
+  range.deleteContents()
+  const textNode = document.createTextNode(plainText)
+  range.insertNode(textNode)
+  range.setStartAfter(textNode)
+  range.collapse(true)
+  selection.removeAllRanges()
+  selection.addRange(range)
+}
+
+function normalizePastedText(text) {
+  return String(text || '')
+    .replace(/\u00a0/g, ' ')
+    .replace(/\r\n?/g, '\n')
+    .replace(/[ \t]+\n/g, '\n')
+    .replace(/\n{3,}/g, '\n\n')
 }
 
 async function handleSend() {
