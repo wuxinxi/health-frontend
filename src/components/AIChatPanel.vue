@@ -248,21 +248,6 @@
           <input type="file" multiple class="hidden-input" @change="$emit('file-pick', $event)" />
           <el-icon><FolderOpened /></el-icon>
         </label>
-        <el-dropdown trigger="click" @command="(cmd) => $emit(cmd)" placement="top-start" popper-class="ai-chat-dropdown">
-          <span class="toolbar-btn el-dropdown-link" :title="$t('chat.moreOptions')" style="outline: none;">
-            <el-icon><More /></el-icon>
-          </span>
-          <template #dropdown>
-            <el-dropdown-menu>
-              <el-dropdown-item command="config-reset-session">
-                <el-icon><RefreshRight /></el-icon>{{ $t('chat.resetSession') }}
-              </el-dropdown-item>
-              <el-dropdown-item command="config-clear-messages" divided style="color: #f56c6c;">
-                <el-icon><Delete /></el-icon>{{ $t('chat.clearConversation') }}
-              </el-dropdown-item>
-            </el-dropdown-menu>
-          </template>
-        </el-dropdown>
         <div class="toolbar-spacer"></div>
         <el-button size="small" :disabled="sending" @click="$emit('clear-input')">{{ $t('chat.clearInput') }}</el-button>
         <el-button v-if="sending" size="small" type="danger" @click="$emit('stop')">
@@ -331,7 +316,6 @@
 
         <footer class="config-modal__foot">
           <el-button size="small" plain @click="$emit('config-reset-session')">{{ $t('chat.resetSession') }}</el-button>
-          <el-button size="small" plain @click="$emit('config-clear-messages')">{{ $t('chat.clearConversation') }}</el-button>
           <div class="foot-spacer"></div>
           <el-button size="small" type="primary" @click="$emit('config-apply')">{{ $t('common.submit') }}</el-button>
         </footer>

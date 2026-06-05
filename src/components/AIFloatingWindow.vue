@@ -10,7 +10,8 @@
     <div
       v-show="visible"
       class="ai-float__window"
-      :class="{ 'ai-float__window--maximized': maximized }"
+      :class="{ 'ai-float__window--maximized': maximized, 'ai-float__window--dragging': isDragging }"
+      :style="windowStyle"
     >
       <!-- 上下文数据提示横幅 -->
       <div v-if="showContextHint && contextStore.currentContext && !effectiveDisabled" 
@@ -37,14 +38,14 @@
       </div>
 
       <!-- 标题栏 -->
-      <div class="ai-float__header">
+      <div class="ai-float__header" @mousedown="onDragStart">
         <div class="ai-float__header-left">
           <el-icon><ChatDotRound /></el-icon>
           <span>{{ $t('chat.assistantLabel') }}</span>
           <span v-if="residentChip" class="ai-float__target">@{{ residentChip.name }}</span>
         </div>
         <div class="ai-float__header-right">
-
+          <button type="button" class="ai-float__header-action" @click.stop="resetChatSession">{{ $t('chat.newChat') }}</button>
           <button type="button" class="ai-float__header-btn" @click.stop="toggleMaximize">
             <el-icon><FullScreen /></el-icon>
           </button>
@@ -86,7 +87,7 @@
         @toggle-thoughts="chat.toggleThoughts"
 
         @config-reset-session="resetChatSession"
-        @config-clear-messages="clearConversation"
+        @config-clear-messages="resetChatSession"
         @select-resident="selectResident"
         @search-item-hover="activeSearchIndex = $event"
         @editable-input="onEditableInput"
@@ -114,7 +115,7 @@ import AIChatPanel from '@/components/AIChatPanel.vue'
 import { useChat } from '@/composables/useChat'
 import { searchResident, getResidentContext } from '@/api/health/resident'
 import { ChatDotRound, Close, FullScreen, InfoFilled } from '@element-plus/icons-vue'
-import { nextTick, onMounted, ref, watch, computed } from 'vue'
+import { nextTick, onMounted, onBeforeUnmount, ref, watch, computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import useChatContextStore from '@/store/modules/chatContext'
 import {
@@ -217,16 +218,12 @@ function clearInjectedContextState() {
   lastInjectedResidentContextSignature.value = ''
 }
 
-function clearConversation() {
+function resetChatSession() {
+  chat.stopChat()
   chat.clearMessages()
   chat.resetSession()
   clearInjectedContextState()
   residentChip.value = null
-}
-
-function resetChatSession() {
-  chat.resetSession()
-  clearInjectedContextState()
 }
 
 function removeImportedContext(message) {
@@ -264,8 +261,75 @@ function refreshFloatingQuickPrompts() {
 }
 
 function toggleMaximize() {
-  maximized.value = !maximized.value
+  const toMaximized = !maximized.value
+  maximized.value = toMaximized
   refreshFloatingQuickPrompts()
+  if (toMaximized) {
+    // 最大化前保存当前位置
+    preMaximizeWindowX = windowX.value
+    nextTick(() => {
+      if (windowX.value !== null) {
+        windowX.value = clampWindowX(windowX.value)
+      }
+    })
+  } else {
+    // 缩小时恢复最大化前的位置
+    nextTick(() => {
+      windowX.value = preMaximizeWindowX
+      preMaximizeWindowX = null
+    })
+  }
+}
+
+// ==================== 左右拖拽 ====================
+const windowX = ref(null) // null = 使用 CSS 默认定位（right: 14px）
+const isDragging = ref(false)
+let dragStartMouseX = 0
+let dragStartWindowX = 0
+let preMaximizeWindowX = null
+
+const windowStyle = computed(() => {
+  if (windowX.value === null) return {}
+  return { left: `${windowX.value}px`, right: 'auto' }
+})
+
+function clampWindowX(x) {
+  const vw = window.innerWidth
+  const w = maximized.value ? Math.round(vw * 0.8) : 400
+  return Math.max(0, Math.min(x, vw - w))
+}
+
+function onDragStart(e) {
+  // 点击标题栏按钮时不触发拖拽
+  if (e.target.closest('.ai-float__header-btn')) return
+  if (e.button !== 0) return
+  isDragging.value = true
+  // 首次拖拽时，从当前渲染位置初始化
+  if (windowX.value === null) {
+    const windowEl = document.querySelector('.ai-float__window')
+    if (windowEl) {
+      windowX.value = windowEl.getBoundingClientRect().left
+    }
+  }
+  dragStartMouseX = e.clientX
+  dragStartWindowX = windowX.value
+  document.addEventListener('mousemove', onDragMove)
+  document.addEventListener('mouseup', onDragStop)
+  document.body.style.userSelect = 'none'
+  e.preventDefault()
+}
+
+function onDragMove(e) {
+  if (!isDragging.value) return
+  const deltaX = e.clientX - dragStartMouseX
+  windowX.value = clampWindowX(dragStartWindowX + deltaX)
+}
+
+function onDragStop() {
+  isDragging.value = false
+  document.removeEventListener('mousemove', onDragMove)
+  document.removeEventListener('mouseup', onDragStop)
+  document.body.style.userSelect = ''
 }
 
 // 决定是否显示提示以及显示什么模式
@@ -960,7 +1024,20 @@ onMounted(() => {
   nextTick(() => {
     chat.messageScroller.value = chatPanelRef.value?.messageScrollerRef
   })
+  window.addEventListener('resize', onWindowResize)
 })
+
+onBeforeUnmount(() => {
+  window.removeEventListener('resize', onWindowResize)
+  document.removeEventListener('mousemove', onDragMove)
+  document.removeEventListener('mouseup', onDragStop)
+})
+
+function onWindowResize() {
+  if (windowX.value !== null) {
+    windowX.value = clampWindowX(windowX.value)
+  }
+}
 
 // ==================== 外部注入居民 ====================
 function setResident(resident) {
@@ -1019,13 +1096,16 @@ defineExpose({ setResident, visible })
   border-radius: 16px;
   box-shadow: 0 12px 40px rgba(0,0,0,0.15);
   overflow: hidden;
-  transition: right 0.3s ease, bottom 0.3s ease, width 0.3s ease, height 0.3s ease, border-radius 0.3s ease;
+  transition: left 0.3s ease, right 0.3s ease, bottom 0.3s ease, width 0.3s ease, height 0.3s ease, border-radius 0.3s ease;
 }
 .ai-float__window--maximized {
   right: 14px;
   bottom: 14px;
   width: 80vw;
   height: 90vh;
+}
+.ai-float__window--dragging {
+  transition: none !important;
 }
 
 /* ==================== 标题栏 ==================== */
@@ -1037,6 +1117,8 @@ defineExpose({ setResident, visible })
   background: linear-gradient(135deg, #7c3aed, #6366f1);
   color: #fff;
   flex-shrink: 0;
+  cursor: grab;
+  user-select: none;
 }
 .ai-float__header-left {
   display: flex;
@@ -1069,6 +1151,25 @@ defineExpose({ setResident, visible })
 }
 .ai-float__header-btn:hover {
   background: rgba(255,255,255,0.25);
+}
+.ai-float__header-action {
+  border: 1px solid rgba(255,255,255,0.5);
+  border-radius: 10px;
+  background: transparent;
+  color: rgba(255,255,255,0.9);
+  font-size: 12px;
+  padding: 2px 10px;
+  cursor: pointer;
+  line-height: 1.4;
+  white-space: nowrap;
+  transition: background 0.15s, border-color 0.15s;
+}
+.ai-float__header-action:hover {
+  background: rgba(255,255,255,0.15);
+  border-color: rgba(255,255,255,0.7);
+}
+.ai-float__window--dragging .ai-float__header {
+  cursor: grabbing;
 }
 
 /* ==================== 上下文提示 ==================== */

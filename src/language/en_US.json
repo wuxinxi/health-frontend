@@ -251,6 +251,8 @@
     "dialogTitle": "Clinical conversation area",
     "dialogHint": "The visible chat history belongs to this page; actual multi-turn continuity depends on DashScope session_id.",
     "resetSession": "Reset session",
+    "newChat": "New chat",
+    "resetSessionConfirm": "Start a new chat? Current messages and context will be cleared.",
     "moreOptions": "More",
     "clearConversation": "Clear messages",
     "emptyTitle": "Start with a health question",
