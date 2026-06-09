@@ -2,36 +2,45 @@ export const AI_ENTITLEMENTS = {
   CLOUD_CHAT: {
     code: 'cloud.ai.chat',
     legacyField: 'cloudAiChatEnabled',
+    tier: 'basic',
     upgradeReason: 'cloudChat',
     i18nKey: 'aiConfig.cloudAiChat'
   },
   CLOUD_IMAGE: {
     code: 'cloud.ai.image',
     legacyField: 'cloudAiImageEnabled',
+    tier: 'premium',
     upgradeReason: 'image',
     i18nKey: 'aiConfig.cloudAiImage'
   },
   CLOUD_FILE: {
     code: 'cloud.ai.file',
     legacyField: 'cloudAiFileEnabled',
+    tier: 'premium',
     upgradeReason: 'file',
     i18nKey: 'aiConfig.cloudAiFile'
   },
   TONGUE_DIAGNOSIS_CHAT: {
     code: 'tongue.diagnosis.chat',
     legacyField: 'tongueDiagnosisChatEnabled',
+    tier: 'premium',
     upgradeReason: 'tongueChat',
     i18nKey: 'aiConfig.tongueDiagnosisChat'
   },
   RISK_ASSESSMENT_CHAT: {
     code: 'risk.assessment.chat',
     legacyField: 'riskAssessmentChatEnabled',
+    tier: 'premium',
     upgradeReason: 'riskChat',
     i18nKey: 'aiConfig.riskAssessmentChat'
   }
 }
 
 export const AI_ENTITLEMENT_LIST = Object.values(AI_ENTITLEMENTS)
+
+export const AI_BASIC_ENTITLEMENTS = AI_ENTITLEMENT_LIST.filter(e => e.tier === 'basic')
+
+export const AI_PREMIUM_ENTITLEMENTS = AI_ENTITLEMENT_LIST.filter(e => e.tier === 'premium')
 
 export function normalizeEntitlements(rawEntitlements = [], legacySource = {}) {
   const enabledByCode = new Map()

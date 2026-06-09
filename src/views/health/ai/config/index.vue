@@ -268,18 +268,49 @@
             </el-icon>
             <span>{{ $t('aiConfig.entitlementCapabilities') }}</span>
           </div>
-          <div class="entitlement-grid">
-            <div
-              v-for="entitlement in aiEntitlements"
-              :key="entitlement.code"
-              class="entitlement-card"
-              :class="{ 'is-enabled': form[entitlement.legacyField] === 1 }"
-            >
-              <div class="entitlement-card__main">
-                <strong>{{ $t(entitlement.i18nKey) }}</strong>
-                <small>{{ entitlement.code }}</small>
+
+          <!-- 基础权益 -->
+          <div class="entitlement-tier">
+            <div class="entitlement-tier__header">
+              <span class="entitlement-tier__label">{{ $t('aiConfig.basicEntitlements') }}</span>
+            </div>
+            <div class="entitlement-grid">
+              <div
+                v-for="entitlement in basicEntitlements"
+                :key="entitlement.code"
+                class="entitlement-card is-basic"
+              >
+                <div class="entitlement-card__main">
+                  <strong>{{ $t(entitlement.i18nKey) }}</strong>
+                </div>
               </div>
-              <el-switch v-model="form[entitlement.legacyField]" :active-value="1" :inactive-value="0" />
+            </div>
+          </div>
+
+          <!-- 高级权益 -->
+          <div class="entitlement-tier">
+            <div class="entitlement-tier__header">
+              <span class="entitlement-tier__label">{{ $t('aiConfig.premiumEntitlements') }}</span>
+              <el-switch
+                v-model="premiumMasterSwitch"
+                :active-value="true"
+                :inactive-value="false"
+                :indeterminate="premiumMasterSwitch === 'indeterminate'"
+              />
+            </div>
+            <div class="entitlement-grid">
+              <div
+                v-for="entitlement in premiumEntitlements"
+                :key="entitlement.code"
+                class="entitlement-card"
+                :class="{ 'is-enabled': form[entitlement.legacyField] === 1 }"
+              >
+                <div class="entitlement-card__main">
+                  <strong>{{ $t(entitlement.i18nKey) }}</strong>
+                  <small>{{ entitlement.code }}</small>
+                </div>
+                <el-switch v-model="form[entitlement.legacyField]" :active-value="1" :inactive-value="0" />
+              </div>
             </div>
           </div>
         </div>
@@ -465,9 +496,9 @@ import { listUser } from "@/api/system/user";
 import useUserStore from '@/store/modules/user';
 import i18n from "@/language";
 import { useI18n } from "vue-i18n";
-import { AI_ENTITLEMENT_LIST } from '@/constants/aiEntitlements';
+import { AI_ENTITLEMENT_LIST, AI_BASIC_ENTITLEMENTS, AI_PREMIUM_ENTITLEMENTS } from '@/constants/aiEntitlements';
 import {
-  InfoFilled, Postcard, User, Cpu, Box, HomeFilled, OfficeBuilding, 
+  InfoFilled, Postcard, User, Cpu, Box, HomeFilled, OfficeBuilding,
   ChatLineRound, Coin, Timer, Document, Close, Check
 } from '@element-plus/icons-vue';
 
@@ -516,6 +547,23 @@ const titleKey = ref("");
 const originalQuotaState = ref(null);
 const quotaTypeResetWarned = ref(false);
 const aiEntitlements = AI_ENTITLEMENT_LIST;
+const basicEntitlements = AI_BASIC_ENTITLEMENTS;
+const premiumEntitlements = AI_PREMIUM_ENTITLEMENTS;
+
+/** 高级权益总开关：true / false / 'indeterminate' */
+const premiumMasterSwitch = computed({
+  get() {
+    const enabledCount = premiumEntitlements.filter(e => form.value[e.legacyField] === 1).length;
+    if (enabledCount === premiumEntitlements.length) return true;
+    if (enabledCount === 0) return false;
+    return 'indeterminate';
+  },
+  set(val) {
+    premiumEntitlements.forEach(e => {
+      form.value[e.legacyField] = val ? 1 : 0;
+    });
+  }
+});
 
 const data = reactive({
   form: {},
@@ -951,6 +999,8 @@ function submitForm() {
       if (!validateKnowledgeBaseScenes()) {
         return;
       }
+      // 基础权益始终强制开启
+      form.value.cloudAiChatEnabled = 1;
       if (form.value.id != null) {
         updateConfig(normalizeFormKnowledgeBaseFields({ ...form.value })).then(() => {
           proxy.$modal.msgSuccess(i18n.global.t("views.editSuccess"));
@@ -1239,6 +1289,30 @@ getModelOptions().finally(() => {
   font-size: 11px;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+.entitlement-card.is-basic {
+  border-color: rgba(16, 185, 129, 0.25);
+  background: linear-gradient(180deg, #ffffff, #ecfdf5);
+  grid-column: 1 / -1;
+}
+
+.entitlement-tier {
+  margin-bottom: 8px;
+}
+
+.entitlement-tier__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+  padding: 0 2px;
+}
+
+.entitlement-tier__label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #606266;
 }
 
 .model-option {
