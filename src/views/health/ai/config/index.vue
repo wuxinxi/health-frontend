@@ -170,13 +170,13 @@
           </el-row>
         </div>
 
-        <!-- AI 模型与能力卡片 -->
+        <!-- Chat 模型与能力卡片 -->
         <div class="form-section">
           <div class="section-title">
             <el-icon>
               <Cpu />
             </el-icon>
-            <span>{{ $t('aiConfig.modelAndCapabilities') }}</span>
+            <span>{{ $t('aiConfig.chatModelAndCapabilities') }}</span>
           </div>
           <el-row :gutter="24">
             <el-col :span="24">
@@ -221,6 +221,40 @@
             <el-col :xs="24" :sm="12" :md="8">
               <el-form-item :label="$t('aiConfig.thoughtParam')">
                 <el-switch v-model="form.hasThoughts" :active-value="1" :inactive-value="0" />
+              </el-form-item>
+            </el-col>
+          </el-row>
+        </div>
+
+        <!-- 场景运行参数卡片 -->
+        <div v-for="section in sceneRuntimeSections" :key="section.titleKey" class="form-section">
+          <div class="section-title">
+            <el-icon>
+              <Cpu />
+            </el-icon>
+            <span>{{ $t(section.titleKey) }}</span>
+          </div>
+          <el-alert
+            :title="$t(section.tipKey)"
+            type="info"
+            show-icon
+            :closable="false"
+            class="scene-runtime-tip"
+          />
+          <el-row :gutter="24">
+            <el-col :xs="24" :sm="12" :md="8">
+              <el-form-item :label="$t('aiConfig.incrementalOutput')">
+                <el-switch v-model="form[section.incrementalOutputField]" :active-value="1" :inactive-value="0" />
+              </el-form-item>
+            </el-col>
+            <el-col :xs="24" :sm="12" :md="8">
+              <el-form-item :label="$t('aiConfig.thinkingProcess')">
+                <el-switch v-model="form[section.enableThinkingField]" :active-value="1" :inactive-value="0" />
+              </el-form-item>
+            </el-col>
+            <el-col :xs="24" :sm="12" :md="8">
+              <el-form-item :label="$t('aiConfig.thoughtParam')">
+                <el-switch v-model="form[section.hasThoughtsField]" :active-value="1" :inactive-value="0" />
               </el-form-item>
             </el-col>
           </el-row>
@@ -442,6 +476,23 @@ const { locale } = useI18n();
 const route = useRoute();
 const router = useRouter();
 const userStore = useUserStore();
+
+const sceneRuntimeSections = [
+  {
+    titleKey: 'aiConfig.tongueDiagnosisRuntimeSettings',
+    tipKey: 'aiConfig.tongueDiagnosisRuntimeTip',
+    incrementalOutputField: 'tongueDiagnosisIncrementalOutput',
+    enableThinkingField: 'tongueDiagnosisEnableThinking',
+    hasThoughtsField: 'tongueDiagnosisHasThoughts'
+  },
+  {
+    titleKey: 'aiConfig.riskAssessmentRuntimeSettings',
+    tipKey: 'aiConfig.riskAssessmentRuntimeTip',
+    incrementalOutputField: 'riskAssessmentIncrementalOutput',
+    enableThinkingField: 'riskAssessmentEnableThinking',
+    hasThoughtsField: 'riskAssessmentHasThoughts'
+  }
+];
 
 function isAdminConfig(userId) {
   if (!userId) return false;
@@ -677,6 +728,23 @@ function hydrateFormKnowledgeBaseFields(target) {
   return target;
 }
 
+function hydrateSceneRuntimeDefaults(target) {
+  const defaults = {
+    tongueDiagnosisIncrementalOutput: 1,
+    tongueDiagnosisEnableThinking: 0,
+    tongueDiagnosisHasThoughts: 0,
+    riskAssessmentIncrementalOutput: 1,
+    riskAssessmentEnableThinking: 0,
+    riskAssessmentHasThoughts: 0
+  };
+  Object.keys(defaults).forEach(key => {
+    if (target[key] == null) {
+      target[key] = defaults[key];
+    }
+  });
+  return target;
+}
+
 function clearSelectedKnowledgeBases() {
   form.value.chatKnowledgeBaseIds = [];
   form.value.suggestionKnowledgeBaseIds = [];
@@ -741,6 +809,12 @@ function reset() {
     cloudAiFileEnabled: 1,
     tongueDiagnosisChatEnabled: 1,
     riskAssessmentChatEnabled: 1,
+    tongueDiagnosisIncrementalOutput: 1,
+    tongueDiagnosisEnableThinking: 0,
+    tongueDiagnosisHasThoughts: 0,
+    riskAssessmentIncrementalOutput: 1,
+    riskAssessmentEnableThinking: 0,
+    riskAssessmentHasThoughts: 0,
     factoryName: "",
     assistantName: "",
     chatKnowledgeBaseIds: [],
@@ -862,7 +936,7 @@ function handleUpdate(row) {
   reset();
   const _id = row.id || ids.value;
   getConfig(_id).then(response => {
-    const detail = hydrateFormKnowledgeBaseFields(response.data || {});
+    const detail = hydrateSceneRuntimeDefaults(hydrateFormKnowledgeBaseFields(response.data || {}));
     rememberOriginalQuotaState(detail);
     form.value = detail;
     getKnowledgeBaseOptions(form.value.userId);
@@ -1198,6 +1272,11 @@ getModelOptions().finally(() => {
 
 .form-tip {
   margin-left: 8px;
+}
+
+.scene-runtime-tip {
+  margin-bottom: 16px;
+  border-radius: 8px;
 }
 
 .dialog-footer {
