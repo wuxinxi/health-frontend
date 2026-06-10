@@ -39,16 +39,16 @@
       </ul>
     </el-card>
 
-    <!-- <el-card class="box-card">
+    <el-card class="box-card" v-if="displayAiAnalysis">
       <template #header>
         <div class="card-header">
           <span class="header-title">{{ $t('views.mediaDiagnosis.aiAnalysis') }}</span>
         </div>
       </template>
-      <MarkdownViewer :content="data.aiAnalysis" :allow-images="false" />
-    </el-card> -->
+      <MarkdownViewer :content="displayAiAnalysis" :allow-images="false" />
+    </el-card>
 
-    <AiSuggestionCard :evaluation="data.aiSuggestion" :suggestions="suggestions" :allow-images="false" />
+    <AiSuggestionCard v-if="displayAiSuggestion" :evaluation="displayAiSuggestion" :suggestions="suggestions" :allow-images="false" />
   </BaseLayout>
 </template>
 
@@ -60,6 +60,7 @@ import { getArchiveById } from "@/api/health/archive";
 import { getInfoByCheckupId } from "@/api/health/diagnosis";
 import AiSuggestionCard from '@/components/HealthDetail/AiSuggestionCard.vue';
 import BaseLayout from '@/components/HealthDetail/BaseLayout.vue';
+import MarkdownViewer from '@/components/MarkdownViewer';
 import { symptomLabel } from '@/language';
 import i18n from '@/language';
 
@@ -71,6 +72,16 @@ const userInfo = ref({})
 const checkTime = ref('')
 const data = ref({})
 const suggestions = ref([])
+const rawAiAnalysis = computed(() => firstNotBlank(
+  data.value.aiAnalysis,
+  data.value.value?.aiAnalysis
+))
+const rawAiSuggestion = computed(() => firstNotBlank(
+  data.value.aiSuggestion,
+  data.value.value?.aiSuggestion
+))
+const displayAiAnalysis = computed(() => rawAiAnalysis.value || rawAiSuggestion.value)
+const displayAiSuggestion = computed(() => rawAiAnalysis.value ? rawAiSuggestion.value : '')
 
 // 注册 AI 上下文
 useHealthContext(computed(() => {
@@ -83,7 +94,7 @@ useHealthContext(computed(() => {
     checkTime: checkTime.value,
     data: [
       { name: i18n.global.t('views.mediaDiagnosis.symptomSurvey'), value: data.value.symptomSurvey?.map(s => symptomLabel(s)).join(', '), unit: '' },
-      { name: i18n.global.t('views.mediaDiagnosis.aiAnalysisConclusion'), value: data.value.aiSuggestion, unit: '' }
+      { name: i18n.global.t('views.mediaDiagnosis.aiAnalysisConclusion'), value: displayAiAnalysis.value, unit: '' }
     ]
   }
 }))
@@ -107,10 +118,21 @@ function getDiagnosisInfo(checkupId) {
     checkTime.value = response.data.measuredAt
     const prefix = import.meta.env.VITE_APP_BASE_API
     const info = response.data
-    info.faceImgUrl = prefix + info.faceImgUrl
-    info.tongueImgUrl = prefix + info.tongueImgUrl
+    info.faceImgUrl = normalizeImageUrl(info.faceImgUrl, prefix)
+    info.tongueImgUrl = normalizeImageUrl(info.tongueImgUrl, prefix)
     data.value = info
   })
+}
+
+function firstNotBlank(...values) {
+  return values.find(value => typeof value === 'string' && value.trim()) || ''
+}
+
+function normalizeImageUrl(url, prefix) {
+  if (!url || /^https?:\/\//i.test(url) || url.startsWith(prefix)) {
+    return url
+  }
+  return `${prefix}${url}`
 }
 
 </script>
