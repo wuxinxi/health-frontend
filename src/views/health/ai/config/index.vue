@@ -288,28 +288,40 @@
           </div>
 
           <!-- 高级权益 -->
-          <div class="entitlement-tier">
-            <div class="entitlement-tier__header">
-              <span class="entitlement-tier__label">{{ $t('aiConfig.premiumEntitlements') }}</span>
-              <el-switch
-                v-model="premiumMasterSwitch"
-                :active-value="true"
-                :inactive-value="false"
-                :indeterminate="premiumMasterSwitch === 'indeterminate'"
-              />
+          <div class="entitlement-tier entitlement-tier--premium">
+            <div class="premium-header">
+              <div class="premium-header__accent"></div>
+              <div class="premium-header__body">
+                <div class="premium-header__icon-wrap">
+                  <el-icon class="premium-header__icon"><Trophy /></el-icon>
+                </div>
+                <div class="premium-header__text">
+                  <span class="premium-header__title">{{ $t('aiConfig.premiumEntitlements') }}</span>
+                  <span class="premium-header__sub">PRO</span>
+                </div>
+                <el-switch
+                  v-model="premiumMasterSwitch"
+                  :active-value="true"
+                  :inactive-value="false"
+                  :indeterminate="premiumMasterSwitch === 'indeterminate'"
+                  active-color="#d4a017"
+                  class="premium-header__switch"
+                />
+              </div>
             </div>
-            <div class="entitlement-grid">
+            <div class="entitlement-grid entitlement-grid--premium">
               <div
                 v-for="entitlement in premiumEntitlements"
                 :key="entitlement.code"
-                class="entitlement-card"
+                class="entitlement-card entitlement-card--premium"
                 :class="{ 'is-enabled': form[entitlement.legacyField] === 1 }"
               >
+                <div class="premium-card__bar"></div>
                 <div class="entitlement-card__main">
                   <strong>{{ $t(entitlement.i18nKey) }}</strong>
                   <small>{{ entitlement.code }}</small>
                 </div>
-                <el-switch v-model="form[entitlement.legacyField]" :active-value="1" :inactive-value="0" />
+                <el-switch v-model="form[entitlement.legacyField]" :active-value="1" :inactive-value="0" active-color="#d4a017" />
               </div>
             </div>
           </div>
@@ -499,7 +511,7 @@ import { useI18n } from "vue-i18n";
 import { AI_ENTITLEMENT_LIST, AI_BASIC_ENTITLEMENTS, AI_PREMIUM_ENTITLEMENTS } from '@/constants/aiEntitlements';
 import {
   InfoFilled, Postcard, User, Cpu, Box, HomeFilled, OfficeBuilding,
-  ChatLineRound, Coin, Timer, Document, Close, Check
+  ChatLineRound, Coin, Timer, Document, Close, Check, Trophy
 } from '@element-plus/icons-vue';
 
 const { proxy } = getCurrentInstance();
@@ -1295,6 +1307,110 @@ getModelOptions().finally(() => {
   border-color: rgba(16, 185, 129, 0.25);
   background: linear-gradient(180deg, #ffffff, #ecfdf5);
   grid-column: 1 / -1;
+}
+
+/* ── 高级权益 ── */
+.entitlement-tier--premium {
+  padding: 0;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid #e5e7eb;
+  background: #fff;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
+
+  .entitlement-grid--premium {
+    padding: 12px 16px 16px;
+  }
+}
+
+.premium-header {
+  position: relative;
+
+  &__accent {
+    height: 3px;
+    background: linear-gradient(90deg, #d4a017, #f0c75e, #d4a017);
+  }
+
+  &__body {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 16px 8px;
+  }
+
+  &__icon-wrap {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    background: #f8f4eb;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  &__icon {
+    font-size: 18px;
+    color: #c8a02d;
+  }
+
+  &__text {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  &__title {
+    font-size: 14px;
+    font-weight: 600;
+    color: #303133;
+  }
+
+  &__sub {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: #c8a02d;
+    background: #f8f4eb;
+    border: 1px solid #efe5c8;
+    padding: 1px 6px 0;
+    border-radius: 3px;
+    line-height: 1.5;
+  }
+
+  &__switch {
+    flex-shrink: 0;
+  }
+}
+
+/* 卡片 */
+.entitlement-card--premium {
+  position: relative;
+  padding-left: 14px;
+  border-color: #ebeef5;
+  background: #fff;
+
+  .premium-card__bar {
+    position: absolute;
+    left: 0;
+    top: 10px;
+    bottom: 10px;
+    width: 3px;
+    border-radius: 2px;
+    background: #e5e7eb;
+    transition: background 0.2s, box-shadow 0.2s;
+  }
+
+  &.is-enabled {
+    border-color: #efe5c8;
+    background: #fffdf8;
+
+    .premium-card__bar {
+      background: #d4a017;
+    }
+  }
 }
 
 .entitlement-tier {
