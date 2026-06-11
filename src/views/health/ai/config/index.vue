@@ -123,376 +123,314 @@
       @pagination="getList" />
 
     <!-- 弹窗优化：高度限制在 80% -->
-    <el-dialog :title="$t('aiConfig.' + titleKey)" v-model="open" width="780px" top="8vh" append-to-body class="ai-config-dialog"
+    <el-dialog :title="$t('aiConfig.' + titleKey)" v-model="open" width="860px" top="6vh" append-to-body class="ai-config-dialog"
       :close-on-click-modal="false" destroy-on-close>
       <el-form ref="configRef" :model="form" :rules="rules" :label-width="formLabelWidth" class="ai-config-form">
+      <el-tabs v-model="activeTab" class="ai-config-tabs">
+        <!-- Tab 1: 基础配置 -->
+        <el-tab-pane :label="$t('aiConfig.tabBasic')" name="basic">
+            <div class="form-section">
+              <el-row :gutter="24">
+                <el-col :xs="24" :sm="12">
+                  <el-form-item :label="$t('aiConfig.configName')" prop="configName">
+                    <el-input v-model="form.configName" :placeholder="$t('aiConfig.configNamePlaceholder')">
+                      <template #prefix><el-icon><Postcard /></el-icon></template>
+                    </el-input>
+                  </el-form-item>
+                </el-col>
+                <el-col :xs="24" :sm="12">
+                  <el-form-item :label="$t('aiConfig.ownerAccount')" prop="userId">
+                    <el-select v-model="form.userId" filterable :placeholder="$t('aiConfig.ownerAccountPlaceholder')"
+                      style="width: 100%" :disabled="isAdminConfig(form.userId)">
+                      <template #prefix><el-icon><User /></el-icon></template>
+                      <el-option v-if="isAdminConfig(form.userId)" :label="$t('aiConfig.administrator') || '管理员'" :value="form.userId" />
+                      <el-option v-for="user in userList" :key="user.userId" :label="`${user.userName} (${user.nickName})`" :value="user.userId" />
+                    </el-select>
+                  </el-form-item>
+                </el-col>
+                <el-col :xs="24" :sm="12">
+                  <el-form-item :label="$t('common.status')">
+                    <el-radio-group v-model="form.status">
+                      <el-radio label="0">{{ $t('aiConfig.normal') }}</el-radio>
+                      <el-radio label="1">{{ $t('aiConfig.disabled') }}</el-radio>
+                    </el-radio-group>
+                  </el-form-item>
+                </el-col>
+              </el-row>
+            </div>
 
-        <!-- 基础信息卡片 -->
-        <div class="form-section">
-          <div class="section-title">
-            <el-icon>
-              <InfoFilled />
-            </el-icon>
-            <span>{{ $t('aiConfig.baseInfo') }}</span>
-          </div>
-          <el-row :gutter="24">
-            <el-col :xs="24" :sm="12">
-              <el-form-item :label="$t('aiConfig.configName')" prop="configName">
-                <el-input v-model="form.configName" :placeholder="$t('aiConfig.configNamePlaceholder')">
-                  <template #prefix><el-icon>
-                      <Postcard />
-                    </el-icon></template>
-                </el-input>
-              </el-form-item>
-            </el-col>
-            <el-col :xs="24" :sm="12">
-              <el-form-item :label="$t('aiConfig.ownerAccount')" prop="userId">
-                <el-select v-model="form.userId" filterable :placeholder="$t('aiConfig.ownerAccountPlaceholder')"
-                  style="width: 100%" :disabled="isAdminConfig(form.userId)">
-                  <template #prefix><el-icon>
-                      <User />
-                    </el-icon></template>
-                  <el-option v-if="isAdminConfig(form.userId)" :label="$t('aiConfig.administrator') || '管理员'" :value="form.userId" />
-                  <el-option v-for="user in userList" :key="user.userId" :label="`${user.userName} (${user.nickName})`"
-                    :value="user.userId" />
-                </el-select>
-              </el-form-item>
-            </el-col>
+            <div class="form-section">
+              <div class="section-title">
+                <el-icon><Cpu /></el-icon>
+                <span>{{ $t('aiConfig.chatModelAndCapabilities') }}</span>
+              </div>
+              <el-row :gutter="24">
+                <el-col :span="24">
+                  <el-form-item :label="$t('aiConfig.modelId')" prop="modelId">
+                    <el-select v-model="form.modelId" filterable :loading="modelOptionsLoading"
+                      :placeholder="$t('aiConfig.selectOrEnterModelId')" style="width: 100%">
+                      <template #prefix><el-icon><Box /></el-icon></template>
+                      <el-option v-for="model in modelOptions" :key="model.id || model.modelCode"
+                        :label="model.modelName || model.modelCode" :value="model.modelCode">
+                        <div class="model-option">
+                          <span class="model-option__name">{{ model.modelName || model.modelCode }}</span>
+                          <span class="model-option__code">{{ model.modelCode }}</span>
+                          <span v-if="model.provider" class="model-option__provider">{{ model.provider }}</span>
+                        </div>
+                      </el-option>
+                    </el-select>
+                  </el-form-item>
+                </el-col>
+                <el-col :xs="24" :sm="12" :md="8">
+                  <el-form-item :label="$t('aiConfig.streamOutput')">
+                    <el-switch v-model="form.streamEnabled" :active-value="1" :inactive-value="0" />
+                  </el-form-item>
+                </el-col>
+                <el-col :xs="24" :sm="12" :md="8">
+                  <el-form-item :label="$t('aiConfig.multiTurnSession')">
+                    <el-switch v-model="form.multiTurnEnabled" :active-value="1" :inactive-value="0" />
+                  </el-form-item>
+                </el-col>
+                <el-col :xs="24" :sm="12" :md="8">
+                  <el-form-item :label="$t('aiConfig.thinkingProcess')">
+                    <el-switch v-model="form.enableThinking" :active-value="1" :inactive-value="0" />
+                  </el-form-item>
+                </el-col>
+                <el-col :xs="24" :sm="12" :md="8">
+                  <el-form-item :label="$t('aiConfig.incrementalOutput')">
+                    <el-switch v-model="form.incrementalOutput" :active-value="1" :inactive-value="0" />
+                  </el-form-item>
+                </el-col>
+                <el-col :xs="24" :sm="12" :md="8">
+                  <el-form-item :label="$t('aiConfig.thoughtParam')">
+                    <el-switch v-model="form.hasThoughts" :active-value="1" :inactive-value="0" />
+                  </el-form-item>
+                </el-col>
+              </el-row>
+            </div>
 
-            <el-col :xs="24" :sm="12">
-              <el-form-item :label="$t('common.status')">
-                <el-radio-group v-model="form.status">
-                  <el-radio label="0">{{ $t('aiConfig.normal') }}</el-radio>
-                  <el-radio label="1">{{ $t('aiConfig.disabled') }}</el-radio>
-                </el-radio-group>
-              </el-form-item>
-            </el-col>
-          </el-row>
-        </div>
+            <div class="form-section">
+              <div class="section-title">
+                <el-icon><HomeFilled /></el-icon>
+                <span>{{ $t('aiConfig.businessIdentity') }}</span>
+              </div>
+              <el-row :gutter="24">
+                <el-col :xs="24" :sm="12">
+                  <el-form-item :label="$t('aiConfig.assistantName')" prop="assistantName">
+                    <el-input v-model="form.assistantName" :placeholder="$t('aiConfig.assistantNamePlaceholder')">
+                      <template #prefix><el-icon><ChatLineRound /></el-icon></template>
+                    </el-input>
+                  </el-form-item>
+                </el-col>
+                <el-col :xs="24" :sm="12">
+                  <el-form-item :label="$t('aiConfig.factoryName')" prop="factoryName">
+                    <el-input v-model="form.factoryName" :placeholder="$t('aiConfig.factoryNamePlaceholder')">
+                      <template #prefix><el-icon><OfficeBuilding /></el-icon></template>
+                    </el-input>
+                  </el-form-item>
+                </el-col>
+              </el-row>
+            </div>
+        </el-tab-pane>
 
-        <!-- Chat 模型与能力卡片 -->
-        <div class="form-section">
-          <div class="section-title">
-            <el-icon>
-              <Cpu />
-            </el-icon>
-            <span>{{ $t('aiConfig.chatModelAndCapabilities') }}</span>
-          </div>
-          <el-row :gutter="24">
-            <el-col :span="24">
-              <el-form-item :label="$t('aiConfig.modelId')" prop="modelId">
-                <el-select v-model="form.modelId" filterable :loading="modelOptionsLoading"
-                  :placeholder="$t('aiConfig.selectOrEnterModelId')" style="width: 100%">
-                  <template #prefix><el-icon>
-                      <Box />
-                    </el-icon></template>
-                  <el-option v-for="model in modelOptions" :key="model.id || model.modelCode"
-                    :label="model.modelName || model.modelCode" :value="model.modelCode">
-                    <div class="model-option">
-                      <span class="model-option__name">{{ model.modelName || model.modelCode }}</span>
-                      <span class="model-option__code">{{ model.modelCode }}</span>
-                      <span v-if="model.provider" class="model-option__provider">{{ model.provider }}</span>
+        <!-- Tab 2: 能力参数 -->
+        <el-tab-pane :label="$t('aiConfig.tabCapabilities')" name="capabilities">
+            <div v-for="section in sceneRuntimeSections" :key="section.titleKey" class="form-section">
+              <div class="section-title">
+                <el-icon><Cpu /></el-icon>
+                <span>{{ $t(section.titleKey) }}</span>
+              </div>
+              <el-alert :title="$t(section.tipKey)" type="info" show-icon :closable="false" class="scene-runtime-tip" />
+              <el-row :gutter="24">
+                <el-col :xs="24" :sm="12" :md="8">
+                  <el-form-item :label="$t('aiConfig.incrementalOutput')">
+                    <el-switch v-model="form[section.incrementalOutputField]" :active-value="1" :inactive-value="0" />
+                  </el-form-item>
+                </el-col>
+                <el-col :xs="24" :sm="12" :md="8">
+                  <el-form-item :label="$t('aiConfig.thinkingProcess')">
+                    <el-switch v-model="form[section.enableThinkingField]" :active-value="1" :inactive-value="0" />
+                  </el-form-item>
+                </el-col>
+                <el-col :xs="24" :sm="12" :md="8">
+                  <el-form-item :label="$t('aiConfig.thoughtParam')">
+                    <el-switch v-model="form[section.hasThoughtsField]" :active-value="1" :inactive-value="0" />
+                  </el-form-item>
+                </el-col>
+              </el-row>
+            </div>
+
+            <!-- 权益能力 -->
+            <div class="form-section">
+              <div class="section-title">
+                <el-icon><ChatLineRound /></el-icon>
+                <span>{{ $t('aiConfig.entitlementCapabilities') }}</span>
+              </div>
+              <div class="entitlement-tier">
+                <div class="entitlement-tier__header">
+                  <span class="entitlement-tier__label">{{ $t('aiConfig.basicEntitlements') }}</span>
+                </div>
+                <div class="entitlement-grid">
+                  <div v-for="entitlement in basicEntitlements" :key="entitlement.code" class="entitlement-card is-basic">
+                    <div class="entitlement-card__main">
+                      <strong>{{ $t(entitlement.i18nKey) }}</strong>
                     </div>
-                  </el-option>
-                </el-select>
-              </el-form-item>
-            </el-col>
-
-            <el-col :xs="24" :sm="12" :md="8">
-              <el-form-item :label="$t('aiConfig.streamOutput')">
-                <el-switch v-model="form.streamEnabled" :active-value="1" :inactive-value="0" />
-              </el-form-item>
-            </el-col>
-            <el-col :xs="24" :sm="12" :md="8">
-              <el-form-item :label="$t('aiConfig.multiTurnSession')">
-                <el-switch v-model="form.multiTurnEnabled" :active-value="1" :inactive-value="0" />
-              </el-form-item>
-            </el-col>
-            <el-col :xs="24" :sm="12" :md="8">
-              <el-form-item :label="$t('aiConfig.thinkingProcess')">
-                <el-switch v-model="form.enableThinking" :active-value="1" :inactive-value="0" />
-              </el-form-item>
-            </el-col>
-            <el-col :xs="24" :sm="12" :md="8">
-              <el-form-item :label="$t('aiConfig.incrementalOutput')">
-                <el-switch v-model="form.incrementalOutput" :active-value="1" :inactive-value="0" />
-              </el-form-item>
-            </el-col>
-            <el-col :xs="24" :sm="12" :md="8">
-              <el-form-item :label="$t('aiConfig.thoughtParam')">
-                <el-switch v-model="form.hasThoughts" :active-value="1" :inactive-value="0" />
-              </el-form-item>
-            </el-col>
-          </el-row>
-        </div>
-
-        <!-- 场景运行参数卡片 -->
-        <div v-for="section in sceneRuntimeSections" :key="section.titleKey" class="form-section">
-          <div class="section-title">
-            <el-icon>
-              <Cpu />
-            </el-icon>
-            <span>{{ $t(section.titleKey) }}</span>
-          </div>
-          <el-alert
-            :title="$t(section.tipKey)"
-            type="info"
-            show-icon
-            :closable="false"
-            class="scene-runtime-tip"
-          />
-          <el-row :gutter="24">
-            <el-col :xs="24" :sm="12" :md="8">
-              <el-form-item :label="$t('aiConfig.incrementalOutput')">
-                <el-switch v-model="form[section.incrementalOutputField]" :active-value="1" :inactive-value="0" />
-              </el-form-item>
-            </el-col>
-            <el-col :xs="24" :sm="12" :md="8">
-              <el-form-item :label="$t('aiConfig.thinkingProcess')">
-                <el-switch v-model="form[section.enableThinkingField]" :active-value="1" :inactive-value="0" />
-              </el-form-item>
-            </el-col>
-            <el-col :xs="24" :sm="12" :md="8">
-              <el-form-item :label="$t('aiConfig.thoughtParam')">
-                <el-switch v-model="form[section.hasThoughtsField]" :active-value="1" :inactive-value="0" />
-              </el-form-item>
-            </el-col>
-          </el-row>
-        </div>
-
-        <!-- 权益能力卡片 -->
-        <div class="form-section">
-          <div class="section-title">
-            <el-icon>
-              <ChatLineRound />
-            </el-icon>
-            <span>{{ $t('aiConfig.entitlementCapabilities') }}</span>
-          </div>
-
-          <!-- 基础权益 -->
-          <div class="entitlement-tier">
-            <div class="entitlement-tier__header">
-              <span class="entitlement-tier__label">{{ $t('aiConfig.basicEntitlements') }}</span>
-            </div>
-            <div class="entitlement-grid">
-              <div
-                v-for="entitlement in basicEntitlements"
-                :key="entitlement.code"
-                class="entitlement-card is-basic"
-              >
-                <div class="entitlement-card__main">
-                  <strong>{{ $t(entitlement.i18nKey) }}</strong>
+                  </div>
+                </div>
+              </div>
+              <div class="entitlement-tier entitlement-tier--premium">
+                <div class="premium-header">
+                  <div class="premium-header__accent"></div>
+                  <div class="premium-header__body">
+                    <div class="premium-header__icon-wrap">
+                      <el-icon class="premium-header__icon"><Trophy /></el-icon>
+                    </div>
+                    <div class="premium-header__text">
+                      <span class="premium-header__title">{{ $t('aiConfig.premiumEntitlements') }}</span>
+                      <span class="premium-header__sub">PRO</span>
+                    </div>
+                    <el-switch v-model="premiumMasterSwitch" :active-value="true" :inactive-value="false"
+                      :indeterminate="premiumMasterSwitch === 'indeterminate'" active-color="#d4a017" class="premium-header__switch" />
+                  </div>
+                </div>
+                <div class="entitlement-grid entitlement-grid--premium">
+                  <div v-for="entitlement in premiumEntitlements" :key="entitlement.code"
+                    class="entitlement-card entitlement-card--premium" :class="{ 'is-enabled': form[entitlement.legacyField] === 1 }">
+                    <div class="premium-card__bar"></div>
+                    <div class="entitlement-card__main">
+                      <strong>{{ $t(entitlement.i18nKey) }}</strong>
+                      <small>{{ entitlement.code }}</small>
+                    </div>
+                    <el-switch v-model="form[entitlement.legacyField]" :active-value="1" :inactive-value="0" active-color="#d4a017" />
+                  </div>
                 </div>
               </div>
             </div>
-          </div>
+        </el-tab-pane>
 
-          <!-- 高级权益 -->
-          <div class="entitlement-tier entitlement-tier--premium">
-            <div class="premium-header">
-              <div class="premium-header__accent"></div>
-              <div class="premium-header__body">
-                <div class="premium-header__icon-wrap">
-                  <el-icon class="premium-header__icon"><Trophy /></el-icon>
-                </div>
-                <div class="premium-header__text">
-                  <span class="premium-header__title">{{ $t('aiConfig.premiumEntitlements') }}</span>
-                  <span class="premium-header__sub">PRO</span>
-                </div>
-                <el-switch
-                  v-model="premiumMasterSwitch"
-                  :active-value="true"
-                  :inactive-value="false"
-                  :indeterminate="premiumMasterSwitch === 'indeterminate'"
-                  active-color="#d4a017"
-                  class="premium-header__switch"
-                />
-              </div>
+        <!-- Tab 3: 知识库 -->
+        <el-tab-pane :label="$t('aiConfig.tabKnowledgeBase')" name="knowledge">
+            <div class="form-section">
+              <el-row :gutter="24">
+                <el-col :span="24">
+                  <el-form-item :label="$t('aiConfig.chatKnowledgeBaseIds')" prop="chatKnowledgeBaseIds">
+                    <el-select v-model="form.chatKnowledgeBaseIds" multiple filterable clearable
+                      :placeholder="$t('aiConfig.knowledgeBasePlaceholder')" style="width: 100%" :disabled="!form.userId">
+                      <el-option v-for="item in getKnowledgeBaseOptionsByScene('chat')" :key="item.id"
+                        :label="formatKnowledgeBaseOption(item)" :value="String(item.id)" :disabled="isKnowledgeBaseOptionDisabled(item)" />
+                    </el-select>
+                  </el-form-item>
+                </el-col>
+                <el-col :span="24">
+                  <el-form-item :label="$t('aiConfig.suggestionKnowledgeBaseIds')" prop="suggestionKnowledgeBaseIds">
+                    <el-select v-model="form.suggestionKnowledgeBaseIds" multiple filterable clearable
+                      :placeholder="$t('aiConfig.knowledgeBasePlaceholder')" style="width: 100%" :disabled="!form.userId">
+                      <el-option v-for="item in getKnowledgeBaseOptionsByScene('ai_suggestion')" :key="item.id"
+                        :label="formatKnowledgeBaseOption(item)" :value="String(item.id)" :disabled="isKnowledgeBaseOptionDisabled(item)" />
+                    </el-select>
+                  </el-form-item>
+                </el-col>
+                <el-col :span="24">
+                  <el-form-item :label="$t('aiConfig.tongueDiagnosisKnowledgeBaseIds')" prop="tongueDiagnosisKnowledgeBaseIds">
+                    <el-select v-model="form.tongueDiagnosisKnowledgeBaseIds" multiple filterable clearable
+                      :placeholder="$t('aiConfig.knowledgeBasePlaceholder')" style="width: 100%" :disabled="!form.userId">
+                      <el-option v-for="item in getKnowledgeBaseOptionsByScene('tongue_diagnosis')" :key="item.id"
+                        :label="formatKnowledgeBaseOption(item)" :value="String(item.id)" :disabled="isKnowledgeBaseOptionDisabled(item)" />
+                    </el-select>
+                  </el-form-item>
+                </el-col>
+                <el-col :span="24">
+                  <el-form-item :label="$t('aiConfig.riskAssessmentKnowledgeBaseIds')" prop="riskAssessmentKnowledgeBaseIds">
+                    <el-select v-model="form.riskAssessmentKnowledgeBaseIds" multiple filterable clearable
+                      :placeholder="$t('aiConfig.knowledgeBasePlaceholder')" style="width: 100%" :disabled="!form.userId">
+                      <el-option v-for="item in getKnowledgeBaseOptionsByScene('risk_assessment')" :key="item.id"
+                        :label="formatKnowledgeBaseOption(item)" :value="String(item.id)" :disabled="isKnowledgeBaseOptionDisabled(item)" />
+                    </el-select>
+                  </el-form-item>
+                </el-col>
+              </el-row>
             </div>
-            <div class="entitlement-grid entitlement-grid--premium">
-              <div
-                v-for="entitlement in premiumEntitlements"
-                :key="entitlement.code"
-                class="entitlement-card entitlement-card--premium"
-                :class="{ 'is-enabled': form[entitlement.legacyField] === 1 }"
-              >
-                <div class="premium-card__bar"></div>
-                <div class="entitlement-card__main">
-                  <strong>{{ $t(entitlement.i18nKey) }}</strong>
-                  <small>{{ entitlement.code }}</small>
-                </div>
-                <el-switch v-model="form[entitlement.legacyField]" :active-value="1" :inactive-value="0" active-color="#d4a017" />
+        </el-tab-pane>
+
+        <!-- Tab 4: 额度 & 备注 -->
+        <el-tab-pane :label="$t('aiConfig.tabQuota')" name="quota">
+            <div class="form-section">
+              <div class="section-title">
+                <el-icon><Coin /></el-icon>
+                <span>{{ $t('aiConfig.quotaControl') }}</span>
               </div>
+              <el-row :gutter="24">
+                <el-col :xs="24" :sm="12">
+                  <el-form-item :label="$t('aiConfig.limitType')" prop="limitType">
+                    <el-select v-model="form.limitType" :placeholder="$t('aiConfig.selectType')" style="width: 100%">
+                      <template #prefix><el-icon><Timer /></el-icon></template>
+                      <el-option :label="$t('aiConfig.totalQuota')" :value="1" />
+                      <el-option :label="$t('aiConfig.dailyQuota')" :value="2" />
+                      <el-option :label="$t('aiConfig.monthlyQuota')" :value="3" />
+                    </el-select>
+                  </el-form-item>
+                </el-col>
+                <el-col :xs="24" :sm="12">
+                  <el-form-item :label="$t('aiConfig.maxToken')" prop="maxTokens">
+                    <el-input-number v-model="form.maxTokens" :min="-1" style="width: 100%"
+                      :placeholder="$t('aiConfig.unlimitedPlaceholder')" />
+                  </el-form-item>
+                </el-col>
+                <el-col :span="24">
+                  <div class="quota-sub-label">{{ $t('aiConfig.countInTotalLabel') }}</div>
+                </el-col>
+                <el-col :xs="24" :sm="12">
+                  <el-form-item :label="$t('aiConfig.tongueDiagnosisCountInTotal')">
+                    <el-switch v-model="form.tongueDiagnosisCountInTotal" :active-value="1" :inactive-value="0" />
+                  </el-form-item>
+                </el-col>
+                <el-col :xs="24" :sm="12">
+                  <el-form-item :label="$t('aiConfig.riskAssessmentCountInTotal')">
+                    <el-switch v-model="form.riskAssessmentCountInTotal" :active-value="1" :inactive-value="0" />
+                  </el-form-item>
+                </el-col>
+                <el-col :span="24">
+                  <el-form-item :label="$t('aiConfig.quotaRuntime')">
+                    <div class="quota-runtime">
+                      <div class="quota-runtime-item">
+                        <span class="quota-runtime-label">{{ $t('aiConfig.usedTokens') }}</span>
+                        <strong>{{ formatToken(form.usedTokens) }}</strong>
+                      </div>
+                      <div class="quota-runtime-item">
+                        <span class="quota-runtime-label">{{ $t('aiConfig.lastResetTime') }}</span>
+                        <strong>{{ formatDateTime(form.lastResetTime) }}</strong>
+                      </div>
+                      <div class="quota-runtime-item">
+                        <span class="quota-runtime-label">{{ $t('aiConfig.nextResetTime') }}</span>
+                        <strong>{{ getNextResetText(form.limitType) }}</strong>
+                      </div>
+                    </div>
+                  </el-form-item>
+                </el-col>
+              </el-row>
             </div>
-          </div>
-        </div>
 
-        <!-- 业务标识卡片 -->
-        <div class="form-section">
-          <div class="section-title">
-            <el-icon>
-              <HomeFilled />
-            </el-icon>
-            <span>{{ $t('aiConfig.businessIdentity') }}</span>
-          </div>
-          <el-row :gutter="24">
-            <el-col :xs="24" :sm="12">
-              <el-form-item :label="$t('aiConfig.assistantName')" prop="assistantName">
-                <el-input v-model="form.assistantName" :placeholder="$t('aiConfig.assistantNamePlaceholder')">
-                  <template #prefix><el-icon>
-                      <ChatLineRound />
-                    </el-icon></template>
-                </el-input>
+            <div class="form-section">
+              <div class="section-title">
+                <el-icon><Document /></el-icon>
+                <span>{{ $t('aiConfig.remarkSection') }}</span>
+              </div>
+              <el-form-item :label="$t('aiConfig.remarkContent')" prop="remark">
+                <el-input v-model="form.remark" type="textarea" :rows="3" :placeholder="$t('aiConfig.remarkPlaceholder')"
+                  maxlength="500" show-word-limit />
               </el-form-item>
-            </el-col>
-            <el-col :xs="24" :sm="12">
-              <el-form-item :label="$t('aiConfig.factoryName')" prop="factoryName">
-                <el-input v-model="form.factoryName" :placeholder="$t('aiConfig.factoryNamePlaceholder')">
-                  <template #prefix><el-icon>
-                      <OfficeBuilding />
-                    </el-icon></template>
-                </el-input>
-              </el-form-item>
-            </el-col>
-          </el-row>
-        </div>
-
-        <!-- 场景知识库与统计卡片 -->
-        <div class="form-section">
-          <div class="section-title">
-            <el-icon>
-              <Document />
-            </el-icon>
-            <span>{{ $t('aiConfig.sceneKnowledge') }}</span>
-          </div>
-          <el-row :gutter="24">
-            <el-col :span="24">
-              <el-form-item :label="$t('aiConfig.chatKnowledgeBaseIds')" prop="chatKnowledgeBaseIds">
-                <el-select v-model="form.chatKnowledgeBaseIds" multiple filterable clearable
-                  :placeholder="$t('aiConfig.knowledgeBasePlaceholder')" style="width: 100%" :disabled="!form.userId">
-                  <el-option v-for="item in getKnowledgeBaseOptionsByScene('chat')" :key="item.id"
-                    :label="formatKnowledgeBaseOption(item)" :value="String(item.id)"
-                    :disabled="isKnowledgeBaseOptionDisabled(item)" />
-                </el-select>
-              </el-form-item>
-            </el-col>
-            <el-col :span="24">
-              <el-form-item :label="$t('aiConfig.suggestionKnowledgeBaseIds')" prop="suggestionKnowledgeBaseIds">
-                <el-select v-model="form.suggestionKnowledgeBaseIds" multiple filterable clearable
-                  :placeholder="$t('aiConfig.knowledgeBasePlaceholder')" style="width: 100%" :disabled="!form.userId">
-                  <el-option v-for="item in getKnowledgeBaseOptionsByScene('ai_suggestion')" :key="item.id"
-                    :label="formatKnowledgeBaseOption(item)" :value="String(item.id)"
-                    :disabled="isKnowledgeBaseOptionDisabled(item)" />
-                </el-select>
-              </el-form-item>
-            </el-col>
-            <el-col :span="24">
-              <el-form-item :label="$t('aiConfig.tongueDiagnosisKnowledgeBaseIds')" prop="tongueDiagnosisKnowledgeBaseIds">
-                <el-select v-model="form.tongueDiagnosisKnowledgeBaseIds" multiple filterable clearable
-                  :placeholder="$t('aiConfig.knowledgeBasePlaceholder')" style="width: 100%" :disabled="!form.userId">
-                  <el-option v-for="item in getKnowledgeBaseOptionsByScene('tongue_diagnosis')" :key="item.id"
-                    :label="formatKnowledgeBaseOption(item)" :value="String(item.id)"
-                    :disabled="isKnowledgeBaseOptionDisabled(item)" />
-                </el-select>
-              </el-form-item>
-            </el-col>
-            <el-col :span="24">
-              <el-form-item :label="$t('aiConfig.riskAssessmentKnowledgeBaseIds')" prop="riskAssessmentKnowledgeBaseIds">
-                <el-select v-model="form.riskAssessmentKnowledgeBaseIds" multiple filterable clearable
-                  :placeholder="$t('aiConfig.knowledgeBasePlaceholder')" style="width: 100%" :disabled="!form.userId">
-                  <el-option v-for="item in getKnowledgeBaseOptionsByScene('risk_assessment')" :key="item.id"
-                    :label="formatKnowledgeBaseOption(item)" :value="String(item.id)"
-                    :disabled="isKnowledgeBaseOptionDisabled(item)" />
-                </el-select>
-              </el-form-item>
-            </el-col>
-            <el-col :xs="24" :sm="12">
-              <el-form-item :label="$t('aiConfig.tongueDiagnosisCountInTotal')">
-                <el-switch v-model="form.tongueDiagnosisCountInTotal" :active-value="1" :inactive-value="0" />
-              </el-form-item>
-            </el-col>
-            <el-col :xs="24" :sm="12">
-              <el-form-item :label="$t('aiConfig.riskAssessmentCountInTotal')">
-                <el-switch v-model="form.riskAssessmentCountInTotal" :active-value="1" :inactive-value="0" />
-              </el-form-item>
-            </el-col>
-          </el-row>
-        </div>
-
-        <!-- 额度管控卡片 -->
-        <div class="form-section">
-          <div class="section-title">
-            <el-icon>
-              <Coin />
-            </el-icon>
-            <span>{{ $t('aiConfig.quotaControl') }}</span>
-          </div>
-          <el-row :gutter="24">
-            <el-col :xs="24" :sm="12">
-              <el-form-item :label="$t('aiConfig.limitType')" prop="limitType">
-                <el-select v-model="form.limitType" :placeholder="$t('aiConfig.selectType')" style="width: 100%">
-                  <template #prefix><el-icon>
-                      <Timer />
-                    </el-icon></template>
-                  <el-option :label="$t('aiConfig.totalQuota')" :value="1" />
-                  <el-option :label="$t('aiConfig.dailyQuota')" :value="2" />
-                  <el-option :label="$t('aiConfig.monthlyQuota')" :value="3" />
-                </el-select>
-              </el-form-item>
-            </el-col>
-            <el-col :xs="24" :sm="12">
-              <el-form-item :label="$t('aiConfig.maxToken')" prop="maxTokens">
-                <el-input-number v-model="form.maxTokens" :min="-1" style="width: 100%"
-                  :placeholder="$t('aiConfig.unlimitedPlaceholder')" />
-              </el-form-item>
-            </el-col>
-            <el-col :span="24">
-              <el-form-item :label="$t('aiConfig.quotaRuntime')">
-                <div class="quota-runtime">
-                  <div class="quota-runtime-item">
-                    <span class="quota-runtime-label">{{ $t('aiConfig.usedTokens') }}</span>
-                    <strong>{{ formatToken(form.usedTokens) }}</strong>
-                  </div>
-                  <div class="quota-runtime-item">
-                    <span class="quota-runtime-label">{{ $t('aiConfig.lastResetTime') }}</span>
-                    <strong>{{ formatDateTime(form.lastResetTime) }}</strong>
-                  </div>
-                  <div class="quota-runtime-item">
-                    <span class="quota-runtime-label">{{ $t('aiConfig.nextResetTime') }}</span>
-                    <strong>{{ getNextResetText(form.limitType) }}</strong>
-                  </div>
-                </div>
-              </el-form-item>
-            </el-col>
-          </el-row>
-        </div>
-
-        <!-- 备注内容卡片 -->
-        <div class="form-section">
-          <div class="section-title">
-            <el-icon>
-              <Document />
-            </el-icon>
-            <span>{{ $t('aiConfig.remarkSection') }}</span>
-          </div>
-          <el-form-item :label="$t('aiConfig.remarkContent')" prop="remark">
-            <el-input v-model="form.remark" type="textarea" :rows="3" :placeholder="$t('aiConfig.remarkPlaceholder')"
-              maxlength="500" show-word-limit />
-          </el-form-item>
-        </div>
+            </div>
+        </el-tab-pane>
+      </el-tabs>
       </el-form>
 
       <template #footer>
         <div class="dialog-footer">
           <el-button @click="cancel" class="cancel-btn" size="large">
-            <el-icon>
-              <Close />
-            </el-icon> {{ $t('common.cancel') }}
+            <el-icon><Close /></el-icon> {{ $t('common.cancel') }}
           </el-button>
           <el-button type="primary" @click="submitForm" class="submit-btn" size="large">
-            <el-icon>
-              <Check />
-            </el-icon> {{ $t('aiConfig.saveConfig') }}
+            <el-icon><Check /></el-icon> {{ $t('aiConfig.saveConfig') }}
           </el-button>
         </div>
       </template>
@@ -556,6 +494,7 @@ const single = ref(true);
 const multiple = ref(true);
 const total = ref(0);
 const titleKey = ref("");
+const activeTab = ref("basic");
 const originalQuotaState = ref(null);
 const quotaTypeResetWarned = ref(false);
 const aiEntitlements = AI_ENTITLEMENT_LIST;
@@ -912,6 +851,7 @@ function handleSelectionChange(selection) {
 
 function handleAdd() {
   reset();
+  activeTab.value = "basic";
   open.value = true;
   titleKey.value = "addTitle";
 }
@@ -1000,6 +940,7 @@ function handleUpdate(row) {
     rememberOriginalQuotaState(detail);
     form.value = detail;
     getKnowledgeBaseOptions(form.value.userId);
+    activeTab.value = "basic";
     open.value = true;
     titleKey.value = "editTitle";
   });
@@ -1120,9 +1061,32 @@ getModelOptions().finally(() => {
 
 .ai-config-dialog .el-dialog__body {
   padding: 0 !important;
-  background: #f5f7fa !important;
-  max-height: 64vh !important;
-  overflow-y: auto !important;
+  background: #fff !important;
+  overflow: hidden !important;
+}
+
+.ai-config-tabs {
+  :deep(.el-tabs__header) {
+    margin: 0;
+    padding: 0 20px;
+    background: #fff;
+    border-bottom: 1px solid #ebeef5;
+  }
+
+  :deep(.el-tabs__nav-wrap::after) {
+    display: none;
+  }
+
+  :deep(.el-tabs__content) {
+    max-height: 64vh;
+    overflow-y: auto;
+    padding: 0;
+    background: #fff;
+  }
+
+  :deep(.el-tab-pane) {
+    padding: 16px 20px;
+  }
 }
 
 .ai-config-dialog .el-dialog__body::-webkit-scrollbar {
@@ -1158,7 +1122,7 @@ getModelOptions().finally(() => {
 
 <style lang="scss" scoped>
 .ai-config-form {
-  padding: 18px;
+  padding: 0 0 16px;
 
   :deep(.el-form-item__label) {
     white-space: nowrap;
@@ -1167,7 +1131,7 @@ getModelOptions().finally(() => {
   .form-section {
     background: white;
     border-radius: 8px;
-    padding: 18px 18px 2px;
+    padding: 16px 16px 2px;
     margin-bottom: 12px;
     border: 1px solid #ebeef5;
 
@@ -1467,6 +1431,15 @@ getModelOptions().finally(() => {
 .scene-runtime-tip {
   margin-bottom: 16px;
   border-radius: 8px;
+}
+
+.quota-sub-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #909399;
+  padding: 8px 0 4px;
+  border-top: 1px solid #f0f0f0;
+  margin-bottom: 4px;
 }
 
 .dialog-footer {
