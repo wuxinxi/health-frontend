@@ -13,8 +13,11 @@
                 @keyup.enter="handleQuery" />
             </el-form-item>
             <el-form-item :label="$t('device.appVersion')" prop="appVersion" label-width="88px">
-              <el-input v-model="queryParams.appVersion" :placeholder="$t('device.enterAppVersion')" clearable
-                @keyup.enter="handleQuery" />
+              <el-select v-model="queryParams.appVersion" :placeholder="$t('device.enterAppVersion')" filterable allow-create clearable
+                :filter-method="filterVersions" style="width: 150px;" @keyup.enter="handleQuery"
+                @change="handleQuery">
+                <el-option v-for="v in filteredVersionOptions" :key="v" :label="v" :value="v" />
+              </el-select>
             </el-form-item>
             <el-form-item :label="$t('common.status')" prop="status" label-width="88px">
               <el-select v-model="queryParams.status" :placeholder="$t('device.selectStatus')" clearable
@@ -369,7 +372,7 @@
 </template>
 
 <script setup name="Device">
-import { addDevice, clearDeviceAiActivationCode, delDevice, generateDeviceAiActivationCode, getDevice, listDevice, updateDevice } from "@/api/health/device";
+import { addDevice, clearDeviceAiActivationCode, delDevice, generateDeviceAiActivationCode, getDevice, listAppVersions, listDevice, updateDevice } from "@/api/health/device";
 import SplitPaneLayout from "@/components/SplitPaneLayout";
 import i18n from "@/language";
 import { booleanDicts } from "@/utils/dict";
@@ -416,6 +419,24 @@ const aiActivationOpen = ref(false);
 const aiActivationLoading = ref(false);
 const aiActivationDevice = ref(null);
 const aiActivationCode = ref("");
+
+// 版本号下拉选项
+const appVersionOptions = ref([]);
+const filteredVersionOptions = ref([]);
+
+function loadAppVersions() {
+  listAppVersions().then(res => {
+    appVersionOptions.value = res.data || [];
+    filteredVersionOptions.value = appVersionOptions.value;
+  });
+}
+
+function filterVersions(val) {
+  queryParams.value.appVersion = val;
+  filteredVersionOptions.value = val
+    ? appVersionOptions.value.filter(v => v.toLowerCase().startsWith(val.toLowerCase()))
+    : appVersionOptions.value;
+}
 
 // 入库机构选择相关
 const showDeptDialog = ref(false);
@@ -766,6 +787,7 @@ const handleRouteQuery = () => {
 
 onMounted(() => {
   handleRouteQuery();
+  loadAppVersions();
 });
 
 // Watch for route changes to handle navigation between different device IDs

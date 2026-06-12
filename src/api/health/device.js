@@ -74,3 +74,10 @@ export function selectDeviceCountsByProvince() {
     method: 'get',
   })
 }
+
+export function listAppVersions() {
+  return request({
+    url: '/health/device/appVersions',
+    method: 'get',
+  })
+}
