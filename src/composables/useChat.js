@@ -267,11 +267,25 @@ export function useChat() {
     messages.value.push(assistantMessage);
     scrollToBottom();
     let quotaCounted = false;
+    let pendingUsage = null;
+
+    function applyFinalUsage() {
+      if (!pendingUsage) {
+        return;
+      }
+      assistantMessage.usage = pendingUsage;
+      if (!quotaCounted) {
+        updateLocalQuota(pendingUsage.total_tokens);
+        quotaCounted = true;
+      }
+      pendingUsage = null;
+    }
 
     await dashScopeCompletionStream(requestBody, {
       signal: abortController?.signal,
       onMessage(payload) {
         if (payload === "[DONE]") {
+          applyFinalUsage();
           assistantMessage.loading = false;
           return;
         }
@@ -303,17 +317,14 @@ export function useChat() {
           sessionId.value = output.session_id;
         }
 
-        if (output.finish_reason) {
-          assistantMessage.loading = false;
-        }
-
         const normalized = normalizeUsage(payload?.usage);
         if (normalized) {
-          assistantMessage.usage = normalized;
-          if (!quotaCounted) {
-            updateLocalQuota(normalized.total_tokens);
-            quotaCounted = true;
-          }
+          pendingUsage = normalized;
+        }
+
+        if (output.finish_reason) {
+          applyFinalUsage();
+          assistantMessage.loading = false;
         }
 
         scrollToBottom();
@@ -335,6 +346,7 @@ export function useChat() {
         }
       },
       onDone() {
+        applyFinalUsage();
         assistantMessage.loading = false;
         if (!assistantMessage.content) {
           assistantMessage.content = t("chat.emptyReply");
