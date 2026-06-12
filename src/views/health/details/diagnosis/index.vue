@@ -52,7 +52,7 @@
   </BaseLayout>
 </template>
 
-<script setup name="MedicalScal90Detail">
+<script setup name="MediaDiagnosisDetail">
 import { onMounted, ref, computed } from 'vue';
 import { CHECK_TYPE } from '@/constants/check_type_constants'
 import { useHealthContext } from '@/composables/useHealthContext';
