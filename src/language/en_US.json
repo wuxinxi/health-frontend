@@ -1391,6 +1391,7 @@
   "device": {
     "deviceId": "Device ID",
     "enterDeviceId": "Enter Device ID",
+    "enterAppVersion": "Enter version",
     "selectStatus": "Select Status",
     "remark": "Remark",
     "createTime": "Create Time",

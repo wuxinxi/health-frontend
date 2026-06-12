@@ -12,6 +12,10 @@
               <el-input v-model="queryParams.deviceId" :placeholder="$t('device.enterDeviceId')" clearable
                 @keyup.enter="handleQuery" />
             </el-form-item>
+            <el-form-item :label="$t('device.appVersion')" prop="appVersion" label-width="88px">
+              <el-input v-model="queryParams.appVersion" :placeholder="$t('device.enterAppVersion')" clearable
+                @keyup.enter="handleQuery" />
+            </el-form-item>
             <el-form-item :label="$t('common.status')" prop="status" label-width="88px">
               <el-select v-model="queryParams.status" :placeholder="$t('device.selectStatus')" clearable
                 style="width: 100px;">
@@ -425,6 +429,7 @@ const data = reactive({
     pageNum: 1,
     pageSize: 15,
     deviceId: null,
+    appVersion: null,
     status: null,
   },
   rules: {
