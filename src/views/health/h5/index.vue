@@ -137,9 +137,10 @@ const { copy: copyToClipboard, isSupported: isClipboardSupported } = useClipboar
 
 const shareDialogVisible = ref(false)
 const shareUrl = ref('')
+const publicWebOrigin = (import.meta.env.VITE_APP_PUBLIC_WEB_ORIGIN || window.location.origin).replace(/\/$/, '')
 
 function handleShare() {
-  const href = `http://healthy.unpos.com.cn/h5/auth/${h5Store.archiveId}`
+  const href = `${publicWebOrigin}/h5/auth/${h5Store.archiveId}`
   shareUrl.value = href
 
   if (navigator.share) {

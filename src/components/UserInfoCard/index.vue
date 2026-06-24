@@ -77,6 +77,7 @@ const props = defineProps({
 })
 
 const qrCanvas = ref(null)
+const publicWebOrigin = (import.meta.env.VITE_APP_PUBLIC_WEB_ORIGIN || window.location.origin).replace(/\/$/, '')
 
 const getGender = (value) => {
   return sys_user_sex.value.find(item => item.value === value+"")?.label || '';
@@ -86,7 +87,7 @@ const getGender = (value) => {
 const generateQRCode = async () => {
   if (!qrCanvas.value) return
   const path = `h5/auth/${props.userInfo.id}`
-  const qrData = `http://healthy.unpos.com.cn/${path}`
+  const qrData = `${publicWebOrigin}/${path}`
 
   try {
     await QRCode.toCanvas(qrCanvas.value, qrData, {

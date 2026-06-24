@@ -1,7 +1,7 @@
 {
   "name": "healthy",
-  "version": "1.7.3",
-  "description": "若依管理系统",
+  "version": "1.8.0",
+  "description": "健康体检管理系统",
   "author": "码云智能",
   "license": "MIT",
   "type": "module",
