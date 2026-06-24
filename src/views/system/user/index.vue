@@ -608,7 +608,8 @@ function submitForm() {
           const createdUser = {
             userId: response.userId,
             userName: response.userName || form.value.userName,
-            nickName: form.value.nickName
+            nickName: form.value.nickName,
+            deptId: form.value.deptId
           };
           open.value = false;
           getList();
@@ -623,18 +624,16 @@ function submitForm() {
 };
 
 function confirmOpenAiConfig(user) {
-  proxy.$modal.confirm('是否现在为该账号开通 AI 助手？未开通时该账号将无法使用 AI 悬浮助手，也不会产生独立额度统计。', '开通 AI 助手', {
+  proxy.$modal.confirm('是否现在为该用户所属机构开通 AI 助手？未配置时，该机构及下级机构设备将无法使用 AI 能力。', '开通 AI 助手', {
     confirmButtonText: '立即开通',
     cancelButtonText: '稍后处理',
     type: 'warning'
   }).then(() => {
     router.push({
-      path: '/system/ai/config',
+      path: '/ai/config',
       query: {
         openAdd: '1',
-        userId: user.userId,
-        userName: user.userName,
-        nickName: user.nickName
+        deptId: user.deptId
       }
     });
   }).catch(() => {});

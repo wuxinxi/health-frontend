@@ -94,23 +94,21 @@
             />
           </el-select>
         </el-form-item>
-        <el-form-item v-if="form.id == null" label="授权用户">
-          <el-select
-            v-model="form.userIds"
+        <el-form-item v-if="form.id == null" label="授权机构">
+          <el-tree-select
+            v-model="form.deptIds"
+            :data="deptOptions"
             multiple
+            check-strictly
+            value-key="id"
+            node-key="id"
+            :props="{ label: 'label', children: 'children' }"
             filterable
-            placeholder="请选择授权用户（可多选，可跳过）"
+            placeholder="请选择授权机构（可多选，可跳过）"
             style="width: 100%"
-          >
-            <el-option
-              v-for="user in userList"
-              :key="user.userId"
-              :label="`${user.userName} (${user.nickName || user.userName})`"
-              :value="user.userId"
-            />
-          </el-select>
+          />
         </el-form-item>
-        <template v-if="form.id == null && form.userIds && form.userIds.length">
+        <template v-if="form.id == null && form.deptIds && form.deptIds.length">
           <el-form-item label="永久有效">
             <el-switch v-model="form.grantValidForever" :active-value="1" :inactive-value="0" />
           </el-form-item>
@@ -174,12 +172,12 @@
 
 <script setup name="Knowledge">
 import { listKnowledgeBase, getKnowledgeBase, delKnowledgeBase, addKnowledgeBase, updateKnowledgeBase } from "@/api/health/ai/knowledgeBase";
-import { listUser } from "@/api/system/user";
+import { deptTreeSelect } from "@/api/system/user";
 
 const { proxy } = getCurrentInstance();
 
 const knowledgeList = ref([]);
-const userList = ref([]);
+const deptOptions = ref([]);
 const open = ref(false);
 const loading = ref(true);
 const showSearch = ref(true);
@@ -242,7 +240,7 @@ function reset() {
     sort: 0,
     status: "0",
     remark: null,
-    userIds: [],
+    deptIds: [],
     grantValidForever: 1,
     grantSourceType: "manual",
     grantStatus: "0"
@@ -294,7 +292,7 @@ function submitForm() {
       sceneScope: normalizeSceneScope(sceneScopeDraft.value).join(",")
     };
     // 处理授权有效期
-    if (payload.userIds && payload.userIds.length) {
+    if (payload.deptIds && payload.deptIds.length) {
       if (payload.grantValidForever !== 1) {
         if (!grantValidRange.value || !grantValidRange.value[1]) {
           proxy.$modal.msgError("非永久授权必须设置有效期");
@@ -307,8 +305,8 @@ function submitForm() {
         payload.grantValidTo = null;
       }
     } else {
-      // 未选用户时清掉授权字段，避免传无用数据
-      payload.userIds = [];
+      // 未选机构时清掉授权字段，避免传无用数据
+      payload.deptIds = [];
       payload.grantValidForever = undefined;
       payload.grantValidFrom = undefined;
       payload.grantValidTo = undefined;
@@ -360,14 +358,12 @@ function normalizeSceneScope(value) {
   return withoutAll.length ? Array.from(new Set(withoutAll)) : ["all"];
 }
 
-function getUserList() {
-  listUser({ pageNum: 1, pageSize: 1000 }).then(response => {
-    userList.value = (response.rows || []).filter(user => {
-      return user.userName !== "admin" && String(user.userId) !== "1";
-    });
+function getDeptOptions() {
+  deptTreeSelect().then(response => {
+    deptOptions.value = response.data || [];
   });
 }
 
-getUserList();
+getDeptOptions();
 getList();
 </script>

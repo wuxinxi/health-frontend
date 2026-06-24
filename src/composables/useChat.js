@@ -32,7 +32,7 @@ export function useChat() {
   const incrementalOutput = ref(true);
   const enableThinking = ref(true);
   const hasThoughts = ref(true);
-  const modelId = ref("qwen3.6-plus");
+  const modelId = ref("qwen-plus");
   const activeConfigId = ref(null);
   const activeConfigLoaded = ref(false);
   const featureState = reactive({

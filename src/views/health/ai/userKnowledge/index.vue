@@ -1,10 +1,19 @@
 <template>
   <div class="app-container">
     <el-form :model="queryParams" ref="queryRef" :inline="true" v-show="showSearch" label-width="90px">
-      <el-form-item label="授权用户" prop="userId">
-        <el-select v-model="queryParams.userId" placeholder="请选择用户" clearable filterable style="width: 220px">
-          <el-option v-for="user in userList" :key="user.userId" :label="formatUserOption(user)" :value="user.userId" />
-        </el-select>
+      <el-form-item label="授权机构" prop="deptId">
+        <el-tree-select
+          v-model="queryParams.deptId"
+          :data="deptOptions"
+          check-strictly
+          clearable
+          filterable
+          value-key="id"
+          node-key="id"
+          :props="{ label: 'label', children: 'children' }"
+          placeholder="请选择机构"
+          style="width: 220px"
+        />
       </el-form-item>
       <el-form-item label="知识库" prop="knowledgeBaseId">
         <el-select v-model="queryParams.knowledgeBaseId" placeholder="请选择知识库" clearable filterable style="width: 220px">
@@ -38,10 +47,9 @@
 
     <el-table v-loading="loading" :data="grantList" border @selection-change="handleSelectionChange">
       <el-table-column type="selection" width="55" align="center" />
-      <el-table-column label="授权用户" min-width="160">
+      <el-table-column label="授权机构" min-width="180">
         <template #default="scope">
-          <span>{{ parseUserName(scope.row.userId) }}</span>
-          <!-- <el-text class="user-id-text" type="info" size="small">ID: {{ scope.row.userId }}</el-text> -->
+          <span>{{ scope.row.deptName || scope.row.deptId || "-" }}</span>
         </template>
       </el-table-column>
       <el-table-column label="知识库" prop="knowledgeBaseName" min-width="180" />
@@ -72,10 +80,18 @@
 
     <el-dialog :title="title" v-model="open" width="640px" append-to-body>
       <el-form ref="grantRef" :model="form" :rules="rules" label-width="120px">
-        <el-form-item label="授权用户" prop="userId">
-          <el-select v-model="form.userId" filterable placeholder="请选择用户" style="width: 100%">
-            <el-option v-for="user in userList" :key="user.userId" :label="formatUserOption(user)" :value="user.userId" />
-          </el-select>
+        <el-form-item label="授权机构" prop="deptId">
+          <el-tree-select
+            v-model="form.deptId"
+            :data="deptOptions"
+            check-strictly
+            filterable
+            value-key="id"
+            node-key="id"
+            :props="{ label: 'label', children: 'children' }"
+            placeholder="请选择机构"
+            style="width: 100%"
+          />
         </el-form-item>
         <el-form-item label="知识库" prop="knowledgeBaseId">
           <el-select v-model="form.knowledgeBaseId" filterable placeholder="请选择知识库" style="width: 100%">
@@ -126,13 +142,13 @@
 <script setup name="AiUserKnowledgeBase">
 import { listKnowledgeBaseOptions } from "@/api/health/ai/knowledgeBase";
 import { listUserKnowledgeBase, getUserKnowledgeBase, delUserKnowledgeBase, addUserKnowledgeBase, updateUserKnowledgeBase } from "@/api/health/ai/userKnowledgeBase";
-import { listUser } from "@/api/system/user";
+import { deptTreeSelect } from "@/api/system/user";
 
 const { proxy } = getCurrentInstance();
 
 const grantList = ref([]);
 const knowledgeBaseOptions = ref([]);
-const userList = ref([]);
+const deptOptions = ref([]);
 const open = ref(false);
 const loading = ref(true);
 const showSearch = ref(true);
@@ -148,12 +164,12 @@ const data = reactive({
   queryParams: {
     pageNum: 1,
     pageSize: 10,
-    userId: null,
+    deptId: null,
     knowledgeBaseId: null,
     status: null
   },
   rules: {
-    userId: [{ required: true, message: "授权用户不能为空", trigger: "change" }],
+    deptId: [{ required: true, message: "授权机构不能为空", trigger: "change" }],
     knowledgeBaseId: [{ required: true, message: "知识库不能为空", trigger: "change" }]
   }
 });
@@ -175,24 +191,10 @@ function getKnowledgeBaseOptions() {
   });
 }
 
-function getUserList() {
-  listUser({ pageNum: 1, pageSize: 1000 }).then(response => {
-    userList.value = (response.rows || []).filter(user => {
-      return user.userName !== "admin" && String(user.userId) !== "1";
-    });
+function getDeptOptions() {
+  deptTreeSelect().then(response => {
+    deptOptions.value = response.data || [];
   });
-}
-
-function formatUserOption(user) {
-  if (!user) return "";
-  const name = user.nickName || user.userName || user.userId;
-  return `${user.userName || name} (${name})`;
-}
-
-function parseUserName(userId) {
-  if (!userId) return "-";
-  const user = userList.value.find(item => String(item.userId) === String(userId));
-  return user ? (user.nickName || user.userName) : userId;
 }
 
 function formatKnowledgeBaseOption(item) {
@@ -207,7 +209,7 @@ function cancel() {
 function reset() {
   form.value = {
     id: null,
-    userId: null,
+    deptId: null,
     knowledgeBaseId: null,
     validForever: 0,
     validFrom: null,
@@ -289,12 +291,6 @@ function handleDelete(row) {
 }
 
 getKnowledgeBaseOptions();
-getUserList();
+getDeptOptions();
 getList();
 </script>
-
-<style scoped>
-.user-id-text {
-  margin-left: 8px;
-}
-</style>

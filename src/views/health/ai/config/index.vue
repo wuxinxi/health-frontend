@@ -36,20 +36,24 @@
         <el-button type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete"
           v-hasPermi="['ai:config:remove']">{{ $t('common.delete') }}</el-button>
       </el-col>
+      <el-col :span="1.5">
+        <el-button type="warning" plain icon="MagicStick" @click="handleInitMerchantDefaults"
+          v-hasRole="['admin']">{{ $t('aiConfig.initMerchantDefaults') }}</el-button>
+      </el-col>
       <right-toolbar v-model:showSearch="showSearch" @queryTable="getList"></right-toolbar>
     </el-row>
 
     <!-- 数据表格 -->
     <el-table v-loading="loading" :data="configList" @selection-change="handleSelectionChange" border
       :row-class-name="tableRowClassName">
-      <el-table-column type="selection" width="55" align="center" />
-      <el-table-column :label="$t('aiConfig.ownerAccount')" align="center" min-width="120">
+      <el-table-column type="selection" width="55" align="center" :selectable="isRowSelectable" />
+      <el-table-column :label="$t('aiConfig.ownerDept')" align="center" min-width="150">
         <template #default="scope">
           <div class="user-info-cell">
             <el-icon>
-              <User />
+              <OfficeBuilding />
             </el-icon>
-            <span>{{ parseUserName(scope.row.userId) }}</span>
+            <span>{{ parseDeptName(scope.row) }}</span>
           </div>
         </template>
       </el-table-column>
@@ -109,9 +113,9 @@
       </el-table-column>
       <el-table-column :label="$t('views.operation')" align="center" width="150" class-name="small-padding fixed-width">
         <template #default="scope">
-          <el-button link type="primary" icon="Edit" @click="handleUpdate(scope.row)" v-hasPermi="['ai:config:edit']">{{
+          <el-button v-if="!isPlatformConfig(scope.row)" link type="primary" icon="Edit" @click="handleUpdate(scope.row)" v-hasPermi="['ai:config:edit']">{{
             $t('common.edit') }}</el-button>
-          <el-button v-if="isAdminConfig(scope.row.userId)" link type="info" disabled icon="Lock">{{
+          <el-button v-if="isPlatformConfig(scope.row)" link type="info" disabled icon="Lock">{{
             $t('aiConfig.systemLocked') }}</el-button>
           <el-button v-else link type="danger" icon="Delete" @click="handleDelete(scope.row)"
             v-hasPermi="['ai:config:remove']">{{ $t('common.delete') }}</el-button>
@@ -139,13 +143,20 @@
                   </el-form-item>
                 </el-col>
                 <el-col :xs="24" :sm="12">
-                  <el-form-item :label="$t('aiConfig.ownerAccount')" prop="userId">
-                    <el-select v-model="form.userId" filterable :placeholder="$t('aiConfig.ownerAccountPlaceholder')"
-                      style="width: 100%" :disabled="isAdminConfig(form.userId)">
-                      <template #prefix><el-icon><User /></el-icon></template>
-                      <el-option v-if="isAdminConfig(form.userId)" :label="$t('aiConfig.administrator') || '管理员'" :value="form.userId" />
-                      <el-option v-for="user in userList" :key="user.userId" :label="`${user.userName} (${user.nickName})`" :value="user.userId" />
-                    </el-select>
+                  <el-form-item :label="$t('aiConfig.ownerDept')" prop="deptId">
+                    <el-tree-select
+                      v-model="form.deptId"
+                      :data="deptOptions"
+                      :props="{ value: 'id', label: 'label', children: 'children' }"
+                      value-key="id"
+                      check-strictly
+                      filterable
+                      clearable
+                      :placeholder="$t('aiConfig.ownerDeptPlaceholder')"
+                      style="width: 100%"
+                    >
+                      <template #prefix><el-icon><OfficeBuilding /></el-icon></template>
+                    </el-tree-select>
                   </el-form-item>
                 </el-col>
                 <el-col :xs="24" :sm="12">
@@ -315,7 +326,7 @@
                 <el-col :span="24">
                   <el-form-item :label="$t('aiConfig.chatKnowledgeBaseIds')" prop="chatKnowledgeBaseIds">
                     <el-select v-model="form.chatKnowledgeBaseIds" multiple filterable clearable
-                      :placeholder="$t('aiConfig.knowledgeBasePlaceholder')" style="width: 100%" :disabled="!form.userId">
+                      :placeholder="$t('aiConfig.knowledgeBasePlaceholder')" style="width: 100%" :disabled="!form.deptId">
                       <el-option v-for="item in getKnowledgeBaseOptionsByScene('chat')" :key="item.id"
                         :label="formatKnowledgeBaseOption(item)" :value="String(item.id)" :disabled="isKnowledgeBaseOptionDisabled(item)" />
                     </el-select>
@@ -324,7 +335,7 @@
                 <el-col :span="24">
                   <el-form-item :label="$t('aiConfig.suggestionKnowledgeBaseIds')" prop="suggestionKnowledgeBaseIds">
                     <el-select v-model="form.suggestionKnowledgeBaseIds" multiple filterable clearable
-                      :placeholder="$t('aiConfig.knowledgeBasePlaceholder')" style="width: 100%" :disabled="!form.userId">
+                      :placeholder="$t('aiConfig.knowledgeBasePlaceholder')" style="width: 100%" :disabled="!form.deptId">
                       <el-option v-for="item in getKnowledgeBaseOptionsByScene('ai_suggestion')" :key="item.id"
                         :label="formatKnowledgeBaseOption(item)" :value="String(item.id)" :disabled="isKnowledgeBaseOptionDisabled(item)" />
                     </el-select>
@@ -333,7 +344,7 @@
                 <el-col :span="24">
                   <el-form-item :label="$t('aiConfig.tongueDiagnosisKnowledgeBaseIds')" prop="tongueDiagnosisKnowledgeBaseIds">
                     <el-select v-model="form.tongueDiagnosisKnowledgeBaseIds" multiple filterable clearable
-                      :placeholder="$t('aiConfig.knowledgeBasePlaceholder')" style="width: 100%" :disabled="!form.userId">
+                      :placeholder="$t('aiConfig.knowledgeBasePlaceholder')" style="width: 100%" :disabled="!form.deptId">
                       <el-option v-for="item in getKnowledgeBaseOptionsByScene('tongue_diagnosis')" :key="item.id"
                         :label="formatKnowledgeBaseOption(item)" :value="String(item.id)" :disabled="isKnowledgeBaseOptionDisabled(item)" />
                     </el-select>
@@ -342,7 +353,7 @@
                 <el-col :span="24">
                   <el-form-item :label="$t('aiConfig.riskAssessmentKnowledgeBaseIds')" prop="riskAssessmentKnowledgeBaseIds">
                     <el-select v-model="form.riskAssessmentKnowledgeBaseIds" multiple filterable clearable
-                      :placeholder="$t('aiConfig.knowledgeBasePlaceholder')" style="width: 100%" :disabled="!form.userId">
+                      :placeholder="$t('aiConfig.knowledgeBasePlaceholder')" style="width: 100%" :disabled="!form.deptId">
                       <el-option v-for="item in getKnowledgeBaseOptionsByScene('risk_assessment')" :key="item.id"
                         :label="formatKnowledgeBaseOption(item)" :value="String(item.id)" :disabled="isKnowledgeBaseOptionDisabled(item)" />
                     </el-select>
@@ -439,16 +450,15 @@
 </template>
 
 <script setup name="Config">
-import { listConfig, getConfig, delConfig, addConfig, updateConfig } from "@/api/health/ai/config";
+import { listConfig, getConfig, delConfig, addConfig, updateConfig, initMerchantDefaultConfigs } from "@/api/health/ai/config";
 import { listKnowledgeBaseOptions } from "@/api/health/ai/knowledgeBase";
 import { listModel } from "@/api/health/ai/model";
-import { listUser } from "@/api/system/user";
-import useUserStore from '@/store/modules/user';
+import { deptTreeSelect } from "@/api/system/user";
 import i18n from "@/language";
 import { useI18n } from "vue-i18n";
 import { AI_ENTITLEMENT_LIST, AI_BASIC_ENTITLEMENTS, AI_PREMIUM_ENTITLEMENTS } from '@/constants/aiEntitlements';
 import {
-  InfoFilled, Postcard, User, Cpu, Box, HomeFilled, OfficeBuilding,
+  Postcard, Cpu, Box, HomeFilled, OfficeBuilding,
   ChatLineRound, Coin, Timer, Document, Close, Check, Trophy
 } from '@element-plus/icons-vue';
 
@@ -456,7 +466,7 @@ const { proxy } = getCurrentInstance();
 const { locale } = useI18n();
 const route = useRoute();
 const router = useRouter();
-const userStore = useUserStore();
+const PLATFORM_ROOT_DEPT_ID = 100;
 
 const sceneRuntimeSections = [
   {
@@ -475,17 +485,11 @@ const sceneRuntimeSections = [
   }
 ];
 
-function isAdminConfig(userId) {
-  if (!userId) return false;
-  if (String(userId) === '1') return true;
-  return String(userId) === String(userStore.id) && userStore.roles.includes('admin');
-}
-
 const configList = ref([]);
 const modelOptions = ref([]);
 const modelOptionsLoading = ref(false);
 const knowledgeBaseOptions = ref([]);
-const userList = ref([]);
+const deptOptions = ref([]);
 const open = ref(false);
 const loading = ref(true);
 const showSearch = ref(true);
@@ -521,7 +525,7 @@ const data = reactive({
   queryParams: {
     pageNum: 1,
     pageSize: 10,
-    userId: null,
+    deptId: null,
     configName: null,
     modelId: null,
     status: null,
@@ -534,7 +538,7 @@ const formLabelWidth = computed(() => locale.value === "zh_CN" ? "110px" : "150p
 const rules = computed(() => ({
   configName: [{ required: true, message: i18n.global.t("aiConfig.configNameRequired"), trigger: "blur" }],
   modelId: [{ required: true, message: i18n.global.t("aiConfig.modelIdRequired"), trigger: "blur" }],
-  userId: [{ required: true, message: i18n.global.t("aiConfig.userIdRequired"), trigger: "change" }],
+  deptId: [{ required: true, message: i18n.global.t("aiConfig.deptIdRequired"), trigger: "change" }],
   limitType: [{ required: true, message: i18n.global.t("aiConfig.limitTypeRequired"), trigger: "change" }],
 }));
 
@@ -575,12 +579,30 @@ function getEnabledEntitlements(row) {
   return aiEntitlements.filter(entitlement => row?.[entitlement.legacyField]);
 }
 
-/** 翻译用户名称 */
-function parseUserName(userId) {
-  if (!userId) return "-";
-  if (isAdminConfig(userId)) return i18n.global.t("aiConfig.administrator");
-  const user = userList.value.find(u => u.userId === userId);
-  return user ? (user.nickName || user.userName) : userId;
+function isPlatformConfig(row) {
+  if (!row) return false;
+  return String(row.deptId) === String(PLATFORM_ROOT_DEPT_ID);
+}
+
+/** 翻译机构名称 */
+function parseDeptName(row) {
+  if (!row?.deptId) {
+    return "-";
+  }
+  return row.deptName || findDeptLabel(row.deptId) || row.deptId;
+}
+
+function findDeptLabel(deptId, nodes = deptOptions.value) {
+  for (const node of nodes || []) {
+    if (String(node.id) === String(deptId)) {
+      return node.label;
+    }
+    const childLabel = findDeptLabel(deptId, node.children || []);
+    if (childLabel) {
+      return childLabel;
+    }
+  }
+  return "";
 }
 
 function getLimitTypeText(limitType) {
@@ -654,12 +676,12 @@ function getQuotaStatus(row) {
   return undefined;
 }
 
-function getKnowledgeBaseOptions(userId = form.value.userId) {
-  if (!userId) {
+function getKnowledgeBaseOptions() {
+  if (!form.value.deptId) {
     knowledgeBaseOptions.value = [];
     return Promise.resolve();
   }
-  return listKnowledgeBaseOptions({ userId }).then(response => {
+  return listKnowledgeBaseOptions({ deptId: form.value.deptId }).then(response => {
     knowledgeBaseOptions.value = response.data || [];
   }).catch(() => {
     knowledgeBaseOptions.value = [];
@@ -775,14 +797,23 @@ function validateKnowledgeBaseScenes() {
   return true;
 }
 
-function getUserList() {
-  // 查询用户列表，加载前1000个用户作为下拉选项，并过滤掉 admin 超级管理员
-  listUser({ pageNum: 1, pageSize: 1000 }).then(response => {
-    userList.value = response.rows.filter(user => {
-      if (isAdminConfig(user.userId)) return false;
-      return user.userName !== 'admin' && user.userId !== 1;
-    });
+function getDeptOptions() {
+  return deptTreeSelect().then(response => {
+    deptOptions.value = filterManualConfigDeptOptions(response.data || []);
   });
+}
+
+function filterManualConfigDeptOptions(nodes = []) {
+  const result = [];
+  for (const node of nodes) {
+    const children = filterManualConfigDeptOptions(node.children || []);
+    if (String(node.id) === String(PLATFORM_ROOT_DEPT_ID)) {
+      result.push(...children);
+      continue;
+    }
+    result.push({ ...node, children });
+  }
+  return result;
 }
 
 function cancel() {
@@ -795,19 +826,19 @@ function reset() {
   quotaTypeResetWarned.value = false;
   form.value = {
     id: null,
-    userId: null,
+    deptId: null,
     configName: null,
     modelId: getDefaultModelId(),
     streamEnabled: 1,
     multiTurnEnabled: 1,
     incrementalOutput: 1,
-    enableThinking: 1,
-    hasThoughts: 1,
+    enableThinking: 0,
+    hasThoughts: 0,
     cloudAiChatEnabled: 1,
-    cloudAiImageEnabled: 1,
-    cloudAiFileEnabled: 1,
-    tongueDiagnosisChatEnabled: 1,
-    riskAssessmentChatEnabled: 1,
+    cloudAiImageEnabled: 0,
+    cloudAiFileEnabled: 0,
+    tongueDiagnosisChatEnabled: 0,
+    riskAssessmentChatEnabled: 0,
     tongueDiagnosisIncrementalOutput: 1,
     tongueDiagnosisEnableThinking: 0,
     tongueDiagnosisHasThoughts: 0,
@@ -822,8 +853,8 @@ function reset() {
     riskAssessmentKnowledgeBaseIds: [],
     tongueDiagnosisCountInTotal: 1,
     riskAssessmentCountInTotal: 1,
-    limitType: 1,
-    maxTokens: 50000,
+    limitType: 2,
+    maxTokens: 200000,
     usedTokens: 0,
     lastResetTime: null,
     isDefault: "N",
@@ -849,6 +880,10 @@ function handleSelectionChange(selection) {
   multiple.value = !selection.length;
 }
 
+function isRowSelectable(row) {
+  return !isPlatformConfig(row);
+}
+
 function handleAdd() {
   reset();
   activeTab.value = "basic";
@@ -856,40 +891,42 @@ function handleAdd() {
   titleKey.value = "addTitle";
 }
 
+function handleInitMerchantDefaults() {
+  proxy.$modal.confirm(i18n.global.t("aiConfig.initMerchantDefaultsConfirm")).then(() => {
+    return initMerchantDefaultConfigs();
+  }).then(response => {
+    const data = response.data || {};
+    proxy.$modal.msgSuccess(i18n.global.t("aiConfig.initMerchantDefaultsSuccess", {
+      created: data.created || 0,
+      skippedExisting: data.skippedExisting || 0,
+      skippedNoDevice: data.skippedNoDevice || 0
+    }));
+    getList();
+  }).catch(() => {});
+}
+
 function handleGuideAdd() {
   if (route.query.openAdd !== "1") {
     return;
   }
   reset();
-  const userId = Number(route.query.userId);
-  const userName = route.query.userName || "";
-  const nickName = route.query.nickName || "";
-  if (!Number.isNaN(userId)) {
-    form.value.userId = userId;
-    
-    // 如果是刚创建的新用户，本地列表可能还没刷新，我们手动把它推进去，保证下拉框能回显名字
-    const existingUser = userList.value.find(u => u.userId === userId);
-    if (!existingUser) {
-      userList.value.push({
-        userId: userId,
-        userName: userName,
-        nickName: nickName
-      });
-    }
+  const deptId = Number(route.query.deptId);
+  const deptName = route.query.deptName || "";
+  if (!Number.isNaN(deptId) && String(deptId) !== String(PLATFORM_ROOT_DEPT_ID)) {
+    form.value.deptId = deptId;
   }
-  form.value.configName = nickName || userName ? `${nickName || userName} AI助手` : "账号 AI助手";
+  form.value.configName = deptName ? `${deptName} AI助手` : "机构 AI助手";
   form.value.assistantName = "小乐助";
-  form.value.factoryName = nickName || userName || "";
+  form.value.factoryName = deptName || "";
   open.value = true;
-  getKnowledgeBaseOptions(form.value.userId);
+  getKnowledgeBaseOptions();
   titleKey.value = "addTitle";
   
   // 清除 url 上的全部引导标记，防止页面刷新或切换回来再次弹窗，保持地址栏干净
   const newQuery = { ...route.query };
   delete newQuery.openAdd;
-  delete newQuery.userId;
-  delete newQuery.userName;
-  delete newQuery.nickName;
+  delete newQuery.deptId;
+  delete newQuery.deptName;
   router.replace({ query: newQuery }).catch(() => {});
 }
 
@@ -899,14 +936,14 @@ watch(() => route.query.openAdd, (newVal) => {
   }
 });
 
-watch(() => form.value.userId, (newUserId, oldUserId) => {
+watch(() => form.value.deptId, (newDeptId, oldDeptId) => {
   if (!open.value) {
     return;
   }
-  if (oldUserId && String(newUserId) !== String(oldUserId)) {
+  if (oldDeptId && String(newDeptId) !== String(oldDeptId)) {
     clearSelectedKnowledgeBases();
   }
-  getKnowledgeBaseOptions(newUserId);
+  getKnowledgeBaseOptions();
 });
 
 watch(() => form.value.limitType, (newLimitType) => {
@@ -939,7 +976,7 @@ function handleUpdate(row) {
     const detail = hydrateSceneRuntimeDefaults(hydrateFormKnowledgeBaseFields(response.data || {}));
     rememberOriginalQuotaState(detail);
     form.value = detail;
-    getKnowledgeBaseOptions(form.value.userId);
+    getKnowledgeBaseOptions();
     activeTab.value = "basic";
     open.value = true;
     titleKey.value = "editTitle";
@@ -950,6 +987,10 @@ function submitForm() {
   proxy.$refs["configRef"].validate(valid => {
     if (valid) {
       if (!validateKnowledgeBaseScenes()) {
+        return;
+      }
+      if (String(form.value.deptId) === String(PLATFORM_ROOT_DEPT_ID)) {
+        proxy.$modal.msgError(i18n.global.t("aiConfig.platformRootDeptManualForbidden"));
         return;
       }
       // 基础权益始终强制开启
@@ -973,6 +1014,11 @@ function submitForm() {
 
 function handleDelete(row) {
   const _ids = row.id || ids.value;
+  const selectedRows = row?.id ? [row] : configList.value.filter(item => ids.value.includes(item.id));
+  if (selectedRows.some(item => isPlatformConfig(item))) {
+    proxy.$modal.msgError(i18n.global.t("aiConfig.platformDeleteForbidden"));
+    return;
+  }
   proxy.$modal.confirm(i18n.global.t("aiConfig.deleteConfirm")).then(() => {
     return delConfig(_ids);
   }).then(() => {
@@ -989,7 +1035,7 @@ function tableRowClassName({ row }) {
   return '';
 }
 
-getUserList();
+getDeptOptions();
 getList();
 getModelOptions().finally(() => {
   handleGuideAdd();

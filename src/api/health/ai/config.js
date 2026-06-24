@@ -43,6 +43,14 @@ export function updateConfig(data) {
   })
 }
 
+// 批量初始化二级商户默认AI配置
+export function initMerchantDefaultConfigs() {
+  return request({
+    url: '/health/config/initMerchantDefaults',
+    method: 'post'
+  })
+}
+
 // 删除AI智能助手全局配置
 export function delConfig(id) {
   return request({
