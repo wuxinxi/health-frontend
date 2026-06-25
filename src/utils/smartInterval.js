@@ -114,7 +114,7 @@ class SmartInterval {
 
   #getCurrentIntervalMs(nowMin) {
     if (SmartInterval.#isInAnyRange(nowMin, this.peakRanges)) {
-      return 1 * 6 * 1000; // 1 分钟
+      return 1 * 60 * 1000; // 1 分钟
     }
     if (SmartInterval.#isInRange(nowMin, this.offRange)) {
       return 20 * 60 * 1000; // 20 分钟
