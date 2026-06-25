@@ -113,11 +113,9 @@
       </el-table-column>
       <el-table-column :label="$t('views.operation')" align="center" width="150" class-name="small-padding fixed-width">
         <template #default="scope">
-          <el-button v-if="!isPlatformConfig(scope.row)" link type="primary" icon="Edit" @click="handleUpdate(scope.row)" v-hasPermi="['ai:config:edit']">{{
+          <el-button link type="primary" icon="Edit" @click="handleUpdate(scope.row)" v-hasPermi="['ai:config:edit']">{{
             $t('common.edit') }}</el-button>
-          <el-button v-if="isPlatformConfig(scope.row)" link type="info" disabled icon="Lock">{{
-            $t('aiConfig.systemLocked') }}</el-button>
-          <el-button v-else link type="danger" icon="Delete" @click="handleDelete(scope.row)"
+          <el-button v-if="!isPlatformConfig(scope.row)" link type="danger" icon="Delete" @click="handleDelete(scope.row)"
             v-hasPermi="['ai:config:remove']">{{ $t('common.delete') }}</el-button>
         </template>
       </el-table-column>
@@ -144,17 +142,18 @@
                 </el-col>
                 <el-col :xs="24" :sm="12">
                   <el-form-item :label="$t('aiConfig.ownerDept')" prop="deptId">
-                    <el-tree-select
-                      v-model="form.deptId"
-                      :data="deptOptions"
-                      :props="{ value: 'id', label: 'label', children: 'children' }"
-                      value-key="id"
-                      check-strictly
-                      filterable
-                      clearable
-                      :placeholder="$t('aiConfig.ownerDeptPlaceholder')"
-                      style="width: 100%"
-                    >
+	                    <el-tree-select
+	                      v-model="form.deptId"
+	                      :data="currentDeptOptions"
+	                      :props="{ value: 'id', label: 'label', children: 'children' }"
+	                      value-key="id"
+	                      check-strictly
+	                      filterable
+	                      :clearable="!editingPlatformRootConfig"
+	                      :disabled="editingPlatformRootConfig"
+	                      :placeholder="$t('aiConfig.ownerDeptPlaceholder')"
+	                      style="width: 100%"
+	                    >
                       <template #prefix><el-icon><OfficeBuilding /></el-icon></template>
                     </el-tree-select>
                   </el-form-item>
@@ -501,6 +500,7 @@ const titleKey = ref("");
 const activeTab = ref("basic");
 const originalQuotaState = ref(null);
 const quotaTypeResetWarned = ref(false);
+const editingPlatformRootConfig = ref(false);
 const aiEntitlements = AI_ENTITLEMENT_LIST;
 const basicEntitlements = AI_BASIC_ENTITLEMENTS;
 const premiumEntitlements = AI_PREMIUM_ENTITLEMENTS;
@@ -535,6 +535,19 @@ const data = reactive({
 const { queryParams, form } = toRefs(data);
 const queryLabelWidth = computed(() => locale.value === "zh_CN" ? "86px" : "110px");
 const formLabelWidth = computed(() => locale.value === "zh_CN" ? "110px" : "150px");
+const currentDeptOptions = computed(() => {
+  if (!editingPlatformRootConfig.value) {
+    return deptOptions.value;
+  }
+  if (findDeptLabel(form.value.deptId)) {
+    return deptOptions.value;
+  }
+  return [{
+    id: form.value.deptId,
+    label: form.value.deptName || parseDeptName(form.value),
+    disabled: true
+  }];
+});
 const rules = computed(() => ({
   configName: [{ required: true, message: i18n.global.t("aiConfig.configNameRequired"), trigger: "blur" }],
   modelId: [{ required: true, message: i18n.global.t("aiConfig.modelIdRequired"), trigger: "blur" }],
@@ -824,6 +837,7 @@ function cancel() {
 function reset() {
   originalQuotaState.value = null;
   quotaTypeResetWarned.value = false;
+  editingPlatformRootConfig.value = false;
   form.value = {
     id: null,
     deptId: null,
@@ -881,7 +895,7 @@ function handleSelectionChange(selection) {
 }
 
 function isRowSelectable(row) {
-  return !isPlatformConfig(row);
+  return true;
 }
 
 function handleAdd() {
@@ -973,9 +987,10 @@ function handleUpdate(row) {
   reset();
   const _id = row.id || ids.value;
   getConfig(_id).then(response => {
-    const detail = hydrateSceneRuntimeDefaults(hydrateFormKnowledgeBaseFields(response.data || {}));
-    rememberOriginalQuotaState(detail);
-    form.value = detail;
+	    const detail = hydrateSceneRuntimeDefaults(hydrateFormKnowledgeBaseFields(response.data || {}));
+	    rememberOriginalQuotaState(detail);
+	    editingPlatformRootConfig.value = isPlatformConfig(detail);
+	    form.value = detail;
     getKnowledgeBaseOptions();
     activeTab.value = "basic";
     open.value = true;
@@ -989,10 +1004,10 @@ function submitForm() {
       if (!validateKnowledgeBaseScenes()) {
         return;
       }
-      if (String(form.value.deptId) === String(PLATFORM_ROOT_DEPT_ID)) {
-        proxy.$modal.msgError(i18n.global.t("aiConfig.platformRootDeptManualForbidden"));
-        return;
-      }
+	      if (String(form.value.deptId) === String(PLATFORM_ROOT_DEPT_ID) && !editingPlatformRootConfig.value) {
+	        proxy.$modal.msgError(i18n.global.t("aiConfig.platformRootDeptManualForbidden"));
+	        return;
+	      }
       // 基础权益始终强制开启
       form.value.cloudAiChatEnabled = 1;
       if (form.value.id != null) {
