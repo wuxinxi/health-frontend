@@ -13,6 +13,7 @@ body {
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
   font-family: Helvetica Neue, Helvetica, PingFang SC, Hiragino Sans GB, Microsoft YaHei, Arial, sans-serif;
+  color-scheme: light !important;
 }
 
 label {
@@ -22,6 +23,7 @@ label {
 html {
   height: 100%;
   box-sizing: border-box;
+  color-scheme: light !important;
 }
 
 #app {
