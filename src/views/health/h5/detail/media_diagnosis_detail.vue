@@ -78,6 +78,7 @@ onMounted(() => {
     data.forEach(item => {
       item.faceImgUrl = imgUrlPrefix + item.faceImgUrl
       item.tongueImgUrl = imgUrlPrefix + item.tongueImgUrl
+      item.aiSuggestion = item.aiAnalysis || item.aiSuggestion
     })
     records.value = res.data;
   });

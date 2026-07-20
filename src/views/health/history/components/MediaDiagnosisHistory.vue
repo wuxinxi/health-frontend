@@ -1,14 +1,10 @@
 <template>
   <HistoryDetailViewer v-if="userDefault" :descriptionItems="descriptionItems" :latestData="latestData"
-    :aiSuggestion="latestData.aiSuggestion" aiSuggestionMaxHeight="220px" :chartData="nonChartData" :showChart="false"
+    :aiSuggestion="displayAiAnalysis" aiSuggestionMaxHeight="220px" :chartData="nonChartData" :showChart="false"
     :showCustomSlot="false" :aiSuggestionAllowImages="false" chart-type="line">
-    <!-- <el-card class="card-box" :header="$t('views.mediaDiagnosis.aiAnalysis')">
-      <AiSuggestionViewer :show-title="false" :aiSuggestion="latestData.aiAnalysis" :allow-images="false"
-        :dialog-title="$t('views.mediaDiagnosis.aiAnalysis')" maxHeight="300px" :maxLines="-1" />
-    </el-card> -->
   </HistoryDetailViewer>
 
-  <ReportElement v-else :show-history-trend="false" :descriptionItems="descriptionItems" :latestData="latestData"
+  <ReportElement v-else :show-history-trend="false" :descriptionItems="descriptionItems" :latestData="reportElementData"
     chartType="line" title="望颜观舌">
     <template #leading-content>
       <el-card class="card-box">
@@ -22,9 +18,9 @@
         </div>
       </el-card>
     </template>
-    <div class="ai-suggestion" v-if="latestData.aiSuggestion">
+    <div class="ai-suggestion" v-if="displayAiAnalysis">
       <label>AI建议：</label>
-      <MarkdownViewer :content="latestData.aiSuggestion" :maxLines="-1" :allow-images="false" />
+      <MarkdownViewer :content="displayAiAnalysis" :maxLines="-1" :allow-images="false" />
     </div>
   </ReportElement>
 </template>
@@ -57,6 +53,15 @@ const latestData = computed(() => {
     last.faceImgUrl = `${prefix}${last.faceImgUrl}`;
   }
   return last;
+});
+
+const displayAiAnalysis = computed(() => latestData.value.aiAnalysis || latestData.value.aiSuggestion);
+
+const reportElementData = computed(() => {
+  return {
+    ...latestData.value,
+    aiSuggestion: ''
+  };
 });
 
 const list = ref([])
