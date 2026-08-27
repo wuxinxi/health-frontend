@@ -13,11 +13,13 @@ const ERROR_REASON_MAP = {
   AI_CLOUD_CHAT_DISABLED: 'cloudChat',
   AI_CLOUD_IMAGE_DISABLED: 'image',
   AI_CLOUD_FILE_DISABLED: 'file',
+  AI_CLOUD_TTS_DISABLED: 'tts',
   AI_TONGUE_DIAGNOSIS_CHAT_DISABLED: 'tongueChat',
   AI_RISK_ASSESSMENT_CHAT_DISABLED: 'riskChat',
   'cloud.ai.chat': 'cloudChat',
   'cloud.ai.image': 'image',
   'cloud.ai.file': 'file',
+  'cloud.ai.tts': 'tts',
   'tongue.diagnosis.chat': 'tongueChat',
   'risk.assessment.chat': 'riskChat'
 }

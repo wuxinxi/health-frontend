@@ -300,7 +300,7 @@
                       <span class="premium-header__sub">PRO</span>
                     </div>
                     <el-switch v-model="premiumMasterSwitch" :active-value="true" :inactive-value="false"
-                      :indeterminate="premiumMasterSwitch === 'indeterminate'" active-color="#d4a017" class="premium-header__switch" />
+                      :indeterminate="isPremiumIndeterminate" active-color="#d4a017" class="premium-header__switch" />
                   </div>
                 </div>
                 <div class="entitlement-grid entitlement-grid--premium">
@@ -505,19 +505,22 @@ const aiEntitlements = AI_ENTITLEMENT_LIST;
 const basicEntitlements = AI_BASIC_ENTITLEMENTS;
 const premiumEntitlements = AI_PREMIUM_ENTITLEMENTS;
 
-/** 高级权益总开关：true / false / 'indeterminate' */
+/** 高级权益总开关：true / false */
 const premiumMasterSwitch = computed({
   get() {
     const enabledCount = premiumEntitlements.filter(e => form.value[e.legacyField] === 1).length;
-    if (enabledCount === premiumEntitlements.length) return true;
-    if (enabledCount === 0) return false;
-    return 'indeterminate';
+    return enabledCount === premiumEntitlements.length;
   },
   set(val) {
     premiumEntitlements.forEach(e => {
       form.value[e.legacyField] = val ? 1 : 0;
     });
   }
+});
+
+const isPremiumIndeterminate = computed(() => {
+  const enabledCount = premiumEntitlements.filter(e => form.value[e.legacyField] === 1).length;
+  return enabledCount > 0 && enabledCount < premiumEntitlements.length;
 });
 
 const data = reactive({
@@ -829,16 +832,8 @@ function filterManualConfigDeptOptions(nodes = []) {
   return result;
 }
 
-function cancel() {
-  open.value = false;
-  reset();
-}
-
-function reset() {
-  originalQuotaState.value = null;
-  quotaTypeResetWarned.value = false;
-  editingPlatformRootConfig.value = false;
-  form.value = {
+function getDefaultForm() {
+  return {
     id: null,
     deptId: null,
     configName: null,
@@ -851,6 +846,7 @@ function reset() {
     cloudAiChatEnabled: 1,
     cloudAiImageEnabled: 0,
     cloudAiFileEnabled: 0,
+    cloudAiTtsEnabled: 0,
     tongueDiagnosisChatEnabled: 0,
     riskAssessmentChatEnabled: 0,
     tongueDiagnosisIncrementalOutput: 1,
@@ -875,6 +871,18 @@ function reset() {
     status: "0",
     remark: null
   };
+}
+
+function cancel() {
+  open.value = false;
+  reset();
+}
+
+function reset() {
+  originalQuotaState.value = null;
+  quotaTypeResetWarned.value = false;
+  editingPlatformRootConfig.value = false;
+  form.value = getDefaultForm();
   proxy.resetForm("configRef");
 }
 
@@ -990,7 +998,7 @@ function handleUpdate(row) {
 	    const detail = hydrateSceneRuntimeDefaults(hydrateFormKnowledgeBaseFields(response.data || {}));
 	    rememberOriginalQuotaState(detail);
 	    editingPlatformRootConfig.value = isPlatformConfig(detail);
-	    form.value = detail;
+	    form.value = { ...getDefaultForm(), ...detail };
     getKnowledgeBaseOptions();
     activeTab.value = "basic";
     open.value = true;

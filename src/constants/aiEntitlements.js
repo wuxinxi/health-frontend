@@ -20,6 +20,13 @@ export const AI_ENTITLEMENTS = {
     upgradeReason: 'file',
     i18nKey: 'aiConfig.cloudAiFile'
   },
+  CLOUD_TTS: {
+    code: 'cloud.ai.tts',
+    legacyField: 'cloudAiTtsEnabled',
+    tier: 'premium',
+    upgradeReason: 'tts',
+    i18nKey: 'aiConfig.cloudAiTts'
+  },
   TONGUE_DIAGNOSIS_CHAT: {
     code: 'tongue.diagnosis.chat',
     legacyField: 'tongueDiagnosisChatEnabled',

@@ -7,3 +7,12 @@ export function getServer() {
     method: 'get'
   })
 }
+
+// Python rPPG 服务状态和进程指标
+export function getRppgStatus() {
+  return request({ url: '/monitor/rppg/status', method: 'get' })
+}
+
+export function getRppgMetrics() {
+  return request({ url: '/monitor/rppg/metrics', method: 'get' })
+}

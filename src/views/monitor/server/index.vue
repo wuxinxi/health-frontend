@@ -100,6 +100,22 @@
 
       <el-col :span="24" class="card-box">
         <el-card>
+          <template #header><Monitor style="width: 1em; height: 1em; vertical-align: middle;" /> <span style="vertical-align: middle;">Python rPPG 服务</span><el-button link type="primary" style="float:right" @click="getRppgList">刷新</el-button></template>
+          <el-descriptions :column="4" border>
+            <el-descriptions-item label="服务状态"><el-tag :type="rppgOnline ? 'success' : 'danger'">{{ rppgOnline ? '在线' : '不可用' }}</el-tag></el-descriptions-item>
+            <el-descriptions-item label="当前处理">{{ rppgMetrics.activeTasks ?? 0 }}</el-descriptions-item>
+            <el-descriptions-item label="排队任务">{{ rppgMetrics.queuedTasks ?? 0 }}</el-descriptions-item>
+            <el-descriptions-item label="最大并发">{{ rppgMetrics.maxConcurrency ?? '-' }}</el-descriptions-item>
+            <el-descriptions-item label="进程内存">{{ rppgMetrics.processMemoryMb ?? 0 }} MB</el-descriptions-item>
+            <el-descriptions-item label="进程 CPU">{{ rppgMetrics.processCpuPercent ?? 0 }}%</el-descriptions-item>
+            <el-descriptions-item label="成功次数">{{ rppgMetrics.successCount ?? 0 }}</el-descriptions-item>
+            <el-descriptions-item label="失败次数">{{ rppgMetrics.failedCount ?? 0 }}</el-descriptions-item>
+          </el-descriptions>
+        </el-card>
+      </el-col>
+
+      <el-col :span="24" class="card-box">
+        <el-card>
           <template #header><CoffeeCup style="width: 1em; height: 1em; vertical-align: middle;" /> <span style="vertical-align: middle;">Java虚拟机信息</span></template>
           <div class="el-table el-table--enable-row-hover el-table--medium">
             <table cellspacing="0" style="width: 100%;table-layout:fixed;">
@@ -170,9 +186,12 @@
 </template>
 
 <script setup>
-import { getServer } from '@/api/monitor/server'
+import { getServer, getRppgStatus, getRppgMetrics } from '@/api/monitor/server'
+import { onBeforeUnmount } from 'vue'
 
 const server = ref([]);
+const rppgOnline = ref(false);
+const rppgMetrics = ref({});
 const { proxy } = getCurrentInstance();
 
 function getList() {
@@ -184,4 +203,11 @@ function getList() {
 }
 
 getList();
+function getRppgList() {
+  getRppgStatus().then(response => { rppgOnline.value = response.data?.status === 'UP'; });
+  getRppgMetrics().then(response => { rppgMetrics.value = response.data || {}; }).catch(() => { rppgMetrics.value = {}; });
+}
+getRppgList();
+const rppgTimer = window.setInterval(getRppgList, 10000);
+onBeforeUnmount(() => window.clearInterval(rppgTimer));
 </script>
