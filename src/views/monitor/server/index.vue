@@ -116,6 +116,37 @@
 
       <el-col :span="24" class="card-box">
         <el-card>
+          <template #header>
+            <Location style="width: 1em; height: 1em; vertical-align: middle;" /> 
+            <span style="vertical-align: middle; margin-left: 5px;">SSL 证书状态</span>
+            <el-button link type="primary" style="float:right" @click="handleCheckSsl">检测证书</el-button>
+          </template>
+          
+          <div style="margin-bottom: 15px; display: flex; align-items: center; gap: 10px;">
+            <el-input v-model="sslDomain" placeholder="请输入要检测的域名" style="width: 300px;">
+              <template #prepend>https://</template>
+            </el-input>
+          </div>
+
+          <el-descriptions v-if="sslInfo.domain" :column="3" border>
+            <el-descriptions-item label="域名">{{ sslInfo.domain }}</el-descriptions-item>
+            <el-descriptions-item label="颁发给">{{ sslInfo.subject }}</el-descriptions-item>
+            <el-descriptions-item label="状态">
+              <el-tag :type="sslInfo.remainDays > 15 ? 'success' : (sslInfo.remainDays > 0 ? 'warning' : 'danger')">
+                {{ sslInfo.remainDays > 0 ? '剩余 ' + sslInfo.remainDays + ' 天' : '已过期' }}
+              </el-tag>
+            </el-descriptions-item>
+            <el-descriptions-item label="生效时间">{{ sslInfo.notBefore }}</el-descriptions-item>
+            <el-descriptions-item label="过期时间">{{ sslInfo.notAfter }}</el-descriptions-item>
+          </el-descriptions>
+          <div v-else style="color: #909399; font-size: 14px; padding: 20px 0; text-align: center;">
+            点击右上角“检测证书”获取最新状态
+          </div>
+        </el-card>
+      </el-col>
+
+      <el-col :span="24" class="card-box">
+        <el-card>
           <template #header><CoffeeCup style="width: 1em; height: 1em; vertical-align: middle;" /> <span style="vertical-align: middle;">Java虚拟机信息</span></template>
           <div class="el-table el-table--enable-row-hover el-table--medium">
             <table cellspacing="0" style="width: 100%;table-layout:fixed;">
@@ -186,8 +217,8 @@
 </template>
 
 <script setup>
-import { getServer, getRppgStatus, getRppgMetrics } from '@/api/monitor/server'
-import { onBeforeUnmount } from 'vue'
+import { getServer, getRppgStatus, getRppgMetrics, checkSsl } from '@/api/monitor/server'
+import { onBeforeUnmount, ref, getCurrentInstance } from 'vue'
 
 const server = ref([]);
 const rppgOnline = ref(false);
@@ -210,4 +241,23 @@ function getRppgList() {
 getRppgList();
 const rppgTimer = window.setInterval(getRppgList, 10000);
 onBeforeUnmount(() => window.clearInterval(rppgTimer));
+
+// SSL证书检测
+const sslDomain = ref('healthy.unpos.com.cn');
+const sslInfo = ref({});
+
+function handleCheckSsl() {
+  if (!sslDomain.value) {
+    proxy.$modal.msgError('请输入域名');
+    return;
+  }
+  proxy.$modal.loading("正在检测证书，请稍候！");
+  checkSsl(sslDomain.value).then(response => {
+    sslInfo.value = response.data;
+    proxy.$modal.msgSuccess("检测成功");
+    proxy.$modal.closeLoading();
+  }).catch(() => {
+    proxy.$modal.closeLoading();
+  });
+}
 </script>

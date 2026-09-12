@@ -16,3 +16,12 @@ export function getRppgStatus() {
 export function getRppgMetrics() {
   return request({ url: '/monitor/rppg/metrics', method: 'get' })
 }
+
+// 获取SSL证书状态
+export function checkSsl(domain) {
+  return request({ 
+    url: '/monitor/server/ssl',
+    method: 'get',
+    params: { domain }
+  })
+}
