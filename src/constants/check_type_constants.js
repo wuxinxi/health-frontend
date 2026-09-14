@@ -19,4 +19,5 @@ export const CHECK_TYPE = {
   AD8_SCREENING: 'AD8_SCREENING',   // AD8初筛
   MMSE_SCREENING: 'MMSE_SCREENING',   // MMSE 复筛
   LUNG: 'LUNG',   // 肺功能
+  STRESS_FATIGUE: 'STRESS_FATIGUE', // 心理评估
 }

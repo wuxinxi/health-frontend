@@ -261,7 +261,12 @@ export const constantRoutes = [
         name: 'MedicalLungDetail',
         meta: { title: getString('route.lung'), icon: 'user' },
       },
-      
+      {
+        path: 'stressFatigue/:id(\\d+)', // 心理健康
+        component: () => import('@/views/health/details/stressFatigue/index'),
+        name: 'MedicalStressFatigueDetail',
+        meta: { title: getString('route.stressFatigue'), icon: 'user' },
+      },
     ],
   },
   {
@@ -272,7 +277,7 @@ export const constantRoutes = [
   },
   {
     path: '/statistics/dashboard2',
-     component: () => import('@/views/health/dashboard/index'),
+    component: () => import('@/views/health/dashboard/index'),
     meta: { showAIFloatingWindow: false },
     hidden: true,
   },

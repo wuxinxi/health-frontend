@@ -127,6 +127,7 @@
     "ad8": "AD8 Screening",
     "mmse": "MMSE Screening",
     "lung": "Lung",
+    "stressFatigue": "Stress and Fatigue Assessment",
     "report": "Health report",
     "history": "History trends"
   },

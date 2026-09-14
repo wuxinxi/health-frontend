@@ -154,6 +154,8 @@ export function checkTypeLabel(item) {
       return i18n.global.t('route.mmse')
     case CHECK_TYPE.LUNG:
       return i18n.global.t('route.lung')
+    case CHECK_TYPE.STRESS_FATIGUE:
+      return i18n.global.t('route.stressFatigue')
   }
   return item;
 }
