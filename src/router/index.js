@@ -291,6 +291,11 @@ const h5Routes = [
     beforeEnter: h5Guard,
     children: [
       {
+        path: 'auth',
+        component: () => import('@/views/health/h5/identity_auth'),
+        hidden: true,
+      },
+      {
         path: 'auth/:id(\\d+)',
         component: () => import('@/views/health/h5/identity_auth'),
         hidden: true,
@@ -397,6 +402,12 @@ const h5Routes = [
         path: 'me/lung',
         component: () =>
           import('@/views/health/h5/detail/lung_detail'),
+        hidden: true,
+      },
+      {
+        path: 'me/stress-fatigue',
+        component: () =>
+          import('@/views/health/h5/detail/stress_fatigue_detail'),
         hidden: true,
       },
       {

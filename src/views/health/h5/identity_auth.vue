@@ -13,8 +13,10 @@
           <label>{{ $t('h5.verifyIdCard') }}</label>
           <input type="text" v-model="idCardLastFour" maxlength="4" :placeholder="$t('h5.verifyIdCard')" />
         </div>
-        <div class="error-message" v-if="errorMessage">{{ errorMessage }}</div>
-        <button class="verify-button" @click="handleVerify" :disabled="!isValidInput">{{ $t('h5.verifyIdCardButton') }}</button>
+        <div class="error-message" v-if="errorMessage || shareInvalid">
+          {{ errorMessage || '分享链接无效或已过期，请重新获取' }}
+        </div>
+        <button class="verify-button" @click="handleVerify" :disabled="!isValidInput || !canVerify">{{ $t('h5.verifyIdCardButton') }}</button>
       </div>
     </div>
   </div>
@@ -22,6 +24,7 @@
 
 <script setup>
 import { getCurrentLang, languageOptions } from '@/language';
+import { createH5ShareLink } from '@/api/health/h5';
 import useH5Store from '@/store/modules/h5';
 import { computed, ref } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
@@ -39,6 +42,9 @@ watch(route, (newRoute) => {
 
 const h5Store = useH5Store();
 
+const canVerify = computed(() => !!route.params.id);
+const shareInvalid = computed(() => route.query.shareInvalid === '1');
+
 const isValidInput = computed(() => {
   return /^[0-9X]{4}$/.test(idCardLastFour.value);
 });
@@ -51,13 +57,37 @@ function handleSetLanguage(lang) {
 }
 
 async function handleVerify() {
+  if (!canVerify.value) {
+    errorMessage.value = '分享链接无效或已过期，请重新获取';
+    return;
+  }
   if (!isValidInput.value) {
     errorMessage.value = '请输入正确的身份证后四位';
     return;
   }
-  h5Store.validate(route.params.id, idCardLastFour.value).then(res => {
-    router.push({ path: redirect.value || "/h5/me"});
-  })
+  try {
+    await h5Store.validate(route.params.id, idCardLastFour.value)
+
+    // 登录页与 H5 内容页共用父路由，子路由切换不会重新触发父级守卫。
+    // 登录成功后主动生成分享令牌，避免必须刷新页面才能得到 shareToken。
+    let shareToken
+    try {
+      const response = await createH5ShareLink()
+      shareToken = response?.data?.shareToken
+    } catch (_) {
+      // 分享令牌生成失败不应阻断正常登录和查看 H5。
+    }
+
+    router.push({
+      path: redirect.value || '/h5/me',
+      query: {
+        id: String(h5Store.archiveId || route.params.id),
+        ...(shareToken ? { shareToken } : {})
+      }
+    })
+  } catch (error) {
+    errorMessage.value = error?.message || '身份验证失败，请重试'
+  }
 }
 </script>
 

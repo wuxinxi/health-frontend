@@ -1,14 +1,12 @@
 import axios from 'axios'
 import { ElNotification , ElMessageBox, ElMessage, ElLoading } from 'element-plus'
-import { getToken } from '@/utils/auth'
+import { getToken, getCookie, removeH5Token } from '@/utils/auth'
 import errorCode from '@/utils/errorCode'
 import { tansParams, blobValidate } from '@/utils/ruoyi'
 import cache from '@/plugins/cache'
 import { saveAs } from 'file-saver'
 import useUserStore from '@/store/modules/user'
-import useH5Store from '@/store/modules/h5'
 import { getCurrentLang } from '@/language'
-import { getCookie } from '@/utils/auth'
 
 let downloadLoadingInstance;
 // 是否显示重新登录
@@ -88,24 +86,41 @@ service.interceptors.response.use(res => {
       return res.config.returnFullResponse ? res : res.data
     }
     
-    // 是否包含H5-Token
-    const hasH5TokenRequest = res.config.headers['H5-Token'] !== undefined
+    // H5 请求可能经过 AxiosHeaders 标准化，不能只用对象属性判断。
+    // 当前页面属于 H5 时，即使某个子页面请求漏传 H5-Token，也不能误跳转到 Website 登录。
+    const requestHeaders = res.config.headers
+    const h5Token = typeof requestHeaders?.get === 'function'
+      ? requestHeaders.get('H5-Token')
+      : requestHeaders?.['H5-Token'] || requestHeaders?.['h5-token']
+    const requestUrl = res.config.url || ''
+    const isH5Page = typeof window !== 'undefined' && window.location.pathname.startsWith('/h5')
+    const isH5Request = Boolean(h5Token) || requestUrl.includes('/h5/') || isH5Page
 
     if (code === 401) {
+      if (isH5Request) {
+        if (!res.config.skipH5AuthRecovery && !isRelogin.show) {
+          isRelogin.show = true
+          removeH5Token()
+          const id = getCookie('id')
+          const currentUrl = typeof window !== 'undefined' ? new URL(window.location.href) : null
+          if (currentUrl) {
+            const target = currentUrl.searchParams.has('shareToken')
+              ? currentUrl.pathname + currentUrl.search + currentUrl.hash
+              : (id ? '/h5/auth/' + id : '/h5/auth')
+            window.location.replace(target)
+          } else {
+            isRelogin.show = false
+          }
+        }
+        return Promise.reject(new Error('H5 会话无效或已过期'))
+      }
       if (!isRelogin.show) {
         isRelogin.show = true;
         ElMessageBox.confirm('登录状态已过期，您可以继续留在该页面，或者重新登录', '系统提示', { confirmButtonText: '重新登录', cancelButtonText: '取消', type: 'warning' }).then(() => {
           isRelogin.show = false;
-          if (hasH5TokenRequest) {
-            useH5Store().logout().then(() => {
-              const id = getCookie('id')
-              location.href = '/h5/auth/' + id;
-            })
-          } else {
-            useUserStore().logOut().then(() => {
-              location.href = '/index';
-            })
-          }
+          useUserStore().logOut().then(() => {
+            location.href = '/index';
+          })
       }).catch((e) => {
         console.log(e);
         isRelogin.show = false;

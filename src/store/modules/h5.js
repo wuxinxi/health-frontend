@@ -14,7 +14,10 @@ const useH5Store = defineStore(
       validate( archiveId, lastFour) {
         return new Promise((resolve, reject) => {
           validateIdCardLastFour({ archiveId, lastFour }).then(response => {
-            setH5Token(response.data.token)
+            const token = response.data.token
+            setH5Token(token)
+            // Cookie 持久化后同步更新内存状态，避免首次登录进入 H5 时 token 仍为空。
+            this.token = token
             this.archiveId = response.data.archiveId
             createCookie('id', this.archiveId)
             this.userInfo = response.data
@@ -30,6 +33,7 @@ const useH5Store = defineStore(
       getInfo() {
         return new Promise((resolve, reject) => {
           getInfo().then(response => {
+            this.token = getH5Token()
             this.userInfo = response.data
             this.archiveId = response.data.archiveId
             createCookie('id', this.archiveId)
@@ -44,6 +48,7 @@ const useH5Store = defineStore(
       logout() {
        return new Promise((resolve, _) => {
         removeH5Token()
+        this.token = null
         this.userInfo = null
         resolve()
        })
