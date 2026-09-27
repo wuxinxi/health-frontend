@@ -2,6 +2,14 @@
   <BaseLayout :check-time="reportTime" :user-info="userInfo">
     <div class="rppg-report-container" v-loading="loading">
       <div v-if="reportData" class="report-content">
+        <ReportOverview :report="reportData" />
+        <ResidentSpectrum :spectrum="reportData.spectrum" />
+        <ResidentStateStory :report="reportData" />
+        <SelfReportSummary :self-report="reportData.selfReport" />
+        <div class="detail-heading">
+          <div><span>DETAILED REPORT</span><h2>专业数据与详细依据</h2></div>
+          <p>了解每项测量数据、观察依据与完整建议</p>
+        </div>
         <!-- Row 1: Vital Signals, State Index, Radar Chart, HR Line -->
         <div class="row-1">
           <div class="col-vital">
@@ -78,6 +86,10 @@ import ConsensusTable from './components/ConsensusTable.vue'
 import StateSpectrum from './components/StateSpectrum.vue'
 import AssessmentSummary from './components/AssessmentSummary.vue'
 import AppReportSections from './components/AppReportSections.vue'
+import ReportOverview from './components/ReportOverview.vue'
+import ResidentSpectrum from './components/ResidentSpectrum.vue'
+import ResidentStateStory from './components/ResidentStateStory.vue'
+import SelfReportSummary from './components/SelfReportSummary.vue'
 
 const route = useRoute()
 
@@ -173,8 +185,7 @@ onMounted(initData)
   padding: 20px;
   overflow-x: hidden;
 
-  /* 根据 Pad 横向比例设定的最小宽度 */
-  min-width: 1280px;
+  min-width: 0;
 }
 
 .report-content {
@@ -187,8 +198,31 @@ onMounted(initData)
 /* 核心布局 Row 1 */
 .row-1 {
   display: grid;
-  grid-template-columns: 280px 1fr 1fr 1fr;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 20px;
+}
+
+.row-1 > div { min-width: 0; }
+
+.detail-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 18px 4px 0;
+  span { color: #0088a8; font-size: 10px; letter-spacing: 2px; }
+  h2 { margin: 6px 0 0; font-size: 22px; color: #18354c; }
+  p { margin: 0; color: #617887; font-size: 13px; }
+}
+
+@media (max-width: 1350px) {
+  .row-1 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 700px) {
+  .rppg-report-container { padding: 10px; }
+  .row-1 { grid-template-columns: minmax(0, 1fr); }
 }
 
 /* 基础卡片样式，可以作用于子组件的顶级容器 */

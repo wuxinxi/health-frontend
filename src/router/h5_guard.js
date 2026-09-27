@@ -40,13 +40,21 @@ function normalizeArchiveId(value) {
     return /^\d+$/.test(id) && id !== '0' ? id : null
 }
 
+function getArchiveIdFromShareToken(shareToken) {
+    const match = String(shareToken || '').match(/^(\d+)\.[A-Za-z0-9]+$/)
+    return normalizeArchiveId(match && match[1])
+}
+
 export default function h5Guard(to, from, next) {
     if (to.path.startsWith('/h5/auth')) {
         next()
         return
     }
+    const shareToken = to.query && to.query.shareToken
     const routeArchiveId = normalizeArchiveId(to.query && to.query.id)
-    const fallbackArchiveId = routeArchiveId || normalizeArchiveId(getCookie('id'))
+    const fallbackArchiveId = routeArchiveId
+        || getArchiveIdFromShareToken(shareToken)
+        || normalizeArchiveId(getCookie('id'))
     const continueWithArchiveId = (archiveId, token) => {
         const id = normalizeArchiveId(archiveId)
         const query = { ...to.query }
@@ -65,7 +73,6 @@ export default function h5Guard(to, from, next) {
             next()
         }
     }
-    const shareToken = to.query && to.query.shareToken
     if (shareToken) {
         const h5Store = useH5Store()
         const resolveSharedSession = () => resolveH5ShareLink(shareToken)

@@ -16,7 +16,7 @@
           {{ item.value }} {{ item.unit }}
         </el-descriptions-item>
       </el-descriptions>
-      <AiSuggestionViewer :aiSuggestion="aiSuggestion" :maxHeight="aiSuggestionMaxHeight" :maxLines="-1"
+      <AiSuggestionViewer v-if="aiSuggestion && aiSuggestion.trim()" :aiSuggestion="aiSuggestion" :maxHeight="aiSuggestionMaxHeight" :maxLines="-1"
         :allow-images="aiSuggestionAllowImages"/>
     </div>
 

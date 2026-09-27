@@ -128,4 +128,11 @@ label {
     right: 25px;
     bottom: 0;
 }
+
+@media print {
+    .report-container {
+        margin: 0;
+        height: calc(297mm - 10px);
+    }
+}
 </style>

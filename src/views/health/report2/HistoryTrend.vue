@@ -159,6 +159,16 @@
       <Scl90History :data="data.scl90CheckupList" />
     </el-card>
 
+    <el-card id="stress-fatigue-history" class="history-card" shadow="hover"
+      v-if="data.stressFatigueRecordList && data.stressFatigueRecordList.length > 0">
+      <template #header>
+        <div class="card-header">
+          <span>{{ $t('route.stressFatigue') }}</span>
+        </div>
+      </template>
+      <StressFatigueHistory :data="data.stressFatigueRecordList" />
+    </el-card>
+
     <el-card id="tcm-history" class="history-card" shadow="hover"
       v-if="data.tcmCiCheckupList && data.tcmCiCheckupList.length > 0">
       <template #header>
@@ -214,6 +224,7 @@
 <script setup name="HealthHistory">
 import { getArchiveById } from "@/api/health/archive";
 import { getHistoryInfo } from '@/api/health/history';
+import { listStressFatigueRecord } from '@/api/health/stressFatigue';
 import UserInfoCard from '@/components/UserInfoCard';
 import i18n from '@/language';
 import useTagsViewStore from '@/store/modules/tagsView';
@@ -226,6 +237,7 @@ import HemoglobinHistory from '@/views/health/history/components/HemoglobinHisto
 import MediaDiagnosisHistory from '@/views/health/history/components/MediaDiagnosisHistory.vue';
 import RtcfHistory from '@/views/health/history/components/RtcfHistory.vue';
 import Scl90History from '@/views/health/history/components/Scl90History.vue';
+import StressFatigueHistory from '@/views/health/history/components/StressFatigueHistory.vue';
 import Spo2History from '@/views/health/history/components/Spo2History.vue';
 import TcmHistory from '@/views/health/history/components/TcmHistory.vue';
 import TemperatureHistory from '@/views/health/history/components/TemperatureHistory.vue';
@@ -261,23 +273,25 @@ const userInfo = ref({
   address: ''
 })
 
-onMounted(() => {
+onMounted(async () => {
   const archiveId = route.params.id
   const query = {
     archiveId: archiveId
   }
   getArchiveInfo(archiveId)
 
-  getHistoryInfo(query).then((response) => {
-    data.value = response.data;
-    loading.value = false;
-    generateHistoryIndicators();
-    // 添加滚动监听
-    nextTick(() => {
-      setupScrollListener();
-    });
-  }).catch(() => {
-    loading.value = false;
+  const [historyResult, stressFatigueResult] = await Promise.allSettled([
+    getHistoryInfo(query),
+    listStressFatigueRecord({ archiveId, pageNum: 1, pageSize: 100 })
+  ])
+  data.value = historyResult.status === 'fulfilled' ? { ...(historyResult.value.data || {}) } : {}
+  data.value.stressFatigueRecordList = stressFatigueResult.status === 'fulfilled'
+    ? (stressFatigueResult.value.rows || [])
+    : []
+  loading.value = false
+  generateHistoryIndicators()
+  nextTick(() => {
+    setupScrollListener()
   })
 })
 
@@ -339,6 +353,10 @@ function generateHistoryIndicators() {
 
   if (data.value.scl90CheckupList && data.value.scl90CheckupList.length > 0) {
     indicators.push({ id: 'scl90-history', name: i18n.global.t('route.scl90') });
+  }
+
+  if (data.value.stressFatigueRecordList && data.value.stressFatigueRecordList.length > 0) {
+    indicators.push({ id: 'stress-fatigue-history', name: i18n.global.t('route.stressFatigue') });
   }
 
   if (data.value.tcmCiCheckupList && data.value.tcmCiCheckupList.length > 0) {

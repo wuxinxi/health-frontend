@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI 心理评测报告版面预览</title>
+  <style>
+    body { margin: 0; background: #eaf1f6; font-family: Arial, "PingFang SC", "Microsoft YaHei", sans-serif; }
+    #app { display: flex; justify-content: center; }
+    @media print { body { background: #fff; } }
+  </style>
+</head>
+<body>
+  <div id="app"></div>
+  <script type="module">
+    import { createApp } from 'vue'
+    import ReportPsychSummary from '../src/views/health/report2/components/ReportPsychSummary.vue'
+
+    createApp(ReportPsychSummary, {
+      summary: { measuredAt: '2026-09-26 10:35:00', heartRate: 77, stress: '中等', fatigue: '低' },
+      trend: [
+        { measuredAt: '2026-09-10 10:35:00', heartRate: 72, stress: '低', fatigue: '低' },
+        { measuredAt: '2026-09-14 10:35:00', heartRate: 75, stress: '低', fatigue: '中等' },
+        { measuredAt: '2026-09-18 10:35:00', heartRate: 80, stress: '中等', fatigue: '中等' },
+        { measuredAt: '2026-09-21 10:35:00', heartRate: 78, stress: '中等', fatigue: '低' },
+        { measuredAt: '2026-09-24 10:35:00', heartRate: 76, stress: '中等', fatigue: '低' },
+        { measuredAt: '2026-09-26 10:35:00', heartRate: 77, stress: '中等', fatigue: '低' }
+      ],
+      insight: {
+        summary: '本次可见状态较为平稳，结合近期生活节奏，可适当安排休息与轻量活动。',
+        advice: [
+          '保持规律作息，晚上留出安静、无屏幕的休息时间。',
+          '每天安排短暂户外活动，并留意连续几次测量的变化。'
+        ]
+      }
+    }).mount('#app')
+  </script>
+</body>
+</html>

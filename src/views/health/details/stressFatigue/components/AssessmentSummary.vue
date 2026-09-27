@@ -1,5 +1,5 @@
 <template>
-  <div class="rppg-card assessment-card">
+  <div id="full-ai-assessment" class="rppg-card assessment-card">
     <div class="card-header">COMPREHENSIVE AI ASSESSMENT</div>
     <div class="header-flex">
       <div class="card-title">综合 AI 评估结果</div>

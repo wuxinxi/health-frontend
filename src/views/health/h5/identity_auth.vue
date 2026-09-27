@@ -11,12 +11,13 @@
       <div class="verify-form">
         <div class="input-group">
           <label>{{ $t('h5.verifyIdCard') }}</label>
-          <input type="text" v-model="idCardLastFour" maxlength="4" :placeholder="$t('h5.verifyIdCard')" />
+          <input type="text" v-model="idCardLastFour" maxlength="4" :placeholder="$t('h5.verifyIdCard')"
+            @input="handleInput" />
         </div>
-        <div class="error-message" v-if="errorMessage || shareInvalid">
-          {{ errorMessage || '分享链接无效或已过期，请重新获取' }}
+        <div class="error-message" v-if="displayErrorMessage">
+          {{ displayErrorMessage }}
         </div>
-        <button class="verify-button" @click="handleVerify" :disabled="!isValidInput || !canVerify">{{ $t('h5.verifyIdCardButton') }}</button>
+        <button class="verify-button" @click="handleVerify" :disabled="!isValidInput">{{ $t('h5.verifyIdCardButton') }}</button>
       </div>
     </div>
   </div>
@@ -26,6 +27,7 @@
 import { getCurrentLang, languageOptions } from '@/language';
 import { createH5ShareLink } from '@/api/health/h5';
 import useH5Store from '@/store/modules/h5';
+import { getCookie } from '@/utils/auth';
 import { computed, ref } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 
@@ -42,8 +44,20 @@ watch(route, (newRoute) => {
 
 const h5Store = useH5Store();
 
-const canVerify = computed(() => !!route.params.id);
+const archiveId = computed(() => {
+  const value = route.params.id || route.query.id || h5Store.archiveId || getCookie('id');
+  return /^\d+$/.test(String(value || '')) && String(value) !== '0' ? String(value) : '';
+});
+const canVerify = computed(() => !!archiveId.value);
 const shareInvalid = computed(() => route.query.shareInvalid === '1');
+const hasAttemptedVerification = ref(false);
+const shareInvalidMessage = computed(() => {
+  if (!shareInvalid.value || hasAttemptedVerification.value) return '';
+  return canVerify.value
+    ? '分享授权已过期，请输入身份证后四位重新验证'
+    : '当前为旧版分享链接，无法识别档案，请重新分享';
+});
+const displayErrorMessage = computed(() => errorMessage.value || shareInvalidMessage.value);
 
 const isValidInput = computed(() => {
   return /^[0-9X]{4}$/.test(idCardLastFour.value);
@@ -56,9 +70,15 @@ function handleSetLanguage(lang) {
   location.reload()
 }
 
+function handleInput() {
+  errorMessage.value = '';
+}
+
 async function handleVerify() {
+  hasAttemptedVerification.value = true;
+  errorMessage.value = '';
   if (!canVerify.value) {
-    errorMessage.value = '分享链接无效或已过期，请重新获取';
+    errorMessage.value = '当前为旧版分享链接，无法识别档案，请重新分享';
     return;
   }
   if (!isValidInput.value) {
@@ -66,7 +86,7 @@ async function handleVerify() {
     return;
   }
   try {
-    await h5Store.validate(route.params.id, idCardLastFour.value)
+    await h5Store.validate(archiveId.value, idCardLastFour.value)
 
     // 登录页与 H5 内容页共用父路由，子路由切换不会重新触发父级守卫。
     // 登录成功后主动生成分享令牌，避免必须刷新页面才能得到 shareToken。
@@ -81,12 +101,15 @@ async function handleVerify() {
     router.push({
       path: redirect.value || '/h5/me',
       query: {
-        id: String(h5Store.archiveId || route.params.id),
+        id: String(h5Store.archiveId || archiveId.value),
         ...(shareToken ? { shareToken } : {})
       }
     })
   } catch (error) {
-    errorMessage.value = error?.message || '身份验证失败，请重试'
+    const message = typeof error === 'string' ? error : error?.message;
+    errorMessage.value = !message || message === 'error' || message.includes('身份证后四位')
+      ? '身份证后四位错误，请重新输入'
+      : message;
   }
 }
 </script>

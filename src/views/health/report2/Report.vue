@@ -1,10 +1,11 @@
 <template>
     <div class="app-container">
-        <el-button type="primary" class="print" :icon="Printer" @click="handlePrint">打印</el-button>
+        <el-button type="primary" class="print" :icon="Printer" :disabled="psychLoading" @click="handlePrint">打印</el-button>
         <button ref="printButtonRef" :style="{ display: 'none' }" v-print="print">print</button>
         <div class="report-content" id="printMe">
             <ReportCover :user="userInfo" />
             <ReportIntroduction />
+            <ReportPsychSummary :summary="psychSummary" :trend="psychTrend" :insight="psychInsight" />
 
             <component v-for="item in sortedComponents" :is="item.component" :key="item.name" :data="item.data"
                 :userDefault="false" :gender="getGenderStringLabel(userInfo.gender)" />
@@ -18,6 +19,7 @@
 <script setup>
 import { getArchiveById } from "@/api/health/archive";
 import { getHistoryInfo } from '@/api/health/history';
+import { getStressFatigueReport, listStressFatigueRecord } from '@/api/health/stressFatigue';
 import { PRINT_ENDING, PRINT_PREPARE } from "@/constants/bus_constants";
 import useTagsViewStore from '@/store/modules/tagsView';
 import { getGenderStringLabel } from '@/utils';
@@ -46,6 +48,8 @@ import { ref } from "vue";
 import ReportAi from './components/ReportAi.vue';
 import ReportCover from './components/ReportCover.vue';
 import ReportIntroduction from './components/ReportIntroduction.vue';
+import ReportPsychSummary from './components/ReportPsychSummary.vue';
+import { buildPsychReportData, extractPsychAiInsight } from './psychSummary.js';
 
 const tagsViewStore = useTagsViewStore()
 const { proxy } = getCurrentInstance();
@@ -55,6 +59,10 @@ const id = ref(null)
 const userInfo = ref({})
 const data = ref({})
 const printButtonRef = ref(null);
+const psychSummary = ref(null);
+const psychTrend = ref([]);
+const psychInsight = ref(null);
+const psychLoading = ref(false);
 
 const props = defineProps({
     enableAi: {
@@ -68,6 +76,7 @@ provide('enableAi', props.enableAi);
 const print = {
     id: 'printMe',
     popTitle: '',
+    extraHead: '<style>@page { size: A4; }</style>',
     closeCallback: () => {
         handleAfterPrint()
     }
@@ -80,10 +89,37 @@ onMounted(() => {
         archiveId: archiveId
     }
     getArchiveInfo(archiveId)
+    loadPsychReport(archiveId)
     getHistoryInfo(query).then((response) => {
         data.value = response.data;
     })
 });
+
+async function loadPsychReport(archiveId) {
+    psychLoading.value = true
+    psychSummary.value = null
+    psychTrend.value = []
+    psychInsight.value = null
+    try {
+        const response = await listStressFatigueRecord({ archiveId, pageNum: 1, pageSize: 20 })
+        const report = buildPsychReportData(response.rows, archiveId)
+        if (!report) return
+        psychSummary.value = report.summary
+        psychTrend.value = report.trend
+        if (report.checkupId) {
+            try {
+                const detail = await getStressFatigueReport(report.checkupId)
+                psychInsight.value = extractPsychAiInsight(detail, archiveId)
+            } catch (error) {
+                console.warn('AI 心理评测摘要加载失败', error)
+            }
+        }
+    } catch (error) {
+        console.warn('AI 心理评测历史记录加载失败', error)
+    } finally {
+        psychLoading.value = false
+    }
+}
 
 function getArchiveInfo(archieId) {
     getArchiveById(archieId).then((response) => {

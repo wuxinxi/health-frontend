@@ -31,7 +31,7 @@
           <template v-if="record.result">
             <template v-for="(item, index) in parseResult(record.result)" :key="index">
               <div class="result-item">
-                <span class="result-label">{{ $t(item.key) }}</span>
+                <span v-if="item.key" class="result-label">{{ $t(item.key) }}</span>
                 <span class="result-value">{{ item.value }}{{ item.unit }}</span>
               </div>
             </template>
@@ -202,10 +202,11 @@ function parseResult(result) {
   try {
     if (!result) return [];
     const parsed = JSON.parse(result);
-    return Array.isArray(parsed) ? parsed : [];
+    if (Array.isArray(parsed)) return parsed;
+    return [{ key: '', value: String(result).trim(), unit: '' }];
   } catch (error) {
-    console.error('Failed to parse result:', error);
-    return [];
+    // rPPG 新记录的 content 是可直接阅读的综合结论，不再强制包装成指标 JSON。
+    return [{ key: '', value: String(result).trim(), unit: '' }];
   }
 }
 

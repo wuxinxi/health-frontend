@@ -81,7 +81,7 @@
         <div class="behavior-item"><span>最长闭眼时长</span><strong>{{ behavior.maxCloseEye }}</strong><small>可信度 {{ behavior.maxCloseEyeConf }}</small></div>
         <div class="behavior-item"><span>长闭眼事件</span><strong>{{ behavior.longCloseEvent }}</strong><small>可信度 {{ behavior.longCloseEventConf }}</small></div>
         <div class="behavior-item"><span>嘴部张开占比</span><strong>{{ behavior.mouthOpen }}</strong><small>可信度 {{ behavior.mouthOpenConf }}</small></div>
-        <div class="behavior-item"><span>疑似哈欠事件</span><strong>{{ behavior.yawnEvent }}</strong><small>可信度 {{ behavior.yawnEventConf }}</small></div>
+        <div v-if="behavior.yawnEvent" class="behavior-item"><span>疑似哈欠事件</span><strong>{{ behavior.yawnEvent }}</strong><small>可信度 {{ behavior.yawnEventConf }}</small></div>
         <div class="behavior-item"><span>正面朝向占比</span><strong>{{ behavior.frontalFace }}</strong><small>可信度 {{ behavior.frontalFaceConf }}</small></div>
         <div class="behavior-item"><span>头姿稳定性</span><strong>{{ behavior.headStability }}</strong><small>可信度 {{ behavior.headStabilityConf }}</small></div>
       </div>

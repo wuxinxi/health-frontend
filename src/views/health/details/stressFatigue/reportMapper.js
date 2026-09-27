@@ -101,9 +101,13 @@ const profileForDisplay = (profile) => {
   }
 }
 
+const profileValue = (profile, key) => finite(
+  asArray(profile?.dimensions).find(item => item?.key === key)?.value
+)
+
 /**
  * 把管理端和 H5 共用的压力/疲劳报告响应映射为展示模型。
- * 原始问卷仅参与评估字段回退，不作为页面展示区块返回。
+ * 视频/生理观察与问卷自评分别返回，问卷不能回退为观察结论。
  */
 export function mapStressFatigueReport(data = {}, analysisResult, session, fallbackTime = '') {
   const storedReport = unwrapReport(data.reportJson)
@@ -112,6 +116,7 @@ export function mapStressFatigueReport(data = {}, analysisResult, session, fallb
   const physiology = mergeObjects(parseJson(data.physiologyJson), report.physiology)
   const behavior = mergeObjects(parseJson(data.behaviorJson), report.facialBehavior)
   const questionnaire = mergeObjects(parseJson(data.questionnaireJson), report.questionnaire)
+  const questionnaireSkipped = questionnaire.status === 'SKIPPED'
   const assessment = mergeObjects(report.assessment)
   const visual = mergeObjects(
     parseJson(data.visualAssessmentJson),
@@ -128,6 +133,7 @@ export function mapStressFatigueReport(data = {}, analysisResult, session, fallb
   const pulseAmplitude = metrics.pulseAmplitude || {}
   const eye = behavior.eye || {}
   const mouth = behavior.mouth || {}
+  const yawnCount = finite(mouth.suspectedYawnCount, data.suspectedYawnCount)
   const headPose = behavior.headPose || {}
   const quality = report.capture?.quality || {}
   const trend = (physiology.trend?.series || []).find(item => item.key === 'heart_rate')
@@ -177,18 +183,23 @@ export function mapStressFatigueReport(data = {}, analysisResult, session, fallb
         level: assessment.fatigue?.level || data.fatigueLevel || '暂不可用'
       },
       features: [
-        { label: '眼部疲劳表现', value: finite(visual.eyeFatigue?.score, data.eyeFatigueScore) },
-        { label: '表情紧张表现', value: finite(visual.expressionTension?.score, data.expressionTensionScore) },
-        { label: '帧间姿态一致性', value: finite(visual.motionStability?.score, data.motionStabilityScore) },
-        { label: '外观警觉表现', value: finite(visual.alertness?.score, data.alertnessScore) }
+        { label: '眼部疲劳表现', value: finite(visual.eyeFatigue?.score, data.eyeFatigueScore, profileValue(burden, 'eyeFatigue')) },
+        { label: '表情紧张表现', value: finite(visual.expressionTension?.score, data.expressionTensionScore, profileValue(burden, 'expressionTension')) },
+        { label: '帧间姿态一致性', value: finite(visual.motionStability?.score, data.motionStabilityScore, profileValue(capability, 'motionStability')) },
+        { label: '外观警觉表现', value: finite(visual.alertness?.score, data.alertnessScore, profileValue(capability, 'alertness')) }
       ],
       radarData: [
-        finite(visual.eyeFatigue?.score, data.eyeFatigueScore),
-        finite(visual.alertness?.score, data.alertnessScore),
-        finite(visual.motionStability?.score, data.motionStabilityScore),
-        finite(visual.expressionTension?.score, data.expressionTensionScore)
+        finite(visual.eyeFatigue?.score, data.eyeFatigueScore, profileValue(burden, 'eyeFatigue')),
+        finite(visual.alertness?.score, data.alertnessScore, profileValue(capability, 'alertness')),
+        finite(visual.motionStability?.score, data.motionStabilityScore, profileValue(capability, 'motionStability')),
+        finite(visual.expressionTension?.score, data.expressionTensionScore, profileValue(burden, 'expressionTension'))
       ],
       hrSeries: trendValues,
+      selfReport: {
+        statusLabel: questionnaireSkipped ? '' : (questionnaire.stateLabel || data.questionnaireStateLabel || ''),
+        totalScore: questionnaireSkipped ? null : finite(questionnaire.totalScore, data.questionnaireTotalScore),
+        maxScore: questionnaireSkipped ? null : finite(questionnaire.maxScore, data.questionnaireMaxScore)
+      },
       telemetry: {
         signalQuality: percent(physiology.signalQualityScore ?? data.signalQualityScore),
         faceDetection: percent(quality.faceDetectionRatio),
@@ -232,7 +243,8 @@ export function mapStressFatigueReport(data = {}, analysisResult, session, fallb
         maxCloseEye: formatValue(finite(eye.longestClosureMs, data.longestEyeClosureMs), ' ms'), maxCloseEyeConf: formatConfidence(behavior.confidence ?? data.behaviorConfidence),
         longCloseEvent: formatValue(finite(eye.longClosureCount, data.longEyeClosureCount), ' 次', 0), longCloseEventConf: formatConfidence(behavior.confidence ?? data.behaviorConfidence),
         mouthOpen: formatValue(finite(percent(mouth.mouthOpenRatio), data.mouthOpenPercent), '%'), mouthOpenConf: formatConfidence(behavior.confidence ?? data.behaviorConfidence),
-        yawnEvent: formatValue(finite(mouth.suspectedYawnCount, data.suspectedYawnCount), ' 次', 0), yawnEventConf: formatConfidence(behavior.confidence ?? data.behaviorConfidence),
+        yawnEvent: yawnCount !== null && yawnCount > 0 ? formatValue(yawnCount, ' 次', 0) : '',
+        yawnEventConf: formatConfidence(behavior.confidence ?? data.behaviorConfidence),
         frontalFace: formatValue(finite(percent(headPose.frontalRatio), data.frontalRatioPercent), '%'), frontalFaceConf: formatConfidence(behavior.confidence ?? data.behaviorConfidence),
         headStability: formatValue(percent(headPose.stabilityScore ?? data.headPoseStabilityScore), ' 分'), headStabilityConf: formatConfidence(behavior.confidence ?? data.behaviorConfidence)
       },
@@ -251,10 +263,11 @@ export function mapStressFatigueReport(data = {}, analysisResult, session, fallb
       basis,
       advice: assessment.overall?.suggestion || comprehensive.autonomicObservation || '',
       assessment: {
-        statusLabel: comprehensive.statusLabel || questionnaire.stateLabel || assessment.overall?.validityStatus || '暂不可用',
-        summary: comprehensive.summary || assessment.overall?.conclusion || data.conclusion || '',
+        statusCode: comprehensive.statusCode || 'INSUFFICIENT_EVIDENCE',
+        statusLabel: comprehensive.statusLabel || '证据不足',
+        summary: comprehensive.summary || '本次没有形成可靠的可见状态观察，建议复测。',
         autonomicObservation: comprehensive.autonomicObservation || '',
-        dailyManifestations: comprehensive.dailyManifestations || '',
+        dailyManifestations: questionnaireSkipped ? '' : (comprehensive.dailyManifestations || ''),
         lifestyleAdvice,
         disclaimer: assessment.disclaimer || data.disclaimer || ''
       },

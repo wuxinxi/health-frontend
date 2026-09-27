@@ -6,18 +6,18 @@
       </button>
       <div>
         <h1>{{ $t('route.stressFatigue') }}</h1>
-        <p>rPPG 多模态健康参考报告</p>
+        <p>身心状态健康参考报告</p>
       </div>
     </header>
 
-    <section class="history-section" v-loading="listLoading">
-      <div class="section-heading">
+    <details class="history-section" v-loading="listLoading">
+      <summary class="section-heading">
         <div>
           <span class="eyebrow">HISTORY</span>
-          <h2>检测记录</h2>
+          <h2>检测记录 <span class="history-hint">点击切换</span></h2>
         </div>
         <span v-if="records.length" class="record-count">最近 {{ records.length }} 次</span>
-      </div>
+      </summary>
 
       <div v-if="records.length" class="record-scroller">
         <button
@@ -37,11 +37,21 @@
         </button>
       </div>
       <el-empty v-else-if="!listLoading" description="暂无压力与疲劳检测记录" :image-size="72" />
-    </section>
+    </details>
 
     <main v-if="records.length" class="report-shell" v-loading="detailLoading">
       <div v-if="reportData" class="report-content">
         <div class="report-time">报告时间：{{ formatDateTime(reportTime) }}</div>
+        <ReportOverview :report="reportData" />
+        <ResidentSpectrum :spectrum="reportData.spectrum" />
+        <ResidentStateStory :report="reportData" />
+        <SelfReportSummary :self-report="reportData.selfReport" />
+
+        <div class="detail-heading">
+          <span>DETAILED REPORT</span>
+          <h2>专业数据与详细依据</h2>
+          <p>以下保留测量数据、观察依据和完整建议</p>
+        </div>
 
         <div class="summary-grid">
           <VitalSignal :heart-rate="reportData.heartRate" />
@@ -72,7 +82,7 @@
 
 <script setup>
 import { ArrowLeft } from '@element-plus/icons-vue'
-import { onMounted, ref } from 'vue'
+import { onBeforeUnmount, onMounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { getStressFatigueRecentList, getStressFatigueReport } from '@/api/health/h5'
 import { mapStressFatigueReport } from '@/views/health/details/stressFatigue/reportMapper'
@@ -86,6 +96,10 @@ import ConsensusTable from '@/views/health/details/stressFatigue/components/Cons
 import StateSpectrum from '@/views/health/details/stressFatigue/components/StateSpectrum.vue'
 import AssessmentSummary from '@/views/health/details/stressFatigue/components/AssessmentSummary.vue'
 import AppReportSections from '@/views/health/details/stressFatigue/components/AppReportSections.vue'
+import ReportOverview from '@/views/health/details/stressFatigue/components/ReportOverview.vue'
+import ResidentSpectrum from '@/views/health/details/stressFatigue/components/ResidentSpectrum.vue'
+import ResidentStateStory from '@/views/health/details/stressFatigue/components/ResidentStateStory.vue'
+import SelfReportSummary from '@/views/health/details/stressFatigue/components/SelfReportSummary.vue'
 
 const router = useRouter()
 const records = ref([])
@@ -95,6 +109,7 @@ const reportTime = ref('')
 const detailError = ref('')
 const listLoading = ref(true)
 const detailLoading = ref(false)
+let latestReportRequest = 0
 
 const metric = (value, unit = '') => {
   const number = Number(value)
@@ -111,11 +126,13 @@ const formatDateTime = (value) => {
 
 const loadReport = async (checkupId) => {
   if (!checkupId) return
+  const requestId = ++latestReportRequest
   detailLoading.value = true
   detailError.value = ''
   reportData.value = null
   try {
     const response = await getStressFatigueReport(checkupId)
+    if (requestId !== latestReportRequest) return
     if (response.code !== 200 || !response.record) {
       detailError.value = response.msg || '未找到检测报告'
       return
@@ -124,10 +141,11 @@ const loadReport = async (checkupId) => {
     reportTime.value = mapped.reportTime
     reportData.value = mapped.reportData
   } catch (error) {
+    if (requestId !== latestReportRequest) return
     console.error('Failed to load H5 stress-fatigue report', error)
     detailError.value = '报告加载失败，请稍后重试'
   } finally {
-    detailLoading.value = false
+    if (requestId === latestReportRequest) detailLoading.value = false
   }
 }
 
@@ -153,6 +171,10 @@ onMounted(async () => {
   } finally {
     listLoading.value = false
   }
+})
+
+onBeforeUnmount(() => {
+  latestReportRequest += 1
 })
 </script>
 
@@ -216,7 +238,6 @@ onMounted(async () => {
 }
 
 .history-section {
-  min-height: 120px;
   padding: 16px;
   border: 1px solid var(--rppg-border);
   border-radius: var(--rppg-radius);
@@ -227,12 +248,24 @@ onMounted(async () => {
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
-  margin-bottom: 13px;
+  cursor: pointer;
+  list-style: none;
+
+  &::-webkit-details-marker { display: none; }
 
   h2 {
     margin: 2px 0 0;
     font-size: 18px;
   }
+}
+
+.history-section[open] .section-heading { margin-bottom: 13px; }
+.history-hint { margin-left: 6px; font-size: 11px; color: #617887; font-weight: normal; }
+.detail-heading {
+  padding: 20px 4px 4px;
+  span { color: #0088a8; font-size: 10px; letter-spacing: 2px; }
+  h2 { margin: 6px 0; font-size: 21px; }
+  p { margin: 0; font-size: 12px; color: #617887; line-height: 1.7; }
 }
 
 .eyebrow,

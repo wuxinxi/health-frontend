@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>报告页首对齐检查</title>
+  <style>
+    body { margin: 0; font-family: Arial, "PingFang SC", "Microsoft YaHei", sans-serif; }
+    #app > div { display: flex; flex-direction: column; align-items: center; }
+  </style>
+</head>
+<body>
+  <div id="app"></div>
+  <pre id="layout-result">LAYOUT_PENDING</pre>
+  <script type="module">
+    import { createApp, h } from 'vue'
+    import ElementPlus from 'element-plus'
+    import 'element-plus/dist/index.css'
+    import i18n from '../src/language'
+    import ReportElement from '../src/views/health/report2/components/ReportElement.vue'
+    import ReportPsychSummary from '../src/views/health/report2/components/ReportPsychSummary.vue'
+
+    createApp({ render: () => h('div', [
+      h(ReportElement, {
+        title: '尿酸检查',
+        descriptionItems: [{ value: '2025-10-13 09:15:47' }, { label: '尿酸', value: '356.93', unit: 'μmol/L', status: 0 }],
+        latestData: {},
+        showHistoryTrend: false
+      }),
+      h(ReportPsychSummary, {
+        summary: { measuredAt: '2026-09-25T12:35:32.000+08:00', heartRate: 77, stress: '中等', fatigue: '中等' },
+        trend: [],
+        insight: null
+      })
+    ]) }).use(ElementPlus).use(i18n).mount('#app')
+
+    requestAnimationFrame(() => {
+      const reference = document.querySelector('.report-container')
+      const psych = document.querySelector('.psych-report-page')
+      const offset = (element, container) => {
+        const rect = element.getBoundingClientRect()
+        const page = container.getBoundingClientRect()
+        return { left: Math.round(rect.left - page.left), top: Math.round(rect.top - page.top), right: Math.round(page.right - rect.right) }
+      }
+      const referenceTitle = offset(reference.querySelector('.checkup-title'), reference)
+      const psychTitle = offset(psych.querySelector('h1'), psych)
+      const referenceTime = offset(reference.querySelector('.text-muted'), reference)
+      const psychTime = offset(psych.querySelector('.measurement-time'), psych)
+      const psychPanel = offset(psych.querySelector('.summary-panel'), psych)
+      const aligned = Math.abs(referenceTitle.left - psychTitle.left) <= 2
+        && Math.abs(referenceTitle.top - psychTitle.top) <= 2
+        && Math.abs(referenceTime.right - psychTime.right) <= 2
+        && Math.abs(referenceTime.top - psychTime.top) <= 2
+        && Math.abs(referenceTitle.left - psychPanel.left) <= 2
+      document.getElementById('layout-result').textContent = `${aligned ? 'LAYOUT_PASS' : 'LAYOUT_FAIL'} ${JSON.stringify({ referenceTitle, psychTitle, referenceTime, psychTime, psychPanel })}`
+    })
+  </script>
+</body>
+</html>

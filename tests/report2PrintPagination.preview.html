@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>报告打印分页复现</title>
+  <style>
+    @page { size: A4; }
+    body { margin: 0; font-family: Arial, "PingFang SC", "Microsoft YaHei", sans-serif; }
+    .report-content { width: 100%; display: flex; flex-direction: column; justify-content: center; align-items: center; }
+  </style>
+</head>
+<body>
+  <div id="app"></div>
+  <script type="module">
+    import { createApp, h, withDirectives, resolveDirective } from 'vue'
+    import print from 'vue3-print-nb'
+    import '../src/assets/styles/print.css'
+    import ReportCover from '../src/views/health/report2/components/ReportCover.vue'
+    import ReportIntroduction from '../src/views/health/report2/components/ReportIntroduction.vue'
+    import ReportPsychSummary from '../src/views/health/report2/components/ReportPsychSummary.vue'
+
+    const app = createApp({
+      render() {
+        return h('div', [
+          withDirectives(h('button', { type: 'button' }, '打印复现报告'), [[resolveDirective('print'), { id: 'printMe', popTitle: '', extraHead: '<style>@page { size: A4; }</style>' }]]),
+          h('div', { id: 'printMe', class: 'report-content' }, [
+            h(ReportCover, { user: { name: '测试', gender: 1, birthday: '2000-01-01', selfPhone: '' } }),
+            h(ReportIntroduction),
+            h(ReportPsychSummary, {
+              summary: { measuredAt: '2026-09-25T12:35:32.000+08:00', heartRate: 77, stress: '中等', fatigue: '中等' },
+              trend: [],
+              insight: {
+                status: '需复测',
+                summary: '本次影像或脉搏信号不足，暂无法形成可靠的状态观察，建议复测。',
+                context: '您近期较常报告生活和家庭压力、紧张感与身体紧绷不适；这些感受可能影响专注与放松能力。',
+                advice: [
+                  '【生活方式调整】建议每日设置两个无屏幕休整段（如上午10:30、下午3:30），每次10分钟：关闭设备，闭眼深呼吸或望远处绿植。',
+                  '【运动与身心放松】推荐每日傍晚进行10分钟腹式呼吸和肩颈舒缓操。',
+                  '【饮食调理建议】建议晚餐避免高脂高糖，19:00前完成进食。',
+                  '【短期目标】连续7天记录休整前后的精神状态和睡眠变化。'
+                ]
+              }
+            })
+          ])
+        ])
+      }
+    })
+    app.use(print)
+    app.mount('#app')
+  </script>
+</body>
+</html>
