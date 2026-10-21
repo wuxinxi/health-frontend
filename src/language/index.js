@@ -156,6 +156,10 @@ export function checkTypeLabel(item) {
       return i18n.global.t('route.lung')
     case CHECK_TYPE.STRESS_FATIGUE:
       return i18n.global.t('route.stressFatigue')
+    case CHECK_TYPE.PRE_SHIFT:
+      return i18n.global.t('route.preShift')
+    case CHECK_TYPE.ALCOHOL:
+      return i18n.global.t('route.alcohol')
   }
   return item;
 }

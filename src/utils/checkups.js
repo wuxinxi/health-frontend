@@ -1,5 +1,6 @@
 import { getIndicatorRange } from '@/config/indicatorRanges'
 import i18n, { symptomLabel } from '@/language'
+import { getAlcoholLevel } from '@/utils/alcohol'
 
 export function getContentSummary(content) {
   if (!content) return ''
@@ -11,7 +12,7 @@ export function getContentSummary(content) {
           return handleMediaDiagnosis(item)
         }
         const key = i18n.global.t(item.key) || item.key
-        const value = item.value || ''
+        const value = item.value ?? ''
         const unit = item.unit || ''
         return `${key}: ${value}${unit}`
       })
@@ -63,6 +64,19 @@ export function getContentStatus(content, checkType, gender) {
 
 // 先根据后端的 status 判断，再根据 content 判断
 export function getContentStatusClass(row) {
+  if (row.checkType === 'ALCOHOL') {
+    try {
+      const content = typeof row.content === 'string' ? JSON.parse(row.content) : row.content
+      const value = Array.isArray(content) ? content.find(item => item.key === 'views.alcohol.value')?.value : null
+      const level = getAlcoholLevel(value)
+      return {
+        'content-normal': level === 'below20',
+        'content-high': level === 'from20to80' || level === 'atLeast80',
+      }
+    } catch {
+      return {}
+    }
+  }
   const statusCode = row.status
   if (statusCode !== null && statusCode !== undefined && statusCode !== 2) {
     const status = statusCode === 0 ? 'normal' : 'low'

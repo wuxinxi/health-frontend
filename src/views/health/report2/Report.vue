@@ -43,6 +43,7 @@ import WhrHistory from '@/views/health/history/components/WhrHistory.vue';
 import Ad8History from '@/views/health/history/components/Ad8History.vue';
 import MmseHistory from '@/views/health/history/components/MmseHistory.vue';
 import LungHistory from '@/views/health/history/components/LungHistory.vue';
+import AlcoholHistory from '@/views/health/history/components/AlcoholHistory.vue';
 import { Printer } from '@element-plus/icons-vue';
 import { ref } from "vue";
 import ReportAi from './components/ReportAi.vue';
@@ -155,6 +156,7 @@ const handleAfterPrint = () => {
 
 
 const componentDataMap = [
+    { name: 'AlcoholHistory', listKey: 'alcoholCheckupList', component: AlcoholHistory },
     { name: 'BfHistory', listKey: 'bfCheckupList', component: BfHistory },
     { name: 'BpHistory', listKey: 'bpCheckupList', component: BpHistory },
     { name: 'VisionHistory', listKey: 'visionList', component: VisionHistory },

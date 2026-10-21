@@ -22,6 +22,11 @@
     <!-- <h2 style="display: flex; justify-content: center;">体检历史趋势</h2> -->
      <p></p>
     <UserInfoCard :user-info="userInfo" style="margin-bottom: 20px;" />
+    <el-card id="alcohol-history" class="history-card" shadow="hover"
+      v-if="data.alcoholCheckupList && data.alcoholCheckupList.length > 0">
+      <template #header><div class="card-header"><span>{{ $t('route.alcohol') }}</span></div></template>
+      <AlcoholHistory :data="data.alcoholCheckupList" />
+    </el-card>
     <el-card id="bf-history" class="history-card" shadow="hover"
       v-if="data.bfCheckupList && data.bfCheckupList.length > 0">
       <template #header>
@@ -196,6 +201,7 @@ import HemoglobinHistory from './components/HemoglobinHistory.vue';
 import RtcfHistory from './components/RtcfHistory.vue';
 import Spo2History from './components/Spo2History.vue';
 import TemperatureHistory from './components/TemperatureHistory.vue';
+import AlcoholHistory from './components/AlcoholHistory.vue';
 import UaHistory from './components/UaHistory.vue';
 import UrineHistory from './components/UrineHistory.vue';
 import VisionHistory from './components/VisionHistory.vue';
@@ -276,6 +282,10 @@ function handleScroll() {
 // 生成报告指示器数据
 function generateHistoryIndicators() {
   const indicators = [];
+
+  if (data.value.alcoholCheckupList && data.value.alcoholCheckupList.length > 0) {
+    indicators.push({ id: 'alcohol-history', name: i18n.global.t('route.alcohol') });
+  }
 
   if (data.value.bfCheckupList && data.value.bfCheckupList.length > 0) {
     indicators.push({ id: 'bf-history', name: i18n.global.t('route.bf') });

@@ -19,6 +19,8 @@ export const checkupTypeRoutes = {
   MMSE_SCREENING: '/medical/mmse', //MMSE复筛
   LUNG: '/medical/lung', //肺功能
   STRESS_FATIGUE: '/medical/stressFatigue', //心理评估
+  ALCOHOL: '/medical/alcohol', // 酒精检测
+  PRE_SHIFT: '/medical/preShift', // 岗前检测
   // 后续可以继续添加其他设备类型的路由
 }
 

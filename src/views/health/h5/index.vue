@@ -88,6 +88,8 @@ import whr_icon from '@/assets/h5/whr_icon.png';
 import screening_icon from '@/assets/h5/icon_elderly_screening.png';
 import lung_icon from '@/assets/h5/lung_icon.png';
 import multimodal_icon from '@/assets/h5/icon_multimodal.jpg';
+import alcohol_icon from '@/assets/h5/alcohol_icon.svg';
+import pre_shift_icon from '@/assets/h5/pre_shift_icon.svg';
 
 const currentLang = ref(getCurrentLang())
 const h5Store = useH5Store()
@@ -112,6 +114,8 @@ const healthItems = ref([
   { name: i18n.global.t('route.ad8'), icon: screening_icon, routePath: '/h5/me/ad8_screening' },
   { name: i18n.global.t('route.mmse'), icon: screening_icon, routePath: '/h5/me/mmse_screening' },
   { name: i18n.global.t('route.lung'), icon: lung_icon, routePath: '/h5/me/lung' },
+  { name: i18n.global.t('route.preShift'), icon: pre_shift_icon, routePath: '/h5/me/preShift' },
+  { name: i18n.global.t('route.alcohol'), icon: alcohol_icon, routePath: '/h5/me/alcohol' },
   { name: i18n.global.t('route.stressFatigue'), icon: multimodal_icon, routePath: '/h5/me/stress-fatigue' },
   { name: 'AI 报告', icon: ai_report_icon, routePath: '/h5/me/report' },
 ]);

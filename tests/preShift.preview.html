@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>岗前检测详情预览</title>
+    <style>
+      body {
+        margin: 0;
+        background: #f5f7fa;
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      }
+      #app {
+        max-width: 1600px;
+        margin: 0 auto;
+      }
+      .preview-toolbar {
+        padding: 14px 40px;
+        background: white;
+        border-bottom: 1px solid #e8edf3;
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        flex-wrap: wrap;
+        color: #64748b;
+        font-size: 13px;
+      }
+      .preview-toolbar a {
+        color: #2b7de9;
+        text-decoration: none;
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="preview-toolbar">
+      <strong>岗前检测详情 · 合成数据预览</strong
+      ><a href="?scenario=attention">异常结果</a
+      ><a href="?scenario=normal">全部正常</a
+      ><a href="?scenario=partial">部分项目</a
+      ><a href="?scenario=missing">全部缺失</a
+      ><a href="?scenario=history-error">历史失败</a
+      ><a href="?scenario=empty">无记录</a><a href="?scenario=error">加载失败</a
+      ><a href="?scenario=attention&lang=en_US">English</a>
+    </nav>
+    <div id="app"></div>
+    <script type="module">
+      import { createApp, h, ref } from 'vue'
+      import { createPinia } from 'pinia'
+      import { createRouter, createMemoryHistory } from 'vue-router'
+      import ElementPlus from 'element-plus'
+      import * as icons from '@element-plus/icons-vue'
+      import 'element-plus/dist/index.css'
+      import i18n from '/src/language/index.js'
+      import request from '/src/utils/request.js'
+      import PreShiftDetail from '/src/views/health/details/preShift/index.vue'
+
+      // 预览只使用合成数据，替换全部请求边界，不读取真实档案或发送到后端。
+      const options = new URLSearchParams(location.search)
+      const scenario = options.get('scenario') || 'attention'
+      if (options.get('lang') === 'en_US') i18n.global.locale.value = 'en_US'
+      const record = {
+        recordId: 11,
+        checkupId: 42,
+        archiveId: 7,
+        temperature: 36.6,
+        systolicPressure: 146,
+        diastolicPressure: 86,
+        heartRate: 76,
+        bloodOxygenSaturation: 94,
+        heartRate2: 79,
+        alcohol: '0.0',
+        measuredAt: '2026-10-21 08:20:36',
+        aiSuggestion:
+          '### 本次综合分析\n本次体温与酒精指标在参考范围内。收缩压偏高，血氧指标偏低，请结合复测结果进一步核对。\n\n- 查看各项指标的参考范围。\n- 对标记为异常的项目进行复测。',
+      }
+      if (scenario === 'normal')
+        Object.assign(record, {
+          systolicPressure: 118,
+          bloodOxygenSaturation: 98,
+          aiSuggestion:
+            '### 本次综合分析\n本次已提供的各项指标均在参考范围内。',
+        })
+      if (scenario === 'partial')
+        Object.assign(record, {
+          systolicPressure: null,
+          diastolicPressure: null,
+          heartRate: null,
+          aiSuggestion: '',
+        })
+      if (scenario === 'missing')
+        for (const key of [
+          'temperature',
+          'systolicPressure',
+          'diastolicPressure',
+          'heartRate',
+          'bloodOxygenSaturation',
+          'heartRate2',
+          'alcohol',
+          'aiSuggestion',
+        ])
+          record[key] = null
+      const history = Array.from({ length: 6 }, (_, index) => ({
+        ...record,
+        recordId: index + 1,
+        measuredAt: `2026-10-${15 + index} 08:20:00`,
+        temperature: 36.2 + index * 0.1,
+        systolicPressure: 116 + index * 4,
+        diastolicPressure: 74 + index,
+        bloodOxygenSaturation: 98 - (index % 3),
+        alcohol: '0',
+      }))
+      request.defaults.adapter = async (config) => {
+        const url = config.url || ''
+        if (scenario === 'error') throw new Error('Synthetic request failure')
+        if (scenario === 'history-error' && url.includes('/latest/list'))
+          throw new Error('Synthetic history failure')
+        let data
+        if (url.includes('/archive/'))
+          data = {
+            code: 200,
+            data: {
+              id: 7,
+              name: '张师傅',
+              gender: 0,
+              birthday: '1984-06-15',
+              selfPhone: '13800001234',
+              address: '某运输公司 · 城际运输车队',
+            },
+          }
+        else if (url.includes('/shift/info'))
+          data = { code: 200, data: scenario === 'empty' ? null : record }
+        else data = { code: 200, rows: history }
+        return {
+          data,
+          status: 200,
+          statusText: 'OK',
+          headers: {},
+          config,
+          request: {},
+        }
+      }
+      const router = createRouter({
+        history: createMemoryHistory(),
+        routes: [{ path: '/medical/preShift/:id', component: PreShiftDetail }],
+      })
+      const app = createApp({ render: () => h(PreShiftDetail) })
+      app.config.globalProperties.useDict = () => ({
+        sys_user_sex: ref([
+          { value: '0', label: '男' },
+          { value: '1', label: '女' },
+        ]),
+      })
+      for (const [name, icon] of Object.entries(icons))
+        app.component(name, icon)
+      app.use(createPinia()).use(ElementPlus).use(i18n).use(router)
+      await router.push('/medical/preShift/42')
+      await router.isReady()
+      app.mount('#app')
+    </script>
+  </body>
+</html>

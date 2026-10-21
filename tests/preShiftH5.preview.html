@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>岗检 H5 详情预览</title>
+    <style>
+      body {
+        margin: 0;
+        background: #f5f7fa;
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      }
+      #app {
+        max-width: 768px;
+        margin: 0 auto;
+      }
+      nav {
+        padding: 12px;
+        background: #fff;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        font-size: 12px;
+        color: #64748b;
+      }
+      a {
+        color: #2b7de9;
+        text-decoration: none;
+      }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <strong>岗检 H5 · 合成数据</strong>
+      <a href="?scenario=normal">正常 / 历史异常</a>
+      <a href="?scenario=partial">部分结果</a>
+      <a href="?scenario=empty">无记录</a>
+      <a href="?scenario=error">请求失败</a>
+      <a href="?lang=en_US">English</a>
+    </nav>
+    <div id="app"></div>
+    <script type="module">
+      import { createApp, h } from 'vue'
+      import { createPinia } from 'pinia'
+      import { createRouter, createMemoryHistory, RouterView } from 'vue-router'
+      import ElementPlus from 'element-plus'
+      import 'element-plus/dist/index.css'
+      import i18n from '/src/language/index.js'
+      import request from '/src/utils/request.js'
+      import PreShiftH5 from '/src/views/health/h5/detail/pre_shift_detail.vue'
+
+      // 预览替换所有网络请求，仅使用合成记录，不访问真实档案或真实后端。
+      const options = new URLSearchParams(location.search)
+      if (options.get('lang') === 'en_US') i18n.global.locale.value = 'en_US'
+      const latest = {
+        recordId: 2,
+        measuredAt: '2026-10-21 08:20:36',
+        temperature: 36.6,
+        systolicPressure: 118,
+        diastolicPressure: 76,
+        heartRate: 72,
+        bloodOxygenSaturation: 98,
+        heartRate2: 79,
+        alcohol: '000.0',
+        aiSuggestion: '### 本次综合分析\n本次已提供的各项指标均在参考范围内。',
+      }
+      if (options.get('scenario') === 'partial')
+        Object.assign(latest, {
+          systolicPressure: null,
+          diastolicPressure: null,
+          heartRate: null,
+          aiSuggestion: '',
+        })
+      const previous = {
+        ...latest,
+        recordId: 1,
+        measuredAt: '2026-10-20 08:10:00',
+        temperature: 35.2,
+        systolicPressure: 146,
+        bloodOxygenSaturation: 94,
+        alcohol: '20',
+        aiSuggestion:
+          '### 历史检测分析\n该轮体温偏低、收缩压偏高、血氧偏低，酒精达到饮酒阈值，请核对复测结果。',
+      }
+      request.defaults.adapter = async (config) => {
+        if (options.get('scenario') === 'error')
+          throw new Error('合成数据：请求失败')
+        return {
+          data: {
+            code: 200,
+            data: options.get('scenario') === 'empty' ? [] : [previous, latest],
+          },
+          status: 200,
+          statusText: 'OK',
+          headers: {},
+          config,
+          request: {},
+        }
+      }
+      const router = createRouter({
+        history: createMemoryHistory(),
+        routes: [
+          { path: '/h5/me/preShift', component: PreShiftH5 },
+          {
+            path: '/h5/me',
+            component: { template: '<p>已返回 H5 首页（合成预览）</p>' },
+          },
+        ],
+      })
+      const app = createApp({ render: () => h(RouterView) })
+      app.use(createPinia()).use(ElementPlus).use(i18n).use(router)
+      await router.push('/h5/me/preShift')
+      await router.isReady()
+      app.mount('#app')
+    </script>
+  </body>
+</html>

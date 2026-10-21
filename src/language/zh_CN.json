@@ -96,6 +96,7 @@
     "物联网血糖仪": "物联网血糖仪"
   },
   "route": {
+    "preShift": "岗前检测",
     "home": "首页",
     "profile": "个人信息",
     "healthChat": "健康智能助理",
@@ -104,6 +105,7 @@
     "reviewArchive": "查看档案",
     "bp": "血压",
     "temperature": "体温",
+    "alcohol": "酒精检测",
     "vision": "视力",
     "bf": "血脂",
     "whr": "腰臀比",
@@ -1251,6 +1253,21 @@
       "lightly": "轻度",
       "measurementAdvice": "建议在正常范围内测量，避免异常值。"
     },
+    "alcohol": {
+      "value": "酒精含量",
+      "referenceTitle": "含量分档",
+      "referenceDescription": "颜色按酒精含量分档显示，具体数值与单位以本次检测结果为准。",
+      "noData": "暂无酒精检测记录",
+      "loadError": "酒精检测记录加载失败",
+      "historyError": "历史趋势加载失败，请刷新重试",
+      "retry": "重新加载",
+      "levels": {
+        "below20": "低于 20",
+        "from20to80": "20 至不足 80",
+        "atLeast80": "80 及以上",
+        "unknown": "暂无有效读数"
+      }
+    },
     "idCard": "身份证",
     "name": "姓名",
     "phone": "手机号",
@@ -1988,5 +2005,37 @@
   },
   "ext": {
     "placeholderWaistline": "请输入腰围"
+  },
+  "preShift": {
+    "results": "本次岗检结果",
+    "attentionTitle": "{count} 项指标需关注",
+    "normalTitle": "已提供指标均在参考范围内",
+    "noResults": "暂无可判定的检测结果",
+    "summary": "已提供 {provided} 项检测 · {normal} 项指标在参考范围 · {missing} 项指标未提供",
+    "referenceHint": "按指标逐项判断，未提供结果不参与正常统计",
+    "reference": "参考范围",
+    "alcoholRanges": "20 ≤ x < 80：达到饮酒驾驶阈值\nx ≥ 80：达到醉酒驾驶阈值",
+    "trendProject": "趋势项目",
+    "loadError": "岗前检测详情加载失败",
+    "retry": "重新加载",
+    "profileError": "档案信息暂不可用，本轮检测结果仍可查看",
+    "historyError": "历史趋势暂不可用，本轮检测结果仍可查看",
+    "noHistory": "暂无历史岗检记录",
+    "noAi": "暂无 AI 综合分析，可先查看上方检测结果。",
+    "noData": "未找到本次岗检记录",
+    "selectRecord": "检测记录",
+    "latestRecord": "最新记录",
+    "historyRecord": "历史记录",
+    "h5HistoryHint": "最近 {count} 次岗检，可切换查看每轮完整结果",
+    "h5NoData": "暂无岗前检测记录",
+    "status": {
+      "normal": "正常",
+      "low": "偏低",
+      "high": "偏高",
+      "alcoholRisk": "达到饮酒阈值",
+      "alcoholHigh": "达到醉酒阈值",
+      "missing": "未提供",
+      "invalid": "数值无效"
+    }
   }
 }

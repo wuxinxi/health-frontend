@@ -21,6 +21,12 @@
 
     <UserInfoCard :user-info="userInfo" style="margin-bottom: 20px;" />
 
+    <el-card id="alcohol-history" class="history-card" shadow="hover"
+      v-if="data.alcoholCheckupList && data.alcoholCheckupList.length > 0">
+      <template #header><div class="card-header"><span>{{ $t('route.alcohol') }}</span></div></template>
+      <AlcoholHistory :data="data.alcoholCheckupList" />
+    </el-card>
+
     <el-card id="bf-history" class="history-card" shadow="hover"
       v-if="data.bfCheckupList && data.bfCheckupList.length > 0">
       <template #header>
@@ -248,6 +254,7 @@ import WhrHistory from '@/views/health/history/components/WhrHistory.vue';
 import Ad8History from '@/views/health/history/components/Ad8History.vue';
 import MmseHistory from '@/views/health/history/components/MmseHistory.vue';
 import LungHistory from '@/views/health/history/components/LungHistory.vue';
+import AlcoholHistory from '@/views/health/history/components/AlcoholHistory.vue';
 
 import { useRoute } from 'vue-router';
 const tagsViewStore = useTagsViewStore()
@@ -298,6 +305,10 @@ onMounted(async () => {
 // 生成报告指示器数据
 function generateHistoryIndicators() {
   const indicators = [];
+
+  if (data.value.alcoholCheckupList && data.value.alcoholCheckupList.length > 0) {
+    indicators.push({ id: 'alcohol-history', name: i18n.global.t('route.alcohol') });
+  }
 
   if (data.value.bfCheckupList && data.value.bfCheckupList.length > 0) {
     indicators.push({ id: 'bf-history', name: i18n.global.t('route.bf') });

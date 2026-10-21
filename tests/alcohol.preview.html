@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>酒精检测页面预览</title>
+  <style>body { margin: 0; background: #f5f7fa; font-family: sans-serif; } #app { margin: 0 auto; } @media print { body { background: white; } }</style>
+</head>
+<body>
+  <div id="app"></div>
+  <script type="module">
+    import { createApp, h, ref } from 'vue'
+    import { createPinia } from 'pinia'
+    import { createRouter, createMemoryHistory } from 'vue-router'
+    import ElementPlus from 'element-plus'
+    import print from 'vue3-print-nb'
+    import 'element-plus/dist/index.css'
+    import i18n from '/src/language/index.js'
+    import request from '/src/utils/request.js'
+    import H5Alcohol from '/src/views/health/h5/detail/alcohol_detail.vue'
+    import AlcoholDetail from '/src/views/health/details/alcohol/index.vue'
+    import AlcoholHistory from '/src/views/health/history/components/AlcoholHistory.vue'
+    import HealthReport from '/src/views/health/report2/Report.vue'
+
+    // 本地预览只使用合成数据，请求不会发送至后端。
+    const options = new URLSearchParams(location.search)
+    const mode = options.get('mode') || 'h5'
+    const scenario = options.get('scenario') || 'records'
+    if (options.get('lang') === 'en_US') i18n.global.locale.value = 'en_US'
+    const records = ['0.00', '19.99', '20.00', '79.99', '80.00'].map((value, index) => ({
+      recordId: index + 1, checkupId: index + 41, archiveId: 7, userId: 1,
+      value, unit: 'mg/100ml', measuredAt: `2026-10-${index + 12} 09:30:00`,
+      aiSuggestion: '',
+    }))
+    if (scenario === 'zero') records[4].value = '0.00'
+    if (scenario === 'invalid') records[4].value = ''
+    request.defaults.adapter = async config => {
+      if (scenario === 'error') throw new Error('Synthetic request failure')
+      const data = scenario === 'empty' ? [] : [...records].reverse()
+      const url = config.url || ''
+      const response = url.includes('/archive/')
+        ? { code: 200, data: { id: 7, name: '演示用户', gender: '0', birthday: '1990-01-01' } }
+        : url.includes('/manager/history/info') ? { code: 200, data: { alcoholCheckupList: records } }
+        : url.includes('/alcohol/info')
+          ? { code: 200, data: scenario === 'empty' ? null : records[4] }
+          : url.includes('/h5/') ? { code: 200, data } : { code: 200, rows: data }
+      return { data: response, status: 200, statusText: 'OK', headers: {}, config, request: {} }
+    }
+    const component = mode === 'h5' ? H5Alcohol : mode === 'detail' ? AlcoholDetail : mode === 'report' ? HealthReport : AlcoholHistory
+    const app = createApp({ render: () => h(component, { data: records, userDefault: mode !== 'report-section', enableAi: false }) })
+    app.config.globalProperties.useDict = () => ({ sys_user_sex: ref([{value: '0', label: '男'}, {value: '1', label: '女'}]) })
+    app.use(createPinia()).use(ElementPlus).use(i18n).use(print)
+    const router = createRouter({ history: createMemoryHistory(), routes: [{ path: '/medical/alcohol/:id', component: AlcoholDetail }] })
+    app.use(router)
+    await router.push('/medical/alcohol/45')
+    if (mode === 'h5') document.querySelector('#app').style.maxWidth = '430px'
+    app.mount('#app')
+  </script>
+</body>
+</html>

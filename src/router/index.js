@@ -160,6 +160,18 @@ export const constantRoutes = [
         meta: { title: getString('route.temperature'), icon: 'user' },
       },
       {
+        path: 'alcohol/:id(\\d+)', // 酒精检测
+        component: () => import('@/views/health/details/alcohol/index.vue'),
+        name: 'MedicalAlcoholDetail',
+        meta: { title: getString('route.alcohol'), icon: 'user' },
+      },
+      {
+        path: 'preShift/:id(\\d+)', // 岗前检测
+        component: () => import('@/views/health/details/preShift/index.vue'),
+        name: 'MedicalPreShiftDetail',
+        meta: { title: getString('route.preShift'), icon: 'user' },
+      },
+      {
         path: 'vision/:id(\\d+)', // 视力
         component: () => import('@/views/health/details/vision/index'),
         name: 'MedicalVisionDetail',
@@ -323,6 +335,16 @@ const h5Routes = [
       {
         path: 'me/temperature',
         component: () => import('@/views/health/h5/detail/temperature_detail'),
+        hidden: true,
+      },
+      {
+        path: 'me/alcohol',
+        component: () => import('@/views/health/h5/detail/alcohol_detail.vue'),
+        hidden: true,
+      },
+      {
+        path: 'me/preShift',
+        component: () => import('@/views/health/h5/detail/pre_shift_detail.vue'),
         hidden: true,
       },
       {

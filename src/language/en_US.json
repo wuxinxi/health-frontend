@@ -102,6 +102,7 @@
     "AI望颜观舌": "AI-assisted Facial and Tongue Diagnosis"
   },
   "route": {
+    "preShift": "Pre-shift assessment",
     "home": "Home",
     "profile": "Profile",
     "healthChat": "Health AI Assistant",
@@ -110,6 +111,7 @@
     "reviewArchive": "Review archive",
     "bp": "Blood pressure",
     "temperature": "Temperature",
+    "alcohol": "Alcohol Test",
     "vision": "Vision",
     "bf": "Blood fat",
     "whr": "Waist to hip ratio",
@@ -1253,6 +1255,21 @@
       "moderate": "Moderate",
       "lightly": "Lightly"
     },
+    "alcohol": {
+      "value": "Alcohol Content",
+      "referenceTitle": "Content Band",
+      "referenceDescription": "Colors indicate alcohol content bands. Refer to the measured value and unit for this test.",
+      "noData": "No alcohol test records yet",
+      "loadError": "Unable to load alcohol test records",
+      "historyError": "Unable to load the trend. Please refresh and try again.",
+      "retry": "Try Again",
+      "levels": {
+        "below20": "Below 20",
+        "from20to80": "20 to below 80",
+        "atLeast80": "80 or above",
+        "unknown": "No valid reading"
+      }
+    },
     "idCard": "ID Card",
     "name": "Name",
     "phone": "Phone",
@@ -1982,5 +1999,37 @@
   },
   "ext": {
     "placeholderWaistline": "Enter waistline"
+  },
+  "preShift": {
+    "results": "Pre-shift results",
+    "attentionTitle": "{count} indicators need attention",
+    "normalTitle": "Available indicators are within range",
+    "noResults": "No results available for assessment",
+    "summary": "{provided} tests provided · {normal} indicators in range · {missing} indicators not provided",
+    "referenceHint": "Each indicator is assessed separately; missing values are excluded",
+    "reference": "Reference",
+    "alcoholRanges": "20 ≤ x < 80: drink-driving threshold\nx ≥ 80: drunk-driving threshold",
+    "trendProject": "Trend",
+    "loadError": "Unable to load pre-shift details",
+    "retry": "Reload",
+    "profileError": "Profile unavailable. The current results remain visible.",
+    "historyError": "History unavailable. The current results remain visible.",
+    "noHistory": "No pre-shift history available",
+    "noAi": "No AI assessment yet. See the results above.",
+    "noData": "Pre-shift record not found",
+    "selectRecord": "Test record",
+    "latestRecord": "Latest",
+    "historyRecord": "History",
+    "h5HistoryHint": "Last {count} sessions. Select a session to view its full results",
+    "h5NoData": "No pre-shift records yet",
+    "status": {
+      "normal": "Normal",
+      "low": "Low",
+      "high": "High",
+      "alcoholRisk": "Drink-driving threshold",
+      "alcoholHigh": "Drunk-driving threshold",
+      "missing": "Not provided",
+      "invalid": "Invalid value"
+    }
   }
 }
