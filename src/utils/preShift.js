@@ -1,3 +1,4 @@
+import { preShiftSkipped } from './preShiftSkipped.js'
 import { getAlcoholLevel, parseAlcoholValue } from './alcohol.js'
 
 // 岗检沿用 App 的参考范围；普通体检的体温范围不受此配置影响。
@@ -85,6 +86,9 @@ export const PRE_SHIFT_STATUS_TYPES = {
   alcoholHigh: 'danger',
   missing: 'info',
   invalid: 'warning',
+  review: 'warning',
+  unavailable: 'info',
+  skipped: 'info',
 }
 
 /** 严格区分缺失、无效及真实的 0，酒精零值不能被当成未检测。 */
@@ -124,34 +128,62 @@ export function getPreShiftMetricStatus(value, metric) {
   return 'normal'
 }
 
-/** 聚合展示模型；接口没有项目配置时，空项目仅标“未提供”，不推断为未启用。 */
+/** 仅实际生理指标参与异常汇总；心理参考和跳过项不计正常、异常或待复核。空项目保持未提供显示。 */
 export function buildPreShiftResults(record = {}) {
+  const skipped = preShiftSkipped(record)
+  const projectKeys = {
+    temperature: 'TEMPERATURE',
+    pressure: 'BLOOD_PRESSURE',
+    oxygen: 'BLOOD_OXYGEN',
+    alcohol: 'ALCOHOL',
+  }
   const groups = PRE_SHIFT_GROUPS.map((group) => ({
     ...group,
+    skipped:
+      skipped.has(projectKeys[group.key]) &&
+      group.metrics.every((metric) => record?.[metric.key] == null),
     metrics: group.metrics.map((metric) => {
       const raw = record?.[metric.key]
       const value = parsePreShiftValue(raw)
       return {
         ...metric,
         value,
-        status: getPreShiftMetricStatus(raw, metric),
+        status:
+          skipped.has(projectKeys[group.key]) &&
+          group.metrics.every((item) => record?.[item.key] == null)
+            ? 'skipped'
+            : getPreShiftMetricStatus(raw, metric),
         display: value === null ? '—' : String(value),
       }
     }),
   }))
   const metrics = groups.flatMap((group) => group.metrics)
   const attention = metrics.filter(
-    (metric) => !['normal', 'missing'].includes(metric.status),
+    (metric) => !['normal', 'missing', 'skipped'].includes(metric.status),
   )
   return {
     groups,
     attention,
+    skipped: skipped.size,
     provided: groups.filter((group) =>
-      group.metrics.some((metric) => metric.status !== 'missing'),
+      group.metrics.some(
+        (metric) => !['missing', 'skipped'].includes(metric.status),
+      ),
     ).length,
     normal: metrics.filter((metric) => metric.status === 'normal').length,
     missing: metrics.filter((metric) => metric.status === 'missing').length,
   }
+}
+
+/** AI 上下文只取本轮实际生理值；零酒精有效，跳过、未提供和心理参考不能拼入。 */
+export function buildPreShiftAnalysisMetrics(record = {}) {
+  return buildPreShiftResults(record)
+    .groups.flatMap((group) => group.metrics)
+    .filter(
+      (metric) =>
+        metric.value !== null &&
+        !['missing', 'invalid', 'skipped'].includes(metric.status),
+    )
 }
 
 /** 最近记录按时间升序展示，同一时间使用十进制 ID 排序，避免 Long 转 Number 丢失精度。 */

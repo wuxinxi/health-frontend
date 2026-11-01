@@ -67,7 +67,10 @@
             <h3>{{ $t(group.label) }}</h3>
           </div>
         </template>
-        <div class="metric-list">
+        <el-tag v-if="group.skipped" type="info">{{
+          $t('preShift.status.skipped')
+        }}</el-tag>
+        <div v-else class="metric-list">
           <div
             v-for="metric in group.metrics"
             :key="metric.key"
@@ -92,16 +95,21 @@
             </div>
           </div>
         </div>
-        <div v-if="group.key === 'alcohol'" class="alcohol-levels">
+        <div
+          v-if="group.key === 'alcohol' && !group.skipped"
+          class="alcohol-levels"
+        >
           {{ $t('preShift.alcoholRanges') }}
         </div>
       </el-card>
     </div>
+    <PreShiftPsychologyCard :record="record" />
   </section>
 </template>
 
 <script setup>
 import { computed } from 'vue'
+import PreShiftPsychologyCard from './PreShiftPsychologyCard.vue'
 import {
   CircleCheckFilled,
   InfoFilled,

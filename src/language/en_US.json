@@ -1419,6 +1419,14 @@
     "deleteConfirm": "Are you sure to delete the checkup record with ID \"{0}\"?"
   },
   "device": {
+    "businessScene": "Business scenario",
+    "businessSceneRequired": "Select a business scenario",
+    "sceneHealthCheck": "Health check",
+    "scenePreShift": "Pre-shift check",
+    "sceneDashboard": "Dashboard",
+    "sceneOther": "Other",
+    "sceneUnknown": "Unknown scenario",
+    "sceneOtherHint": "Reserved scenario. The current app has no corresponding check entry.",
     "deviceId": "Device ID",
     "enterDeviceId": "Enter Device ID",
     "enterAppVersion": "Enter version",
@@ -2029,7 +2037,21 @@
       "alcoholRisk": "Drink-driving threshold",
       "alcoholHigh": "Drunk-driving threshold",
       "missing": "Not provided",
-      "invalid": "Invalid value"
-    }
+      "invalid": "Invalid value",
+      "review": "Pending review",
+      "unavailable": "Unavailable",
+      "skipped": "Skipped"
+    },
+    "psychology": {
+      "conclusion": "Assessment conclusion",
+      "title": "AI psychological assessment",
+      "dimensions": "12 dimensions",
+      "review": "Pending review",
+      "unavailable": "Assessment unavailable",
+      "unavailableHint": "The linked assessment is missing or incomplete. Review the original record. Other results remain available.",
+      "note": "For reference to the assessed state",
+      "points": "pts"
+    },
+    "skippedHint": "This item was not measured and is not classified as normal."
   }
 }

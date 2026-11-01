@@ -71,7 +71,10 @@ import AiSuggestionCard from '@/components/HealthDetail/AiSuggestionCard.vue'
 import { useHealthContext } from '@/composables/useHealthContext'
 import { CHECK_TYPE } from '@/constants/check_type_constants'
 import i18n from '@/language'
-import { buildPreShiftResults, sortPreShiftRecords } from '@/utils/preShift'
+import {
+  buildPreShiftAnalysisMetrics,
+  sortPreShiftRecords,
+} from '@/utils/preShift'
 
 const route = useRoute()
 // 详情实例由 AppMain 按路径缓存，只处理本实例的记录，不能接收其他页面中的同名 id。
@@ -88,9 +91,7 @@ let requestVersion = 0
 useHealthContext(
   computed(() => {
     if (!userInfo.value.id || !record.value) return null
-    const metrics = buildPreShiftResults(record.value)
-      .groups.flatMap((group) => group.metrics)
-      .filter((metric) => !['missing', 'invalid'].includes(metric.status))
+    const metrics = buildPreShiftAnalysisMetrics(record.value)
     if (!metrics.length) return null
     return {
       type: CHECK_TYPE.PRE_SHIFT,

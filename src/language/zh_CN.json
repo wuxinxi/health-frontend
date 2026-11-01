@@ -1417,6 +1417,14 @@
     "deleteConfirm": "是否确认删除体检记录主表编号为{id}的数据项？"
   },
   "device": {
+    "businessScene": "业务场景",
+    "businessSceneRequired": "请选择业务场景",
+    "sceneHealthCheck": "体检",
+    "scenePreShift": "岗检",
+    "sceneDashboard": "大屏",
+    "sceneOther": "其他",
+    "sceneUnknown": "未知场景",
+    "sceneOtherHint": "预留场景，当前 App 暂无对应检测入口。",
     "deviceId": "设备编号",
     "enterDeviceId": "请输入设备编号",
     "enterAppVersion": "请输入版本号",
@@ -2035,7 +2043,21 @@
       "alcoholRisk": "达到饮酒阈值",
       "alcoholHigh": "达到醉酒阈值",
       "missing": "未提供",
-      "invalid": "数值无效"
-    }
+      "invalid": "数值无效",
+      "review": "待复核",
+      "unavailable": "结果受限",
+      "skipped": "已跳过"
+    },
+    "psychology": {
+      "conclusion": "本次测评结论",
+      "title": "AI 心理测评",
+      "dimensions": "十二维状态",
+      "review": "待复核",
+      "unavailable": "心理结果暂不可用",
+      "unavailableHint": "关联结果缺失或不完整，请复核原测评记录。本轮其他检测结果仍可查看。",
+      "note": "本次测评结果供状态参考",
+      "points": "分"
+    },
+    "skippedHint": "本项目未采集，不参与正常判定。"
   }
 }

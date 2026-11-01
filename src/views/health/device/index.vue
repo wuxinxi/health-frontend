@@ -19,6 +19,13 @@
                 <el-option v-for="v in filteredVersionOptions" :key="v" :label="v" :value="v" />
               </el-select>
             </el-form-item>
+            <el-form-item :label="$t('device.businessScene')" prop="businessScene" label-width="88px">
+              <el-select v-model="queryParams.businessScene" :placeholder="$t('views.pleaseSelect')" clearable
+                style="width: 140px;">
+                <el-option v-for="scene in businessSceneOptions" :key="scene.value" :label="scene.label"
+                  :value="scene.value" />
+              </el-select>
+            </el-form-item>
             <el-form-item :label="$t('common.status')" prop="status" label-width="88px">
               <el-select v-model="queryParams.status" :placeholder="$t('device.selectStatus')" clearable
                 style="width: 100px;">
@@ -61,9 +68,11 @@
               </template>
             </el-table-column>
             <el-table-column :label="$t('device.deviceId')" align="center" prop="deviceId" width="180" />
-            <el-table-column :label="$t('device.wearableFlag')" align="center" prop="wearableFlag" width="100">
+            <el-table-column :label="$t('device.businessScene')" align="center" prop="businessScene" width="120">
               <template #default="scope">
-                <span>{{ scope.row.wearableFlag ? $t('common.yes') : $t('common.no') }}</span>
+                <el-tag :type="businessSceneOption(scope.row.businessScene)?.type || 'info'">
+                  {{ businessSceneOption(scope.row.businessScene)?.label || $t('device.sceneUnknown') }}
+                </el-tag>
               </template>
             </el-table-column>
             <!-- <el-table-column :label="$t('device.deviceFactoryName')" align="center" prop="deviceFactoryName" width="150" /> -->
@@ -209,29 +218,16 @@
           </div>
           <el-row :gutter="24">
             <el-col :span="12">
-              <el-form-item :label="$t('device.forwardFlag')" prop="forwardFlag" class="form-item">
-                <el-select v-model="form.forwardFlag" :placeholder="$t('device.forwardFlag')" class="full-width">
-                  <template #prefix>
-                    <el-icon>
-                      <Switch />
-                    </el-icon>
-                  </template>
-                  <el-option v-for="item in booleanDicts()" :key="item.value" :label="item.label"
-                    :value="parseInt(item.value)"></el-option>
+              <el-form-item :label="$t('device.businessScene')" prop="businessScene" class="form-item">
+                <el-select v-model="form.businessScene" :placeholder="$t('views.pleaseSelect')" class="full-width">
+                  <el-option v-for="scene in businessSceneOptions" :key="scene.value" :label="scene.label"
+                    :value="scene.value" />
                 </el-select>
+                <div v-if="form.businessScene === 'OTHER'" class="business-scene-hint">
+                  {{ $t('device.sceneOtherHint') }}
+                </div>
               </el-form-item>
 
-              <el-form-item :label="$t('common.status')" prop="status" class="form-item">
-                <el-select v-model="form.status" :placeholder="$t('device.selectStatus')" class="full-width">
-                  <template #prefix>
-                    <el-icon>
-                      <CircleCheck />
-                    </el-icon>
-                  </template>
-                  <el-option v-for="dict in sys_normal_disable" :key="dict.value" :label="dict.label"
-                    :value="parseInt(dict.value)"></el-option>
-                </el-select>
-              </el-form-item>
             </el-col>
 
             <el-col :span="12">
@@ -249,6 +245,35 @@
                     </el-button>
                   </template>
                 </el-input>
+              </el-form-item>
+            </el-col>
+          </el-row>
+
+          <el-row :gutter="24">
+            <el-col :span="12">
+              <el-form-item :label="$t('device.forwardFlag')" prop="forwardFlag" class="form-item">
+                <el-select v-model="form.forwardFlag" :placeholder="$t('device.forwardFlag')" class="full-width">
+                  <template #prefix>
+                    <el-icon>
+                      <Switch />
+                    </el-icon>
+                  </template>
+                  <el-option v-for="item in booleanDicts()" :key="item.value" :label="item.label"
+                    :value="parseInt(item.value)"></el-option>
+                </el-select>
+              </el-form-item>
+            </el-col>
+            <el-col :span="12">
+              <el-form-item :label="$t('common.status')" prop="status" class="form-item">
+                <el-select v-model="form.status" :placeholder="$t('device.selectStatus')" class="full-width">
+                  <template #prefix>
+                    <el-icon>
+                      <CircleCheck />
+                    </el-icon>
+                  </template>
+                  <el-option v-for="dict in sys_normal_disable" :key="dict.value" :label="dict.label"
+                    :value="parseInt(dict.value)"></el-option>
+                </el-select>
               </el-form-item>
             </el-col>
           </el-row>
@@ -376,6 +401,11 @@ import { addDevice, clearDeviceAiActivationCode, delDevice, generateDeviceAiActi
 import SplitPaneLayout from "@/components/SplitPaneLayout";
 import i18n from "@/language";
 import { booleanDicts } from "@/utils/dict";
+import {
+  DEFAULT_DEVICE_BUSINESS_SCENE,
+  DEVICE_BUSINESS_SCENES,
+  normalizeDeviceBusinessScene
+} from "@/utils/deviceBusinessScene";
 import { checkJsonApi } from "@/api/health/proxy";
 import useUserStore from '@/store/modules/user';
 import { useRoute } from 'vue-router';
@@ -405,6 +435,21 @@ const isAdmin = computed(() => userStore.roles.includes('admin'));
 const { sys_normal_disable } = proxy.useDict('sys_normal_disable');
 const { sys_device_type } = proxy.useDict('sys_device_type');
 const { sys_modules } = proxy.useDict('sys_modules');
+
+const businessSceneOptions = computed(() =>
+  DEVICE_BUSINESS_SCENES.map(scene => ({ ...scene, label: i18n.global.t(scene.labelKey) }))
+);
+
+/**
+ * 查找展示选项；未知值不伪装成默认体检，便于管理员发现配置异常。
+ * @param {string|null|undefined} value 设备场景编码。
+ * @returns {object|undefined} 翻译后的场景选项。
+ */
+function businessSceneOption(value) {
+  return businessSceneOptions.value.find(
+    scene => scene.value === normalizeDeviceBusinessScene(value)
+  );
+}
 
 const deviceList = ref([]);
 const open = ref(false);
@@ -451,9 +496,13 @@ const data = reactive({
     pageSize: 15,
     deviceId: null,
     appVersion: null,
+    businessScene: null,
     status: null,
   },
   rules: {
+    businessScene: [
+      { required: true, message: i18n.global.t('device.businessSceneRequired'), trigger: "change" }
+    ],
     deptId: [
       { 
         required: true, 
@@ -531,6 +580,7 @@ function reset() {
     deptId: null,
     userId: null,
     deviceType: 0,
+    businessScene: DEFAULT_DEVICE_BUSINESS_SCENE,
     deviceFactoryName: null,
     deviceModelName: null,
     forwardFlag: 0,
@@ -583,6 +633,7 @@ function handleUpdate(row) {
   const _id = row.id || ids.value
   getDevice(_id).then(response => {
     form.value = response.data;
+    form.value.businessScene = normalizeDeviceBusinessScene(form.value.businessScene);
     // 设置选中的部门名称
     if (form.value.deptId) {
       const deptNode = splitPaneRef.value?.findNodeById(splitPaneRef.value.deptOptions, form.value.deptId);
@@ -883,6 +934,13 @@ function handleSelectAllModules(val) {
 
 .device-form {
   padding: 0 15px;
+
+  .business-scene-hint {
+    margin-top: 6px;
+    color: var(--el-text-color-secondary);
+    font-size: 12px;
+    line-height: 1.5;
+  }
 
   .form-section {
     background: white;

@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>岗检心理圆环 · 合成数据</title>
+    <style>
+      body {
+        margin: 0;
+        background: #f4f7fc;
+        font-family:
+          -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
+      }
+      #app {
+        max-width: 1600px;
+        margin: auto;
+        padding: 20px;
+        box-sizing: border-box;
+      }
+      header.preview-title {
+        padding: 12px 20px;
+        background: #1d67ed;
+        color: white;
+        font-size: 20px;
+      }
+      #original {
+        margin-top: 30px;
+      }
+      @media (max-width: 600px) {
+        #app {
+          padding: 10px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="preview-title">岗检综合报告 · 合成数据</header>
+    <div id="app"></div>
+    <script type="module">
+      import { createApp, h } from "vue";
+      import ElementPlus from "element-plus";
+      import "element-plus/dist/index.css";
+      import i18n from "/src/language/index.js";
+      import PreShiftPsychologyCard from "/src/components/HealthDetail/PreShiftPsychologyCard.vue";
+      import ResidentSpectrum from "/src/views/health/details/stressFatigue/components/ResidentSpectrum.vue";
+      const options = new URLSearchParams(location.search);
+      if (options.get("lang") === "en_US") i18n.global.locale.value = "en_US";
+      const labels = [
+        "攻击性表现",
+        "压力表现",
+        "紧张表现",
+        "警戒 / 可疑表现",
+        "平衡表现",
+        "自信表现",
+        "能量表现",
+        "自我调节表现",
+        "低落表现",
+        "敏感 / 神经质表现",
+        "抑制表现",
+        "愉悦 / 幸福表现",
+      ];
+      const values = [
+        20, 32.1, 23.3, 13.2, 85.1, 86.8, 68.7, 92.5, 35.3, 26, 13.3, 67.7,
+      ];
+      const dimensions = labels.map((label, index) => ({
+        key: `dim${index}`,
+        label,
+        value: values[index],
+        level: index === 8 ? "MODERATE" : "LOW",
+        direction: "HIGHER_IS_WORSE",
+      }));
+      const record = {
+        rppgRecordId: "123",
+        psychology: {
+          available: true,
+          rppgRecordId: "123",
+          conclusion: "本次状态平稳",
+          summary: "长说明不挤占结果首屏".repeat(50),
+          needsReview: false,
+          dimensions,
+        },
+      };
+      if (options.get("state") === "skipped") {
+        delete record.rppgRecordId;
+        delete record.psychology;
+        record.skippedProjects = ["PSYCHOLOGY"];
+      }
+      if (options.get("state") === "missing") record.psychology = null;
+      const App = {
+        render: () =>
+          h("main", [
+            h(PreShiftPsychologyCard, { record }),
+            options.has("original")
+              ? h("div", { id: "original" }, [
+                  h(ResidentSpectrum, { spectrum: dimensions }),
+                ])
+              : null,
+          ]),
+      };
+      createApp(App).use(ElementPlus).use(i18n).mount("#app");
+    </script>
+  </body>
+</html>
