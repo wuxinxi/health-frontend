@@ -101,7 +101,7 @@
               </template>
             </el-table-column>
             <el-table-column :label="$t('views.operation')" align="center" class-name="small-padding fixed-width"
-              width="230">
+              width="310">
               <template #default="scope">
                 <el-button link type="primary" icon="Edit" @click="handleUpdate(scope.row)"
                   v-hasPermi="['health:device:edit']">{{ $t('common.edit') }}</el-button>
@@ -215,42 +215,48 @@
               <Setting />
             </el-icon>
             <span>{{ $t('device.configInfo') }}</span>
+            <div v-if="open" class="section-action">
+              <DeviceArcSoftLicenseField ref="arcSoftLicenseFieldRef" :key="form.id ?? 'new'"
+                v-model="arcSoftLicenseId" :device-pk="form.id" :device-id="form.deviceId" :disabled="savingDevice" />
+            </div>
           </div>
           <el-row :gutter="24">
-            <el-col :span="12">
+            <el-col :xs="24" :sm="12">
               <el-form-item :label="$t('device.businessScene')" prop="businessScene" class="form-item">
-                <el-select v-model="form.businessScene" :placeholder="$t('views.pleaseSelect')" class="full-width">
-                  <el-option v-for="scene in businessSceneOptions" :key="scene.value" :label="scene.label"
-                    :value="scene.value" />
-                </el-select>
+                <div class="scene-field">
+                  <el-select v-model="form.businessScene" :placeholder="$t('views.pleaseSelect')" class="full-width">
+                    <el-option v-for="scene in businessSceneOptions" :key="scene.value" :label="scene.label"
+                      :value="scene.value" />
+                  </el-select>
+                  <el-tooltip :content="$t('device.thirdPartyParams')" placement="top" :show-after="250">
+                    <button type="button" class="scene-options-trigger"
+                      :aria-label="$t('device.thirdPartyParams')" @click="thirdPartyParamsOpen = true">
+                      <el-icon><Setting /></el-icon>
+                    </button>
+                  </el-tooltip>
+                </div>
                 <div v-if="form.businessScene === 'OTHER'" class="business-scene-hint">
                   {{ $t('device.sceneOtherHint') }}
                 </div>
               </el-form-item>
-
             </el-col>
-
-            <el-col :span="12">
-              <el-form-item :label="$t('device.forwardUrl')" prop="forwardUrl" class="form-item">
-                <el-input v-model="form.forwardUrl" :placeholder="$t('device.forwardUrl')" class="full-width">
+            <el-col :xs="24" :sm="12">
+              <el-form-item :label="$t('common.status')" prop="status" class="form-item">
+                <el-select v-model="form.status" :placeholder="$t('device.selectStatus')" class="full-width">
                   <template #prefix>
-                    <el-icon :class="{ 'text-success': testStatus }">
-                      <Link />
+                    <el-icon>
+                      <CircleCheck />
                     </el-icon>
                   </template>
-                  <template #append>
-                    <el-button v-if="form.forwardFlag === 1" @click="testForwardUrl" :loading="testing" type="primary"
-                      size="small" :disabled="!form.forwardUrl">
-                      test
-                    </el-button>
-                  </template>
-                </el-input>
+                  <el-option v-for="dict in sys_normal_disable" :key="dict.value" :label="dict.label"
+                    :value="parseInt(dict.value)"></el-option>
+                </el-select>
               </el-form-item>
             </el-col>
           </el-row>
 
           <el-row :gutter="24">
-            <el-col :span="12">
+            <el-col :xs="24" :sm="12">
               <el-form-item :label="$t('device.forwardFlag')" prop="forwardFlag" class="form-item">
                 <el-select v-model="form.forwardFlag" :placeholder="$t('device.forwardFlag')" class="full-width">
                   <template #prefix>
@@ -263,17 +269,21 @@
                 </el-select>
               </el-form-item>
             </el-col>
-            <el-col :span="12">
-              <el-form-item :label="$t('common.status')" prop="status" class="form-item">
-                <el-select v-model="form.status" :placeholder="$t('device.selectStatus')" class="full-width">
+            <el-col :xs="24" :sm="12">
+              <el-form-item :label="$t('device.forwardUrl')" prop="forwardUrl" class="form-item">
+                <el-input v-model="form.forwardUrl" :placeholder="$t('device.forwardUrl')" class="full-width">
                   <template #prefix>
-                    <el-icon>
-                      <CircleCheck />
+                    <el-icon :class="{ 'text-success': testStatus }">
+                      <Link />
                     </el-icon>
                   </template>
-                  <el-option v-for="dict in sys_normal_disable" :key="dict.value" :label="dict.label"
-                    :value="parseInt(dict.value)"></el-option>
-                </el-select>
+                  <template v-if="form.forwardFlag === 1" #append>
+                    <el-button @click="testForwardUrl" :loading="testing" type="primary"
+                      size="small" :disabled="!form.forwardUrl">
+                      {{ $t('device.testForwardConnection') }}
+                    </el-button>
+                  </template>
+                </el-input>
               </el-form-item>
             </el-col>
           </el-row>
@@ -313,7 +323,7 @@
             </el-icon>
             {{ $t('common.cancel') }}
           </el-button>
-          <el-button type="primary" @click="submitForm" class="submit-btn" size="large">
+          <el-button type="primary" :loading="savingDevice" @click="submitForm" class="submit-btn" size="large">
             <el-icon>
               <Check />
             </el-icon>
@@ -322,6 +332,9 @@
         </div>
       </template>
     </el-dialog>
+
+    <DeviceThirdPartyParamsDialog v-model:open="thirdPartyParamsOpen" :configuration="form.thirdPartyParams"
+      @confirm="form.thirdPartyParams = $event" />
 
     <!-- 入库机构选择对话框 -->
     <el-dialog :title="$t('device.selectInputDept')" v-model="showDeptDialog" width="500px" append-to-body
@@ -399,6 +412,8 @@
 <script setup name="Device">
 import { addDevice, clearDeviceAiActivationCode, delDevice, generateDeviceAiActivationCode, getDevice, listAppVersions, listDevice, updateDevice } from "@/api/health/device";
 import SplitPaneLayout from "@/components/SplitPaneLayout";
+import DeviceArcSoftLicenseField from "./DeviceArcSoftLicenseField.vue";
+import DeviceThirdPartyParamsDialog from "./DeviceThirdPartyParamsDialog.vue";
 import i18n from "@/language";
 import { booleanDicts } from "@/utils/dict";
 import {
@@ -529,6 +544,11 @@ const data = reactive({
 
 const { queryParams, form, rules } = toRefs(data);
 
+const thirdPartyParamsOpen = ref(false);
+const arcSoftLicenseId = ref(null);
+const arcSoftLicenseFieldRef = ref(null);
+const savingDevice = ref(false);
+
 // 测试状态
 const testing = ref(false);
 const testStatus = ref(false);
@@ -572,6 +592,8 @@ function cancel() {
 function reset() {
   testing.value = false;
   testStatus.value = false;
+  thirdPartyParamsOpen.value = false;
+  arcSoftLicenseId.value = null;
   form.value = {
     id: null,
     deviceId: null,
@@ -581,6 +603,7 @@ function reset() {
     userId: null,
     deviceType: 0,
     businessScene: DEFAULT_DEVICE_BUSINESS_SCENE,
+    thirdPartyParams: null,
     deviceFactoryName: null,
     deviceModelName: null,
     forwardFlag: 0,
@@ -653,28 +676,30 @@ function handleUpdate(row) {
 
 /** 提交按钮 */
 function submitForm() {
-  proxy.$refs["deviceRef"].validate(valid => {
-    if (valid) {
-      if(form.value.forwardFlag === 1 && (form.value.forwardUrl === null || form.value.forwardUrl === undefined)) {
-          proxy.$modal.msgError(i18n.global.t('device.forwardUrlRequired'));
-          return;
+  if (savingDevice.value) return;
+  proxy.$refs["deviceRef"].validate(async valid => {
+    if (!valid || savingDevice.value) return;
+    savingDevice.value = true;
+    try {
+      if (form.value.forwardFlag === 1 && (form.value.forwardUrl === null || form.value.forwardUrl === undefined)) {
+        proxy.$modal.msgError(i18n.global.t('device.forwardUrlRequired'));
+        return;
       }
+      if (arcSoftLicenseId.value != null && !await arcSoftLicenseFieldRef.value?.confirmBinding()) return;
       if (form.value.id != null) {
-        updateDevice(form.value).then(response => {
-          proxy.$modal.msgSuccess(i18n.global.t('device.editSuccess'));
-          open.value = false;
-          getList();
-        });
+        await updateDevice(form.value, arcSoftLicenseId.value);
+        proxy.$modal.msgSuccess(i18n.global.t('device.editSuccess'));
       } else {
-	        addDevice(form.value).then(response => {
-	          proxy.$modal.msgSuccess(i18n.global.t('device.addSuccess'));
-	          open.value = false;
-	          if (isAdmin.value && response.data?.aiActivationCode) {
-	            showAiActivationResult(response.data);
-	          }
-            getList();
-          });
+        const response = await addDevice(form.value, arcSoftLicenseId.value);
+        proxy.$modal.msgSuccess(i18n.global.t('device.addSuccess'));
+        if (isAdmin.value && response.data?.aiActivationCode) showAiActivationResult(response.data);
       }
+      open.value = false;
+      getList();
+    } catch {
+      // 表单及请求工具负责展示错误，保留编辑内容供重试。
+    } finally {
+      savingDevice.value = false;
     }
   });
 }
@@ -935,6 +960,40 @@ function handleSelectAllModules(val) {
 .device-form {
   padding: 0 15px;
 
+  .scene-field {
+    position: relative;
+    width: 100%;
+  }
+
+  .scene-options-trigger {
+    position: absolute;
+    z-index: 1;
+    inset-block-start: 0;
+    inset-inline-end: 8px;
+    transform: translateY(-55%);
+    display: grid;
+    place-items: center;
+    width: 24px;
+    height: 22px;
+    padding: 0;
+    border: 0;
+    border-radius: 4px;
+    background: var(--el-bg-color);
+    color: var(--el-text-color-secondary);
+    font-size: 14px;
+    cursor: pointer;
+
+    &:hover,
+    &:focus-visible {
+      color: var(--el-color-primary);
+    }
+
+    &:focus-visible {
+      outline: 1px solid var(--el-color-primary);
+      outline-offset: 1px;
+    }
+  }
+
   .business-scene-hint {
     margin-top: 6px;
     color: var(--el-text-color-secondary);
@@ -962,7 +1021,11 @@ function handleSelectAllModules(val) {
       font-size: 16px;
       color: #2c3e50;
 
-      .el-icon {
+      .section-action {
+        margin-inline-start: auto;
+      }
+
+      > .el-icon {
         margin-right: 8px;
         color: #667eea;
         font-size: 18px;
@@ -1082,8 +1145,10 @@ function handleSelectAllModules(val) {
       }
 
       &.is-checked .el-checkbox-button__inner {
-        background-color: var(--el-color-primary);
-        border-color: var(--el-color-primary);
+        color: var(--el-color-primary-dark-2);
+        background-color: var(--el-color-primary-light-9);
+        border-color: var(--el-color-primary-light-5);
+        box-shadow: none;
       }
     }
   }

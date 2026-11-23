@@ -58,6 +58,11 @@
           <el-tag v-else type="warning">未发布</el-tag>
         </template>
       </el-table-column>
+      <el-table-column label="可更新分组" align="center" min-width="126">
+        <template #default="{ row }">
+          {{ row.updateScope === 'SELECTED' ? `指定 ${row.updateDeptIds?.length ?? 0} 个机构` : '全部机构' }}
+        </template>
+      </el-table-column>
       <el-table-column label="apk名称" align="center" prop="apkFileName" width="300" />
       <el-table-column label="更新说明" prop="updateLog" > 
         <template #default="scope">
@@ -84,70 +89,82 @@
     <pagination v-show="total>0" :total="total" v-model:page="queryParams.pageNum" v-model:limit="queryParams.pageSize"
       @pagination="getList" />
 
-    <!-- 添加或修改版本管理对话框 -->
-    <el-dialog :title="title" v-model="open" width="500px" append-to-body>
-      <el-form ref="versionRef" :model="form" :rules="rules" label-width="80px">
-        <el-form-item label="版本号" prop="versionCode">
-          <el-input v-model="form.versionCode" placeholder="请输入版本号"  disabled/>
+    <el-dialog :title="title" v-model="open" :width="versionDialogWidth" append-to-body>
+      <el-form ref="versionRef" :model="form" :rules="rules" label-width="var(--version-form-label-width)" class="version-dialog-form">
+        <div class="version-identifiers">
+          <el-form-item label="版本名称" prop="versionName">
+            <el-input v-model="form.versionName" disabled />
+          </el-form-item>
+          <el-form-item label="版本号" prop="versionCode">
+            <el-input v-model="form.versionCode" disabled />
+          </el-form-item>
+        </div>
+        <el-form-item label="APK 文件" prop="apkFileName">
+          <div class="apk-file" :title="form.apkFileName">
+            <el-icon><Document /></el-icon>
+            <span class="apk-file-name">{{ form.apkFileName }}</span>
+          </div>
         </el-form-item>
-        <el-form-item label="版本名称" prop="versionName">
-          <el-input v-model="form.versionName" placeholder="请输入版本名称"  disabled/>
+        <el-form-item label="版本说明" prop="updateLog">
+          <el-input v-model="form.updateLog" type="textarea" placeholder="请输入版本说明" :rows="3" />
         </el-form-item>
-        <el-form-item label="apk名称" prop="apkFileName">
-          <el-input v-model="form.apkFileName" placeholder="请输入apk名称"  disabled/>
-        </el-form-item>
-        <el-form-item label="更新说明" prop="updateLog">
-          <el-input v-model="form.updateLog" type="textarea" placeholder="请输入内容" height="300px" />
-        </el-form-item>
-        <el-form-item label="强制更新" prop="isForce">
-          <el-checkbox v-model="isForceBool">强制更新</el-checkbox>
-        </el-form-item>
-        <el-form-item label="发布状态" prop="isPublish">
-          <el-checkbox v-model="isPublishBool">发布</el-checkbox>
-        </el-form-item>
-      
+        <div class="version-publish-options">
+          <el-form-item prop="isForce" label-width="0">
+            <el-checkbox v-model="isForceBool">强制更新</el-checkbox>
+          </el-form-item>
+          <el-form-item prop="isPublish" label-width="0">
+            <el-checkbox v-model="isPublishBool">发布</el-checkbox>
+          </el-form-item>
+        </div>
+
+        <UpdateDeptScope v-if="open" v-model:scope="form.updateScope"
+          v-model:department-ids="form.updateDeptIds" />
       </el-form>
       <template #footer>
-        <div class="dialog-footer">
-          <el-button type="primary" @click="submitForm">确 定</el-button>
-          <el-button @click="cancel">取 消</el-button>
-        </div>
+        <el-button @click="cancel">取消</el-button>
+        <el-button type="primary" @click="submitForm">确定</el-button>
       </template>
     </el-dialog>
 
-    <!-- 上传新版本对话框 -->
-    <el-dialog title="上传新版本" v-model="uploadDialogVisible">
-      <el-form ref="uploadFormRef" :rules="createRules" :model="uploadForm" label-width="100px">
-        <el-form-item label="选择文件">
-          <el-upload class="upload-demo" drag action="" accept=".apk" :auto-upload="false" :limit="1"
-            :on-exceed="handleExceed" :file-list="uploadForm.fileList" :on-change="handleFileChange"
-            :on-remove="handleFileRemove" :multiple="false">
-            <el-icon class="el-icon--upload"><upload-filled /></el-icon>
-            <div class="el-upload__text">
-              拖放APK文件到此处或 <em>点击上传</em>
+    <el-dialog title="上传新版本" v-model="uploadDialogVisible" :width="versionDialogWidth" append-to-body>
+      <el-form ref="uploadFormRef" :rules="createRules" :model="uploadForm" label-width="var(--version-form-label-width)" class="version-dialog-form">
+        <el-form-item label="APK 文件">
+          <div class="version-upload-row">
+            <div v-if="selectedApk" class="apk-file" :title="selectedApk.name">
+              <el-icon><Document /></el-icon>
+              <span class="apk-file-name">{{ selectedApk.name }}</span>
+              <el-button link :icon="Close" aria-label="移除 APK" @click="handleFileRemove" />
             </div>
-            <template #tip>
-              <div class="el-upload__tip">
-                仅支持上传APK文件，大小不超过100MB
-              </div>
-            </template>
-          </el-upload>
+            <el-upload ref="apkUpload" class="version-upload" :class="{ 'version-upload-empty': !selectedApk }"
+              :drag="!selectedApk" action="" accept=".apk" :auto-upload="false" :limit="1"
+              :on-exceed="handleExceed" :file-list="uploadForm.fileList" :on-change="handleFileChange"
+              :show-file-list="false">
+              <el-button v-if="selectedApk" link type="primary">更换</el-button>
+              <span v-else class="upload-placeholder">
+                <el-icon><Upload /></el-icon>
+                拖放 APK 文件，或<span>点击选择</span>
+              </span>
+            </el-upload>
+          </div>
         </el-form-item>
-        <el-form-item label="版本描述" prop="updateLog">
-          <el-input v-model="uploadForm.updateLog" type="textarea" placeholder="请输入版本描述" rows="5" />
+        <el-form-item label="版本说明" prop="updateLog">
+          <el-input v-model="uploadForm.updateLog" type="textarea" placeholder="请输入版本说明" :rows="3" />
         </el-form-item>
-        <el-form-item prop="isForce">
-          <el-checkbox v-model="uploadForm.isForce">强制更新</el-checkbox>
-        </el-form-item>
-        <el-form-item prop="isPublish">
-          <el-checkbox v-model="uploadForm.isPublish">立即发布</el-checkbox>
-        </el-form-item>
+        <div class="version-publish-options">
+          <el-form-item prop="isForce" label-width="0">
+            <el-checkbox v-model="uploadForm.isForce">强制更新</el-checkbox>
+          </el-form-item>
+          <el-form-item prop="isPublish" label-width="0">
+            <el-checkbox v-model="uploadForm.isPublish">立即发布</el-checkbox>
+          </el-form-item>
+        </div>
+
+        <UpdateDeptScope v-if="uploadDialogVisible" v-model:scope="uploadForm.updateScope"
+          v-model:department-ids="uploadForm.updateDeptIds" />
       </el-form>
       <template #footer>
-        <div class="dialog-footer">
-          <el-button @click="uploadDialogVisible = false">取消</el-button>
-          <el-button type="primary" @click="handleUploadSave">上传并保存</el-button>
-        </div>
+        <el-button @click="uploadDialogVisible = false">取消</el-button>
+        <el-button type="primary" @click="handleUploadSave">上传并保存</el-button>
       </template>
     </el-dialog>
   </div>
@@ -156,7 +173,10 @@
 <script setup name="Version">
 import { uploadNewVersion, listVersion, getVersion, delVersion, addVersion, updateVersion } from "@/api/health/version_manager";
 import { ElMessage } from 'element-plus'
+import { Close, Document, Upload } from '@element-plus/icons-vue'
+import UpdateDeptScope from './UpdateDeptScope.vue'
 const { proxy } = getCurrentInstance();
+const versionDialogWidth = 'min(640px, calc(100vw - 32px))';
 
 const versionList = ref([]);
 const open = ref(false);
@@ -169,6 +189,7 @@ const total = ref(0);
 const title = ref("");
 const uploadDialogVisible = ref(false);
 const uploadFormRef = ref(null);
+const apkUpload = ref(null);
 
 const data = reactive({
   form: {},
@@ -213,9 +234,12 @@ const uploadForm = reactive({
   fileList: [],
   isForce: false,
   isPublish: false,
+  updateScope: 'ALL',
+  updateDeptIds: [],
 });
 
 const { queryParams, form, rules } = toRefs(data);
+const selectedApk = computed(() => uploadForm.fileList[0]);
 
 /** 查询版本管理列表 */
 function getList() {
@@ -227,8 +251,9 @@ function getList() {
   });
 }
 
-const handleExceed = () => {
-  ElMessage.warning('最多只能上传一个APK文件');
+const handleExceed = ([file]) => {
+  apkUpload.value.clearFiles();
+  apkUpload.value.handleStart(file);
 };
 
 const handleFileChange = (uploadFile, uploadFiles) => {
@@ -236,9 +261,8 @@ const handleFileChange = (uploadFile, uploadFiles) => {
   uploadForm.fileList = uploadFiles.slice(-1);
 };
 
-// 处理文件删除（更新fileList）
 const handleFileRemove = () => {
-  uploadForm.fileList = []; 
+  uploadForm.fileList = [];
 };
 
 
@@ -248,29 +272,37 @@ const createRules = {
   ],
 };
 
+function isUpdateScopeValid(values) {
+  if (values.updateScope !== 'SELECTED' || values.updateDeptIds.length > 0) return true;
+  ElMessage.warning('指定机构时，请至少选择一个机构');
+  return false;
+}
+
 async function handleUploadSave() {
   const isValid = await uploadFormRef.value.validate().catch(err => { return false; });
-  if (!isValid) return;
+  if (!isValid || !isUpdateScopeValid(uploadForm)) return;
   if(uploadForm.fileList.length === 0) {
     ElMessage.warning('请选择APK文件');
     return;
   }
   const apkFile = uploadForm.fileList[0].raw;
   proxy.$modal.loading("正在上传请稍候...");
-  uploadNewVersion(apkFile, {
-    isForce: uploadForm.isForce ? 1 : 0,
-    isPublish: uploadForm.isPublish ? 1 : 0,
-    updateLog: uploadForm.updateLog,
-  }).then(res => { 
+  try {
+    await uploadNewVersion(apkFile, {
+      isForce: uploadForm.isForce ? 1 : 0,
+      isPublish: uploadForm.isPublish ? 1 : 0,
+      updateLog: uploadForm.updateLog,
+      updateScope: uploadForm.updateScope,
+      updateDeptIds: uploadForm.updateScope === 'SELECTED' ? uploadForm.updateDeptIds : [],
+    });
     getList();
     ElMessage.success('上传成功');
     uploadDialogVisible.value = false;
+  } catch {
+    // 接口错误由请求层展示。
+  } finally {
     proxy.$modal.closeLoading();
-  }).catch(err => {
-    proxy.$modal.closeLoading();
-    ElMessage.error('上传失败');
-  });
-
+  }
 }
 
 // 计算属性：将 int 转换为 boolean（供 checkbox 使用）
@@ -303,7 +335,10 @@ function reset() {
   uploadForm.updateLog = '';
   uploadForm.fileList = [];
   uploadForm.isForce = false;
-  proxy.resetForm("uploadFormRef");
+  uploadForm.isPublish = false;
+  uploadForm.updateScope = 'ALL';
+  uploadForm.updateDeptIds = [];
+  uploadFormRef.value?.clearValidate();
 }
 
 /** 搜索按钮操作 */
@@ -336,7 +371,11 @@ function handleUpdate(row) {
   reset();
   const _id = row.id || ids.value
   getVersion(_id).then(response => {
-    form.value = response.data;
+    form.value = {
+      ...response.data,
+      updateScope: response.data.updateScope ?? 'ALL',
+      updateDeptIds: (response.data.updateDeptIds ?? []).map(String),
+    };
     open.value = true;
     title.value = "修改版本管理";
   });
@@ -345,15 +384,19 @@ function handleUpdate(row) {
 /** 提交按钮 */
 function submitForm() {
   proxy.$refs["versionRef"].validate(valid => {
-    if (valid) {
-      if (form.value.id != null) {
-        updateVersion(form.value).then(response => {
+    if (valid && isUpdateScopeValid(form.value)) {
+      const payload = {
+        ...form.value,
+        updateDeptIds: form.value.updateScope === 'SELECTED' ? form.value.updateDeptIds : [],
+      };
+      if (payload.id != null) {
+        updateVersion(payload).then(response => {
           proxy.$modal.msgSuccess("修改成功");
           open.value = false;
           getList();
         });
       } else {
-        addVersion(form.value).then(response => {
+        addVersion(payload).then(response => {
           proxy.$modal.msgSuccess("新增成功");
           open.value = false;
           getList();
@@ -384,7 +427,92 @@ function handleExport() {
 getList();
 </script>
 
-<style scoped> 
+<style scoped>
+.version-dialog-form {
+  --version-form-label-width: 92px;
+  max-height: min(72vh, 680px);
+  overflow-y: auto;
+}
+
+.version-identifiers {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 16px;
+}
+
+.version-upload-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-width: 0;
+}
+
+.apk-file {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  max-width: 100%;
+  padding: 5px 10px;
+  border: 1px solid var(--el-border-color-light);
+  border-radius: 6px;
+  background: var(--el-fill-color-light);
+  line-height: 22px;
+}
+
+.apk-file .el-icon,
+.apk-file .el-button,
+.version-upload {
+  flex-shrink: 0;
+}
+
+.apk-file-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.version-upload-empty {
+  width: 100%;
+}
+
+.version-upload-empty :deep(.el-upload-dragger) {
+  padding: 12px 16px;
+  background: var(--el-fill-color-extra-light);
+}
+
+.upload-placeholder {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  color: var(--el-text-color-regular);
+  line-height: 22px;
+}
+
+.upload-placeholder span {
+  color: var(--el-color-primary);
+}
+
+.version-publish-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding-inline-start: var(--version-form-label-width);
+}
+
+.version-publish-options .el-form-item {
+  margin-bottom: 12px;
+}
+
+@media (max-width: 600px) {
+  .version-identifiers {
+    grid-template-columns: 1fr;
+  }
+}
+
 .update-log-cell {
   /* 核心：允许换行 + 超出高度时显示垂直滚动条 */
   white-space: pre-wrap; /* 识别 \n 换行 */

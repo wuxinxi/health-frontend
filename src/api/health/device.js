@@ -18,19 +18,21 @@ export function getDevice(id) {
 }
 
 // 新增设备管理
-export function addDevice(data) {
+export function addDevice(data, arcSoftLicenseId) {
   return request({
     url: '/health/device',
     method: 'post',
+    params: arcSoftLicenseId == null ? undefined : { arcSoftLicenseId },
     data: data
   })
 }
 
 // 修改设备管理
-export function updateDevice(data) {
+export function updateDevice(data, arcSoftLicenseId) {
   return request({
     url: '/health/device',
     method: 'put',
+    params: arcSoftLicenseId == null ? undefined : { arcSoftLicenseId },
     data: data
   })
 }

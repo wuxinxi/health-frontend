@@ -3,7 +3,13 @@ import request from '@/utils/request'
 export function uploadNewVersion(file, params) {
   const formData = new FormData()
   formData.append('file', file)
-  Object.keys(params).forEach(key => formData.append(key, params[key]))
+  for (const [key, value] of Object.entries(params)) {
+    if (Array.isArray(value)) {
+      value.forEach(item => formData.append(key, item))
+    } else {
+      formData.append(key, value)
+    }
+  }
   return request({
     url: '/health/version/uploadNewVersion',
     method: 'post',
@@ -12,6 +18,13 @@ export function uploadNewVersion(file, params) {
     headers: { 'Content-Type': 'multipart/form-data' }
   })
 }
+export function getVersionUpdateDeptTree() {
+  return request({
+    url: '/health/version/updateDeptTree',
+    method: 'get'
+  })
+}
+
 // 查询版本管理列表
 export function listVersion(query) {
   return request({
