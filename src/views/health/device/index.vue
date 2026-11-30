@@ -269,15 +269,50 @@
                 </el-select>
               </el-form-item>
             </el-col>
-            <el-col :xs="24" :sm="12">
+            <el-col :xs="24" :sm="12" v-if="form.forwardFlag === 1">
+              <el-form-item :label="$t('forwardPlatform.protocolLabel')" prop="forwardPlatformId" class="form-item">
+                <el-select
+                  :model-value="form.forwardPlatformId || 0"
+                  :loading="forwardPlatformLoading"
+                  :placeholder="$t('forwardPlatform.defaultSignProtocol')"
+                  class="full-width"
+                  @change="handleForwardPlatformChange"
+                >
+                  <el-option :label="$t('forwardPlatform.defaultSignProtocol')" :value="0" />
+                  <el-option
+                    v-for="item in forwardPlatformOptions"
+                    :key="item.id"
+                    :label="`${item.platformName} (${item.authType})`"
+                    :value="item.id"
+                  />
+                  <el-option
+                    v-if="form.forwardPlatformId && !forwardPlatformOptions.some(item => item.id === form.forwardPlatformId)"
+                    :label="$t('forwardPlatform.currentBoundPlatform', { id: form.forwardPlatformId })"
+                    :value="form.forwardPlatformId"
+                    disabled
+                  />
+                </el-select>
+                <div v-if="!forwardPlatformLoading && (forwardPlatformLoadFailed || !forwardPlatformOptions.length)" class="forward-protocol-hint" role="status">
+                  {{ $t(forwardPlatformLoadFailed ? 'forwardPlatform.optionsLoadFailed' : 'forwardPlatform.noAvailablePlatforms') }}
+                </div>
+              </el-form-item>
+            </el-col>
+          </el-row>
+
+          <el-row :gutter="24" v-if="form.forwardFlag === 1">
+            <el-col :xs="24" :sm="24">
               <el-form-item :label="$t('device.forwardUrl')" prop="forwardUrl" class="form-item">
-                <el-input v-model="form.forwardUrl" :placeholder="$t('device.forwardUrl')" class="full-width">
+                <el-input
+                  v-model="form.forwardUrl"
+                  :placeholder="form.forwardPlatformId ? $t('forwardPlatform.deviceUrlOverridePlaceholder') : $t('device.forwardUrl')"
+                  class="full-width"
+                >
                   <template #prefix>
                     <el-icon :class="{ 'text-success': testStatus }">
                       <Link />
                     </el-icon>
                   </template>
-                  <template v-if="form.forwardFlag === 1" #append>
+                  <template v-if="form.forwardFlag === 1 && !form.forwardPlatformId" #append>
                     <el-button @click="testForwardUrl" :loading="testing" type="primary"
                       size="small" :disabled="!form.forwardUrl">
                       {{ $t('device.testForwardConnection') }}
@@ -422,6 +457,8 @@ import {
   normalizeDeviceBusinessScene
 } from "@/utils/deviceBusinessScene";
 import { checkJsonApi } from "@/api/health/proxy";
+import { getForwardPlatformOptions } from "@/api/health/forwardPlatform";
+import { switchForwardPlatform } from "@/utils/forwardPlatform";
 import useUserStore from '@/store/modules/user';
 import { useRoute } from 'vue-router';
 import {
@@ -483,6 +520,27 @@ const aiActivationCode = ref("");
 // 版本号下拉选项
 const appVersionOptions = ref([]);
 const filteredVersionOptions = ref([]);
+// 转发平台下拉选项
+const forwardPlatformOptions = ref([]);
+const forwardPlatformLoading = ref(false);
+const forwardPlatformLoadFailed = ref(false);
+
+function loadForwardPlatformOptions() {
+  forwardPlatformLoading.value = true;
+  forwardPlatformLoadFailed.value = false;
+  getForwardPlatformOptions().then(res => {
+    forwardPlatformOptions.value = Array.isArray(res.data) ? res.data : [];
+  }).catch(() => {
+    forwardPlatformOptions.value = [];
+    forwardPlatformLoadFailed.value = true;
+  }).finally(() => {
+    forwardPlatformLoading.value = false;
+  });
+}
+
+function handleForwardPlatformChange(platformId) {
+  form.value = switchForwardPlatform(form.value, platformId);
+}
 
 function loadAppVersions() {
   listAppVersions().then(res => {
@@ -608,6 +666,7 @@ function reset() {
     deviceModelName: null,
     forwardFlag: 0,
     forwardUrl: null,
+    forwardPlatformId: null,
     enabledModules: ["1", "2", "3"],
     createTime: null,
     updateTime: null
@@ -646,6 +705,7 @@ function handleSelectionChange(selection) {
 /** 新增按钮操作 */
 function handleAdd() {
   reset();
+  loadForwardPlatformOptions();
   open.value = true;
   title.value = i18n.global.t('device.addDevice');
 }
@@ -653,6 +713,7 @@ function handleAdd() {
 /** 修改按钮操作 */
 function handleUpdate(row) {
   reset();
+  loadForwardPlatformOptions();
   const _id = row.id || ids.value
   getDevice(_id).then(response => {
     form.value = response.data;
@@ -681,7 +742,7 @@ function submitForm() {
     if (!valid || savingDevice.value) return;
     savingDevice.value = true;
     try {
-      if (form.value.forwardFlag === 1 && (form.value.forwardUrl === null || form.value.forwardUrl === undefined)) {
+      if (form.value.forwardFlag === 1 && !form.value.forwardPlatformId && !form.value.forwardUrl) {
         proxy.$modal.msgError(i18n.global.t('device.forwardUrlRequired'));
         return;
       }
@@ -1415,6 +1476,13 @@ function handleSelectAllModules(val) {
       }
     }
   }
+}
+
+.forward-protocol-hint {
+  margin-top: 6px;
+  color: var(--el-text-color-secondary);
+  font-size: 12px;
+  line-height: 1.5;
 }
 
 .ai-activation-panel {

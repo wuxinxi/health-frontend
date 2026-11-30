@@ -41,6 +41,13 @@
                 <dict-tag :options="sys_health_check_type" :value="scope.row.checkType" />
               </template>
             </el-table-column>
+            <el-table-column :label="$t('forwardPlatform.platformLabel')" align="center" prop="platformName" min-width="130" show-overflow-tooltip>
+              <template #default="scope">
+                <el-tag size="small" :type="scope.row.platformId ? 'primary' : 'info'">
+                  {{ scope.row.platformName || (scope.row.platformId ? `#${scope.row.platformId}` : $t('forwardPlatform.defaultSignProtocol')) }}
+                </el-tag>
+              </template>
+            </el-table-column>
              <el-table-column :label="$t('common.status')" align="center" prop="status">
               <template #default="scope">
                 <el-tag :type="getStatusColor(scope.row.status)"  size="small">
@@ -122,6 +129,7 @@
 </template>
 
 <script setup name="Checkups">
+import { normalizeForwardStatus } from "@/utils/forwardPlatform";
 import { getForwardFailedList, getForward, updateForward, deleteForward, batchEditForward, batchForward } from "@/api/health/forward";
 import SplitPaneLayout from "@/components/SplitPaneLayout";
 import i18n from '@/language';
@@ -174,13 +182,13 @@ const statusOptions = ref([
 
 // 根据 status 获取标签文字
 const getStatusLabel = (status) => {
-  const match = statusOptions.value.find(item => item.value === status);
+  const match = statusOptions.value.find(item => item.value === normalizeForwardStatus(status));
   return match ? match.label : i18n.global.t('forward.unknownStatus');
 };
 
 // 根据 status 获取标签颜色
 const getStatusColor = (status) => {
-  const match = statusOptions.value.find(item => item.value === status);
+  const match = statusOptions.value.find(item => item.value === normalizeForwardStatus(status));
   return match ? match.color : 'default';
 };
 
