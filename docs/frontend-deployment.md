@@ -76,7 +76,7 @@ command -v bash tar mv curl flock cmp mktemp ps awk sort sleep
 test -x /usr/sbin/nginx
 test -r /run/nginx.pid
 cat /run/nginx.pid
-ps -eo pid=,ppid=,args=
+ps -ww -e -o pid= -o ppid= -o args=
 test -d /var/www/healthy
 test -w /var/www/healthy
 df -h /var/www/healthy

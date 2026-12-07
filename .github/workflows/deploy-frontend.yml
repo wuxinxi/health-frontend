@@ -29,6 +29,7 @@ jobs:
       - name: Verify deployment rollback
         run: |
           bash -n .github/scripts/deploy-frontend.sh
+          python3 .github/scripts/test-process-listing.py -v
           python3 .github/scripts/test-deploy-frontend.py -v
           python3 .github/scripts/test-notify-serverchan.py -v
 

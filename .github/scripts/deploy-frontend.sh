@@ -51,7 +51,8 @@ fi
 # Require the configured master and exclude draining workers from the generation check.
 active_workers() {
   local processes
-  processes=$(ps -eo pid=,ppid=,args=) || return 1
+  # Separate -o options prevent some ps personalities from treating later columns as a header.
+  processes=$(ps -ww -e -o pid= -o ppid= -o args=) || return 1
   awk -v master="$1" '
     $1 == master && $3 == "nginx:" && $4 == "master" && $5 == "process" { found = 1 }
     $2 == master && $3 == "nginx:" && $4 == "worker" && $5 == "process" && $6 != "is" { print $1 }
