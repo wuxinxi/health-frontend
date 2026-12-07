@@ -19,8 +19,14 @@ nginx_pid_path=$7
 [[ "$release_dir" =~ ^dist-[0-9A-Za-z][0-9A-Za-z.+-]*$ ]]
 [[ "$release_id" =~ ^[0-9a-f]+-[0-9]+-[0-9]+$ ]]
 [[ "$healthcheck_url" =~ ^https?:// ]]
-[[ "$nginx_bin" == /* && -x "$nginx_bin" ]]
-[[ "$nginx_pid_path" == /* && -r "$nginx_pid_path" ]]
+[[ "$nginx_bin" == /* && -f "$nginx_bin" && -x "$nginx_bin" ]] || {
+  echo 'FRONTEND_NGINX_BIN must name an executable Nginx file, not its installation directory.' >&2
+  exit 1
+}
+[[ "$nginx_pid_path" == /* && -f "$nginx_pid_path" && -r "$nginx_pid_path" ]] || {
+  echo 'FRONTEND_NGINX_PID_PATH must name a readable PID file, not a directory.' >&2
+  exit 1
+}
 
 for command in flock tar curl cmp mktemp ps awk sort sleep; do
   command -v "$command" > /dev/null
@@ -155,10 +161,22 @@ for directory in dist dist.bak; do
   fi
 done
 "${nginx_command[@]}" -t
-master_pid=$(cat -- "$nginx_pid_path")
-[[ "$master_pid" =~ ^[1-9][0-9]*$ ]]
-initial_workers=$(active_workers "$master_pid")
-test -n "$initial_workers"
+master_pid=$(cat -- "$nginx_pid_path") || {
+  echo 'Could not read the Nginx master PID from FRONTEND_NGINX_PID_PATH.' >&2
+  exit 1
+}
+[[ "$master_pid" =~ ^[1-9][0-9]*$ ]] || {
+  echo 'FRONTEND_NGINX_PID_PATH must contain exactly one positive numeric Nginx master PID.' >&2
+  exit 1
+}
+initial_workers=$(active_workers "$master_pid") || {
+  echo 'The Nginx master from FRONTEND_NGINX_PID_PATH was not found in ps output; check for a stale or incorrect PID file and confirm Nginx is running.' >&2
+  exit 1
+}
+test -n "$initial_workers" || {
+  echo 'The configured Nginx master has no visible active workers; check worker processes and deployment-user process visibility.' >&2
+  exit 1
+}
 
 if [[ -d dist ]]; then
   if [[ -f dist/__deployment.txt ]]; then
