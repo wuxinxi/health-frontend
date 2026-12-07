@@ -1,6 +1,6 @@
 # 前端 GitHub Actions 部署配置与注意事项
 
-本文对应 `RuoYi-Vue3` 前端仓库，说明启用自动部署需要配置的信息、服务器条件以及失败回退的处理方式。示例域名、用户名和目录均需替换为实际值，不要将真实私钥写入本文件或提交到 Git。
+本文对应 `RuoYi-Vue3` 前端仓库，说明启用自动部署需要配置的信息、服务器条件以及失败回退的处理方式。示例域名、用户名和目录均需替换为实际值，不要将真实登录密码写入本文件或提交到 Git。
 
 工作流位于 `.github/workflows/deploy-frontend.yml`，推送到 `master` 或在 GitHub Actions 中选择 **Deploy frontend → Run workflow** 时执行。手动运行可选择分支，请只运行可信分支。
 
@@ -28,7 +28,7 @@ python3 .github/scripts/test-deploy-nginx.py -v
 | `FRONTEND_SSH_HOST` | 是 | 服务器 IP 或域名，不含协议 |
 | `FRONTEND_SSH_PORT` | 否 | SSH 端口，默认 `22` |
 | `FRONTEND_SSH_USER` | 是 | SSH 登录用户 |
-| `FRONTEND_SSH_KEY` | 是 | 完整 SSH 私钥，含 BEGIN/END 行；使用无口令的专用部署密钥，公钥放到服务器的 `authorized_keys` |
+| `FRONTEND_SSH_PASSWORD` | 是 | `FRONTEND_SSH_USER` 的 SSH 登录密码，按原文填写，不加额外引号；工作流使用密码认证 |
 | `FRONTEND_SSH_KNOWN_HOSTS` | 是 | 已核实的服务器 host key，格式与 `~/.ssh/known_hosts` 相同；非 22 端口使用 `[host]:port` 格式 |
 | `FRONTEND_DEPLOY_PATH` | 是 | 服务器部署**父目录**，如 `/var/www/healthy`；实际站点为 `/var/www/healthy/dist`，不要填写到 `dist` |
 | `FRONTEND_HEALTHCHECK_URL` | 是 | 从服务器自身访问该前端站点的基础 URL，如 `http://127.0.0.1:8080` 或 `https://health.example.com`；部署在子路径时包含子路径，不带查询参数或 fragment |
@@ -36,7 +36,7 @@ python3 .github/scripts/test-deploy-nginx.py -v
 | `FRONTEND_NGINX_PID_PATH` | 否 | 当前 Nginx master 的 PID 文件绝对路径，默认 `/run/nginx.pid`；自定义安装须填写实际路径，如 `/usr/local/nginx/logs/nginx.pid` |
 | `SERVERCHAN_SENDKEY` | 通知必填 | 方糖 Server酱的完整 SendKey；支持 `SCT...` 和 Server酱³ 的 `sctp<uid>t...`，不要填写整个 API URL |
 
-以下为一套对应关系示例，私钥和 host key 需单独填写完整内容：
+以下为一套对应关系示例，登录密码和 host key 需单独填写完整内容：
 
 ```text
 FRONTEND_SSH_HOST=203.0.113.10
@@ -91,11 +91,11 @@ df -h /var/www/healthy
 - 服务器自身能访问 `FRONTEND_HEALTHCHECK_URL`，HTTPS 证书可被服务器上的 curl 信任。
 - 磁盘需同时容纳当前 `dist`、原有 `dist.bak`、新包解压目录和上传压缩包；原有备份是在新包解压验证完成后才删除。
 
-### 2.2 SSH 密钥与服务器身份校验
+### 2.2 SSH 密码与服务器身份校验
 
-使用专用的 SSH 部署密钥。将公钥写入 `FRONTEND_SSH_USER` 对应账户的 `~/.ssh/authorized_keys`，将完整私钥写入 `FRONTEND_SSH_KEY`。服务器上的 `.ssh` 目录和 `authorized_keys` 应归该用户所有，通常分别使用 `700` 和 `600` 权限。
+将 SSH 登录用户名填入 `FRONTEND_SSH_USER`，该用户的登录密码填入 `FRONTEND_SSH_PASSWORD`。使用 root 部署时用户名填写 `root`，服务器必须已经允许该账户通过 SSH 密码登录；工作流不会修改服务器的 SSH 配置。
 
-当前工作流使用无口令私钥认证，不支持登录密码、交互式验证或私钥解密口令。私钥只保存在 GitHub Secrets 中，不能把私钥内容放入工作流、文档或日志。
+Runner 安装 `sshpass`，通过 `SSHPASS` 环境变量向 SSH/SCP 提供密码，不把密码拼入命令行或临时文件。当前工作流不再读取 `FRONTEND_SSH_KEY`，无需配置部署公钥；不支持额外的交互式验证码。密码只保存在 GitHub Secrets 中，不写入工作流、文档或日志。
 
 可在可信终端运行 `ssh-keyscan -p 22 your-server` 获取 host key，并与服务器管理员提供的指纹核实后写入 `FRONTEND_SSH_KNOWN_HOSTS`。工作流会严格校验 host key，不自动信任扫描结果。
 
@@ -136,7 +136,7 @@ sudo -n /usr/sbin/nginx -t
 
 ## 3. 首次启用步骤
 
-1. 完成服务器目录、SSH 公钥、Nginx 站点和免密 sudo 配置，确认 Nginx 已正常运行。
+1. 完成服务器目录、SSH 密码登录、Nginx 站点和非 root 用户的免密 sudo 配置，确认 Nginx 已正常运行。
 2. 在前端仓库创建上述 6 个部署必填 Secrets，以及通知必填的 `SERVERCHAN_SENDKEY`；按需填写 SSH 端口、Nginx 二进制和 PID 文件路径。
 3. 将工作流、部署脚本和测试文件一并提交到前端仓库；工作流文件需要位于该仓库根目录的 `.github/workflows/` 下，而不是外层 `Ruoyi` 目录。
 4. 当前推送到 `master` 就会触发部署；启用前先准备好 Secrets。需要手动触发时，在 Actions 中选择 **Deploy frontend → Run workflow**，选择可信分支后运行。
@@ -166,7 +166,7 @@ Nginx reload 是异步信号，命令退出码不能证明所有 worker 已更�
 - **健康检查必须直达本次发布。** 优先访问当前服务器，避免 CDN、负载均衡或缓存返回其他节点的内容。脚本不跟随 HTTP 重定向，应填写最终访问地址；不要在基础 URL 中添加查询参数或 fragment。
 - **健康检查验证的是静态发布标记。** 它不覆盖后端接口、登录、浏览器运行时异常等业务功能，仍需在发布后检查关键页面。
 - **回退 HTTP 校验比较实际内容。** 若旧版没有发布标记，比较 `index.html`；站点对 HTML 的动态替换、鉴权或缓存可能导致无法确认恢复，应按日志检查，不能仅凭文件已恢复就认定站点可用。
-- **前端配置随构建写入。** 当前执行 `build:prod`；API 地址等生产构建配置需提前确认。不要将 SSH 私钥等部署凭据加入前端环境变量或静态文件。
+- **前端配置随构建写入。** 当前执行 `build:prod`；API 地址等生产构建配置需提前确认。不要将 SSH 登录密码等部署凭据加入前端环境变量或静态文件。
 - **避免并发或手工改目录。** 工作流不取消正在运行的部署，服务器侧也有锁。部署期间不要手动移动 `dist`、删除备份或删除 `.frontend-deploy.lock`；删除锁文件可能让其他进程绕过已有锁。
 - **切换不保证完全无间隙。** 两次目录改名之间存在短暂窗口；已打开旧页面的浏览器也可能继续请求旧版静态资源，需结合实际业务安排发布时间。
 - **异常中断需检查现场。** 正常错误及捕获到的信号会尝试回退；断电、SIGKILL 或严重文件系统故障无法保证自动恢复。上传后尚未进入受保护部署阶段就失败，也可能留下临时压缩包，确认没有部署运行后再清理。
@@ -179,7 +179,7 @@ Nginx reload 是异步信号，命令退出码不能证明所有 worker 已更�
 | --- | --- |
 | `Missing required deployment secret` | 检查 Secret 名称是否完全一致，是否创建在前端仓库的 Repository secrets 中 |
 | SSH 连接超时或拒绝连接 | 检查主机、端口、防火墙以及 GitHub Runner 到服务器的网络连通性 |
-| `Permission denied (publickey)` | 检查用户、完整私钥、公钥所在账户、`.ssh` 权限及是否误用了有口令的私钥 |
+| SSH 认证失败或 `Permission denied` | 检查用户名、`FRONTEND_SSH_PASSWORD` 是否正确，以及服务器是否允许该用户通过密码登录；root 用户还需允许 root 密码登录 |
 | `Host key verification failed` | 检查 host key、主机名、非默认端口格式；更换服务器后重新核实身份 |
 | 上传或改名时 `Permission denied` | 检查部署父目录的写入和遍历权限，以及当前目录是否允许部署用户操作 |
 | `sudo: a password is required` | 检查是否为部署用户配置了与 Secret 中 Nginx 绝对路径一致的免密命令 |
@@ -219,7 +219,7 @@ sudo -n /usr/sbin/nginx -t && sudo -n /usr/sbin/nginx -s reload
 
 ### 8.2 通知内容与状态
 
-每次工作流在部署任务结束后，尝试推送一条结果摘要，包含仓库、分支、版本目录、提交 SHA、触发人、执行次数和 Actions 日志链接。不会把 SSH 地址、登录用户、服务器路径或私钥加入推送正文。
+每次工作流在部署任务结束后，尝试推送一条结果摘要，包含仓库、分支、版本目录、提交 SHA、触发人、执行次数和 Actions 日志链接。不会把 SSH 地址、登录用户、服务器路径或密码加入推送正文。
 
 | 通知结果 | 含义 |
 | --- | --- |

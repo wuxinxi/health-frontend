@@ -32,10 +32,10 @@ jobs:
           python3 .github/scripts/test-deploy-frontend.py -v
           python3 .github/scripts/test-notify-serverchan.py -v
 
-      - name: Install Nginx for isolated integration tests
+      - name: Install Nginx and SSH password client
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y --no-install-recommends nginx
+          sudo apt-get install -y --no-install-recommends nginx sshpass
 
       - name: Verify rollback with real Nginx
         run: python3 .github/scripts/test-deploy-nginx.py -v
@@ -81,7 +81,7 @@ jobs:
           SSH_HOST: ${{ secrets.FRONTEND_SSH_HOST }}
           SSH_PORT: ${{ secrets.FRONTEND_SSH_PORT }}
           SSH_USER: ${{ secrets.FRONTEND_SSH_USER }}
-          SSH_KEY: ${{ secrets.FRONTEND_SSH_KEY }}
+          SSH_PASSWORD: ${{ secrets.FRONTEND_SSH_PASSWORD }}
           SSH_KNOWN_HOSTS: ${{ secrets.FRONTEND_SSH_KNOWN_HOSTS }}
           DEPLOY_PATH: ${{ secrets.FRONTEND_DEPLOY_PATH }}
           HEALTHCHECK_URL: ${{ secrets.FRONTEND_HEALTHCHECK_URL }}
@@ -93,7 +93,7 @@ jobs:
         run: |
           set -Eeuo pipefail
           echo 'deployment_state=not_started' >> "$GITHUB_OUTPUT"
-          for name in SSH_HOST SSH_USER SSH_KEY SSH_KNOWN_HOSTS DEPLOY_PATH HEALTHCHECK_URL; do
+          for name in SSH_HOST SSH_USER SSH_PASSWORD SSH_KNOWN_HOSTS DEPLOY_PATH HEALTHCHECK_URL; do
             if [[ -z "${!name}" ]]; then
               echo "::error::Missing required deployment secret: $name"
               exit 1
@@ -112,16 +112,17 @@ jobs:
           ssh_dir=$(mktemp -d)
           trap 'rm -rf -- "$ssh_dir"; rm -f -- "$RUNNER_TEMP/$ARCHIVE"' EXIT
           umask 077
-          printf '%s\n' "$SSH_KEY" | tr -d '\r' > "$ssh_dir/key"
+          export SSHPASS="$SSH_PASSWORD"
           printf '%s\n' "$SSH_KNOWN_HOSTS" > "$ssh_dir/known_hosts"
           printf 'Host frontend\n  HostName %s\n  User %s\n  Port %s\n' \
             "$SSH_HOST" "$SSH_USER" "$SSH_PORT" > "$ssh_dir/config"
-          printf '  IdentityFile "%s/key"\n  UserKnownHostsFile "%s/known_hosts"\n' \
-            "$ssh_dir" "$ssh_dir" >> "$ssh_dir/config"
+          printf '  UserKnownHostsFile "%s/known_hosts"\n' "$ssh_dir" >> "$ssh_dir/config"
           cat >> "$ssh_dir/config" <<'CONFIG'
             StrictHostKeyChecking yes
-            BatchMode yes
-            IdentitiesOnly yes
+            BatchMode no
+            PreferredAuthentications password,keyboard-interactive
+            PubkeyAuthentication no
+            NumberOfPasswordPrompts 1
             ConnectTimeout 15
             ServerAliveInterval 15
             ServerAliveCountMax 6
@@ -129,15 +130,15 @@ jobs:
 
           # Keep secrets in environment variables and quote each remote shell argument.
           printf -v prepare_command '%q ' mkdir -p -- "$DEPLOY_PATH"
-          ssh -F "$ssh_dir/config" frontend "$prepare_command"
-          scp -F "$ssh_dir/config" "$RUNNER_TEMP/$ARCHIVE" "frontend:$DEPLOY_PATH/$ARCHIVE"
+          sshpass -e ssh -F "$ssh_dir/config" frontend "$prepare_command"
+          sshpass -e scp -F "$ssh_dir/config" "$RUNNER_TEMP/$ARCHIVE" "frontend:$DEPLOY_PATH/$ARCHIVE"
           printf -v deploy_command '%q ' bash -s -- \
             "$DEPLOY_PATH" "$ARCHIVE" "$RELEASE_DIR" "$RELEASE_ID" \
             "$HEALTHCHECK_URL" "$NGINX_BIN" "$NGINX_PID_PATH"
           # A broken SSH session cannot establish whether the server completed rollback.
           echo 'deployment_state=unknown' >> "$GITHUB_OUTPUT"
           set +e
-          ssh -F "$ssh_dir/config" frontend "$deploy_command" < .github/scripts/deploy-frontend.sh \
+          sshpass -e ssh -F "$ssh_dir/config" frontend "$deploy_command" < .github/scripts/deploy-frontend.sh \
             | tee "$ssh_dir/deployment.log"
           ssh_status=${PIPESTATUS[0]}
           set -e
