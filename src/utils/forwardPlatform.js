@@ -1,11 +1,11 @@
 /**
- * A platform change starts a new route; an old destination must never receive the new credentials.
+ * A platform change clears the destination and AI opt-in so the new recipient must be adapted explicitly.
  * @param {object} form Current device configuration.
  * @param {number|null|string} platformId Selected platform, or an empty selection for RSA.
- * @returns {object} Device configuration with an explicitly cleared destination override.
+ * @returns {object} Device configuration with its destination cleared and AI forwarding disabled.
  */
 export function switchForwardPlatform(form, platformId) {
-  return { ...form, forwardPlatformId: platformId || null, forwardUrl: null }
+  return { ...form, forwardPlatformId: platformId || null, forwardUrl: null, forwardAiFlag: 0 }
 }
 
 /**

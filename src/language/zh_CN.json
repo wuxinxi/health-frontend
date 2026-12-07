@@ -1437,6 +1437,8 @@
     "invalidFile": "请选择不超过 5 MB 的 .xls 或 .xlsx 文件"
   },
   "device": {
+    "forwardAiFlag": "转发 AI 建议",
+    "forwardAiHint": "仅默认报文协议支持。客户完成适配后开启；新检测外层增加关联 ID，AI 复用同一地址，首次失败后最多重试 3 次。",
     "arcSoftLicenseEntry": "虹软授权",
     "arcSoftSelectLicense": "选择激活码",
     "arcSoftOptional": "选填，按末四位或 #库存编号搜索",
@@ -1597,6 +1599,10 @@
     "mmseCompletionRate": "复筛完成率"
   },
   "forward": {
+    "messageType": "消息类型",
+    "aiSuggestion": "AI 建议",
+    "checkupData": "检测数据",
+    "sourceRecordId": "体检主表 ID",
     "forwardStatus": "转发状态",
     "forward": "转发",
     "log": "日志",

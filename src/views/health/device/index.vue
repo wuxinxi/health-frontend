@@ -323,6 +323,16 @@
             </el-col>
           </el-row>
 
+          <el-row :gutter="24" v-if="form.forwardFlag === 1">
+            <el-col :span="24">
+              <el-form-item :label="$t('device.forwardAiFlag')" prop="forwardAiFlag" class="form-item">
+                <el-switch v-model="form.forwardAiFlag" :active-value="1" :inactive-value="0"
+                  :disabled="!!form.forwardPlatformId && !forwardPlatformOptions.some(item => item.id === form.forwardPlatformId && (!item.payloadAdapter || item.payloadAdapter === 'DEFAULT'))" />
+                <div class="forward-protocol-hint">{{ $t('device.forwardAiHint') }}</div>
+              </el-form-item>
+            </el-col>
+          </el-row>
+
           <!-- 启用模块独立行 -->
           <el-form-item :label="$t('checkups.enableModulesLabel')" prop="enableModules"
             class="form-item modules-form-item">
@@ -665,6 +675,7 @@ function reset() {
     deviceFactoryName: null,
     deviceModelName: null,
     forwardFlag: 0,
+    forwardAiFlag: 0,
     forwardUrl: null,
     forwardPlatformId: null,
     enabledModules: ["1", "2", "3"],
@@ -716,7 +727,7 @@ function handleUpdate(row) {
   loadForwardPlatformOptions();
   const _id = row.id || ids.value
   getDevice(_id).then(response => {
-    form.value = response.data;
+    form.value = { ...response.data, forwardAiFlag: response.data.forwardAiFlag ?? 0 };
     form.value.businessScene = normalizeDeviceBusinessScene(form.value.businessScene);
     // 设置选中的部门名称
     if (form.value.deptId) {

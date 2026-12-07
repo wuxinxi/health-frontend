@@ -41,6 +41,14 @@
                 <dict-tag :options="sys_health_check_type" :value="scope.row.checkType" />
               </template>
             </el-table-column>
+            <el-table-column :label="$t('forward.messageType')" align="center" min-width="110">
+              <template #default="scope">
+                <el-tag :type="scope.row.sourceForwardId ? 'warning' : 'info'" size="small">
+                  {{ $t(scope.row.sourceForwardId ? 'forward.aiSuggestion' : 'forward.checkupData') }}
+                </el-tag>
+              </template>
+            </el-table-column>
+            <el-table-column :label="$t('forward.sourceRecordId')" prop="checkupId" align="center" min-width="130" />
             <el-table-column :label="$t('forwardPlatform.platformLabel')" align="center" prop="platformName" min-width="130" show-overflow-tooltip>
               <template #default="scope">
                 <el-tag size="small" :type="scope.row.platformId ? 'primary' : 'info'">

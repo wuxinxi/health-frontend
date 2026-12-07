@@ -1439,6 +1439,8 @@
     "invalidFile": "Select an .xls or .xlsx file up to 5 MB"
   },
   "device": {
+    "forwardAiFlag": "Forward AI advice",
+    "forwardAiHint": "Default payload only. Enable after the recipient supports correlation IDs and AI messages. Uses the same URL, with up to 3 retries after the initial attempt.",
     "arcSoftLicenseEntry": "ArcSoft license",
     "arcSoftSelectLicense": "Select a key",
     "arcSoftOptional": "Optional · search by last four characters or #stock ID",
@@ -1592,6 +1594,10 @@
     "mmseCompletionRate": "Re-screening Completion Rate"
   },
   "forward": {
+    "messageType": "Message type",
+    "aiSuggestion": "AI advice",
+    "checkupData": "Checkup data",
+    "sourceRecordId": "Checkup ID",
     "forwardStatus": "Forward Status",
     "forward": "Forward",
     "log": "Log",

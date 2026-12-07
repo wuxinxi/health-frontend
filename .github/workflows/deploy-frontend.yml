@@ -1,0 +1,173 @@
+name: Deploy frontend
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# A running deployment must finish its rollback before another deployment starts.
+concurrency:
+  group: frontend-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    outputs:
+      deployment_state: ${{ steps.deploy.outputs.deployment_state }}
+      release_dir: ${{ steps.package.outputs.release_dir }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+
+      - name: Verify deployment rollback
+        run: |
+          bash -n .github/scripts/deploy-frontend.sh
+          python3 .github/scripts/test-deploy-frontend.py -v
+          python3 .github/scripts/test-notify-serverchan.py -v
+
+      - name: Install Nginx for isolated integration tests
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends nginx
+
+      - name: Verify rollback with real Nginx
+        run: python3 .github/scripts/test-deploy-nginx.py -v
+
+      - name: Set up Node.js
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '22'
+          package-manager-cache: false
+
+      - name: Install dependencies
+        shell: bash
+        run: |
+          if [[ -f package-lock.json ]]; then
+            npm ci --no-audit --no-fund
+          else
+            npm install --no-audit --no-fund
+          fi
+
+      - name: Build production frontend
+        run: npm run build:prod
+
+      - name: Package versioned dist
+        id: package
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          version=$(node -p 'require("./package.json").version')
+          [[ "$version" =~ ^[0-9A-Za-z][0-9A-Za-z.+-]*$ ]]
+          release_dir="dist-$version"
+          release_id="$GITHUB_SHA-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          archive=".frontend-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT.tgz"
+          test -s "$release_dir/index.html"
+          printf '%s\n' "$release_id" > "$release_dir/__deployment.txt"
+          tar -czf "$RUNNER_TEMP/$archive" "$release_dir"
+          printf 'release_dir=%s\nrelease_id=%s\narchive=%s\n' \
+            "$release_dir" "$release_id" "$archive" >> "$GITHUB_OUTPUT"
+
+      - name: Upload and deploy with rollback
+        id: deploy
+        shell: bash
+        env:
+          SSH_HOST: ${{ secrets.FRONTEND_SSH_HOST }}
+          SSH_PORT: ${{ secrets.FRONTEND_SSH_PORT }}
+          SSH_USER: ${{ secrets.FRONTEND_SSH_USER }}
+          SSH_KEY: ${{ secrets.FRONTEND_SSH_KEY }}
+          SSH_KNOWN_HOSTS: ${{ secrets.FRONTEND_SSH_KNOWN_HOSTS }}
+          DEPLOY_PATH: ${{ secrets.FRONTEND_DEPLOY_PATH }}
+          HEALTHCHECK_URL: ${{ secrets.FRONTEND_HEALTHCHECK_URL }}
+          NGINX_BIN: ${{ secrets.FRONTEND_NGINX_BIN }}
+          NGINX_PID_PATH: ${{ secrets.FRONTEND_NGINX_PID_PATH }}
+          RELEASE_DIR: ${{ steps.package.outputs.release_dir }}
+          RELEASE_ID: ${{ steps.package.outputs.release_id }}
+          ARCHIVE: ${{ steps.package.outputs.archive }}
+        run: |
+          set -Eeuo pipefail
+          echo 'deployment_state=not_started' >> "$GITHUB_OUTPUT"
+          for name in SSH_HOST SSH_USER SSH_KEY SSH_KNOWN_HOSTS DEPLOY_PATH HEALTHCHECK_URL; do
+            if [[ -z "${!name}" ]]; then
+              echo "::error::Missing required deployment secret: $name"
+              exit 1
+            fi
+          done
+          SSH_PORT=${SSH_PORT:-22}
+          NGINX_BIN=${NGINX_BIN:-/usr/sbin/nginx}
+          NGINX_PID_PATH=${NGINX_PID_PATH:-/run/nginx.pid}
+          DEPLOY_PATH=${DEPLOY_PATH%/}
+          [[ "$SSH_HOST" =~ ^[a-zA-Z0-9._:-]+$ ]]
+          [[ "$SSH_USER" =~ ^[a-zA-Z_][a-zA-Z0-9_.-]*$ ]]
+          [[ "$SSH_PORT" =~ ^[0-9]+$ ]] && (( SSH_PORT > 0 && SSH_PORT <= 65535 ))
+          [[ "$DEPLOY_PATH" == /* && "$DEPLOY_PATH" != / && -n "$DEPLOY_PATH" ]]
+          [[ "$HEALTHCHECK_URL" =~ ^https?:// ]]
+
+          ssh_dir=$(mktemp -d)
+          trap 'rm -rf -- "$ssh_dir"; rm -f -- "$RUNNER_TEMP/$ARCHIVE"' EXIT
+          umask 077
+          printf '%s\n' "$SSH_KEY" | tr -d '\r' > "$ssh_dir/key"
+          printf '%s\n' "$SSH_KNOWN_HOSTS" > "$ssh_dir/known_hosts"
+          printf 'Host frontend\n  HostName %s\n  User %s\n  Port %s\n' \
+            "$SSH_HOST" "$SSH_USER" "$SSH_PORT" > "$ssh_dir/config"
+          printf '  IdentityFile "%s/key"\n  UserKnownHostsFile "%s/known_hosts"\n' \
+            "$ssh_dir" "$ssh_dir" >> "$ssh_dir/config"
+          cat >> "$ssh_dir/config" <<'CONFIG'
+            StrictHostKeyChecking yes
+            BatchMode yes
+            IdentitiesOnly yes
+            ConnectTimeout 15
+            ServerAliveInterval 15
+            ServerAliveCountMax 6
+          CONFIG
+
+          # Keep secrets in environment variables and quote each remote shell argument.
+          printf -v prepare_command '%q ' mkdir -p -- "$DEPLOY_PATH"
+          ssh -F "$ssh_dir/config" frontend "$prepare_command"
+          scp -F "$ssh_dir/config" "$RUNNER_TEMP/$ARCHIVE" "frontend:$DEPLOY_PATH/$ARCHIVE"
+          printf -v deploy_command '%q ' bash -s -- \
+            "$DEPLOY_PATH" "$ARCHIVE" "$RELEASE_DIR" "$RELEASE_ID" \
+            "$HEALTHCHECK_URL" "$NGINX_BIN" "$NGINX_PID_PATH"
+          # A broken SSH session cannot establish whether the server completed rollback.
+          echo 'deployment_state=unknown' >> "$GITHUB_OUTPUT"
+          set +e
+          ssh -F "$ssh_dir/config" frontend "$deploy_command" < .github/scripts/deploy-frontend.sh \
+            | tee "$ssh_dir/deployment.log"
+          ssh_status=${PIPESTATUS[0]}
+          set -e
+          deployment_state=$(sed -nE \
+            's/^DEPLOY_RESULT=(success|rolled_back|rollback_failed|rollback_unverified|first_deploy_failed|not_changed)$/\1/p' \
+            "$ssh_dir/deployment.log" | tail -n 1)
+          deployment_state=${deployment_state:-unknown}
+          printf 'deployment_state=%s\n' "$deployment_state" >> "$GITHUB_OUTPUT"
+          if (( ssh_status != 0 )); then
+            exit "$ssh_status"
+          fi
+          [[ "$deployment_state" == success ]]
+
+  notify:
+    name: Notify deployment result via Server酱
+    needs: deploy
+    if: ${{ always() }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Checkout notification script
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+
+      - name: Send result notification
+        continue-on-error: true
+        env:
+          SERVERCHAN_SENDKEY: ${{ secrets.SERVERCHAN_SENDKEY }}
+          DEPLOY_JOB_RESULT: ${{ needs.deploy.result }}
+          DEPLOYMENT_STATE: ${{ needs.deploy.outputs.deployment_state }}
+          RELEASE_DIR: ${{ needs.deploy.outputs.release_dir }}
+        run: python3 .github/scripts/notify-serverchan.py
