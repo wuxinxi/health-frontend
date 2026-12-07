@@ -4,6 +4,10 @@
 
 工作流位于 `.github/workflows/deploy-frontend.yml`，推送到 `master` 或在 GitHub Actions 中选择 **Deploy frontend → Run workflow** 时执行。手动运行可选择分支，请只运行可信分支。
 
+自动部署仅接受北京时间（`Asia/Shanghai`）当天 **20:00–23:59** 的 `master` 推送，并要求实际开始部署时仍在该窗口内。使用推送事件中的 `repository.pushed_at` 判断推送时间，不使用提交作者时间；白天推送会跳过部署，不会在 20:00 自动补发，过期推送也不会在次日晚间自动补发。手动 **Run workflow** 全天可用。
+
+构建前、上传前及上传完成后都会检查窗口；自动运行跨过午夜时跳过发布，线上目录保持不变，上传后的临时包可能留在部署父目录供后续清理。已开始的远端发布和回滚会正常执行完毕，不会因时间到点而被中断。因时间限制跳过的运行不发送部署结果通知，无需新增 Secrets 或 Variables。本地可运行 `python3 .github/scripts/test-deployment-window.py -v` 验证时间边界。
+
 工作流构建前会运行部署回退和通知测试；本地可执行以下命令。这两组快速测试使用临时目录、模拟进程和模拟 HTTP 响应，不访问远程服务器，也不发送真实推送：
 
 ```bash
@@ -139,7 +143,7 @@ sudo -n /usr/sbin/nginx -t
 1. 完成服务器目录、SSH 密码登录、Nginx 站点和非 root 用户的免密 sudo 配置，确认 Nginx 已正常运行。
 2. 在前端仓库创建上述 6 个部署必填 Secrets，以及通知必填的 `SERVERCHAN_SENDKEY`；按需填写 SSH 端口、Nginx 二进制和 PID 文件路径。
 3. 将工作流、部署脚本和测试文件一并提交到前端仓库；工作流文件需要位于该仓库根目录的 `.github/workflows/` 下，而不是外层 `Ruoyi` 目录。
-4. 当前推送到 `master` 就会触发部署；启用前先准备好 Secrets。需要手动触发时，在 Actions 中选择 **Deploy frontend → Run workflow**，选择可信分支后运行。
+4. 推送到 `master` 会先执行时间门禁，仅当天北京时间 20:00–23:59 的推送允许自动部署；启用前先准备好 Secrets。需要手动触发时，在 Actions 中选择 **Deploy frontend → Run workflow**，选择可信分支后运行，手动部署全天可用。
 5. 查看 **Upload and deploy with rollback** 步骤日志，确认出现 `Deployment succeeded`；再检查页面、静态资源和主要功能。
 6. 在服务器确认 `dist/index.html` 存在，`dist/__deployment.txt` 为本次发布标记。如果部署前存在 `dist`，成功后还应存在 `dist.bak`。
 7. 检查 **Notify deployment result via Server酱** 任务及手机端推送。通知接口接受成功不等于手机一定已收到；如未收到，检查 Server酱控制台通道和推送记录。
@@ -219,7 +223,7 @@ sudo -n /usr/sbin/nginx -t && sudo -n /usr/sbin/nginx -s reload
 
 ### 8.2 通知内容与状态
 
-每次工作流在部署任务结束后，尝试推送一条结果摘要，包含仓库、分支、版本目录、提交 SHA、触发人、执行次数和 Actions 日志链接。不会把 SSH 地址、登录用户、服务器路径或密码加入推送正文。
+未因时间门禁跳过的工作流在部署任务结束后，尝试推送一条结果摘要，包含仓库、分支、版本目录、提交 SHA、触发人、执行次数和 Actions 日志链接。不会把 SSH 地址、登录用户、服务器路径或密码加入推送正文。
 
 | 通知结果 | 含义 |
 | --- | --- |

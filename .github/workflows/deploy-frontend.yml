@@ -14,7 +14,26 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  deployment_window:
+    name: Check deployment window
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      allowed: ${{ steps.window.outputs.allowed }}
+    steps:
+      - name: Checkout deployment policy
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Verify deployment time policy
+        run: python3 .github/scripts/test-deployment-window.py -v
+      - name: Check push time and current deployment window
+        id: window
+        run: python3 .github/scripts/deployment-window.py --allow-manual
+
   deploy:
+    needs: deployment_window
+    if: ${{ needs.deployment_window.outputs.allowed == 'true' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     outputs:
@@ -94,6 +113,14 @@ jobs:
         run: |
           set -Eeuo pipefail
           echo 'deployment_state=not_started' >> "$GITHUB_OUTPUT"
+          python3 .github/scripts/deployment-window.py --allow-manual --require-open || {
+            status=$?
+            if (( status == 78 )); then
+              echo 'deployment_state=skipped_window' >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            exit "$status"
+          }
           for name in SSH_HOST SSH_USER SSH_PASSWORD SSH_KNOWN_HOSTS DEPLOY_PATH HEALTHCHECK_URL; do
             if [[ -z "${!name}" ]]; then
               echo "::error::Missing required deployment secret: $name"
@@ -133,6 +160,14 @@ jobs:
           printf -v prepare_command '%q ' mkdir -p -- "$DEPLOY_PATH"
           sshpass -e ssh -F "$ssh_dir/config" frontend "$prepare_command"
           sshpass -e scp -F "$ssh_dir/config" "$RUNNER_TEMP/$ARCHIVE" "frontend:$DEPLOY_PATH/$ARCHIVE"
+          python3 .github/scripts/deployment-window.py --allow-manual --require-open || {
+            status=$?
+            if (( status == 78 )); then
+              echo 'deployment_state=skipped_window' >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            exit "$status"
+          }
           printf -v deploy_command '%q ' bash -s -- \
             "$DEPLOY_PATH" "$ARCHIVE" "$RELEASE_DIR" "$RELEASE_ID" \
             "$HEALTHCHECK_URL" "$NGINX_BIN" "$NGINX_PID_PATH"
@@ -156,7 +191,7 @@ jobs:
   notify:
     name: Notify deployment result via Server酱
     needs: deploy
-    if: ${{ always() }}
+    if: ${{ always() && needs.deploy.result != 'skipped' && needs.deploy.outputs.deployment_state != 'skipped_window' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
